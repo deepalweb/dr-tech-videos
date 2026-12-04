@@ -21,13 +21,13 @@
       #fade { position: absolute; left: 0; top: 1130px; width: 1080px; height: 680px;
         -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 190px); mask-image: linear-gradient(to bottom, transparent 0, #000 190px); }
       #caps { position: absolute; left: 0; top: 1330px; width: 1080px; height: 160px; }
-      .cap { position: absolute; left: 0; top: 0; width: 1080px; text-align: center; font-size: 84px; line-height: 1.25; opacity: 0;
-        text-shadow: 0 0 6px #F8F8F8, 0 0 12px #F8F8F8; white-space: nowrap; }
+      .cap { position: absolute; left: 60px; top: 0; width: 960px; text-align: center; font-size: 84px; line-height: 1.2; opacity: 0;
+        text-shadow: 0 0 6px #F8F8F8, 0 0 12px #F8F8F8; }
       .cap .w { color: #111111; }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="68" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0.00" data-duration="92.92" data-width="1080" data-height="1920">
       <svg width="0" height="0" style="position:absolute"><defs>
         <g id="palm">
           <path class="k" d="M-6 0 C-2 -110 8 -220 4 -300 L18 -300 C22 -220 14 -110 14 0 Z" fill="#B08355" />
@@ -59,11 +59,11 @@
         <pattern id="soil" width="90" height="90" patternUnits="userSpaceOnUse"><rect width="90" height="90" fill="#C9A27E" /><ellipse cx="20" cy="25" rx="7" ry="5" fill="none" stroke="#8B6A48" stroke-width="3" /><ellipse cx="65" cy="62" rx="6" ry="4" fill="none" stroke="#8B6A48" stroke-width="3" /></pattern>
       </defs></svg>
 
-      <div id="bg" class="layer paper clip" data-start="0" data-duration="68" data-track-index="0"></div>
+      <div id="bg" class="layer paper clip" data-start="0.00" data-duration="92.92" data-track-index="0"></div>
 
       <!-- THE WORLD: one long drawing, the camera travels over it. Panels of 1080 px:
            P0 river · P1 intake · P2 mixing · P3 settling · P4 filter · P5 chlorine · P6 tower · P7 home -->
-      <div id="s-world" class="layer clip" data-start="0" data-duration="68" data-track-index="1" data-track-kind="graphics" style="z-index:1">
+      <div id="s-world" class="layer clip" data-start="0.00" data-duration="92.92" data-track-index="1" data-track-kind="graphics" style="z-index:1">
         <div id="cam">
           <svg width="8640" height="1400" viewBox="0 0 8640 1400" style="position:absolute;left:0;top:0">
             <!-- sky clouds -->
@@ -261,7 +261,7 @@
       </div>
 
       <!-- OVERLAY 1: well? rain? no. -->
-      <div id="s-guess" class="layer clip" data-start="6.0" data-duration="7.1" data-track-index="4" data-track-kind="graphics" style="z-index:10">
+      <div id="s-guess" class="layer clip" data-start="9.15" data-duration="8.00" data-track-index="4" data-track-kind="graphics" style="z-index:10">
         <div id="w-guess" class="wrap paper">
           <svg width="1080" height="1400" viewBox="0 0 1080 1400" style="position:absolute;left:0;top:0">
             <g id="well">
@@ -288,7 +288,7 @@
       </div>
 
       <!-- OVERLAY 2: less than 1 in 100 is drinkable -->
-      <div id="s-pct" class="layer clip" data-start="12.5" data-duration="4.1" data-track-index="5" data-track-kind="graphics" style="z-index:11">
+      <div id="s-pct" class="layer clip" data-start="16.16" data-duration="6.37" data-track-index="5" data-track-kind="graphics" style="z-index:11">
         <div id="w-pct" class="wrap paper">
           <svg width="1080" height="1400" viewBox="0 0 1080 1400" style="position:absolute;left:0;top:0">
             <g id="pct-grid"></g>
@@ -299,7 +299,7 @@
       </div>
 
       <!-- OVERLAY 3: London, 1854 -->
-      <div id="s-london" class="layer clip" data-start="43.95" data-duration="5.55" data-track-index="4" data-track-kind="graphics" style="z-index:12">
+      <div id="s-london" class="layer clip" data-start="57.59" data-duration="5.16" data-track-index="4" data-track-kind="graphics" style="z-index:12">
         <div id="w-london" class="wrap paper">
           <svg width="1080" height="1400" viewBox="0 0 1080 1400" style="position:absolute;left:0;top:0">
             <g id="map"><g transform="rotate(-2 540 680)">
@@ -324,7 +324,7 @@
       </div>
 
       <!-- OVERLAY 4: end card -->
-      <div id="s-end" class="layer clip" data-start="63.55" data-duration="4.45" data-track-index="5" data-track-kind="graphics" style="z-index:13">
+      <div id="s-end" class="layer clip" data-start="87.30" data-duration="5.62" data-track-index="5" data-track-kind="graphics" style="z-index:13">
         <div id="w-end" class="wrap paper">
           <div id="end-pill" style="position:absolute;left:390px;top:330px;width:300px;height:70px;border-radius:35px;background:#111;color:#F2C230;font-size:38px;line-height:70px;text-align:center">AI Stories</div>
           <div id="end-name" style="position:absolute;left:0;top:430px;width:1080px;text-align:center;font-size:120px;line-height:1.3">විශ්ව ලෝකය</div>
@@ -336,15 +336,18 @@
         </div>
       </div>
 
-      <div id="fade" class="paper clip" data-start="0" data-duration="68" data-track-index="6" style="z-index:30"></div>
-      <div id="caps" class="clip" data-start="0" data-duration="68" data-track-index="3" data-track-kind="captions" style="z-index:40"></div>
+      <div id="fade" class="paper clip" data-start="0.00" data-duration="92.92" data-track-index="6" style="z-index:30"></div>
+      <div id="caps" class="clip" data-start="0.00" data-duration="92.92" data-track-index="3" data-track-kind="captions" style="z-index:40"></div>
 
-      <audio id="vo" src="voice.mp3" data-start="0" data-duration="66.74" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo" src="voice.wav" data-start="0" data-duration="91.09" data-track-index="2" data-volume="1"></audio>
     </div>
 
     <script src="assets/words.js"></script>
+    <script src="assets/timemap.js"></script>
     <script>
-      const END = 68;
+      // scene times below were authored against the first (edge-tts) cut; M() moves them onto this voice (assets/timemap.js)
+      const TM = window.TMAP, M = t => { for (let i = 1; i < TM.length; i++) if (t <= TM[i][0]) { const [a, b] = TM[i - 1], [c, d] = TM[i]; return b + (t - a) * (d - b) / (c - a); } return TM.at(-1)[1] + t - TM.at(-1)[0]; };
+      const END = M(68);
       // ---- sound effects, placed once here: [file, time, volume]
       const FX = [
         ["whoosh-short", 2.3, .3], ["pop", 4.15, .3], ["pop", 4.43, .3], ["pop", 4.69, .3],
@@ -363,7 +366,7 @@
       FX.forEach(([f, t, v], i) => {
         const a = document.createElement("audio");
         a.id = "fx" + i; a.src = "assets/sfx/" + f + ".mp3";
-        a.setAttribute("data-start", t); a.setAttribute("data-duration", 1.2); a.setAttribute("data-track-index", 7 + (i % 2)); a.setAttribute("data-volume", v);
+        a.setAttribute("data-start", +M(t).toFixed(3)); a.setAttribute("data-duration", 1.2); a.setAttribute("data-track-index", 7 + (i % 2)); a.setAttribute("data-volume", v);
         root.appendChild(a);
       });
 
@@ -375,21 +378,28 @@
         q.setAttribute("fill", "#DCDCD8"); q.setAttribute("class", "pq"); grid.appendChild(q);
       }
 
-      // ---- captions: 2 words per cue (1 if long), never across a pause; the spoken word turns red
+      // ---- captions: short phrases (up to 4 words / 18 letters), a new phrase at every pause in the voice.
+      // Word times inside a sentence are estimates for a recorded voice, so nothing moves word by word:
+      // the phrase's longest word is the steady red key word.
       const W = window.WORDS, cues = [];
-      for (let i = 0; i < W.length; ) {
-        const a = W[i], b = W[i + 1];
-        if (b && b[1] - a[2] < 0.45 && (a[0] + b[0]).length <= 15) { cues.push([a, b]); i += 2; } else { cues.push([a]); i += 1; }
-      }
+      let g = [];
+      W.forEach((w, i) => {
+        g.push(w);
+        const nx = W[i + 1];
+        if (!nx || g.length === 4 || nx[1] - w[2] > 0.2 || g.map(x => x[0]).join(" ").length + nx[0].length + 1 > 18) { cues.push(g); g = []; }
+      });
       const capHost = document.getElementById("caps");
       cues.forEach((c, i) => {
         const el = document.createElement("div");
         el.className = "cap"; el.id = "cap" + i;
-        el.innerHTML = c.map((w, j) => `<span class="w" id="cap${i}w${j}">${w[0]}</span>`).join(" ");
+        const key = c.reduce((k, w, j) => (w[0].length > c[k][0].length ? j : k), 0);
+        el.innerHTML = c.map((w, j) => `<span class="w"${c.length > 1 && j === key ? ' style="color:#E63B37"' : ""}>${w[0]}</span>`).join(" ");
         capHost.appendChild(el);
       });
 
-      const tl = gsap.timeline({ paused: true });
+      const tl0 = gsap.timeline({ paused: true });
+      const tl = {};  // same calls as a GSAP timeline, positions mapped through M()
+      ["to", "from", "fromTo", "set"].forEach(k => tl[k] = (...a) => { if (typeof a.at(-1) === "number") a[a.length - 1] = M(a.at(-1)); tl0[k](...a); return tl; });
       const pop = (sel, t, d = 0.35) => tl.fromTo(sel, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: d, ease: "back.out(2)" }, t);
       const draw = (sel, t, d = 0.4) => tl.fromTo(sel, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d, ease: "power2.out" }, t);
       const P = n => -n * 1080;
@@ -504,17 +514,13 @@
       cues.forEach((c, i) => {
         const start = i === 0 ? 0 : c[0][1];
         const end = i < cues.length - 1 ? cues[i + 1][0][1] : END;
-        tl.fromTo("#cap" + i, { opacity: 0, scale: 0.92, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, start);
-        tl.set("#cap" + i, { opacity: 0 }, end);
-        c.forEach((w, j) => {
-          const wEnd = j < c.length - 1 ? c[j + 1][1] : end;
-          tl.set(`#cap${i}w${j}`, { color: "#E63B37" }, Math.max(start, w[1])).set(`#cap${i}w${j}`, { color: "#111111" }, wEnd);
-        });
+        tl0.fromTo("#cap" + i, { opacity: 0, scale: 0.92, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, start);
+        tl0.set("#cap" + i, { opacity: 0 }, end);
       });
 
-      tl.set({}, {}, END);
+      tl0.set({}, {}, END);
       window.__timelines = window.__timelines || {};
-      window.__timelines["main"] = tl;
+      window.__timelines["main"] = tl0;
     </script>
   </body>
 </html>

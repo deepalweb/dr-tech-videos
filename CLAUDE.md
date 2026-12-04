@@ -39,9 +39,25 @@ Load the `hyperframes` skill first; it says how to run the CLI (`node <skills>/h
 - Laptop has no GPU: everything renders on CPU (~2–3 min per 40 s video). Draw styles in 2D (SVG/CSS); skip WebGL/3D.
 
 ## Sinhala videos (`water/` is the template)
-- **Voice + word timings in one step** (Microsoft edge-tts, online; commercial terms unclear):
+**Standard workflow (owner's choice, Dec 2026):** video built here; the owner makes the Sinhala voice by hand in
+Google AI Studio (we do NOT call any Gemini API, and keep no key here); we merge voice + video and make the captions.
+1. Write the script; owner approves it.
+2. Owner generates the voice in AI Studio in **parts of ≤ ~6 lines** (longer text gets cut off at ~48 s), same voice and
+   style for every part, and sends the files **plus the exact text each one reads**. Check each file's length/end before using it.
+3. Join the parts (`ffmpeg -f concat`, ~0.35 s gap), speed up if slow (`atempo=1.15` worked), save as `voice.wav`.
+4. `tools/align_si.py script.txt voice.wav [old_words.json]`: check the printed sentence starts against the pauses
+   (one-word questions = short isolated sounds are good landmarks); fix with `--starts`.
+5. Captions for a recorded/generated voice: **short phrases (≤ 4 words) changing at the voice's pauses, one steady red key word**
+   (word-by-word karaoke drifts without real word timings). Long phrases wrap to 2 lines inside 960 px.
+6. Snapshot, render, loudness-normalise (below).
+
+- **Voice + word timings in one step** (Microsoft edge-tts, online; commercial terms unclear; owner found it too robotic):
   `%USERPROFILE%\.hfvenv\Scripts\python.exe tools/si_tts.py script.txt voice.mp3 words.json --rate +10%` (voices `si-LK-SameeraNeural` male, `si-LK-ThiliniNeural` female).
   Then write `assets/words.js` (`window.WORDS=[[text,start,end],…]`); the captions read it. No Parakeet needed.
+- **A ready-made voice file** (owner's recording, any TTS): `python tools/align_si.py script.txt voice.wav [old_words.json] [--starts t1,t2,…]`
+  times words from pauses + a syllable clock (no speech recognition) and, given the old cut's words, writes `assets/timemap.js`
+  so the scenes follow the new voice. Check the matched sentence starts it prints; fix any with `--starts` (one time per piece split at . , ! ? —, `-` = auto).
+  Current `water/` uses the owner's AI Studio voice sped 1.15× (`atempo=1.15`).
 - **Font**: copy `C:\Windows\Fonts\NirmalaB.ttf` into `assets/fonts/` (git-ignored: Microsoft font, not redistributable).
 - **Finish**: loudness-normalise the render to −11 LUFS: `ffmpeg -i renders/x.mp4 -c:v copy -af loudnorm=I=-11:TP=-1:LRA=6 -c:a aac -b:a 192k out.mp4`.
 - Use `python -I -X utf8` when printing Sinhala (the Windows console is cp1252).
