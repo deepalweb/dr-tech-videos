@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!-- Vishwa Denuma 01. Style: Line-Art Cutaway, adapted from Lemo-Opuscar by Lemomo (LemoLab). See ../../CHANNEL-STYLE.md -->
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #F6F5F0; }
+      body { font-family: "Inter", sans-serif; color: #141414; }
+      #root { --ink: #141414; --graph: #5A5955; --acc: #FF4D1A; }
+      .paper { background-color: #F6F5F0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cpath d='M0 0V200M40 0V200M80 0V200M120 0V200M160 0V200M0 0H200M0 40H200M0 80H200M0 120H200M0 160H200' stroke='%23141414' stroke-opacity='.045' stroke-width='1.5'/%3E%3Cpath d='M100 91V109M91 100H109' stroke='%23141414' stroke-opacity='.28' stroke-width='1.5'/%3E%3C/svg%3E"); }
+      .layer, .scene, .wrap { position: absolute; inset: 0; }
+      .art { position: absolute; left: 0; top: 0; overflow: visible; }
+      .art .o { fill: #FBFBF9; stroke: #141414; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+      .art .m { fill: none; stroke: #141414; stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
+      .art .d { fill: none; stroke: #5A5955; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+      .art .w { fill: none; stroke: #8E8D88; stroke-width: 2.4; stroke-linecap: round; }
+      .art .a { fill: none; stroke: #FF4D1A; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+      .art .af { fill: #FF4D1A; }
+      .art .dot { fill: #141414; }
+      .art .st { fill: url(#hatch); stroke: #141414; stroke-width: 5; stroke-linejoin: round; }
+      .art text { font-family: "Inter"; font-weight: 800; font-size: 30px; letter-spacing: 1px; fill: #141414; }
+      .art [pathLength] { stroke-dasharray: 1 1; }
+      .t { position: absolute; left: 120px; width: 768px; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; line-height: 1.02; }
+      .acc { color: var(--acc); }
+      .kick { position: absolute; left: 120px; top: 300px; font-family: "IBM Plex Mono"; font-size: 30px; letter-spacing: 3px; color: var(--graph); }
+      .lab { position: absolute; font-weight: 700; font-size: 30px; letter-spacing: 1.5px; text-transform: uppercase; white-space: nowrap; }
+      .lab .mono, .mono { display: block; font-family: "IBM Plex Mono"; font-weight: 400; font-size: 28px; letter-spacing: 1px; color: var(--graph); text-transform: none; }
+      .num { position: absolute; font-family: "IBM Plex Mono"; font-size: 44px; color: var(--ink); white-space: nowrap; }
+      #subs { position: absolute; left: 0; top: 1000px; width: 1080px; height: 208px; overflow: visible; }
+      .sub { position: absolute; left: 120px; bottom: 0; max-width: 660px; opacity: 0; background: #F6F5F0; border-left: 5px solid #141414; padding: 10px 22px; font-weight: 600; font-size: 40px; line-height: 1.2; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="38.1" data-width="1080" data-height="1920">
+      <svg width="0" height="0" style="position:absolute"><defs>
+        <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#BCBCB8" /><line x1="2" y1="0" x2="2" y2="14" stroke="#4A4A49" stroke-width="3" /></pattern>
+        <marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#FF4D1A" /></marker>
+        <marker id="ahg" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#141414" /></marker>
+      </defs></svg>
+      <div id="bg" class="layer paper clip" data-start="0" data-duration="38.1" data-track-index="0"></div>
+
+      <!-- 1 HOOK: the big ship -->
+      <div id="s1" class="scene clip" data-start="0" data-duration="3.63" data-track-index="1" data-track-kind="graphics" style="z-index:1">
+        <div data-layout-allow-occlusion class="wrap paper" id="w1">
+          <div class="t" style="top:300px;font-size:72px">How does a<br />100,000-ton ship<br /><span class="acc">not sink?</span></div>
+          <svg class="art" width="1080" height="1920" viewBox="0 0 1080 1920">
+            <path class="w" d="M120 900 H780 M140 935 H760 M160 970 H740" />
+            <g id="ship1">
+              <path class="o" d="M150 790 L185 880 H715 L770 790 Z" />
+              <rect class="st" x="205" y="740" width="70" height="50" /><rect class="st" x="280" y="740" width="70" height="50" /><rect class="st" x="355" y="740" width="70" height="50" /><rect class="st" x="430" y="740" width="70" height="50" />
+              <rect class="o" x="600" y="690" width="110" height="100" /><path class="d" d="M615 715 H695 M615 740 H695" />
+              <rect class="o" x="640" y="650" width="30" height="40" />
+            </g>
+            <path class="m" d="M120 866 q40 -12 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0" />
+            <circle class="dot" cx="240" cy="740" r="8" /><path class="m" d="M240 740 V640 H270" />
+          </svg>
+          <div class="lab" style="left:282px;top:618px">100,000 t<span class="mono">of steel</span></div>
+        </div>
+      </div>
+
+      <!-- 2 BLOCK vs HULL -->
+      <div id="s2" class="scene clip" data-start="3.28" data-duration="6.99" data-track-index="7" data-track-kind="graphics" style="z-index:2">
+        <div data-layout-allow-occlusion class="wrap paper" id="w2">
+          <div id="h2" class="t" style="top:300px;font-size:68px">Same steel.<br />Different shape.</div>
+          <svg class="art" width="1080" height="1920" viewBox="0 0 1080 1920">
+            <g id="tank"><path class="m" pathLength="1" d="M130 640 V990 H780 V640" /></g>
+            <path id="wl2" class="w" pathLength="1" d="M136 700 H774 M136 760 H774 M136 820 H774 M136 880 H774 M136 940 H774" />
+            <path id="wtop2" class="m" pathLength="1" d="M136 700 H774" />
+            <rect id="block" class="st" x="200" y="560" width="110" height="110" />
+            <path id="hull2" class="st" pathLength="1" d="M470 650 V705 Q470 740 505 740 H665 Q700 740 700 705 V650 H682 V700 Q682 722 660 722 H510 Q488 722 488 700 V650 Z" />
+          </svg>
+          <div id="l2a" class="lab" style="left:330px;top:520px">Block<span class="mono">sinks</span></div>
+          <div id="l2b" class="lab" style="left:470px;top:560px">Hull<span class="mono">floats</span></div>
+        </div>
+      </div>
+
+      <!-- 3 WHY: cutaway, water pushes back, the balance -->
+      <div id="s3" class="scene clip" data-start="9.92" data-duration="11.31" data-track-index="1" data-track-kind="graphics" style="z-index:3">
+        <div data-layout-allow-occlusion class="wrap paper" id="w3">
+          <div id="k3" class="kick">HERE'S WHY</div>
+          <svg class="art" width="1080" height="1920" viewBox="0 0 1080 1920">
+            <g id="scale">
+              <path class="m" d="M450 560 L420 610 H480 Z" />
+              <g id="beam">
+                <path class="m" d="M250 560 H650" />
+                <path class="m" d="M260 560 V500 M640 560 V500" />
+                <rect class="o" x="190" y="440" width="140" height="60" style="stroke-width:4" />
+                <text x="260" y="481" text-anchor="middle">SHIP</text>
+                <rect id="wbox" x="560" y="440" width="160" height="60" style="fill:#FBFBF9;stroke:#FF4D1A;stroke-width:4;stroke-dasharray:10 7" />
+                <text x="640" y="481" text-anchor="middle" style="fill:#FF4D1A">WATER</text>
+              </g>
+            </g>
+            <path class="w" d="M120 800 H230 M670 800 H780 M120 850 H230 M670 850 H780 M120 900 H780 M120 950 H780" />
+            <g id="hull3">
+              <path class="st" d="M240 640 V840 Q240 880 280 880 H620 Q660 880 660 840 V640 H636 V830 Q636 856 610 856 H290 Q264 856 264 830 V640 Z" />
+              <text x="450" y="770" text-anchor="middle" style="font-family:'IBM Plex Mono';font-weight:400;fill:#5A5955">air</text>
+            </g>
+            <path class="m" d="M120 760 H780" />
+            <g id="push"><path class="m" pathLength="1" d="M228 790 H150" marker-end="url(#ahg)" /><path class="m" pathLength="1" d="M672 790 H750" marker-end="url(#ahg)" /></g>
+            <g id="up"><path class="a" pathLength="1" d="M330 990 V912" marker-end="url(#ah)" /><path class="a" pathLength="1" d="M450 990 V912" marker-end="url(#ah)" /><path class="a" pathLength="1" d="M570 990 V912" marker-end="url(#ah)" /></g>
+            <g id="fl3"><circle class="dot" cx="660" cy="660" r="8" /><path class="m" pathLength="1" d="M660 660 L700 640 H720" /></g>
+          </svg>
+          <div id="l3" class="lab" style="left:728px;top:620px">Floats</div>
+        </div>
+      </div>
+
+      <!-- 4 THE NUMBERS: title block -->
+      <div id="s4" class="scene clip" data-start="20.88" data-duration="5.23" data-track-index="7" data-track-kind="graphics" style="z-index:4">
+        <div data-layout-allow-occlusion class="wrap paper" id="w4">
+          <svg class="art" width="1080" height="1920" viewBox="0 0 1080 1920">
+            <rect id="tb4" class="o" pathLength="1" x="120" y="380" width="660" height="460" />
+            <path id="tb4a" class="m" pathLength="1" d="M120 480 H780" />
+            <path id="tb4b" class="m" pathLength="1" d="M120 660 H780" />
+          </svg>
+          <div id="tb4t" class="t" style="top:405px;left:150px;width:600px;font-size:56px">Perfect balance</div>
+          <div id="r1l" class="mono" style="position:absolute;left:150px;top:510px">SHIP WEIGHS</div>
+          <div id="r1n" class="num" style="left:150px;top:560px">0 t</div>
+          <div id="r2l" class="mono" style="position:absolute;left:150px;top:690px;color:#FF4D1A">WATER PUSHED ASIDE</div>
+          <div id="r2n" class="num" style="left:150px;top:740px;color:#FF4D1A">0 t</div>
+        </div>
+      </div>
+
+      <!-- 5 LOAD LINE -->
+      <div id="s5" class="scene clip" data-start="25.76" data-duration="7.07" data-track-index="1" data-track-kind="graphics" style="z-index:5">
+        <div data-layout-allow-occlusion class="wrap paper" id="w5">
+          <div id="h5" class="t" style="top:300px;font-size:68px">Too heavy?</div>
+          <svg class="art" width="1080" height="1920" viewBox="0 0 1080 1920">
+            <g id="ship5">
+              <path class="o" d="M140 690 L175 830 H725 L770 690 Z" />
+              <g id="cargo"><rect class="st" x="200" y="640" width="90" height="50" /><rect class="st" x="300" y="640" width="90" height="50" /><rect class="st" x="400" y="640" width="90" height="50" /><rect class="st" x="500" y="640" width="90" height="50" /><rect class="st" x="250" y="590" width="90" height="50" /><rect class="st" x="350" y="590" width="90" height="50" /><rect class="st" x="450" y="590" width="90" height="50" /></g>
+              <circle class="m" cx="450" cy="740" r="26" /><path class="m" d="M410 740 H490 M400 710 H500" />
+            </g>
+            <rect x="120" y="808" width="660" height="200" fill="#F6F5F0" opacity="0.86" />
+            <path class="m" d="M120 808 q40 -10 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0" />
+            <path class="w" d="M140 860 H760 M160 910 H740 M180 960 H720" />
+            <g id="ll"><circle class="dot" cx="500" cy="710" r="8" /><path class="m" pathLength="1" d="M500 710 L560 560 H600" /></g>
+          </svg>
+          <div id="l5" class="lab" style="left:612px;top:536px">Load line<span class="mono">safe limit</span></div>
+        </div>
+      </div>
+
+      <!-- 6 THE LINE -->
+      <div id="s6" class="scene clip" data-start="32.48" data-duration="2.91" data-track-index="7" data-track-kind="graphics" style="z-index:6">
+        <div data-layout-allow-occlusion class="wrap paper" id="w6">
+          <div id="h6a" class="t" style="top:330px;font-size:76px">Steel doesn't<br />float.</div>
+          <div id="h6b" class="t" style="top:520px;font-size:120px"><span class="acc">Shape</span><br />does.</div>
+        </div>
+      </div>
+
+      <!-- 7 END CARD -->
+      <div id="s7" class="scene clip" data-start="35.04" data-duration="3.06" data-track-index="1" data-track-kind="graphics" style="z-index:7">
+        <div data-layout-allow-occlusion class="wrap paper" id="w7">
+          <svg class="art" width="1080" height="1920" viewBox="0 0 1080 1920">
+            <rect id="tb7" class="o" pathLength="1" x="120" y="380" width="660" height="440" />
+            <path id="tb7a" class="m" pathLength="1" d="M120 640 H780" />
+            <path id="tb7b" class="m" pathLength="1" d="M120 730 H780 M560 730 V820" />
+          </svg>
+          <div id="e1" class="t" style="top:410px;left:150px;width:600px;font-size:100px">Vishwa<br />Denuma</div>
+          <div id="e2" class="t" style="top:660px;left:150px;width:600px;font-size:44px">Follow for more</div>
+          <div id="e3" class="mono" style="position:absolute;left:150px;top:756px">HOW THINGS WORK</div>
+          <div id="e4" class="mono" style="position:absolute;left:590px;top:756px">NO. 01</div>
+        </div>
+      </div>
+
+      <div id="subs" class="clip" data-start="0" data-duration="38.1" data-track-index="3" data-track-kind="captions" style="z-index:20"></div>
+
+      <audio id="vo" src="voice.wav" data-start="0" data-duration="36.1" data-track-index="2" data-volume="1"></audio>
+      <audio id="fx1" src="assets/sfx/whoosh-short.mp3" data-start="3.28" data-duration="0.57" data-track-index="4" data-volume="0.18"></audio>
+      <audio id="fx2" src="assets/sfx/click.mp3" data-start="4.45" data-duration="0.37" data-track-index="5" data-volume="0.4"></audio>
+      <audio id="fx3" src="assets/sfx/pop.mp3" data-start="5.4" data-duration="0.72" data-track-index="5" data-volume="0.3"></audio>
+      <audio id="fx4" src="assets/sfx/whoosh-short.mp3" data-start="9.92" data-duration="0.57" data-track-index="4" data-volume="0.18"></audio>
+      <audio id="fx5" src="assets/sfx/click-soft.mp3" data-start="12.8" data-duration="0.37" data-track-index="5" data-volume="0.35"></audio>
+      <audio id="fx6" src="assets/sfx/click.mp3" data-start="18.8" data-duration="0.37" data-track-index="5" data-volume="0.4"></audio>
+      <audio id="fx7" src="assets/sfx/whoosh-short.mp3" data-start="20.88" data-duration="0.57" data-track-index="4" data-volume="0.18"></audio>
+      <audio id="fx8" src="assets/sfx/key-press.mp3" data-start="21.1" data-duration="0.4" data-track-index="5" data-volume="0.3"></audio>
+      <audio id="fx9" src="assets/sfx/whoosh-short.mp3" data-start="25.76" data-duration="0.57" data-track-index="4" data-volume="0.18"></audio>
+      <audio id="fx10" src="assets/sfx/click-soft.mp3" data-start="26.2" data-duration="0.37" data-track-index="5" data-volume="0.35"></audio>
+      <audio id="fx11" src="assets/sfx/click-soft.mp3" data-start="26.7" data-duration="0.37" data-track-index="5" data-volume="0.35"></audio>
+      <audio id="fx12" src="assets/sfx/whoosh-short.mp3" data-start="32.48" data-duration="0.57" data-track-index="4" data-volume="0.18"></audio>
+      <audio id="fx13" src="assets/sfx/key-press.mp3" data-start="34.1" data-duration="0.4" data-track-index="5" data-volume="0.3"></audio>
+      <audio id="fx14" src="assets/sfx/whoosh-short.mp3" data-start="35.04" data-duration="0.57" data-track-index="4" data-volume="0.18"></audio>
+    </div>
+
+    <script>
+      const W = [["How",0,0.24],["does",0.24,0.48],["a",0.48,0.56],["hundred",0.56,0.88],["thousand",0.88,1.36],["ton",1.44,1.76],["steel",1.76,2],["ship",2.08,2.48],["not",2.48,2.72],["sink?",2.72,3.28],["A",3.28,3.52],["steel",3.52,4],["block",4,4.4],["sinks.",4.4,4.96],["But",4.96,5.28],["Shape",5.28,5.6],["the",5.76,5.84],["same",5.84,6.16],["steel",6.16,6.56],["into",6.56,6.8],["a",6.8,6.88],["hollow",6.88,7.36],["hull",7.36,7.76],["and",7.76,7.92],["it",7.92,8.08],["floats.",8.08,8.8],["Here's",8.8,9.28],["why.",9.28,9.92],["A",9.92,10.08],["ship",10.08,10.48],["pushes",10.48,10.96],["water",10.96,11.2],["out",11.2,11.44],["of",11.44,11.52],["the",11.52,11.68],["way,",11.68,12.08],["and",12.08,12.24],["that",12.24,12.48],["water",12.48,12.8],["pushes",12.8,13.36],["back",13.36,13.68],["up.",13.68,14.16],["The",14.16,14.32],["ship",14.32,14.72],["settles",14.72,15.2],["lower",15.2,15.6],["until",15.6,15.92],["the",15.92,16],["water",16,16.32],["it",16.32,16.56],["pushed",16.56,16.88],["aside",16.88,17.2],["weighs",17.2,17.68],["exactly",17.68,18.08],["as",18.08,18.24],["much",18.24,18.48],["as",18.48,18.64],["the",18.64,18.8],["ship.",18.8,19.36],["Then",19.36,19.6],["it",19.6,19.76],["stops",19.76,20.16],["sinking.",20.16,20.88],["So",20.88,21.2],["a",21.2,21.36],["hundred",21.36,21.68],["thousand",21.68,22.16],["ton",22.24,22.48],["ship",22.56,22.88],["pushes",22.88,23.28],["aside",23.28,23.68],["a",23.68,23.84],["hundred",23.84,24.08],["thousand",24.08,24.56],["tons",24.64,25.04],["of",25.04,25.12],["water.",25.12,25.76],["Load",25.76,26.16],["it",26.16,26.4],["too",26.4,26.56],["heavy",26.56,26.8],["and",26.96,27.12],["the",27.12,27.2],["water",27.2,27.52],["rises",27.52,28.08],["past",28.08,28.32],["the",28.32,28.48],["line",28.48,28.88],["painted",28.88,29.36],["on",29.36,29.52],["its",29.52,29.76],["hull.",29.76,30.32],["That",30.32,30.56],["line",30.56,30.96],["marks",30.96,31.28],["the",31.28,31.44],["safe",31.44,31.84],["limit.",31.84,32.48],["Steel",32.48,32.96],["doesn't",32.96,33.36],["float.",33.36,34.08],["Shape",34.08,34.56],["does.",34.56,35.04],["Follow",35.04,35.52],["for",35.52,35.68],["more.",35.68,36]];
+      const SKIP = [[32.48, 99]];
+      const words = W.filter(w => !SKIP.some(([a, b]) => w[1] >= a && w[1] < b));
+      const cues = []; let g = [];
+      words.forEach((w, i) => { g.push(w); if (g.length === 6 || /[.,?:]$/.test(w[0]) || i === words.length - 1) { cues.push(g); g = []; } });
+      for (let i = cues.length - 1; i > 0; i--) if (cues[i].length === 1 && cues[i-1].length < 6 && !/[.?]$/.test(cues[i-1].at(-1)[0])) cues.splice(i - 1, 2, cues[i-1].concat(cues[i]));
+      const subHost = document.getElementById("subs");
+      cues.forEach((c, i) => { const el = document.createElement("div"); el.className = "sub"; el.id = "sub" + i; el.textContent = c.map(w => w[0]).join(" "); subHost.appendChild(el); });
+
+      const tl = gsap.timeline({ paused: true });
+      const IN = "inset(0% 100% 0% 0%)", SHOWN = "inset(0% 0% 0% 0%)";
+      const wr = (sel, t, d = 0.45) => tl.fromTo(sel, { clipPath: IN }, { clipPath: SHOWN, duration: d, ease: "power1.inOut" }, t);
+      const dr = (sel, t, d = 0.6, st = 0.06) => tl.fromTo(sel, { strokeDashoffset: 1, fillOpacity: 0 }, { strokeDashoffset: 0, fillOpacity: 1, duration: d, ease: "power2.inOut", stagger: st }, t);
+      const iris = (sel, t) => tl.fromTo(sel, { clipPath: "circle(0% at 450px 800px)" }, { clipPath: "circle(140% at 450px 800px)", duration: 0.45, ease: "power2.inOut" }, t);
+      const fmt = v => Math.round(v).toLocaleString("en-US") + " t";
+      const count = (sel, to, t, d) => { const o = { v: 0 }; tl.to(o, { v: to, duration: d, ease: "power2.out", onUpdate: () => { document.querySelector(sel).textContent = fmt(o.v); } }, t); };
+
+      // 1 hook: the ship rides the swell (on screen at frame 0)
+      tl.fromTo("#ship1", { y: 0, rotation: 0, transformOrigin: "50% 100%" }, { y: 6, rotation: 0.6, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
+
+      // 2 block sinks, hull floats
+      iris("#w2", 3.28); wr("#h2", 3.45, 0.5);
+      dr("#tank path, #wl2, #wtop2", 3.5, 0.5);
+      tl.fromTo("#block", { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power2.in" }, 3.9)
+        .to("#block", { y: 310, duration: 0.6, ease: "power2.in" }, 4.4);
+      wr("#l2a", 4.6, 0.35);
+      tl.to("#l2a", { y: 360, duration: 0.01 }, 4.55);
+      dr("#hull2", 5.3, 0.6);
+      tl.fromTo("#hull2", { y: -70 }, { y: 0, duration: 0.7, ease: "back.out(1.6)" }, 6.0);
+      wr("#l2b", 8.05, 0.35);
+
+      // 3 why: push aside, push back, balance
+      iris("#w3", 9.92); wr("#k3", 10.1, 0.3);
+      tl.set("#beam", { rotation: -9, transformOrigin: "450px 560px" }, 0);
+      dr("#push path", 10.5, 0.4, 0.1);
+      dr("#up path", 12.8, 0.45, 0.08);
+      tl.fromTo("#up", { y: 0 }, { y: -10, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 5 }, 13.3);
+      tl.fromTo("#hull3", { y: 0 }, { y: 36, duration: 2.2, ease: "power2.out" }, 14.7);
+      tl.fromTo("#wbox", { scaleY: 0.25, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 2.2, ease: "power2.out" }, 15.9);
+      tl.to("#beam", { rotation: 0, duration: 0.9, ease: "back.out(1.4)" }, 17.9);
+      dr("#fl3 path", 19.7, 0.3); tl.from("#fl3 circle", { scale: 0, transformOrigin: "50% 50%", duration: 0.2 }, 19.65); wr("#l3", 19.85, 0.35);
+
+      // 4 numbers in a title block
+      iris("#w4", 20.88);
+      dr("#tb4", 21.0, 0.5); dr("#tb4a", 21.3, 0.3); wr("#tb4t", 21.35, 0.45);
+      dr("#tb4b", 21.6, 0.3); wr("#r1l", 21.5, 0.3); wr("#r2l", 23.0, 0.35);
+      count("#r1n", 100000, 21.7, 1.0); count("#r2n", 100000, 23.4, 1.1);
+
+      // 5 load line
+      iris("#w5", 25.76); wr("#h5", 25.95, 0.35);
+      tl.from("#cargo rect", { y: -70, opacity: 0, duration: 0.25, ease: "back.out(1.4)", stagger: 0.12 }, 26.1);
+      tl.fromTo("#ship5", { y: 0 }, { y: 68, duration: 2.0, ease: "power2.inOut" }, 27.0);
+      tl.set("#ll", { y: 68 }, 0);
+      tl.from("#ll circle", { scale: 0, transformOrigin: "50% 50%", duration: 0.2 }, 29.0); dr("#ll path", 29.05, 0.35); wr("#l5", 29.4, 0.4);
+
+      // 6 the line
+      iris("#w6", 32.48); wr("#h6a", 32.6, 0.5);
+      tl.set("#h6b", { clipPath: IN }, 0); wr("#h6b", 34.05, 0.45);
+
+      // 7 end card
+      iris("#w7", 35.04);
+      dr("#tb7", 35.15, 0.5); wr("#e1", 35.35, 0.5); dr("#tb7a", 35.7, 0.3); wr("#e2", 35.8, 0.4); dr("#tb7b", 35.8, 0.3); wr("#e3, #e4", 35.85, 0.35);
+
+      cues.forEach((c, i) => {
+        const start = Math.max(0.15, c[0][1]);
+        const end = i < cues.length - 1 ? cues[i + 1][0][1] : 32.48;
+        tl.set("#sub" + i, { opacity: 1 }, start).set("#sub" + i, { opacity: 0, visibility: "hidden" }, end);
+      });
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

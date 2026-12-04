@@ -1,0 +1,10 @@
+No camera. No editor. No face.
+This video was made by chatting with an AI.
+Here's how it works.
+One: Claude writes the script.
+Two: a free voice reads it, right on my laptop, and free captions sync every word.
+Three: Claude builds the animation as code, with an open-source tool called HyperFrames.
+Four: my laptop renders it. No graphics card, under three minutes.
+Want a different look? Same script, new style.
+The tools are free. You just need a Claude plan.
+Follow for the full setup.

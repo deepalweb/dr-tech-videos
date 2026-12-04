@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!-- Style: Dark Tech Keynote, adapted from Lemo-Opuscar by Lemomo (LemoLab). See ../opuscar-styles/dark-keynote -->
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #050608; }
+      body { font-family: "Inter", sans-serif; color: #EEF1F6; }
+      #root { --acc: #B7F34A; --g1: #EEF1F6; --g2: #9AA3B2; --g3: #5E6675; }
+      .layer, .scene, .wrap { position: absolute; inset: 0; }
+      .stage { background: radial-gradient(ellipse 85% 42% at 50% 16%, #171b24 0%, #0b0d12 55%, #050608 100%); }
+      .grid { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192'%3E%3Cpath d='M48 0V192M96 0V192M144 0V192M0 48H192M0 96H192M0 144H192' stroke='%23fff' stroke-opacity='.03'/%3E%3Cpath d='M0 0V192M0 0H192' stroke='%23fff' stroke-opacity='.065'/%3E%3C/svg%3E"); }
+      .glow { position: absolute; left: 520px; top: 900px; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(rgba(120,150,255,.07), rgba(120,150,255,0) 65%); }
+      .vig { background: radial-gradient(ellipse 75% 60% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%); }
+      .h { position: absolute; left: 120px; width: 768px; font-weight: 900; letter-spacing: -2px; line-height: 1; white-space: nowrap; }
+      .mono { font-family: "JetBrains Mono"; letter-spacing: 2px; color: var(--g2); }
+      .panel { position: absolute; background: #12151b; border: 1px solid rgba(255,255,255,.09); border-radius: 22px; box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 24px 60px rgba(0,0,0,.55); }
+      .acc { color: var(--acc); }
+
+      /* phone frame + embedded video (videos are root-level clips) */
+      .phone { position: absolute; left: 288px; top: 458px; width: 324px; height: 557px; border-radius: 38px; background: #0d0f14; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 30px 80px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.08); }
+      .vwrap { position: absolute; left: 300px; top: 470px; width: 300px; height: 533px; border-radius: 28px; overflow: hidden; z-index: 30; }
+      .vwrap video { width: 300px; height: 533px; object-fit: cover; }
+
+      /* chat window */
+      #chat { left: 120px; top: 470px; width: 660px; height: 420px; }
+      .bar { height: 56px; border-bottom: 1px solid rgba(255,255,255,.07); display: flex; align-items: center; gap: 14px; padding-left: 24px; }
+      .glyph { width: 18px; height: 18px; border-radius: 5px; background: var(--g3); }
+      .bubble { position: absolute; right: 24px; top: 86px; width: 520px; padding: 20px 24px; border-radius: 18px 18px 4px 18px; background: #1d222b; font-size: 34px; line-height: 1.3; font-weight: 500; }
+      .reply { position: absolute; left: 24px; top: 300px; display: flex; align-items: center; gap: 14px; font-size: 32px; color: var(--g2); }
+      .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 16px var(--acc); }
+      .caret { display: inline-block; width: 3px; height: 34px; background: var(--g1); vertical-align: -5px; margin-left: 2px; }
+
+      /* tiles */
+      .tile { position: absolute; width: 320px; height: 260px; padding: 22px; }
+      .tile .lbl { font-size: 28px; letter-spacing: 1px; }
+      .tile .name { font-size: 40px; font-weight: 800; margin-top: 8px; letter-spacing: -0.5px; }
+      .tile .tag { font-size: 28px; letter-spacing: 0; margin-top: 4px; color: var(--g3); }
+      .tile .vis { position: absolute; left: 22px; right: 22px; bottom: 22px; height: 70px; }
+      .line { height: 12px; border-radius: 6px; background: #2b313c; margin-bottom: 12px; transform-origin: left center; }
+      .wave { display: flex; align-items: center; gap: 7px; height: 70px; }
+      .wave i { display: block; width: 10px; border-radius: 5px; background: var(--g2); transform-origin: center; }
+      .code { font-family: "JetBrains Mono"; font-size: 28px; letter-spacing: 0; line-height: 1.3; color: var(--g2); white-space: nowrap; }
+      .track { height: 16px; border-radius: 8px; background: #232833; margin-top: 30px; overflow: hidden; }
+      .fill { height: 100%; width: 100%; background: var(--acc); transform-origin: left center; box-shadow: 0 0 18px var(--acc); }
+      .ring { position: absolute; inset: -1px; border-radius: 22px; border: 2px solid var(--acc); box-shadow: 0 0 30px rgba(183,243,74,.35); opacity: 0; }
+
+      /* number + CTA */
+      #num { position: absolute; left: 120px; width: 768px; top: 540px; text-align: center; font-size: 250px; font-weight: 900; letter-spacing: -14px; color: var(--acc); text-shadow: 0 0 60px rgba(183,243,74,.35); }
+      #cta { position: absolute; left: 170px; top: 700px; width: 560px; height: 104px; border-radius: 52px; background: var(--acc); color: #0b0d12; font-size: 38px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 40px rgba(183,243,74,.35); }
+      #cursor { position: absolute; left: 560px; top: 760px; width: 44px; height: 60px; z-index: 5; }
+
+      /* caption toast: bottom centre, bottom edge y 1208 */
+      #caps { position: absolute; left: 0; top: 1060px; width: 1080px; height: 148px; overflow: visible; }
+      .toast { position: absolute; left: 120px; width: 660px; bottom: 0; text-align: center; opacity: 0; }
+      .toast span { display: inline-flex; align-items: center; gap: 14px; max-width: 660px; padding: 14px 28px; border-radius: 40px; background: rgba(18,21,27,.9); border: 1px solid rgba(255,255,255,.14); box-shadow: 0 12px 30px rgba(0,0,0,.5); font-size: 38px; font-weight: 500; line-height: 1.2; text-align: left; }
+      .toast b { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--acc); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="33.4" data-width="1080" data-height="1920">
+      <div id="bg" class="layer stage clip" data-start="0" data-duration="33.4" data-track-index="0"><div class="layer grid"></div><div class="glow"></div><div class="layer vig"></div></div>
+
+      <!-- 1 HOOK: the finished video plays -->
+      <div id="s1" class="scene clip" data-start="0" data-duration="3.15" data-track-index="1" data-track-kind="graphics" style="z-index:1">
+        <div class="wrap" id="w1">
+          <div id="h1a" class="h" style="top:330px;font-size:84px">NO CAMERA.</div>
+          <div id="h1b" class="h" style="top:330px;font-size:84px">NO EDITOR.</div>
+          <div id="h1c" class="h" style="top:330px;font-size:84px">NO FACE.</div>
+          <div class="phone"></div>
+        </div>
+      </div>
+
+      <!-- 2 the chat -->
+      <div id="s2" class="scene clip" data-start="2.8" data-duration="2.99" data-track-index="7" data-track-kind="graphics" style="z-index:2">
+        <div class="wrap stage" id="w2">
+          <div class="layer grid"></div>
+          <div class="mono" style="position:absolute;left:120px;top:340px;font-size:30px">MADE BY CHATTING WITH AI</div>
+          <div id="chat" class="panel">
+            <div class="bar"><i class="glyph"></i><span class="mono" style="font-size:28px">claude</span></div>
+            <div class="bubble"><span id="typed"></span><i id="caret" class="caret"></i></div>
+            <div id="reply" class="reply"><i class="dot"></i>Writing the script…</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3+4 the four steps -->
+      <div id="s3" class="scene clip" data-start="5.44" data-duration="16.21" data-track-index="1" data-track-kind="graphics" style="z-index:3">
+        <div class="wrap stage" id="w3">
+          <div class="layer grid"></div>
+          <div id="h3" class="h" style="top:320px;font-size:72px">HOW IT WORKS</div>
+          <div id="t1" class="tile panel" style="left:120px;top:440px"><div class="ring"></div><div class="mono lbl">01 · SCRIPT</div><div class="name">Claude</div><div class="tag mono">writes it</div>
+            <div class="vis"><div class="line" style="width:90%"></div><div class="line" style="width:65%"></div><div class="line" style="width:78%"></div></div></div>
+          <div id="t2" class="tile panel" style="left:460px;top:440px"><div class="ring"></div><div class="mono lbl">02 · VOICE</div><div class="name">Kokoro</div><div class="tag mono">free · on laptop</div>
+            <div class="vis wave"><i style="height:20px"></i><i style="height:44px"></i><i style="height:30px"></i><i style="height:62px"></i><i style="height:38px"></i><i style="height:54px"></i><i style="height:24px"></i><i style="height:48px"></i><i style="height:34px"></i><i style="height:58px"></i><i style="height:28px"></i><i style="height:40px"></i><i style="height:18px"></i><i style="height:36px"></i><i style="height:26px"></i><i style="height:46px"></i></div></div>
+          <div id="t3" class="tile panel" style="left:120px;top:720px"><div class="ring"></div><div class="mono lbl">03 · ANIMATION</div><div class="name">HyperFrames</div><div class="tag mono">open source</div>
+            <div class="vis code"><div id="c1">&lt;div class=clip&gt;</div><div id="c2">tl.to(phone)</div></div></div>
+          <div id="t4" class="tile panel" style="left:460px;top:720px"><div class="ring"></div><div class="mono lbl">04 · RENDER</div><div class="name">Laptop CPU</div><div class="tag mono">no graphics card</div>
+            <div class="vis"><div class="track"><div id="prog" class="fill"></div></div></div></div>
+        </div>
+      </div>
+
+      <!-- 5 the number, expanded from the render tile -->
+      <div id="s4" class="scene clip" data-start="21.3" data-duration="2.81" data-track-index="7" data-track-kind="graphics" style="z-index:4">
+        <div class="wrap stage" id="w4">
+          <div class="layer grid"></div>
+          <div id="num">0:00</div>
+          <div id="numlbl" class="mono" style="position:absolute;left:120px;width:768px;top:900px;text-align:center;font-size:32px">MIN TO RENDER · NO GPU</div>
+        </div>
+      </div>
+
+      <!-- 6 same script, new style -->
+      <div id="s5" class="scene clip" data-start="23.76" data-duration="3.39" data-track-index="1" data-track-kind="graphics" style="z-index:5">
+        <div class="wrap stage" id="w5">
+          <div class="layer grid"></div>
+          <div id="h5a" class="h" style="top:330px;font-size:72px">DIFFERENT LOOK?</div>
+          <div id="h5b" class="h" style="top:330px;font-size:72px">SAME SCRIPT.</div>
+          <div id="h5c" class="h" style="top:330px;font-size:72px">NEW STYLE.</div>
+          <div id="phone5" class="phone"></div>
+        </div>
+      </div>
+
+      <!-- 7 the claim -->
+      <div id="s6" class="scene clip" data-start="26.8" data-duration="3.39" data-track-index="7" data-track-kind="graphics" style="z-index:6">
+        <div class="wrap stage" id="w6">
+          <div class="layer grid"></div>
+          <div id="free" class="h acc" style="top:470px;font-size:250px;letter-spacing:-10px;text-shadow:0 0 60px rgba(183,243,74,.3)">FREE</div>
+          <div id="tools" class="h" style="top:720px;font-size:150px;letter-spacing:-6px">TOOLS.</div>
+          <div id="plan" class="mono" style="position:absolute;left:120px;top:910px;font-size:36px">+ YOUR CLAUDE PLAN</div>
+        </div>
+      </div>
+
+      <!-- 8 end card -->
+      <div id="s7" class="scene clip" data-start="29.84" data-duration="3.56" data-track-index="1" data-track-kind="graphics" style="z-index:7">
+        <div class="wrap stage" id="w7">
+          <div class="layer grid"></div>
+          <div id="brand" class="h" style="top:420px;font-size:130px;letter-spacing:-5px">DR TECH</div>
+          <div id="brand2" class="mono" style="position:absolute;left:120px;top:570px;font-size:30px">AI · TECH · SRI LANKA</div>
+          <div id="cta">Follow for the full setup</div>
+          <svg id="cursor" viewBox="0 0 22 30"><path d="M1 1 L1 25 L7 19 L11 29 L15 27 L11 18 L19 18 Z" fill="#EEF1F6" stroke="#0b0d12" stroke-width="1.5" stroke-linejoin="round" /></svg>
+        </div>
+      </div>
+
+      <!-- the finished video 1, playing inside the phone frames (videos are timed directly) -->
+      <div class="vwrap" id="vw1"><video id="v1" class="clip" src="assets/video/v1-dark.mp4" muted data-start="0" data-duration="3.15" data-media-start="0" data-track-index="8"></video></div>
+      <div class="vwrap" id="vw2"><video id="v2" class="clip" src="assets/video/v1-dark.mp4" muted data-start="23.76" data-duration="1.54" data-media-start="6" data-track-index="8"></video></div>
+      <div class="vwrap" id="vw3"><video id="v3" class="clip" src="assets/video/v1-cutaway.mp4" muted data-start="25.2" data-duration="1.95" data-media-start="7.44" data-track-index="9"></video></div>
+
+      <div id="caps" class="clip" data-start="0" data-duration="33.4" data-track-index="3" data-track-kind="captions" style="z-index:40"></div>
+
+      <audio id="vo" src="voice.wav" data-start="0" data-duration="31.3" data-track-index="2" data-volume="1"></audio>
+      <audio id="fx-k1" src="assets/sfx/key-press.mp3" data-start="0.88" data-duration="0.4" data-track-index="4" data-volume="0.3"></audio>
+      <audio id="fx-k2" src="assets/sfx/key-press.mp3" data-start="1.76" data-duration="0.4" data-track-index="4" data-volume="0.3"></audio>
+      <audio id="fx-w1" src="assets/sfx/whoosh-short.mp3" data-start="2.8" data-duration="0.57" data-track-index="5" data-volume="0.2"></audio>
+      <audio id="fx-ty" src="assets/sfx/typing.mp3" data-start="3.0" data-duration="1.5" data-track-index="4" data-volume="0.22"></audio>
+      <audio id="fx-pop" src="assets/sfx/pop.mp3" data-start="5.55" data-duration="0.72" data-track-index="5" data-volume="0.3"></audio>
+      <audio id="fx-c1" src="assets/sfx/click-soft.mp3" data-start="6.72" data-duration="0.37" data-track-index="4" data-volume="0.4"></audio>
+      <audio id="fx-c2" src="assets/sfx/click-soft.mp3" data-start="8.8" data-duration="0.37" data-track-index="4" data-volume="0.4"></audio>
+      <audio id="fx-c3" src="assets/sfx/click-soft.mp3" data-start="13.92" data-duration="0.37" data-track-index="4" data-volume="0.4"></audio>
+      <audio id="fx-c4" src="assets/sfx/click-soft.mp3" data-start="19.28" data-duration="0.37" data-track-index="4" data-volume="0.4"></audio>
+      <audio id="fx-w2" src="assets/sfx/whoosh-short.mp3" data-start="21.3" data-duration="0.57" data-track-index="5" data-volume="0.2"></audio>
+      <audio id="fx-ping" src="assets/sfx/ping.mp3" data-start="22.2" data-duration="1.32" data-track-index="4" data-volume="0.3"></audio>
+      <audio id="fx-w3" src="assets/sfx/whoosh-short.mp3" data-start="23.76" data-duration="0.57" data-track-index="5" data-volume="0.2"></audio>
+      <audio id="fx-c5" src="assets/sfx/click.mp3" data-start="25.2" data-duration="0.37" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="fx-w4" src="assets/sfx/whoosh-short.mp3" data-start="26.8" data-duration="0.57" data-track-index="5" data-volume="0.2"></audio>
+      <audio id="fx-w5" src="assets/sfx/whoosh-short.mp3" data-start="29.84" data-duration="0.57" data-track-index="5" data-volume="0.2"></audio>
+      <audio id="fx-cta" src="assets/sfx/click.mp3" data-start="31.05" data-duration="0.37" data-track-index="4" data-volume="0.4"></audio>
+    </div>
+
+    <script>
+      // word timings from Parakeet (transcript.json), fixed from the script
+      const W = [["No",0,0.32],["camera,",0.32,0.88],["no",0.88,1.12],["editor,",1.12,1.76],["no",1.76,2.08],["face.",2.08,2.8],["This",2.8,3.04],["video",3.04,3.28],["was",3.44,3.6],["made",3.6,3.84],["by",3.84,4],["chatting",4,4.48],["with",4.48,4.64],["an",4.64,4.8],["AI.",4.8,5.44],["Here's",5.44,5.76],["how",5.76,5.92],["it",5.92,6.08],["works.",6.08,6.72],["One,",6.72,7.2],["Claude",7.2,7.68],["writes",7.68,8],["the",8,8.16],["script.",8.16,8.8],["Two,",8.8,9.28],["a",9.28,9.44],["free",9.44,9.76],["voice",9.76,10.16],["reads",10.16,10.4],["it",10.4,10.56],["right",10.64,10.8],["on",10.88,11.04],["my",11.04,11.2],["laptop",11.2,11.52],["and",11.68,11.84],["free",11.84,12.16],["captions",12.16,12.48],["sync",12.64,13.04],["every",13.12,13.36],["word.",13.36,13.92],["Three,",13.92,14.4],["Claude",14.4,14.88],["builds",14.88,15.2],["the",15.2,15.28],["animation",15.28,15.76],["as",15.76,15.92],["code",16.08,16.4],["with",16.4,16.56],["an",16.56,16.72],["open",16.72,17.04],["source",17.04,17.36],["tool",17.36,17.6],["called",17.6,17.92],["HyperFrames.",17.92,19.28],["Four,",19.28,19.84],["my",19.84,20],["laptop",20,20.64],["renders",20.64,21.04],["it.",21.04,21.44],["No",21.44,21.76],["graphics",21.76,22.24],["card",22.24,22.64],["under",22.64,22.88],["three",22.88,23.2],["minutes.",23.2,23.76],["Want",23.76,24.08],["a",24.08,24.16],["different",24.16,24.48],["look?",24.48,25.04],["Same",25.04,25.44],["script",25.44,25.84],["new",25.92,26.24],["style.",26.24,26.8],["The",26.8,26.96],["tools",26.96,27.36],["are",27.36,27.52],["free.",27.52,28.16],["You",28.16,28.32],["just",28.32,28.48],["need",28.48,28.72],["a",28.72,28.8],["Claude",28.8,29.28],["plan.",29.44,29.84],["follow",29.84,30.32],["for",30.32,30.48],["the",30.48,30.56],["full",30.56,30.8],["setup.",30.8,31.2]];
+      // captions only where the picture does not already say it (hook, number, claim, end card, style flip)
+      const SKIP = [[0, 2.8], [21.4, 23.76], [23.76, 26.8], [26.8, 28.16], [29.84, 99]];
+      const cues = []; let g = [];
+      const words = W.filter(w => !SKIP.some(([a, b]) => w[1] >= a && w[1] < b));
+      words.forEach((w, i) => { g.push(w); const nxt = words[i + 1]; if (g.length === 6 || /[.,?:]$/.test(w[0]) || !nxt || nxt[1] - w[2] > 0.6) { cues.push(g); g = []; } });
+      const capHost = document.getElementById("caps");
+      cues.forEach((c, i) => { const el = document.createElement("div"); el.className = "toast"; el.id = "cap" + i; el.innerHTML = "<span><b></b>" + c.map(w => w[0]).join(" ") + "</span>"; capHost.appendChild(el); });
+
+      const tl = gsap.timeline({ paused: true });
+      const pop = (sel, t, extra = {}) => tl.fromTo(sel, { y: 24, scale: 0.96, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.26, ease: "back.out(1.3)", ...extra }, t);
+      // scene change: the next scene expands out of a UI-sized rectangle
+      const expand = (sel, t, from = "inset(40% 30% 40% 30% round 24px)") => tl.fromTo(sel, { clipPath: from }, { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 0.35, ease: "power3.out" }, t);
+      const swap = (out, inn, t) => { tl.to(out, { scaleY: 0, transformOrigin: "50% 50%", duration: 0.1, ease: "power2.in" }, t - 0.1).fromTo(inn, { scaleY: 0, transformOrigin: "50% 50%" }, { scaleY: 1, duration: 0.18, ease: "back.out(1.3)" }, t); };
+
+      // 1 hook — on screen at frame 0
+      tl.set("#h1b, #h1c", { scaleY: 0 }, 0);
+      swap("#h1a", "#h1b", 0.88); swap("#h1b", "#h1c", 1.76);
+      tl.fromTo("#vw1", { scale: 0.97 }, { scale: 1, duration: 2.5, ease: "power1.out" }, 0);
+      tl.to("#vw1", { scaleY: 0, transformOrigin: "50% 50%", duration: 0.15, ease: "power2.in" }, 2.8);
+
+      // 2 chat: the request types itself
+      expand("#w2", 2.8, "inset(24% 6% 18% 6% round 38px)");
+      const msg = "Make a 40-second video about phone charging myths.";
+      const ty = { n: 0 };
+      tl.to(ty, { n: msg.length, duration: 1.5, ease: "none", onUpdate: () => { document.getElementById("typed").textContent = msg.slice(0, Math.round(ty.n)); } }, 3.0);
+      tl.fromTo("#caret", { opacity: 1 }, { opacity: 0, duration: 0.25, repeat: 9, yoyo: true, ease: "steps(1)" }, 2.8);
+      pop("#reply", 4.3);
+
+      // 3 tiles snap into the grid
+      expand("#w3", 5.44, "inset(40% 20% 40% 20% round 24px)");
+      tl.from("#h3", { scaleY: 0, duration: 0.2, ease: "back.out(1.3)" }, 5.5);
+      tl.fromTo("#t1, #t2, #t3, #t4", { y: 60, opacity: 0 }, { y: 0, opacity: 0.4, duration: 0.3, ease: "back.out(1.3)", stagger: 0.06 }, 5.55);
+      tl.set(".line", { scaleX: 0 }, 0).set("#prog", { scaleX: 0 }, 0).set("#c1, #c2", { clipPath: "inset(0% 100% 0% 0%)" }, 0);
+      const light = (t, on) => { tl.to(t, { opacity: 1, duration: 0.15 }, on).to(t + " .ring", { opacity: 1, duration: 0.15 }, on).fromTo(t, { scale: 1 }, { scale: 1.04, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out" }, on); };
+      const dim = (t, at) => { tl.to(t, { opacity: 0.4, duration: 0.15 }, at).to(t + " .ring", { opacity: 0, duration: 0.15 }, at); };
+      light("#t1", 6.72); tl.to("#t1 .line", { scaleX: 1, duration: 0.35, ease: "power2.out", stagger: 0.25 }, 7.1);
+      dim("#t1", 8.8); light("#t2", 8.8);
+      document.querySelectorAll("#t2 .wave i").forEach((b, i) => { tl.fromTo(b, { scaleY: 0.25 }, { scaleY: 1, duration: 0.18 + (i % 4) * 0.04, yoyo: true, repeat: 13, ease: "sine.inOut" }, 9.3 + i * 0.03); });
+      tl.to("#t2 .wave i", { background: "#B7F34A", duration: 0.2 }, 11.84);
+      dim("#t2", 13.92); light("#t3", 13.92);
+      tl.to("#c1", { clipPath: "inset(0% 0% 0% 0%)", duration: 0.6, ease: "none" }, 14.5).to("#c2", { clipPath: "inset(0% 0% 0% 0%)", duration: 0.7, ease: "none" }, 15.3);
+      dim("#t3", 19.28); light("#t4", 19.28);
+      tl.to("#prog", { scaleX: 1, duration: 1.6, ease: "power1.inOut" }, 19.6);
+
+      // 4 the number expands out of the render tile
+      expand("#w4", 21.3, "inset(37.5% 27.8% 49.4% 42.6% round 22px)");
+      const num = { p: 0 }, fin = "2:44";
+      tl.to(num, { p: 1, duration: 0.8, ease: "none", onUpdate: () => {
+        document.getElementById("num").textContent = fin.split("").map((ch, i) => ch === ":" || num.p >= (i + 1) / 4 ? ch : String(Math.floor((num.p * 97 + i * 31) * 10) % 10)).join("");
+      } }, 21.45);
+      tl.fromTo("#num", { scale: 0.9 }, { scale: 1, duration: 0.3, ease: "back.out(1.6)" }, 22.2);
+      pop("#numlbl", 21.95);
+
+      // 5 same script, new style
+      expand("#w5", 23.76, "inset(60% 10% 0% 10% round 38px)");
+      tl.set("#h5b, #h5c", { scaleY: 0 }, 0);
+      swap("#h5a", "#h5b", 25.04); swap("#h5b", "#h5c", 25.92);
+      tl.fromTo("#vw2", { scaleX: 1 }, { scaleX: 0, transformOrigin: "50% 50%", duration: 0.14, ease: "power2.in" }, 25.12);
+      tl.fromTo("#vw3", { scaleX: 0, transformOrigin: "50% 50%" }, { scaleX: 1, duration: 0.2, ease: "back.out(1.3)" }, 25.26);
+      tl.to("#vw3", { scaleY: 0, transformOrigin: "50% 50%", duration: 0.15, ease: "power2.in" }, 26.8);
+
+      // 6 claim
+      expand("#w6", 26.8);
+      pop("#free", 26.95, { duration: 0.3 }); pop("#tools", 27.5); pop("#plan", 28.2);
+
+      // 7 end card: the cursor presses the button
+      expand("#w7", 29.84);
+      pop("#brand", 29.95); pop("#brand2", 30.15); pop("#cta", 30.35);
+      tl.fromTo("#cursor", { x: 260, y: 200, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 30.4)
+        .to("#cta", { scale: 0.95, duration: 0.07, yoyo: true, repeat: 1 }, 31.05)
+        .to("#cursor", { scale: 0.9, duration: 0.07, yoyo: true, repeat: 1 }, 31.05);
+
+      // caption toasts
+      cues.forEach((c, i) => {
+        const start = c[0][1], end = Math.max(c[c.length - 1][2] + 0.6, Math.min(start + 1.8, i < cues.length - 1 ? cues[i + 1][0][1] : 99));
+        const stop = i < cues.length - 1 ? Math.min(end, cues[i + 1][0][1]) : end;
+        tl.fromTo("#cap" + i, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, start)
+          .set("#cap" + i, { opacity: 0, visibility: "hidden" }, stop);
+      });
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

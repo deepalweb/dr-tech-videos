@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!-- Vishwa Denuma 01, cartoon version. Style: ../CARTOON-STYLE.md (drawn in code) -->
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #CFEAF7; }
+      body { font-family: "Archivo Black", "Inter", sans-serif; color: #22252C; }
+      .layer, .scene, .wrap { position: absolute; inset: 0; }
+      .art { position: absolute; left: 0; top: 0; overflow: visible; }
+      .k { stroke: #22252C; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+      .ks { stroke: #22252C; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+      .pill { position: absolute; left: 120px; top: 300px; padding: 8px 22px; border-radius: 30px; background: #22252C; color: #fff; font-family: "Inter"; font-weight: 900; font-size: 28px; letter-spacing: 2px; }
+      .title { position: absolute; left: 120px; width: 768px; top: 370px; font-size: 66px; line-height: 1.08; text-transform: uppercase; }
+      .mk { background: #FFC93C; padding: 0 10px; border-radius: 10px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+      .tag { position: absolute; padding: 10px 22px; border-radius: 18px; border: 5px solid #22252C; font-size: 36px; text-transform: uppercase; white-space: nowrap; }
+      .bubble { position: absolute; left: 140px; width: 620px; padding: 26px 34px; border-radius: 40px; background: #fff; border: 6px solid #22252C; font-size: 62px; line-height: 1.1; text-transform: uppercase; text-align: center; }
+      .card { position: absolute; top: 500px; width: 300px; height: 330px; border-radius: 34px; border: 6px solid #22252C; text-align: center; padding-top: 170px; }
+      .card .lbl { font-size: 40px; }
+      .card .n { font-family: "Inter"; font-weight: 900; font-size: 46px; margin-top: 6px; }
+      #subs { position: absolute; left: 0; top: 1000px; width: 1080px; height: 208px; overflow: visible; }
+      .sub { position: absolute; left: 120px; width: 660px; bottom: 0; text-align: center; opacity: 0; }
+      .sub span { display: inline-block; max-width: 660px; padding: 10px 26px 14px; border-radius: 24px; background: #fff; border: 5px solid #22252C; font-size: 60px; line-height: 1.12; text-transform: uppercase; }
+      .sub b { font-weight: inherit; background: #FFC93C; padding: 0 8px; border-radius: 8px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="38.1" data-width="1080" data-height="1920">
+      <svg width="0" height="0" style="position:absolute"><defs>
+        <symbol id="ship" viewBox="-10 -100 540 260" overflow="visible">
+          <rect class="k" x="395" y="-92" width="34" height="56" fill="#22252C" /><rect x="398" y="-80" width="28" height="11" fill="#E8453C" />
+          <rect class="k" x="360" y="-45" width="110" height="108" rx="8" fill="#fff" /><rect class="ks" x="374" y="-28" width="82" height="20" rx="4" fill="#3D8BD9" />
+          <g class="ks"><rect x="40" y="18" width="50" height="44" fill="#3D8BD9" /><rect x="92" y="18" width="50" height="44" fill="#FFC93C" /><rect x="144" y="18" width="50" height="44" fill="#4CB86A" /><rect x="196" y="18" width="50" height="44" fill="#E8453C" /><rect x="248" y="18" width="50" height="44" fill="#3D8BD9" /><rect x="300" y="18" width="50" height="44" fill="#FFC93C" />
+          <rect x="66" y="-26" width="50" height="44" fill="#4CB86A" /><rect x="118" y="-26" width="50" height="44" fill="#E8453C" /><rect x="170" y="-26" width="50" height="44" fill="#3D8BD9" /><rect x="222" y="-26" width="50" height="44" fill="#FFC93C" /><rect x="274" y="-26" width="50" height="44" fill="#4CB86A" /></g>
+          <path class="k" d="M0 62 L35 150 H470 L520 62 Z" fill="#E8453C" />
+          <g fill="#fff" class="ks"><circle cx="80" cy="95" r="9" /><circle cx="130" cy="95" r="9" /><circle cx="380" cy="95" r="9" /><circle cx="430" cy="95" r="9" /></g>
+          <g stroke="#fff" stroke-width="5" fill="none"><circle cx="255" cy="110" r="15" /><path d="M228 110 H282 M226 88 H284" /></g>
+        </symbol>
+        <symbol id="kid" viewBox="0 0 220 300" overflow="visible">
+          <rect class="ks" x="74" y="228" width="26" height="58" rx="10" fill="#33415C" /><rect class="ks" x="112" y="228" width="26" height="58" rx="10" fill="#33415C" />
+          <ellipse class="ks" cx="84" cy="290" rx="22" ry="11" fill="#22252C" /><ellipse class="ks" cx="128" cy="290" rx="22" ry="11" fill="#22252C" />
+          <path d="M148 162 L196 112" stroke="#22252C" stroke-width="24" stroke-linecap="round" /><path d="M148 162 L196 112" stroke="#C98B5E" stroke-width="13" stroke-linecap="round" />
+          <path d="M62 166 L44 226" stroke="#22252C" stroke-width="24" stroke-linecap="round" /><path d="M62 166 L44 226" stroke="#C98B5E" stroke-width="13" stroke-linecap="round" />
+          <rect class="k" x="56" y="140" width="98" height="100" rx="32" fill="#FFC93C" />
+          <circle class="k" cx="106" cy="92" r="56" fill="#C98B5E" />
+          <path class="ks" d="M52 88 Q52 32 106 34 Q160 32 160 88 Q148 58 106 60 Q64 58 52 88 Z" fill="#22252C" />
+          <circle cx="86" cy="96" r="7" fill="#22252C" /><circle cx="126" cy="96" r="7" fill="#22252C" />
+          <path d="M88 120 Q106 134 124 120" fill="none" stroke="#22252C" stroke-width="5" stroke-linecap="round" />
+        </symbol>
+        <symbol id="kidwave" viewBox="0 0 220 300" overflow="visible">
+          <rect class="ks" x="74" y="228" width="26" height="58" rx="10" fill="#33415C" /><rect class="ks" x="112" y="228" width="26" height="58" rx="10" fill="#33415C" />
+          <ellipse class="ks" cx="84" cy="290" rx="22" ry="11" fill="#22252C" /><ellipse class="ks" cx="128" cy="290" rx="22" ry="11" fill="#22252C" />
+          <path d="M150 160 L182 92" stroke="#22252C" stroke-width="24" stroke-linecap="round" /><path d="M150 160 L182 92" stroke="#C98B5E" stroke-width="13" stroke-linecap="round" /><circle class="ks" cx="184" cy="86" r="14" fill="#C98B5E" />
+          <path d="M62 166 L30 112" stroke="#22252C" stroke-width="24" stroke-linecap="round" /><path d="M62 166 L30 112" stroke="#C98B5E" stroke-width="13" stroke-linecap="round" />
+          <rect class="k" x="56" y="140" width="98" height="100" rx="32" fill="#FFC93C" />
+          <circle class="k" cx="106" cy="92" r="56" fill="#C98B5E" />
+          <path class="ks" d="M52 88 Q52 32 106 34 Q160 32 160 88 Q148 58 106 60 Q64 58 52 88 Z" fill="#22252C" />
+          <circle cx="86" cy="96" r="7" fill="#22252C" /><circle cx="126" cy="96" r="7" fill="#22252C" />
+          <path d="M84 116 Q106 142 128 116 Z" fill="#fff" stroke="#22252C" stroke-width="5" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="drop" viewBox="-4 -4 68 92" overflow="visible"><path class="k" d="M30 0 C30 0 0 40 0 54 A30 30 0 0 0 60 54 C60 40 30 0 30 0 Z" fill="#4FA3D9" /><path d="M16 56 Q16 70 28 74" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" /></symbol>
+        <symbol id="uparrow" viewBox="-6 -6 92 132" overflow="visible"><path class="k" d="M40 0 L80 46 H56 V120 H24 V46 H0 Z" fill="#FFC93C" /></symbol>
+        <symbol id="cloud" viewBox="0 0 200 90" overflow="visible"><path class="ks" d="M30 80 Q0 80 6 58 Q10 38 40 42 Q48 10 86 14 Q118 0 136 30 Q170 22 180 50 Q200 56 190 74 Q186 80 170 80 Z" fill="#fff" /></symbol>
+      </defs></svg>
+
+      <div id="bg" class="layer clip" data-start="0" data-duration="38.1" data-track-index="0" style="background:#CFEAF7"></div>
+
+      <!-- 1 HOOK: harbour, big ship, Denu points -->
+      <div id="s1" class="scene clip" data-start="0" data-duration="3.63" data-track-index="1" data-track-kind="graphics" style="z-index:1">
+        <div data-layout-allow-overlap class="wrap" id="w1" style="background:#CFEAF7">
+          <svg class="art" width="1080" height="1920" viewBox="0 0 1080 1920">
+            <circle class="k" cx="930" cy="560" r="56" fill="#FFC93C" />
+            <use href="#cloud" x="640" y="640" width="200" height="90" /><use href="#cloud" x="-30" y="660" width="170" height="76" />
+            <g id="ship1"><use href="#ship" x="40" y="740" width="560" height="270" /></g>
+            <path class="k" d="M0 930 q45 -18 90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 V1920 H0 Z" fill="#4FA3D9" />
+            <path d="M0 1120 H1080 V1920 H0 Z" fill="#2F7FB8" />
+            <rect class="k" x="700" y="1010" width="400" height="44" fill="#B5835A" /><path class="ks" d="M740 1054 V1200 M840 1054 V1200 M940 1054 V1200 M1040 1054 V1200" fill="none" />
+            <g id="kid1"><use href="#kid" x="760" y="720" width="220" height="300" /></g>
+          </svg>
+          <div class="pill">VISHWA DENUMA · 01</div>
+          <div class="title">100,000-ton ship.<br />Why doesn't it <span class="mk">sink?</span></div>
+        </div>
+      </div>
+
+      <!-- 2 BLOCK vs HULL -->
+      <div id="s2" class="scene clip" data-start="3.28" data-duration="6.99" data-track-index="7" data-track-kind="graphics" style="z-index:2">
+        <div data-layout-allow-overlap class="wrap" id="w2" style="background:#FFF4DD">
+          <svg class="art" width="1080" height="1920" viewBox="0 0 1080 1920">
+            <rect x="0" y="1000" width="1080" height="920" fill="#F2C98A" /><path class="k" d="M0 1000 H1080" />
+            <path d="M156 660 q37 -12 74 0 t74 0 t74 0 t74 0 t74 0 t74 0 t74 0 t44 0 V994 H156 Z" fill="#8FD0F0" />
+            <rect class="k" x="150" y="560" width="600" height="440" rx="22" fill="none" />
+            <path d="M175 600 V960" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity="0.7" />
+            <g id="bub"><circle class="ks" cx="250" cy="900" r="10" fill="#fff" /><circle class="ks" cx="290" cy="930" r="7" fill="#fff" /><circle class="ks" cx="270" cy="960" r="12" fill="#fff" /></g>
+            <g id="block"><rect class="k" x="215" y="520" width="110" height="110" rx="10" fill="#9AA0A8" /><path d="M232 538 H300" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".7" /></g>
+            <g id="hull2"><path class="k" d="M470 630 L488 700 Q492 716 510 716 H690 Q708 716 712 700 L730 630 Z" fill="#9AA0A8" /><path d="M494 646 H706" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7" /></g>
+            <g id="kid2"><use href="#kid" x="800" y="700" width="200" height="273" /></g>
+          </svg>
+          <div class="title" style="top:320px">Same steel.<br />Different <span class="mk">shape.</span></div>
+          
+          <div id="t2b" class="tag" style="left:470px;top:520px;background:#4CB86A;color:#fff">Floats</div>
+          <div id="t2c" class="tag" style="left:350px;top:860px;background:#E8453C;color:#fff">Sinks</div>
+        </div>
+      </div>
+
+      <!-- 3 WHY: cut-away + seesaw -->
+      <div id="s3" class="scene clip" data-start="9.92" data-duration="11.31" data-track-index="1" data-track-kind="graphics" style="z-index:3">
+        <div data-layout-allow-overlap class="wrap" id="w3" style="background:#CFEAF7">
+          <svg class="art" width="1080" height="1920" viewBox="0 0 1080 1920">
+            <g id="seesaw">
+              <path class="k" d="M450 560 L410 625 H490 Z" fill="#FFC93C" />
+              <g id="beam">
+                <rect class="k" x="220" y="545" width="460" height="22" rx="10" fill="#B5835A" />
+                <use href="#ship" x="210" y="440" width="190" height="92" />
+                <use href="#drop" x="590" y="452" width="60" height="84" /><use href="#drop" x="540" y="476" width="44" height="62" />
+              </g>
+            </g>
+            <path d="M0 720 H1080 V1920 H0 Z" fill="#4FA3D9" />
+            <path d="M0 1000 H1080 V1920 H0 Z" fill="#2F7FB8" />
+            <g id="hull3">
+              <path class="k" d="M250 650 V860 Q250 900 290 900 H610 Q650 900 650 860 V650 H622 V846 Q622 872 596 872 H304 Q278 872 278 846 V650 Z" fill="#E8453C" />
+              <path d="M278 650 V846 Q278 872 304 872 H596 Q622 872 622 846 V650 Z" fill="#FFF4DD" />
+              <text x="450" y="790" text-anchor="middle" style="font-family:'Archivo Black';font-size:44px;fill:#22252C">AIR</text>
+            </g>
+            <path class="k" d="M0 720 q45 -16 90 0 t90 0 t70 0 M650 720 q45 -16 90 0 t90 0 t90 0 t90 0 t90 0" fill="none" />
+            <g id="push"><path class="k" d="M236 760 H140 M150 744 L134 760 L150 776" fill="none" stroke="#fff" /><path class="k" d="M664 760 H760 M750 744 L766 760 L750 776" fill="none" stroke="#fff" /></g>
+            <g id="up"><use href="#uparrow" x="290" y="920" width="80" height="120" /><use href="#uparrow" x="410" y="920" width="80" height="120" /><use href="#uparrow" x="530" y="920" width="80" height="120" /></g>
+            <g id="fish"><path class="ks" d="M800 1080 q30 -26 60 0 q-30 26 -60 0 z M860 1080 l22 -16 v32 z" fill="#FFC93C" /></g>
+          </svg>
+          <div class="pill">HERE'S WHY</div>
+          <div id="t3" class="tag" style="left:660px;top:600px;background:#4CB86A;color:#fff">Floats!</div>
+        </div>
+      </div>
+
+      <!-- 4 NUMBERS -->
+      <div id="s4" class="scene clip" data-start="20.88" data-duration="5.23" data-track-index="7" data-track-kind="graphics" style="z-index:4">
+        <div data-layout-allow-overlap class="wrap" id="w4" style="background:#FFF4DD">
+          <div class="title" style="top:320px">Perfect <span class="mk">balance</span></div>
+          <div id="c1" class="card" style="left:120px;background:#fff"><div class="lbl">Ship</div><div id="n1" class="n">0 t</div></div>
+          <div id="c2" class="card" style="left:480px;background:#8FD0F0"><div class="lbl">Water</div><div id="n2" class="n">0 t</div></div>
+          <svg class="art" width="1080" height="1920" viewBox="0 0 1080 1920">
+            <g id="i1"><use href="#ship" x="150" y="555" width="240" height="116" /></g>
+            <g id="i2"><use href="#drop" x="595" y="540" width="70" height="98" /></g>
+            <g id="eq"><rect class="k" x="425" y="650" width="50" height="14" rx="6" fill="#FFC93C" /><rect class="k" x="425" y="680" width="50" height="14" rx="6" fill="#FFC93C" /></g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 5 LOAD LINE: crane loads the ship -->
+      <div id="s5" class="scene clip" data-start="25.76" data-duration="7.07" data-track-index="1" data-track-kind="graphics" style="z-index:5">
+        <div data-layout-allow-overlap class="wrap" id="w5" style="background:#CFEAF7">
+          <svg class="art" width="1080" height="1920" viewBox="0 0 1080 1920">
+            <rect class="k" x="880" y="420" width="40" height="620" fill="#FFC93C" /><rect class="k" x="540" y="420" width="420" height="34" fill="#FFC93C" />
+            <path id="rope" class="ks" d="M620 454 V560" fill="none" />
+            <rect id="box" class="k" x="590" y="560" width="64" height="50" fill="#E8453C" />
+            <g id="ship5"><use href="#ship" x="60" y="640" width="560" height="270" /><rect id="box2" class="ks" x="290" y="669" width="64" height="48" fill="#E8453C" /></g>
+            <path class="k" d="M0 900 q45 -18 90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 V1920 H0 Z" fill="#4FA3D9" opacity="0.94" />
+            <path d="M0 1100 H1080 V1920 H0 Z" fill="#2F7FB8" />
+            <rect class="k" x="840" y="1040" width="240" height="44" fill="#B5835A" />
+          </svg>
+          <div class="title" style="top:320px">Too <span class="mk">heavy?</span></div>
+          <div id="warn" class="tag" style="left:130px;top:540px;background:#E8453C;color:#fff">! Safe limit</div>
+        </div>
+      </div>
+
+      <!-- 6 THE LINE: Denu says it -->
+      <div id="s6" class="scene clip" data-start="32.48" data-duration="2.91" data-track-index="7" data-track-kind="graphics" style="z-index:6">
+        <div data-layout-allow-overlap class="wrap" id="w6" style="background:#FFF4DD">
+          <div id="b1" class="bubble" style="top:320px;left:120px;width:700px;font-size:54px">Steel doesn't float.</div>
+          <div id="b2" class="bubble" style="top:500px;font-size:80px"><span class="mk">Shape</span> does!</div>
+          <svg class="art" width="1080" height="1920" viewBox="0 0 1080 1920"><g id="kid6"><use href="#kid" x="310" y="700" width="280" height="382" /></g></svg>
+        </div>
+      </div>
+
+      <!-- 7 END -->
+      <div id="s7" class="scene clip" data-start="35.04" data-duration="3.06" data-track-index="1" data-track-kind="graphics" style="z-index:7">
+        <div data-layout-allow-overlap class="wrap" id="w7" style="background:#FFC93C">
+          <div class="title" style="top:330px;font-size:96px">Vishwa<br />Denuma</div>
+          <div id="fol" class="pill" style="top:560px;font-size:40px;padding:16px 34px">FOLLOW FOR MORE</div>
+          <div id="hw" style="position:absolute;left:150px;top:660px;font-family:'Inter';font-weight:900;font-size:30px;letter-spacing:2px">HOW THINGS WORK · 01</div>
+          <svg class="art" width="1080" height="1920" viewBox="0 0 1080 1920"><g id="kid7"><use href="#kidwave" x="560" y="640" width="260" height="355" /></g></svg>
+        </div>
+      </div>
+
+      <div id="subs" class="clip" data-start="0" data-duration="38.1" data-track-index="3" data-track-kind="captions" style="z-index:20"></div>
+
+      <audio id="vo" src="voice.wav" data-start="0" data-duration="36.1" data-track-index="2" data-volume="1"></audio>
+      <audio id="fx1" src="assets/sfx/whoosh-short.mp3" data-start="3.28" data-duration="0.57" data-track-index="4" data-volume="0.25"></audio>
+      <audio id="fx2" src="assets/sfx/pop.mp3" data-start="4.6" data-duration="0.72" data-track-index="5" data-volume="0.35"></audio>
+      <audio id="fx3" src="assets/sfx/pop.mp3" data-start="8.08" data-duration="0.72" data-track-index="5" data-volume="0.35"></audio>
+      <audio id="fx4" src="assets/sfx/whoosh-short.mp3" data-start="9.92" data-duration="0.57" data-track-index="4" data-volume="0.25"></audio>
+      <audio id="fx5" src="assets/sfx/pop.mp3" data-start="12.8" data-duration="0.72" data-track-index="5" data-volume="0.35"></audio>
+      <audio id="fx6" src="assets/sfx/click.mp3" data-start="18.6" data-duration="0.37" data-track-index="4" data-volume="0.4"></audio>
+      <audio id="fx7" src="assets/sfx/sparkle.mp3" data-start="19.7" data-duration="1.8" data-track-index="5" data-volume="0.25"></audio>
+      <audio id="fx8" src="assets/sfx/whoosh-short.mp3" data-start="20.88" data-duration="0.57" data-track-index="4" data-volume="0.25"></audio>
+      <audio id="fx9" src="assets/sfx/pop.mp3" data-start="23.0" data-duration="0.72" data-track-index="5" data-volume="0.35"></audio>
+      <audio id="fx10" src="assets/sfx/whoosh-short.mp3" data-start="25.76" data-duration="0.57" data-track-index="4" data-volume="0.25"></audio>
+      <audio id="fx11" src="assets/sfx/click.mp3" data-start="27.0" data-duration="0.37" data-track-index="5" data-volume="0.4"></audio>
+      <audio id="fx12" src="assets/sfx/pop.mp3" data-start="29.6" data-duration="0.72" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="fx13" src="assets/sfx/whoosh-short.mp3" data-start="32.48" data-duration="0.57" data-track-index="5" data-volume="0.25"></audio>
+      <audio id="fx14" src="assets/sfx/pop.mp3" data-start="34.05" data-duration="0.72" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="fx15" src="assets/sfx/sparkle.mp3" data-start="35.1" data-duration="1.8" data-track-index="5" data-volume="0.25"></audio>
+    </div>
+
+    <script>
+      const W = [["How",0,0.24],["does",0.24,0.48],["a",0.48,0.56],["hundred",0.56,0.88],["thousand",0.88,1.36],["ton",1.44,1.76],["steel",1.76,2],["ship",2.08,2.48],["not",2.48,2.72],["sink?",2.72,3.28],["A",3.28,3.52],["steel",3.52,4],["block",4,4.4],["sinks.",4.4,4.96],["But",4.96,5.28],["Shape",5.28,5.6],["the",5.76,5.84],["same",5.84,6.16],["steel",6.16,6.56],["into",6.56,6.8],["a",6.8,6.88],["hollow",6.88,7.36],["hull",7.36,7.76],["and",7.76,7.92],["it",7.92,8.08],["floats.",8.08,8.8],["Here's",8.8,9.28],["why.",9.28,9.92],["A",9.92,10.08],["ship",10.08,10.48],["pushes",10.48,10.96],["water",10.96,11.2],["out",11.2,11.44],["of",11.44,11.52],["the",11.52,11.68],["way,",11.68,12.08],["and",12.08,12.24],["that",12.24,12.48],["water",12.48,12.8],["pushes",12.8,13.36],["back",13.36,13.68],["up.",13.68,14.16],["The",14.16,14.32],["ship",14.32,14.72],["settles",14.72,15.2],["lower",15.2,15.6],["until",15.6,15.92],["the",15.92,16],["water",16,16.32],["it",16.32,16.56],["pushed",16.56,16.88],["aside",16.88,17.2],["weighs",17.2,17.68],["exactly",17.68,18.08],["as",18.08,18.24],["much",18.24,18.48],["as",18.48,18.64],["the",18.64,18.8],["ship.",18.8,19.36],["Then",19.36,19.6],["it",19.6,19.76],["stops",19.76,20.16],["sinking.",20.16,20.88],["So",20.88,21.2],["a",21.2,21.36],["hundred",21.36,21.68],["thousand",21.68,22.16],["ton",22.24,22.48],["ship",22.56,22.88],["pushes",22.88,23.28],["aside",23.28,23.68],["a",23.68,23.84],["hundred",23.84,24.08],["thousand",24.08,24.56],["tons",24.64,25.04],["of",25.04,25.12],["water.",25.12,25.76],["Load",25.76,26.16],["it",26.16,26.4],["too",26.4,26.56],["heavy",26.56,26.8],["and",26.96,27.12],["the",27.12,27.2],["water",27.2,27.52],["rises",27.52,28.08],["past",28.08,28.32],["the",28.32,28.48],["line",28.48,28.88],["painted",28.88,29.36],["on",29.36,29.52],["its",29.52,29.76],["hull.",29.76,30.32],["That",30.32,30.56],["line",30.56,30.96],["marks",30.96,31.28],["the",31.28,31.44],["safe",31.44,31.84],["limit.",31.84,32.48],["Steel",32.48,32.96],["doesn't",32.96,33.36],["float.",33.36,34.08],["Shape",34.08,34.56],["does.",34.56,35.04],["Follow",35.04,35.52],["for",35.52,35.68],["more.",35.68,36]];
+      const KEY = /^(sink|sinks|sink\?|sinks\.|floats\.|shape|hull|back|up\.|exactly|weighs|heavy|line|limit\.|stops|water\.)$/i;
+      const words = W.filter(w => w[1] < 32.48);
+      const cues = []; let g = [];
+      words.forEach((w, i) => { g.push(w); if (g.length === 3 || /[.,?]$/.test(w[0]) || i === words.length - 1) { cues.push(g); g = []; } });
+      for (let i = cues.length - 1; i > 0; i--) if (cues[i].length === 1 && cues[i-1].length < 4 && !/[.?]$/.test(cues[i-1].at(-1)[0])) cues.splice(i - 1, 2, cues[i-1].concat(cues[i]));
+      const subHost = document.getElementById("subs");
+      cues.forEach((c, i) => { const el = document.createElement("div"); el.className = "sub"; el.id = "sub" + i; el.innerHTML = "<span>" + c.map(w => KEY.test(w[0]) ? "<b>" + w[0] + "</b>" : w[0]).join(" ") + "</span>"; subHost.appendChild(el); });
+
+      const tl = gsap.timeline({ paused: true });
+      const popIn = (sel, t, extra = {}) => tl.fromTo(sel, { scale: 0.3, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)", ...extra }, t);
+      const whip = (sel, t) => tl.fromTo(sel, { x: 1080 }, { x: 0, duration: 0.35, ease: "power3.out" }, t);
+      const bob = (sel, t, d, n, amt = 8) => tl.fromTo(sel, { y: 0 }, { y: amt, duration: d, ease: "sine.inOut", yoyo: true, repeat: n }, t);
+      const fmt = v => Math.round(v).toLocaleString("en-US") + " t";
+      const count = (sel, to, t, d) => { const o = { v: 0 }; tl.to(o, { v: to, duration: d, ease: "power2.out", onUpdate: () => { document.querySelector(sel).textContent = fmt(o.v); } }, t); };
+
+      // 1 hook (frame 0 is the cover): ship rocks, Denu points
+      tl.fromTo("#ship1", { rotation: -1, transformOrigin: "50% 100%" }, { rotation: 1, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 2 }, 0);
+      bob("#kid1", 0, 0.5, 6, -10);
+      tl.fromTo(".title", { scale: 1 }, { scale: 1.03, duration: 0.2, yoyo: true, repeat: 1, transformOrigin: "0% 50%" }, 2.72);
+
+      // 2 block sinks, hull floats
+      whip("#w2", 3.28);
+      tl.fromTo("#block", { y: -60 }, { y: 0, duration: 0.3, ease: "power2.in" }, 3.9).to("#block", { y: 330, duration: 0.6, ease: "power2.in" }, 4.4);
+      tl.fromTo("#bub", { y: 0, opacity: 0 }, { y: -220, opacity: 1, duration: 1.6, ease: "none" }, 4.9).to("#bub", { opacity: 0, duration: 0.2 }, 6.55);
+      popIn("#t2c", 4.6);
+      tl.fromTo("#hull2", { y: -220, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "back.out(1.8)" }, 5.4);
+      bob("#hull2", 6.1, 0.6, 5, 6);
+      popIn("#t2b", 8.08);
+      tl.fromTo("#kid2", { y: 0 }, { y: -30, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out" }, 8.1);
+
+      // 3 why
+      whip("#w3", 9.92);
+      tl.set("#beam", { rotation: -10, transformOrigin: "450px 556px" }, 0);
+      popIn("#push", 10.5);
+      tl.fromTo("#push", { x: 0 }, { x: 0, duration: 0.01 }, 10.5);
+      tl.from("#up use", { y: 120, opacity: 0, duration: 0.45, ease: "back.out(2)", stagger: 0.1 }, 12.8);
+      bob("#up", 13.4, 0.35, 9, -12);
+      tl.fromTo("#hull3", { y: 0 }, { y: 34, duration: 2.2, ease: "power2.out" }, 14.7);
+      tl.to("#beam", { rotation: 0, duration: 0.8, ease: "back.out(1.8)" }, 17.9);
+      popIn("#t3", 19.7);
+      tl.fromTo("#fish", { x: 0 }, { x: -700, duration: 9, ease: "none" }, 10.5);
+
+      // 4 numbers
+      whip("#w4", 20.88);
+      popIn("#c1", 21.1); count("#n1", 100000, 21.7, 1.0);
+      popIn("#eq", 22.9);
+      popIn("#c2", 23.2); count("#n2", 100000, 23.6, 1.1);
+      tl.set("#i1", { opacity: 0 }, 0).to("#i1", { opacity: 1, duration: 0.2 }, 21.25).set("#i2", { opacity: 0 }, 0).to("#i2", { opacity: 1, duration: 0.2 }, 23.35);
+      tl.fromTo("#c1, #c2", { y: 0 }, { y: -14, duration: 0.2, yoyo: true, repeat: 1, ease: "power2.out" }, 24.9);
+
+      // 5 crane loads, ship sinks to the line
+      whip("#w5", 25.76);
+      tl.set("#box2", { opacity: 0 }, 0);
+      tl.fromTo("#box", { x: 0, y: 0 }, { x: -300, duration: 0.6, ease: "power2.inOut" }, 26.1)
+        .to("#rope", { x: -300, duration: 0.6, ease: "power2.inOut" }, 26.1)
+        .to("#box", { y: 109, duration: 0.35, ease: "power2.in" }, 26.7)
+        .to("#rope", { attr: { d: "M620 454 V669" }, duration: 0.35, ease: "power2.in" }, 26.7)
+        .set("#box", { opacity: 0 }, 27.05).set("#box2", { opacity: 1 }, 27.05)
+        .to("#rope", { attr: { d: "M620 454 V520" }, duration: 0.4 }, 27.1);
+      tl.fromTo("#ship5", { y: 0 }, { y: 46, duration: 2.2, ease: "power2.inOut" }, 27.0);
+      popIn("#warn", 29.6);
+      tl.fromTo("#warn", { rotation: 0 }, { rotation: -4, duration: 0.12, yoyo: true, repeat: 5 }, 30.6);
+
+      // 6 Denu says it
+      whip("#w6", 32.48);
+      popIn("#b1", 32.6); popIn("#b2", 34.05, { duration: 0.35 });
+      bob("#kid6", 32.6, 0.4, 5, -12);
+
+      // 7 end
+      whip("#w7", 35.04);
+      popIn("#fol", 35.5); popIn("#hw", 35.7);
+      tl.fromTo("#kid7", { rotation: 0, transformOrigin: "690px 990px" }, { rotation: 4, duration: 0.3, yoyo: true, repeat: 7, ease: "sine.inOut" }, 35.3);
+
+      cues.forEach((c, i) => {
+        const start = Math.max(0.15, c[0][1]);
+        const end = i < cues.length - 1 ? cues[i + 1][0][1] : 32.48;
+        tl.fromTo("#sub" + i, { opacity: 0, scale: 0.85, transformOrigin: "50% 100%" }, { opacity: 1, scale: 1, duration: 0.14, ease: "back.out(2)" }, start).set("#sub" + i, { opacity: 0, visibility: "hidden" }, end);
+      });
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
