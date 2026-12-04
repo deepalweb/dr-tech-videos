@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #111317; }
+      body { font-family: "Inter", sans-serif; color: #fff; }
+      #root { --myth: #ff3b3b; --fact: #16a34a; --accent: #ffd23f; --ink: #111317; }
+      #bg { background: radial-gradient(circle at 50% 35%, #1d212b, #0c0e12 75%); }
+      .scene, .layer { position: absolute; inset: 0; }
+      .abs { position: absolute; }
+      /* top column: x 120-888; below y 840 keep inside x 120-780 */
+      .col { position: absolute; left: 120px; width: 768px; text-align: center; }
+      .h { font-weight: 900; line-height: 1.02; }
+
+      /* MYTH or FACT pill + question */
+      .pill { position: absolute; top: 330px; left: 304px; width: 400px; height: 92px; border-radius: 46px; background: var(--accent); color: var(--ink); font-size: 48px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+      .q { top: 460px; font-size: 82px; }
+
+      /* stamp */
+      .stamp { position: absolute; top: 345px; white-space: nowrap; left: 224px; width: 560px; height: 160px; border: 12px solid var(--myth); border-radius: 22px; color: var(--myth); font-size: 112px; font-weight: 900; display: flex; align-items: center; justify-content: center; letter-spacing: 4px; }
+      .stamp.wide { left: 164px; width: 680px; font-size: 84px; }
+
+      /* battery */
+      .batt { position: absolute; left: 160px; top: 540px; width: 440px; height: 200px; border: 12px solid #fff; border-radius: 34px; padding: 12px; }
+      .batt::after { content: ""; position: absolute; right: -38px; top: 50px; width: 22px; height: 76px; background: #fff; border-radius: 0 12px 12px 0; }
+      .fill { width: 100%; height: 100%; border-radius: 16px; background: var(--fact); transform-origin: left center; }
+      .pct { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 72px; font-weight: 900; color: #fff; text-shadow: 0 3px 12px rgba(0,0,0,.6); }
+      .note { position: absolute; left: 120px; width: 660px; top: 780px; text-align: center; font-size: 46px; font-weight: 700; }
+
+      /* toggle */
+      #tg { position: absolute; left: 150px; top: 880px; width: 150px; height: 80px; border-radius: 40px; background: #555b66; }
+      #tg-knob { position: absolute; left: 8px; top: 8px; width: 64px; height: 64px; border-radius: 50%; background: #fff; }
+      #tg-label { position: absolute; left: 324px; top: 893px; font-size: 44px; font-weight: 700; }
+
+      /* icon tiles */
+      .tile { position: absolute; top: 700px; width: 180px; height: 180px; border-radius: 32px; background: #232836; }
+      .tile svg { width: 100%; height: 100%; }
+      .xmark { position: absolute; inset: 0; }
+
+      /* rules */
+      .rule { position: absolute; left: 150px; width: 700px; height: 110px; display: flex; align-items: center; gap: 28px; font-size: 60px; font-weight: 900; }
+      .num { width: 96px; height: 96px; border-radius: 50%; background: var(--fact); color: var(--ink); display: flex; align-items: center; justify-content: center; font-size: 56px; flex: none; }
+
+      /* captions: bottom edge at y 1208, x 120-780 */
+      #captions { position: absolute; left: 0; top: 1010px; width: 1080px; height: 198px; overflow: visible; }
+      .cap { position: absolute; left: 120px; width: 660px; bottom: 0; text-align: center; font-size: 60px; font-weight: 900; line-height: 1.12; opacity: 0; }
+      .cap .box { display: inline-block; background: rgba(0,0,0,.6); border-radius: 18px; padding: 6px 22px; }
+      .cap .hl { color: var(--accent); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="40.4" data-width="1080" data-height="1920">
+      <div id="bg" class="layer clip" data-start="0" data-duration="40.4" data-track-index="0"></div>
+
+      <!-- 1 hook: STOP + phone charging under a glowing pillow -->
+      <div id="s-hook" class="scene clip" data-start="0" data-duration="2.08" data-track-index="1" data-track-kind="graphics">
+        <div id="hook-glow" class="abs" style="left:190px;top:560px;width:640px;height:420px;border-radius:50%;background:radial-gradient(rgba(255,59,59,.65),rgba(255,59,59,0) 70%)"></div>
+        <svg id="hook-pillow" class="abs" style="left:200px;top:600px" width="580" height="300" viewBox="0 0 580 300">
+          <path d="M120 150 C60 150 60 250 20 280" stroke="#bbb" stroke-width="10" fill="none" stroke-linecap="round" />
+          <rect x="120" y="70" width="150" height="230" rx="24" fill="#2a2f3a" stroke="#fff" stroke-width="8" />
+          <rect x="190" y="40" width="370" height="200" rx="100" fill="#e9e6f2" />
+          <path d="M240 90 q40 20 80 0 M300 170 q50 18 110 0" stroke="#c9c4da" stroke-width="8" fill="none" stroke-linecap="round" />
+        </svg>
+        <div id="hook-stop" class="col h" style="top:320px;font-size:270px;color:var(--myth)">STOP</div>
+      </div>
+
+      <!-- 2 Q1 -->
+      <div id="s-q1" class="scene clip" data-start="2.08" data-duration="3.36" data-track-index="1" data-track-kind="graphics">
+        <div id="q1-pill" class="pill">MYTH or FACT?</div>
+        <div id="q1-text" class="col h q">Charging overnight kills your battery</div>
+        <svg id="q1-moon" class="abs" style="left:380px;top:720px" width="110" height="110" viewBox="0 0 100 100"><path d="M62 10 a40 40 0 1 0 28 64 a32 32 0 1 1 -28 -64z" fill="#ffd23f" /></svg>
+        <svg id="q1-phone" class="abs" style="left:520px;top:715px" width="90" height="120" viewBox="0 0 60 80"><rect x="8" y="4" width="44" height="72" rx="8" fill="none" stroke="#fff" stroke-width="5" /><path d="M33 22 l-9 18 h12 l-9 18" stroke="#2ee66b" stroke-width="5" fill="none" stroke-linejoin="round" /></svg>
+      </div>
+
+      <!-- 3 A1: mostly myth, 80% pause, optimized charging -->
+      <div id="s-a1" class="scene clip" data-start="5.44" data-duration="7.44" data-track-index="1" data-track-kind="graphics">
+        <div id="a1-stamp" class="stamp wide">MOSTLY MYTH</div>
+        <div id="b1" class="batt"><div id="b1-fill" class="fill"></div><div id="b1-pct" class="pct">10%</div></div>
+        <svg id="a1-moon" class="abs" style="left:700px;top:570px" width="140" height="140" viewBox="0 0 100 100"><path d="M62 10 a40 40 0 1 0 28 64 a32 32 0 1 1 -28 -64z" fill="#ffd23f" /></svg>
+        <svg id="a1-sun" class="abs" style="left:700px;top:570px" width="140" height="140" viewBox="0 0 100 100"><g stroke="#ffb020" stroke-width="7" stroke-linecap="round"><line x1="50" y1="4" x2="50" y2="16"/><line x1="50" y1="84" x2="50" y2="96"/><line x1="4" y1="50" x2="16" y2="50"/><line x1="84" y1="50" x2="96" y2="50"/><line x1="17" y1="17" x2="26" y2="26"/><line x1="74" y1="74" x2="83" y2="83"/><line x1="17" y1="83" x2="26" y2="74"/><line x1="74" y1="26" x2="83" y2="17"/></g><circle cx="50" cy="50" r="24" fill="#ffd23f" /></svg>
+        <div id="a1-note1" class="note">Pauses at 80%</div>
+        <div id="a1-note2" class="note">Finishes before you wake</div>
+        <div id="tg"><div id="tg-knob"></div></div>
+        <div id="tg-label">Optimized charging</div>
+      </div>
+
+      <!-- 4 Q2 -->
+      <div id="s-q2" class="scene clip" data-start="12.88" data-duration="4.08" data-track-index="1" data-track-kind="graphics">
+        <div id="q2-pill" class="pill">MYTH or FACT?</div>
+        <div id="q2-text" class="col h q">Wait until 0% before you charge</div>
+        <div id="b2" class="batt" style="left:300px;top:730px;width:240px;height:110px;border-width:8px;padding:8px;border-radius:22px"><div id="b2-fill" class="fill" style="border-radius:10px"></div></div>
+      </div>
+
+      <!-- 5 A2: myth, 0% stress, top-ups fine -->
+      <div id="s-a2" class="scene clip" data-start="16.96" data-duration="5.36" data-track-index="1" data-track-kind="graphics">
+        <div id="a2-stamp" class="stamp">MYTH</div>
+        <div id="b3" class="batt"><div id="b3-fill" class="fill"></div><div id="b3-pct" class="pct">0%</div></div>
+        <svg id="a2-crack" class="abs" style="left:160px;top:540px" width="440" height="200" viewBox="0 0 440 200"><path d="M200 0 L180 60 L230 90 L190 140 L215 200 M230 90 L300 110" stroke="#ff3b3b" stroke-width="9" fill="none" stroke-linejoin="round" /></svg>
+        <div id="a2-note1" class="note" style="color:var(--myth)">0% = stress</div>
+        <div id="a2-note2" class="note" style="color:var(--fact)">Top up anytime</div>
+      </div>
+
+      <!-- 6 Q3 -->
+      <div id="s-q3" class="scene clip" data-start="22.32" data-duration="2.24" data-track-index="1" data-track-kind="graphics">
+        <div id="q3-pill" class="pill">MYTH or FACT?</div>
+        <div id="q3-text" class="col h q">Heat doesn't matter</div>
+        <svg id="q3-thermo" class="abs" style="left:410px;top:640px" width="100" height="200" viewBox="0 0 50 100"><rect x="17" y="4" width="16" height="70" rx="8" fill="none" stroke="#fff" stroke-width="4" /><circle cx="25" cy="82" r="14" fill="#ff3b3b" /><rect id="q3-merc" x="21" y="12" width="8" height="66" rx="4" fill="#ff3b3b" /></svg>
+      </div>
+
+      <!-- 7 A3: myth, heat is #1, three things to avoid -->
+      <div id="s-a3" class="scene clip" data-start="24.56" data-duration="7.84" data-track-index="1" data-track-kind="graphics">
+        <div id="a3-stamp" class="stamp">MYTH</div>
+        <div id="a3-title" class="col h" style="top:575px;font-size:66px"><span style="color:var(--myth)">HEAT</span> = #1 battery killer</div>
+        <div id="t1" class="tile" style="left:150px"><svg viewBox="0 0 100 100"><rect x="10" y="32" width="80" height="40" rx="20" fill="#e9e6f2" /><path d="M30 46 q10 6 20 0" stroke="#c9c4da" stroke-width="4" fill="none" /></svg><svg class="xmark" viewBox="0 0 100 100"><path id="x1" d="M20 20 L80 80 M80 20 L20 80" stroke="#ff3b3b" stroke-width="10" stroke-linecap="round" /></svg></div>
+        <div id="t2" class="tile" style="left:360px"><svg viewBox="0 0 100 100"><rect x="12" y="36" width="76" height="34" rx="17" fill="#e9e6f2" /><path d="M28 45 v16 M20 53 h16" stroke="#232836" stroke-width="5" stroke-linecap="round" /><circle cx="66" cy="48" r="4" fill="#232836" /><circle cx="74" cy="57" r="4" fill="#232836" /></svg><svg class="xmark" viewBox="0 0 100 100"><path id="x2" d="M20 20 L80 80 M80 20 L20 80" stroke="#ff3b3b" stroke-width="10" stroke-linecap="round" /></svg></div>
+        <div id="t3" class="tile" style="left:570px"><svg viewBox="0 0 100 100"><circle cx="78" cy="22" r="10" fill="#ffb020" /><path d="M14 64 v-10 l14 -16 h36 l14 16 v10 z" fill="#e9e6f2" /><circle cx="32" cy="66" r="8" fill="#e9e6f2" stroke="#232836" stroke-width="4" /><circle cx="68" cy="66" r="8" fill="#e9e6f2" stroke="#232836" stroke-width="4" /></svg><svg class="xmark" viewBox="0 0 100 100"><path id="x3" d="M20 20 L80 80 M80 20 L20 80" stroke="#ff3b3b" stroke-width="10" stroke-linecap="round" /></svg></div>
+      </div>
+
+      <!-- 8 rules -->
+      <div id="s-rules" class="scene clip" data-start="32.4" data-duration="4.96" data-track-index="1" data-track-kind="graphics">
+        <div id="r-title" class="col h" style="top:330px;font-size:110px;color:var(--accent)">3 RULES</div>
+        <div id="r1" class="rule" style="top:500px"><div class="num">1</div>Keep it cool</div>
+        <div id="r2" class="rule" style="top:630px"><div class="num">2</div>Skip 0%</div>
+        <div id="r3" class="rule" style="top:760px;font-size:52px"><div class="num">3</div>Optimized charging</div>
+      </div>
+
+      <!-- 9 end card -->
+      <div id="s-end" class="scene clip" data-start="37.36" data-duration="3.04" data-track-index="1" data-track-kind="graphics">
+        <div id="end-title" class="col h" style="top:330px;font-size:120px">Save this</div>
+        <svg id="end-mark" class="abs" style="left:452px;top:470px" width="104" height="104" viewBox="0 0 60 60"><path d="M14 6 h32 v48 l-16 -12 l-16 12 z" fill="#ffd23f" /></svg>
+        <div id="b4" class="batt" style="top:620px"><div id="b4-fill" class="fill"></div><div class="pct">100%</div></div>
+      </div>
+
+      <div id="captions" class="clip" data-start="0" data-duration="40.4" data-track-index="3" data-track-kind="captions"></div>
+
+      <audio id="vo" src="charge-voice.wav" data-start="0" data-duration="39.8" data-track-index="2" data-volume="1"></audio>
+      <audio id="sx-stop" src="assets/sfx/impact-bass-1.mp3" data-start="0.02" data-duration="2.06" data-track-index="4" data-volume="0.45"></audio>
+      <audio id="sx-w1" src="assets/sfx/whoosh-short.mp3" data-start="2.0" data-duration="0.57" data-track-index="5" data-volume="0.35"></audio>
+      <audio id="sx-st1" src="assets/sfx/impact-bass-1.mp3" data-start="5.44" data-duration="2.12" data-track-index="4" data-volume="0.4"></audio>
+      <audio id="sx-tg1" src="assets/sfx/click.mp3" data-start="11.36" data-duration="0.37" data-track-index="4" data-volume="0.45"></audio>
+      <audio id="sx-w2" src="assets/sfx/whoosh-short.mp3" data-start="12.8" data-duration="0.57" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="sx-err" src="assets/sfx/error.mp3" data-start="14.8" data-duration="1.62" data-track-index="5" data-volume="0.25"></audio>
+      <audio id="sx-st2" src="assets/sfx/impact-bass-1.mp3" data-start="16.96" data-duration="2.12" data-track-index="4" data-volume="0.4"></audio>
+      <audio id="sx-pop1" src="assets/sfx/pop.mp3" data-start="20.08" data-duration="0.72" data-track-index="5" data-volume="0.35"></audio>
+      <audio id="sx-w3" src="assets/sfx/whoosh-short.mp3" data-start="22.24" data-duration="0.57" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="sx-st3" src="assets/sfx/impact-bass-2.mp3" data-start="24.3" data-duration="2.59" data-track-index="4" data-volume="0.4"></audio>
+      <audio id="sx-x1" src="assets/sfx/pop.mp3" data-start="28.5" data-duration="0.72" data-track-index="5" data-volume="0.35"></audio>
+      <audio id="sx-x2" src="assets/sfx/pop.mp3" data-start="29.4" data-duration="0.72" data-track-index="5" data-volume="0.35"></audio>
+      <audio id="sx-x3" src="assets/sfx/pop.mp3" data-start="31.6" data-duration="0.72" data-track-index="5" data-volume="0.35"></audio>
+      <audio id="sx-w4" src="assets/sfx/whoosh-short.mp3" data-start="32.32" data-duration="0.57" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="sx-r1" src="assets/sfx/click.mp3" data-start="33.44" data-duration="0.37" data-track-index="5" data-volume="0.4"></audio>
+      <audio id="sx-r2" src="assets/sfx/click.mp3" data-start="34.32" data-duration="0.37" data-track-index="5" data-volume="0.4"></audio>
+      <audio id="sx-r3" src="assets/sfx/click.mp3" data-start="35.36" data-duration="0.37" data-track-index="5" data-volume="0.4"></audio>
+      <audio id="sx-end" src="assets/sfx/chime.mp3" data-start="37.4" data-duration="2.5" data-track-index="4" data-volume="0.35"></audio>
+    </div>
+
+    <script>
+      // word timings from Parakeet (transcript.json)
+      const W = [["Stop",0,.4],["charging",.4,.88],["your",.88,1.04],["phone",1.04,1.44],["like",1.44,1.68],["this.",1.68,2.08],
+        ["Myth",2.08,2.56],["or",2.56,2.72],["fact,",2.72,3.2],["charging",3.2,3.68],["overnight",3.68,4.32],["kills",4.32,4.64],["your",4.64,4.8],["battery?",4.8,5.44],
+        ["Mostly",5.44,5.84],["myth.",5.84,6.48],["Modern",6.48,6.88],["phones",6.88,7.36],["pause",7.36,7.68],["at",7.68,7.84],["80%",7.84,8.56],["and",8.56,8.64],["finish",8.64,9.04],["right",9.04,9.28],["before",9.28,9.6],["you",9.6,9.68],["wake",9.68,10.08],["up.",10.08,10.48],
+        ["Just",10.48,10.8],["turn",10.8,11.12],["on",11.12,11.36],["optimized",11.36,12.08],["charging.",12.08,12.88],
+        ["Myth",12.88,13.28],["or",13.28,13.52],["fact,",13.52,14.08],["wait",14.08,14.4],["until",14.4,14.8],["0%",14.8,15.6],["before",15.6,16],["you",16,16.16],["charge?",16.16,16.96],
+        ["Myth.",16.96,17.6],["Draining",17.6,18.16],["to",18.16,18.4],["zero",18.4,18.8],["stresses",18.8,19.36],["the",19.36,19.44],["battery.",19.44,20.08],["Small",20.08,20.48],["top-ups",20.48,21.2],["are",21.2,21.36],["totally",21.36,21.76],["fine.",21.76,22.32],
+        ["Myth",22.32,22.72],["or",22.72,22.88],["fact,",22.88,23.44],["heat",23.44,23.76],["doesn't",23.76,24.08],["matter?",24.08,24.56],
+        ["Myth.",24.56,25.2],["Heat",25.2,25.52],["is",25.52,25.68],["the",25.68,25.76],["number",25.76,26],["one",26,26.24],["battery",26.24,26.72],["killer.",26.72,27.28],
+        ["So",27.28,27.6],["no",27.6,27.84],["charging",27.84,28.24],["under",28.24,28.48],["your",28.48,28.64],["pillow,",28.64,29.04],["no",29.04,29.28],["gaming",29.28,29.76],["while",29.76,29.92],["it",29.92,30.08],["charges,",30.08,30.56],
+        ["and",30.56,30.72],["never",30.72,30.96],["leave",30.96,31.12],["it",31.12,31.28],["in",31.28,31.44],["a",31.44,31.52],["hot",31.52,31.84],["car.",31.84,32.4],
+        ["Three",32.4,32.8],["rules.",32.8,33.44],["Keep",33.44,33.68],["it",33.68,33.84],["cool,",33.84,34.32],["skip",34.32,34.72],["zero,",34.72,35.12],["and",35.12,35.36],["turn",35.36,35.68],["on",35.68,35.92],["optimized",35.92,36.64],["charging.",36.64,37.36],
+        ["Save",37.36,37.84],["this.",37.84,38.32],["Your",38.32,38.48],["battery",38.48,38.96],["will",38.96,39.12],["thank",39.12,39.52],["you.",39.52,39.8]];
+      const HL = /^(myth|fact|heat|zero|0%|80%|cool|killer|hot|stop|optimized)\W*$/i;
+
+      // caption groups: up to 4 words, break after punctuation
+      const groups = []; let g = [];
+      W.forEach((w, i) => { g.push(w); if (g.length === 4 || /[.,?]$/.test(w[0]) || i === W.length - 1) { groups.push(g); g = []; } });
+      // a lone last word joins the group before it (if that one doesn't end a sentence)
+      for (let i = groups.length - 1; i > 0; i--) if (groups[i].length === 1 && groups[i-1].length < 5 && !/[.?]$/.test(groups[i-1].at(-1)[0])) groups.splice(i - 1, 2, groups[i-1].concat(groups[i]));
+      const capHost = document.getElementById("captions");
+      groups.forEach((grp, i) => {
+        const el = document.createElement("div");
+        el.className = "cap"; el.id = "cap" + i;
+        el.innerHTML = '<span class="box">' + grp.map(w => HL.test(w[0]) ? `<span class="hl">${w[0]}</span>` : w[0]).join(" ") + "</span>";
+        capHost.appendChild(el);
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const pct = (sel, from, to, t, d) => {
+        const o = { v: from };
+        tl.to(o, { v: to, duration: d, ease: "power1.inOut", onUpdate: () => { document.querySelector(sel).textContent = Math.round(o.v) + "%"; } }, t);
+      };
+      const stamp = (sel, t) => {
+        tl.set(sel, { rotation: -7 }, 0)
+          .fromTo(sel, { scale: 2.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "power4.in" }, t)
+          .fromTo(sel.replace("-stamp", "").replace("#", "#s-"), { x: 0 }, { keyframes: [{ x: -14 }, { x: 12 }, { x: -6 }, { x: 0 }], duration: 0.24 }, t + 0.2);
+      };
+      const question = (n, t) => {
+        tl.from(`#q${n}-pill`, { scale: 0.6, opacity: 0, duration: 0.35, ease: "back.out(2)" }, t)
+          .from(`#q${n}-text`, { opacity: 0, filter: "blur(10px)", duration: 0.2 }, t + 0.15);
+      };
+
+      // 1 hook (visible at frame 0)
+      tl.fromTo("#hook-stop", { scale: 1.12 }, { scale: 1, duration: 0.35, ease: "expo.out" }, 0)
+        .fromTo("#hook-glow", { opacity: 0.6, scale: 0.95 }, { opacity: 1, scale: 1.08, duration: 1, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
+
+      // 2 Q1
+      question(1, 2.08);
+      tl.from("#q1-moon, #q1-phone", { y: 30, opacity: 0, duration: 0.4, ease: "expo.out", stagger: 0.1 }, 3.6);
+
+      // 3 A1
+      stamp("#a1-stamp", 5.44);
+      tl.set("#b1-fill", { scaleX: 0.1 }, 0)
+        .from("#b1", { opacity: 0, y: 30, duration: 0.4, ease: "expo.out" }, 6.3)
+        .from("#a1-moon", { opacity: 0, scale: 0.6, duration: 0.4, ease: "back.out(2)" }, 6.4)
+        .to("#b1-fill", { scaleX: 0.8, duration: 1.3, ease: "power1.inOut" }, 6.55);
+      pct("#b1-pct", 10, 80, 6.55, 1.3);
+      tl.from("#a1-note1", { opacity: 0, y: 14, duration: 0.25, ease: "power3.out" }, 7.36)
+        .to("#a1-note1", { opacity: 0, duration: 0.15 }, 9.0)
+        .to("#a1-moon", { opacity: 0, scale: 0.6, duration: 0.25 }, 9.0)
+        .from("#a1-sun", { opacity: 0, y: 40, duration: 0.5, ease: "expo.out" }, 9.1)
+        .from("#a1-note2", { opacity: 0, y: 14, duration: 0.25, ease: "power3.out" }, 9.15)
+        .to("#b1-fill", { scaleX: 1, duration: 0.7, ease: "power1.inOut" }, 9.3);
+      pct("#b1-pct", 80, 100, 9.3, 0.7);
+      tl.from("#tg, #tg-label", { opacity: 0, y: 20, duration: 0.3, ease: "power3.out" }, 10.6)
+        .to("#tg-knob", { x: 70, duration: 0.25, ease: "power3.out" }, 11.36)
+        .to("#tg", { backgroundColor: "#16a34a", duration: 0.25 }, 11.36);
+
+      // 4 Q2
+      question(2, 12.88);
+      tl.from("#b2", { opacity: 0, duration: 0.3 }, 13.6)
+        .fromTo("#b2-fill", { scaleX: 0.7, backgroundColor: "#2ee66b" }, { scaleX: 0.02, backgroundColor: "#ff3b3b", duration: 1.1, ease: "power1.in" }, 13.7)
+        .fromTo("#b2", { borderColor: "#ffffff" }, { borderColor: "#ff3b3b", duration: 0.1, yoyo: true, repeat: 5 }, 14.8);
+
+      // 5 A2
+      stamp("#a2-stamp", 16.96);
+      tl.set("#b3-fill", { scaleX: 0.02, backgroundColor: "#ff3b3b" }, 0)
+        .set("#b3", { borderColor: "#ff3b3b" }, 0)
+        .from("#b3", { opacity: 0, y: 30, duration: 0.4, ease: "expo.out" }, 17.4)
+        .fromTo("#a2-crack", { strokeDasharray: 400, strokeDashoffset: 400 }, { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, 18.8)
+        .from("#a2-note1", { opacity: 0, y: 14, duration: 0.25, ease: "power3.out" }, 18.8)
+        .to("#a2-crack, #a2-note1", { opacity: 0, duration: 0.15 }, 20.0)
+        .to("#b3", { borderColor: "#ffffff", duration: 0.2 }, 20.08)
+        .to("#b3-fill", { scaleX: 0.4, backgroundColor: "#16a34a", duration: 0.35, ease: "back.out(1.6)" }, 20.08)
+        .to("#b3-fill", { scaleX: 0.6, duration: 0.35, ease: "back.out(1.6)" }, 20.9)
+        .from("#a2-note2", { opacity: 0, y: 14, duration: 0.25, ease: "power3.out" }, 20.3);
+      pct("#b3-pct", 0, 40, 20.08, 0.35);
+      pct("#b3-pct", 40, 60, 20.9, 0.35);
+
+      // 6 Q3
+      question(3, 22.32);
+      tl.from("#q3-thermo", { opacity: 0, duration: 0.2 }, 23.2)
+        .fromTo("#q3-merc", { scaleY: 0.15, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 1, ease: "power2.in" }, 23.3);
+
+      // 7 A3
+      stamp("#a3-stamp", 24.56);
+      tl.from("#a3-title", { opacity: 0, filter: "blur(10px)", duration: 0.2 }, 25.2)
+        .from("#t1, #t2, #t3", { opacity: 0, y: 30, duration: 0.4, ease: "expo.out", stagger: 0.1 }, 27.3);
+      [["#x1", 28.5], ["#x2", 29.4], ["#x3", 31.6]].forEach(([x, t]) => {
+        tl.fromTo(x, { strokeDasharray: 180, strokeDashoffset: 180 }, { strokeDashoffset: 0, duration: 0.22, ease: "power2.out" }, t);
+      });
+
+      // 8 rules
+      tl.from("#r-title", { opacity: 0, scale: 1.3, duration: 0.35, ease: "expo.out" }, 32.4)
+        .from("#r1", { opacity: 0, x: -40, duration: 0.35, ease: "expo.out" }, 33.44)
+        .from("#r2", { opacity: 0, x: -40, duration: 0.35, ease: "expo.out" }, 34.32)
+        .from("#r3", { opacity: 0, x: -40, duration: 0.35, ease: "expo.out" }, 35.36);
+
+      // 9 end
+      tl.from("#end-title", { opacity: 0, filter: "blur(10px)", duration: 0.2 }, 37.36)
+        .from("#end-mark", { y: -60, opacity: 0, duration: 0.5, ease: "back.out(2)" }, 37.5)
+        .from("#b4", { opacity: 0, y: 30, duration: 0.45, ease: "expo.out" }, 38.3);
+
+      // captions: one group at a time, hard kill at its end
+      groups.forEach((grp, i) => {
+        const start = Math.max(0.15, grp[0][1]);
+        const end = i < groups.length - 1 ? groups[i + 1][0][1] : 40.3;
+        const el = "#cap" + i;
+        tl.fromTo(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, start)
+          .to(el, { opacity: 0, duration: 0.08, ease: "power2.in" }, end - 0.08)
+          .set(el, { opacity: 0, visibility: "hidden" }, end);
+      });
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

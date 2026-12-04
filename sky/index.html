@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      body { font-family: "Inter", sans-serif; color: #fff; }
+      #root { --blue: #4da3ff; --violet: #9b6bff; --red: #ff5a3c; }
+      .layer { position: absolute; inset: 0; }
+      #bg-night { background: linear-gradient(#070b1f, #121a3a); }
+      #bg-day { background: linear-gradient(#1f6fe0, #6fb8ff 70%, #bfe1ff); opacity: 0; }
+      #bg-sunset { background: linear-gradient(#2a1450, #c2405a 50%, #ff8a3c 80%, #ffc46b); opacity: 0; }
+      .scene { position: absolute; inset: 0; }
+      /* content column inside the 9:16 safe zone (x 120-888) */
+      .col { position: absolute; left: 120px; width: 768px; text-align: center; }
+      .h1 { font-weight: 900; line-height: 1; }
+      .label { font-size: 44px; font-weight: 700; }
+
+      #hook-q { top: 380px; font-size: 84px; text-shadow: 0 4px 20px rgba(0,40,120,.5); }
+      #hook-blue { top: 480px; font-size: 230px; color: #fff; text-shadow: 0 8px 40px rgba(0,40,120,.6); }
+      #hook-not { top: 760px; font-size: 88px; color: #3b1d8f; }
+
+      #spec-title { top: 330px; font-size: 64px; }
+      #beam { position: absolute; left: 120px; top: 620px; width: 768px; height: 40px; background: #fff; border-radius: 20px; transform-origin: left center; }
+      #stripes { position: absolute; left: 120px; top: 560px; width: 768px; height: 420px; }
+      .stripe { height: 60px; transform-origin: left center; }
+
+      #sc-svg { position: absolute; left: 120px; top: 320px; }
+      #sc-blue-label { top: 790px; color: var(--blue); }
+      #sc-red-label { top: 850px; color: var(--red); }
+
+      #cmp { position: absolute; left: 120px; top: 320px; width: 768px; }
+      .row { margin-bottom: 46px; }
+      .row-name { font-size: 46px; font-weight: 700; margin-bottom: 14px; }
+      .bar { height: 54px; border-radius: 12px; margin-bottom: 10px; transform-origin: left center; display: flex; align-items: center; padding-left: 18px; font-size: 30px; font-weight: 700; }
+      .bar.v { background: var(--violet); }
+      .bar.b { background: var(--blue); color: #08203f; }
+
+      #blue-so { top: 480px; font-size: 80px; text-shadow: 0 4px 20px rgba(0,40,120,.5); }
+      #blue-big { top: 580px; font-size: 250px; color: #fff; text-shadow: 0 8px 40px rgba(0,40,120,.6); }
+
+      #sun { position: absolute; left: 404px; top: 360px; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(#fff6c8, #ffb347); box-shadow: 0 0 120px 40px rgba(255,180,80,.5); }
+      #horizon { position: absolute; left: 0; top: 980px; width: 1080px; height: 940px; background: #1a0f2e; }
+      #sun-txt { top: 300px; font-size: 64px; }
+      #red-left { top: 690px; font-size: 120px; color: #fff; text-shadow: 0 6px 30px rgba(120,0,0,.6); }
+
+      /* captions: bottom edge at y=1248 */
+      #captions { position: absolute; left: 0; top: 1010px; width: 1080px; height: 168px; overflow: visible; }
+      .cap { position: absolute; left: 120px; width: 768px; bottom: 0; text-align: center; font-size: 62px; font-weight: 900; line-height: 1.12; opacity: 0; text-shadow: 0 4px 16px rgba(0,0,0,.65); }
+      .cap span.box { display: inline-block; background: rgba(0,0,0,.55); border-radius: 18px; padding: 6px 22px; }
+      .cap .hl { color: #ffe066; }
+      /* below y=840 TikTok's rail narrows the safe zone to x 120-780 */
+      .cap { width: 660px; }
+      #blue-big { font-size: 200px; }
+      #red-left { font-size: 104px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="23.32" data-width="1080" data-height="1920">
+      <div id="bg" class="clip" data-start="0" data-duration="23.32" data-track-index="0">
+        <div id="bg-night" class="layer"></div>
+        <div id="bg-day" class="layer"></div>
+        <div id="bg-sunset" class="layer"></div>
+      </div>
+
+      <!-- 1. hook -->
+      <div id="s-hook" class="scene clip" data-start="0" data-duration="2.48" data-track-index="1" data-track-kind="graphics">
+        <div id="hook-q" class="col h1" data-var-text>Why is the sky</div>
+        <div id="hook-blue" class="col h1">BLUE?</div>
+        <div id="hook-not" class="col h1">not violet?</div>
+      </div>
+
+      <!-- 2. sunlight = every colour -->
+      <div id="s-spec" class="scene clip" data-start="2.48" data-duration="2.08" data-track-index="1" data-track-kind="graphics">
+        <div id="spec-title" class="col h1">Sunlight = every color</div>
+        <div id="beam"></div>
+        <div id="stripes">
+          <div class="stripe" style="background:#9b6bff"></div>
+          <div class="stripe" style="background:#4d6bff"></div>
+          <div class="stripe" style="background:#4da3ff"></div>
+          <div class="stripe" style="background:#3ccf6b"></div>
+          <div class="stripe" style="background:#ffe066"></div>
+          <div class="stripe" style="background:#ff9a3c"></div>
+          <div class="stripe" style="background:#ff5a3c"></div>
+        </div>
+      </div>
+
+      <!-- 3. scattering -->
+      <div id="s-scat" class="scene clip" data-start="4.56" data-duration="4.24" data-track-index="1" data-track-kind="graphics">
+        <svg id="sc-svg" width="768" height="520" viewBox="0 0 768 520">
+          <g id="mols" fill="#cfe3ff">
+            <circle cx="380" cy="250" r="22" /><circle cx="300" cy="180" r="14" /><circle cx="460" cy="170" r="16" />
+            <circle cx="320" cy="340" r="16" /><circle cx="470" cy="330" r="13" /><circle cx="560" cy="250" r="12" />
+            <circle cx="220" cy="260" r="11" />
+          </g>
+          <path id="red-ray" d="M0 430 L768 430" stroke="#ff5a3c" stroke-width="12" fill="none" stroke-linecap="round" />
+          <path id="blue-in" d="M0 250 q15 -28 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t20 0" stroke="#4da3ff" stroke-width="10" fill="none" stroke-linecap="round" />
+          <g id="sprays" stroke="#4da3ff" stroke-width="10" stroke-linecap="round">
+            <line x1="380" y1="250" x2="380" y2="30" /><line x1="380" y1="250" x2="560" y2="60" />
+            <line x1="380" y1="250" x2="200" y2="60" /><line x1="380" y1="250" x2="660" y2="200" />
+            <line x1="380" y1="250" x2="100" y2="160" /><line x1="380" y1="250" x2="620" y2="380" />
+          </g>
+        </svg>
+        <div id="sc-blue-label" class="col label">short waves → scatter everywhere</div>
+        <div id="sc-red-label" class="col label">long waves → pass straight</div>
+      </div>
+
+      <!-- 4. violet vs blue -->
+      <div id="s-cmp" class="scene clip" data-start="8.8" data-duration="6.56" data-track-index="1" data-track-kind="graphics">
+        <div id="cmp">
+          <div class="row" id="r1">
+            <div class="row-name">Scatters</div>
+            <div class="bar v" style="width:100%">violet</div>
+            <div class="bar b" style="width:80%">blue</div>
+          </div>
+          <div class="row" id="r2">
+            <div class="row-name">Sun sends</div>
+            <div class="bar v" style="width:50%">violet</div>
+            <div class="bar b" style="width:82%">blue</div>
+          </div>
+          <div class="row" id="r3">
+            <div class="row-name">Your eyes see</div>
+            <div class="bar v" style="width:18%"></div>
+            <div class="bar b" style="width:88%">blue</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. so: blue -->
+      <div id="s-blue" class="scene clip" data-start="15.36" data-duration="1.84" data-track-index="1" data-track-kind="graphics">
+        <div id="blue-so" class="col h1">So the sky looks</div>
+        <div id="blue-big" class="col h1">BLUE</div>
+      </div>
+
+      <!-- 6. sunset -->
+      <div id="s-sun" class="scene clip" data-start="17.2" data-duration="6.12" data-track-index="1" data-track-kind="graphics">
+        <div id="sun"></div>
+        <div id="horizon"></div>
+        <div id="sun-txt" class="col h1">More air at sunset</div>
+        <div id="red-left" class="col h1">RED is left</div>
+      </div>
+
+      <div id="captions" class="clip" data-start="0" data-duration="23.32" data-track-index="3" data-track-kind="captions"></div>
+
+      <audio id="a-roll-audio" src="voice.wav" data-start="0" data-duration="23.32" data-track-index="2" data-volume="1"></audio>
+    </div>
+
+    <script>
+      // Word timings from Parakeet (transcript.json); two mis-heard words fixed from the script.
+      const W = [["Why",0,.32],["is",.32,.48],["the",.48,.64],["sky",.64,.96],["blue",.96,1.28],["and",1.28,1.44],["not",1.44,1.68],["violet?",1.68,2.48],
+        ["Sunlight",2.48,3.2],["holds",3.2,3.6],["every",3.6,3.92],["color.",3.92,4.56],["When",4.56,4.8],["it",4.8,4.88],["hits",4.88,5.2],["the",5.2,5.36],["air,",5.36,5.76],
+        ["tiny",5.76,6.16],["molecules",6.16,6.72],["scatter",6.72,7.2],["short",7.2,7.6],["waves",7.6,8.08],["the",8.08,8.24],["most.",8.24,8.8],
+        ["Violet",8.8,9.44],["scatters",9.44,10.08],["even",10.08,10.32],["more",10.32,10.56],["than",10.56,10.8],["blue,",10.8,11.52],["but",11.52,11.68],["the",11.68,11.84],["sun",11.84,12],
+        ["sends",12.16,12.64],["less",12.64,12.88],["violet",12.88,13.44],["and",13.44,13.6],["your",13.6,13.84],["eyes",13.84,14.24],["barely",14.24,14.64],["see",14.64,14.96],["it.",14.96,15.36],
+        ["So",15.36,15.6],["the",15.6,15.76],["sky",15.76,16.16],["looks",16.16,16.48],["blue.",16.48,17.2],["At",17.2,17.44],["sunset,",17.44,18.32],["light",18.32,18.72],["travels",18.72,19.2],
+        ["through",19.2,19.52],["more",19.52,19.76],["air.",19.76,20.4],["The",20.4,20.56],["blue",20.56,20.96],["scatters",20.96,21.52],["away",21.52,21.76],["and",21.84,22.08],["red",22.08,22.32],
+        ["is",22.32,22.48],["what's",22.48,22.8],["left.",22.8,23.2]];
+      const HL = /^(blue|violet|red|sunset|scatter|scatters)\W*$/i;
+
+      // caption groups: max 4 words, break after punctuation (built once, deterministic)
+      const groups = []; let g = [];
+      W.forEach((w, i) => { g.push(w); if (g.length === 5 || /[.,?]$/.test(w[0]) || i === W.length - 1) { groups.push(g); g = []; } });
+      const capHost = document.getElementById("captions");
+      groups.forEach((grp, i) => {
+        const el = document.createElement("div");
+        el.className = "cap"; el.id = "cap" + i;
+        el.innerHTML = '<span class="box">' + grp.map(w => HL.test(w[0]) ? `<span class="hl">${w[0]}</span>` : w[0]).join(" ") + '</span>';
+        capHost.appendChild(el);
+      });
+
+      const tl = gsap.timeline({ paused: true });
+
+      // background colour floods
+      tl.to("#bg-night", { opacity: 0, duration: 0.01 }, 0)
+        .set("#bg-day", { opacity: 1 }, 0)
+        .to("#bg-day", { opacity: 0, duration: 0.4, ease: "power2.inOut" }, 2.3)
+        .to("#bg-night", { opacity: 1, duration: 0.4, ease: "power2.inOut" }, 2.3)
+        .to("#bg-day", { opacity: 1, duration: 0.4, ease: "power2.inOut" }, 15.2)
+        .to("#bg-sunset", { opacity: 1, duration: 1.2, ease: "power2.inOut" }, 17.2);
+
+      // 1. hook — on screen at frame 0
+      tl.fromTo("#hook-blue", { scale: 0.94 }, { scale: 1, duration: 2.3, ease: "power2.out" }, 0)
+        .from("#hook-not", { opacity: 0, filter: "blur(8px)", duration: 0.18 }, 1.44)
+        .fromTo("#hook-not", { rotation: 0 }, { rotation: -4, duration: 0.5, ease: "back.out(2)" }, 1.5);
+
+      // 2. spectrum: white beam splits into stripes
+      tl.from("#spec-title", { opacity: 0, filter: "blur(8px)", duration: 0.18 }, 2.5)
+        .from("#beam", { scaleX: 0, duration: 0.5, ease: "expo.out" }, 2.55)
+        .to("#beam", { opacity: 0, duration: 0.15 }, 3.2)
+        .from(".stripe", { scaleX: 0, duration: 0.5, ease: "expo.out", stagger: 0.06 }, 3.15);
+
+      // 3. scattering
+      const blueLen = document.getElementById("blue-in").getTotalLength();
+      tl.set("#blue-in", { strokeDasharray: blueLen, strokeDashoffset: blueLen }, 0)
+        .from("#mols circle", { scale: 0, transformOrigin: "50% 50%", duration: 0.4, ease: "back.out(2)", stagger: 0.05 }, 5.7)
+        .from("#red-ray", { attr: { d: "M0 430 L1 430" }, duration: 0.6, ease: "power2.out" }, 6.0)
+        .to("#blue-in", { strokeDashoffset: 0, duration: 0.6, ease: "none" }, 6.6)
+        .from("#sprays line", { attr: { x2: 380, y2: 250 }, duration: 0.5, ease: "expo.out", stagger: 0.05 }, 7.2)
+        .from("#sc-blue-label", { opacity: 0, y: 20, duration: 0.3, ease: "power3.out" }, 6.9)
+        .from("#sc-red-label", { opacity: 0, y: 20, duration: 0.3, ease: "power3.out" }, 7.05);
+
+      // 4. comparison rows, timed to the words
+      [["#r1", 8.85], ["#r2", 11.85], ["#r3", 13.6]].forEach(([r, t]) => {
+        tl.from(r + " .row-name", { opacity: 0, duration: 0.2 }, t)
+          .from(r + " .bar", { scaleX: 0, duration: 0.6, ease: "expo.out", stagger: 0.12 }, t + 0.05);
+      });
+      tl.to("#r3 .bar.b", { boxShadow: "0 0 40px 8px rgba(77,163,255,.8)", duration: 0.4 }, 14.6);
+
+      // 5. BLUE
+      tl.from("#blue-so", { opacity: 0, filter: "blur(8px)", duration: 0.18 }, 15.36)
+        .from("#blue-big", { scale: 1.4, opacity: 0, duration: 0.5, ease: "expo.out" }, 16.45);
+
+      // 6. sunset
+      tl.fromTo("#sun", { y: 0 }, { y: 560, duration: 5.6, ease: "power1.inOut" }, 17.2)
+        .from("#sun-txt", { opacity: 0, filter: "blur(8px)", duration: 0.2 }, 18.3)
+        .to("#sun-txt", { opacity: 0, duration: 0.2 }, 21.0)
+        .from("#red-left", { opacity: 0, scale: 0.8, duration: 0.5, ease: "expo.out" }, 21.2);
+
+      // captions: one group at a time, hard kill at its end
+      groups.forEach((grp, i) => {
+        const start = Math.max(0.15, grp[0][1]);
+        const end = i < groups.length - 1 ? groups[i + 1][0][1] : 23.3;
+        const el = "#cap" + i;
+        tl.fromTo(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, start)
+          .to(el, { opacity: 0, duration: 0.08, ease: "power2.in" }, end - 0.08)
+          .set(el, { opacity: 0, visibility: "hidden" }, end);
+      });
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

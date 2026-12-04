@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!-- Style: Line-Art Cutaway, adapted from Lemo-Opuscar by Lemomo (LemoLab). See ../CHANNEL-STYLE.md -->
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #F6F5F0; }
+      body { font-family: "Inter", sans-serif; color: #141414; }
+      #root { --ink: #141414; --graph: #5A5955; --acc: #FF4D1A; }
+      .paper { background-color: #F6F5F0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cpath d='M0 0V200M40 0V200M80 0V200M120 0V200M160 0V200M0 0H200M0 40H200M0 80H200M0 120H200M0 160H200' stroke='%23141414' stroke-opacity='.045' stroke-width='1.5'/%3E%3Cpath d='M100 91V109M91 100H109' stroke='%23141414' stroke-opacity='.28' stroke-width='1.5'/%3E%3C/svg%3E"); }
+      .layer, .scene, .wrap { position: absolute; inset: 0; }
+      .art { position: absolute; left: 0; top: 0; }
+      .art .o { fill: #FBFBF9; stroke: #141414; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+      .art .m { fill: none; stroke: #141414; stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
+      .art .d { fill: none; stroke: #5A5955; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+      .art .a { fill: none; stroke: #FF4D1A; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+      .art .dot { fill: #141414; }
+      .art [pathLength] { stroke-dasharray: 1 1; }
+      .t { position: absolute; left: 120px; width: 768px; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; line-height: 1.02; }
+      .acc { color: var(--acc); }
+      .kick { position: absolute; left: 120px; top: 300px; font-family: "IBM Plex Mono"; font-size: 30px; letter-spacing: 3px; color: var(--graph); }
+      .lab { position: absolute; font-weight: 700; font-size: 30px; letter-spacing: 1.5px; text-transform: uppercase; white-space: nowrap; }
+      .lab .mono, .mono { display: block; font-family: "IBM Plex Mono"; font-weight: 400; font-size: 28px; letter-spacing: 1px; color: var(--graph); text-transform: none; }
+      .num { position: absolute; font-family: "IBM Plex Mono"; font-size: 40px; color: var(--ink); white-space: nowrap; }
+
+      /* subtitles: bottom-left plate, bottom edge y 1208 */
+      #subs { position: absolute; left: 0; top: 1000px; width: 1080px; height: 208px; overflow: visible; }
+      .sub { position: absolute; left: 120px; bottom: 0; max-width: 660px; opacity: 0; background: #F6F5F0; border-left: 5px solid #141414; padding: 10px 22px; font-weight: 600; font-size: 40px; line-height: 1.2; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="40.4" data-width="1080" data-height="1920">
+      <svg width="0" height="0" style="position:absolute"><defs>
+        <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#E4E4E0" /><line x1="2" y1="0" x2="2" y2="14" stroke="#5A5955" stroke-width="3" /></pattern>
+      </defs></svg>
+      <div id="bg" class="layer paper clip" data-start="0" data-duration="40.4" data-track-index="0"></div>
+
+      <!-- 1 HOOK -->
+      <div id="s-hook" class="scene clip" data-start="0" data-duration="2.53" data-track-index="1" data-track-kind="graphics" style="z-index:1">
+        <div data-layout-allow-occlusion class="wrap paper" id="w-hook">
+          <svg class="art" width="1080" height="1920" viewBox="0 0 1080 1920">
+            <path class="m" d="M170 855 C130 855 130 950 110 990" />
+            <rect class="o" x="170" y="760" width="360" height="190" rx="34" />
+            <rect class="d" x="190" y="778" width="320" height="154" rx="20" style="fill:#EDEDEA" />
+            <path class="o" d="M350 740 C350 690 720 680 745 735 C765 790 765 910 735 945 C690 985 380 985 360 940 C340 900 340 790 350 740 Z" />
+            <path class="d" d="M420 760 q40 20 90 0 M520 905 q60 18 130 0" />
+            <g id="hook-heat"><path class="a" d="M235 745 q-16 -16 0 -32 t0 -32 t0 -32" /><path class="a" d="M285 745 q-16 -16 0 -32 t0 -32 t0 -32" /><path class="a" d="M335 745 q-16 -16 0 -32 t0 -32 t0 -32" /></g>
+            <circle class="dot" cx="335" cy="650" r="8" /><path class="m" d="M335 650 H560" />
+          </svg>
+          <div class="t" style="top:310px;font-size:160px">STOP</div>
+          <div class="t" style="top:480px;font-size:58px">charging your<br />phone like <span class="acc">this.</span></div>
+          <div class="lab" style="left:575px;top:628px">Trapped heat<span class="mono">under a pillow</span></div>
+        </div>
+      </div>
+
+      <!-- 2 Q1 -->
+      <div id="s-q1" class="scene clip" data-start="2.08" data-duration="3.81" data-track-index="7" data-track-kind="graphics" style="z-index:2">
+        <div data-layout-allow-occlusion class="wrap paper" id="w-q1">
+          <div id="q1-k" class="kick">MYTH OR FACT · 01/03</div>
+          <div id="q1-t" class="t" style="top:360px;font-size:68px">Charging overnight kills your battery?</div>
+          <svg class="art" width="1080" height="1920" viewBox="0 0 1080 1920">
+            <g id="q1-art">
+              <path class="m" pathLength="1" d="M375 980 C375 1010 320 1000 300 1030" />
+              <rect class="o" pathLength="1" x="300" y="730" width="150" height="250" rx="26" />
+              <rect class="d" pathLength="1" x="314" y="748" width="122" height="214" rx="14" style="fill:#EDEDEA" />
+              <path class="o" pathLength="1" d="M600 740 a52 52 0 1 0 44 82 a42 42 0 1 1 -44 -82 z" />
+              <path class="d" pathLength="1" d="M690 740 v20 M680 750 h20 M560 720 v14 M553 727 h14" />
+            </g>
+          </svg>
+          <div id="q1-l" class="lab" style="left:500px;top:860px"><span class="mono" style="font-size:30px">22:00 → 07:00</span></div>
+        </div>
+      </div>
+
+      <!-- 3 A1 -->
+      <div id="s-a1" class="scene clip" data-start="5.44" data-duration="7.89" data-track-index="1" data-track-kind="graphics" style="z-index:3">
+        <div data-layout-allow-occlusion class="wrap paper" id="w-a1">
+          <div id="a1-t" class="t" style="top:300px;font-size:100px">Mostly<br />myth.</div>
+          <svg class="art" width="1080" height="1920" viewBox="0 0 1080 1920">
+            <g id="a1-batt">
+              <rect class="o" pathLength="1" x="150" y="640" width="500" height="200" rx="30" />
+              <rect class="o" pathLength="1" x="650" y="700" width="26" height="80" rx="8" style="fill:#DCDCD8" />
+            </g>
+            <rect id="a1-fill" x="166" y="656" width="468" height="168" rx="16" fill="url(#hatch)" />
+            <path class="d" d="M283 656 V824 M400 656 V824 M517 656 V824" />
+            <g id="a1-ruler"><path class="m" pathLength="1" d="M166 880 H634" /><path class="m" pathLength="1" d="M166 868 V892 M540 862 V898 M634 868 V892" /></g>
+            <g id="a1-lead"><circle class="dot" cx="540" cy="640" r="8" /><path class="m" pathLength="1" d="M540 640 V596" /></g>
+            <g id="a1-tog"><rect class="o" x="150" y="950" width="120" height="60" rx="30" /><circle id="a1-knob" class="m" cx="180" cy="980" r="20" style="fill:#FBFBF9" /></g>
+          </svg>
+          <div id="a1-r0" class="num" style="left:150px;top:900px;font-size:28px;color:#5A5955">0 %</div>
+          <div id="a1-r80" class="num" style="left:508px;top:900px;font-size:28px;color:#5A5955">80 %</div>
+          <div id="a1-r100" class="num" style="left:604px;top:900px;font-size:28px;color:#5A5955">100 %</div>
+          <div id="a1-l1" class="lab" style="left:556px;top:552px">Pauses at 80 %<span class="mono">overnight</span></div>
+          <div id="a1-l2" class="lab" style="left:556px;top:552px">Full by 07:00<span class="mono">before you wake</span></div>
+          <div id="a1-tl" class="lab" style="left:292px;top:958px"><span class="mono" style="font-size:28px;color:#141414">Optimized charging · <b id="a1-on">ON</b></span></div>
+        </div>
+      </div>
+
+      <!-- 4 Q2 -->
+      <div id="s-q2" class="scene clip" data-start="12.88" data-duration="4.53" data-track-index="7" data-track-kind="graphics" style="z-index:4">
+        <div data-layout-allow-occlusion class="wrap paper" id="w-q2">
+          <div id="q2-k" class="kick">MYTH OR FACT · 02/03</div>
+          <div id="q2-t" class="t" style="top:360px;font-size:68px">Wait until 0 % before you charge?</div>
+          <svg class="art" width="1080" height="1920" viewBox="0 0 1080 1920">
+            <g id="q2-batt">
+              <rect id="q2-out" class="o" pathLength="1" x="150" y="660" width="500" height="200" rx="30" />
+              <rect class="o" pathLength="1" x="650" y="720" width="26" height="80" rx="8" style="fill:#DCDCD8" />
+            </g>
+            <rect id="q2-fill" x="166" y="676" width="468" height="168" rx="16" fill="url(#hatch)" />
+          </svg>
+          <div id="q2-n" class="num" style="left:150px;top:890px">70 %</div>
+        </div>
+      </div>
+
+      <!-- 5 A2 -->
+      <div id="s-a2" class="scene clip" data-start="16.96" data-duration="5.81" data-track-index="1" data-track-kind="graphics" style="z-index:5">
+        <div data-layout-allow-occlusion class="wrap paper" id="w-a2">
+          <div id="a2-t" class="t" style="top:300px;font-size:110px">Myth.</div>
+          <svg class="art" width="1080" height="1920" viewBox="0 0 1080 1920">
+            <rect id="a2-out" class="o" x="150" y="640" width="500" height="200" rx="30" style="stroke:#FF4D1A" />
+            <rect class="o" x="650" y="700" width="26" height="80" rx="8" style="fill:#DCDCD8" />
+            <rect id="a2-fill" x="166" y="656" width="468" height="168" rx="16" fill="url(#hatch)" />
+            <path id="a2-crack" class="a" pathLength="1" d="M330 656 L310 710 L360 740 L320 790 L345 824 M360 740 L430 760" />
+            <g id="a2-lead"><circle class="dot" cx="400" cy="640" r="8" /><path class="m" pathLength="1" d="M400 640 V596 H540" /></g>
+          </svg>
+          <div id="a2-l1" class="lab" style="left:556px;top:575px">0 % = stress</div>
+          <div id="a2-l2" class="lab" style="left:556px;top:552px">Small top-ups<span class="mono">totally fine</span></div>
+          <div id="a2-n" class="num" style="left:150px;top:870px">0 %</div>
+        </div>
+      </div>
+
+      <!-- 6 Q3 -->
+      <div id="s-q3" class="scene clip" data-start="22.32" data-duration="2.69" data-track-index="7" data-track-kind="graphics" style="z-index:6">
+        <div data-layout-allow-occlusion class="wrap paper" id="w-q3">
+          <div id="q3-k" class="kick">MYTH OR FACT · 03/03</div>
+          <div id="q3-t" class="t" style="top:360px;font-size:68px">Heat doesn't matter?</div>
+          <svg class="art" width="1080" height="1920" viewBox="0 0 1080 1920">
+            <g id="q3-art">
+              <rect class="o" pathLength="1" x="470" y="620" width="60" height="280" rx="30" />
+              <circle class="o" pathLength="1" cx="500" cy="930" r="50" />
+              <path class="d" pathLength="1" d="M545 660 h22 M545 700 h14 M545 740 h22 M545 780 h14 M545 820 h22 M545 860 h14" />
+            </g>
+            <circle cx="500" cy="930" r="32" fill="#FF4D1A" />
+            <rect id="q3-merc" x="488" y="640" width="24" height="280" rx="12" fill="#FF4D1A" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- 7 A3 -->
+      <div id="s-a3" class="scene clip" data-start="24.56" data-duration="8.29" data-track-index="1" data-track-kind="graphics" style="z-index:7">
+        <div data-layout-allow-occlusion class="wrap paper" id="w-a3">
+          <div id="a3-t" class="t" style="top:300px;font-size:110px">Myth.</div>
+          <div id="a3-t2" class="t" style="top:440px;font-size:64px"><span class="acc">Heat</span> = #1<br />battery killer</div>
+          <svg class="art" width="1080" height="1920" viewBox="0 0 1080 1920">
+            <g id="a3-i1"><path class="o" pathLength="1" d="M150 740 C150 715 310 712 318 738 C326 765 326 800 316 815 C296 832 170 832 158 815 C146 795 146 760 150 740 Z" /><path class="d" pathLength="1" d="M190 750 q30 14 60 0" /></g>
+            <g id="a3-i2"><path class="o" pathLength="1" d="M390 730 H510 C540 730 550 760 548 790 C546 815 525 825 510 812 L495 795 H405 L390 812 C375 825 354 815 352 790 C350 760 360 730 390 730 Z" /><path class="d" pathLength="1" d="M400 765 h24 M412 753 v24 M484 760 a6 6 0 1 0 0.1 0 M502 776 a6 6 0 1 0 0.1 0" /></g>
+            <g id="a3-i3"><path class="o" pathLength="1" d="M585 805 V782 L612 752 H700 L735 782 H765 V805 Z" /><path class="d" pathLength="1" d="M622 780 L636 764 H690 L710 780 Z" /><circle class="o" pathLength="1" cx="628" cy="808" r="17" /><circle class="o" pathLength="1" cx="725" cy="808" r="17" /></g>
+            <g id="a3-h1"><path class="a" pathLength="1" d="M200 705 q-14 -14 0 -28 t0 -28" /><path class="a" pathLength="1" d="M240 705 q-14 -14 0 -28 t0 -28" /><path class="a" pathLength="1" d="M280 705 q-14 -14 0 -28 t0 -28" /></g>
+            <g id="a3-h2"><path class="a" pathLength="1" d="M420 715 q-14 -14 0 -28 t0 -28" /><path class="a" pathLength="1" d="M460 715 q-14 -14 0 -28 t0 -28" /><path class="a" pathLength="1" d="M500 715 q-14 -14 0 -28 t0 -28" /></g>
+            <g id="a3-h3"><path class="a" pathLength="1" d="M640 740 q-14 -14 0 -28 t0 -28" /><path class="a" pathLength="1" d="M680 740 q-14 -14 0 -28 t0 -28" /><circle class="a" pathLength="1" cx="748" cy="680" r="18" /></g>
+          </svg>
+          <div id="a3-l1" class="lab" style="left:150px;top:860px"><span class="mono">no pillow</span></div>
+          <div id="a3-l2" class="lab" style="left:372px;top:860px"><span class="mono">no gaming</span></div>
+          <div id="a3-l3" class="lab" style="left:590px;top:860px"><span class="mono">no hot car</span></div>
+        </div>
+      </div>
+
+      <!-- 8 RULES: title block -->
+      <div id="s-rules" class="scene clip" data-start="32.4" data-duration="5.41" data-track-index="7" data-track-kind="graphics" style="z-index:8">
+        <div data-layout-allow-occlusion class="wrap paper" id="w-rules">
+          <svg class="art" width="1080" height="1920" viewBox="0 0 1080 1920">
+            <rect id="tb-out" class="o" pathLength="1" x="120" y="330" width="660" height="560" />
+            <path id="tb-h" class="m" pathLength="1" d="M120 460 H780" />
+            <path id="tb-r1" class="m" pathLength="1" d="M120 570 H780" />
+            <path id="tb-r2" class="m" pathLength="1" d="M120 680 H780" />
+            <path id="tb-r3" class="m" pathLength="1" d="M120 790 H780" />
+            <path id="tb-v" class="m" pathLength="1" d="M240 460 V790" />
+          </svg>
+          <div id="tb-title" class="t" style="top:350px;left:150px;width:600px;font-size:88px">3 rules</div>
+          <div id="tb-n1" class="num" style="left:150px;top:490px;font-size:44px">01</div><div id="tb-1" class="t" style="top:488px;left:270px;width:500px;font-size:50px">Keep it cool</div>
+          <div id="tb-n2" class="num" style="left:150px;top:600px;font-size:44px">02</div><div id="tb-2" class="t" style="top:598px;left:270px;width:500px;font-size:50px">Skip 0 %</div>
+          <div id="tb-n3" class="num" style="left:150px;top:710px;font-size:44px">03</div><div id="tb-3" class="t" style="top:712px;left:270px;width:500px;font-size:40px">Optimized charging</div>
+          <div id="tb-foot" class="mono" style="position:absolute;left:150px;top:820px;font-size:28px">BATTERY CARE · SHEET 01</div>
+        </div>
+      </div>
+
+      <!-- 9 END -->
+      <div id="s-end" class="scene clip" data-start="37.36" data-duration="3.04" data-track-index="1" data-track-kind="graphics" style="z-index:9">
+        <div data-layout-allow-occlusion class="wrap paper" id="w-end">
+          <div id="end-t" class="t" style="top:300px;font-size:110px">Save this.</div>
+          <div id="end-m" class="mono" style="position:absolute;left:120px;top:430px;font-size:32px">your battery will thank you.</div>
+          <svg class="art" width="1080" height="1920" viewBox="0 0 1080 1920">
+            <g id="end-batt">
+              <rect class="o" pathLength="1" x="150" y="620" width="500" height="200" rx="30" />
+              <rect class="o" pathLength="1" x="650" y="680" width="26" height="80" rx="8" style="fill:#DCDCD8" />
+            </g>
+            <rect id="end-fill" x="166" y="636" width="468" height="168" rx="16" fill="url(#hatch)" />
+            <path id="end-mark" class="m" pathLength="1" d="M720 640 h56 v86 l-28 -22 l-28 22 z" />
+          </svg>
+          <div id="end-n" class="num" style="left:150px;top:850px">100 %</div>
+        </div>
+      </div>
+
+      <div id="subs" class="clip" data-start="0" data-duration="40.4" data-track-index="3" data-track-kind="captions" style="z-index:20"></div>
+
+      <audio id="vo" src="charge-voice.wav" data-start="0" data-duration="39.8" data-track-index="2" data-volume="1"></audio>
+      <audio id="fx-w1" src="assets/sfx/whoosh-short.mp3" data-start="2.08" data-duration="0.57" data-track-index="4" data-volume="0.18"></audio>
+      <audio id="fx-k1" src="assets/sfx/key-press.mp3" data-start="2.3" data-duration="0.4" data-track-index="5" data-volume="0.3"></audio>
+      <audio id="fx-w2" src="assets/sfx/whoosh-short.mp3" data-start="5.44" data-duration="0.57" data-track-index="4" data-volume="0.18"></audio>
+      <audio id="fx-k2" src="assets/sfx/key-press.mp3" data-start="5.65" data-duration="0.4" data-track-index="5" data-volume="0.3"></audio>
+      <audio id="fx-c1" src="assets/sfx/click-soft.mp3" data-start="7.36" data-duration="0.37" data-track-index="5" data-volume="0.35"></audio>
+      <audio id="fx-tg" src="assets/sfx/click.mp3" data-start="11.36" data-duration="0.37" data-track-index="5" data-volume="0.4"></audio>
+      <audio id="fx-w3" src="assets/sfx/whoosh-short.mp3" data-start="12.88" data-duration="0.57" data-track-index="4" data-volume="0.18"></audio>
+      <audio id="fx-k3" src="assets/sfx/key-press.mp3" data-start="13.1" data-duration="0.4" data-track-index="5" data-volume="0.3"></audio>
+      <audio id="fx-w4" src="assets/sfx/whoosh-short.mp3" data-start="16.96" data-duration="0.57" data-track-index="4" data-volume="0.18"></audio>
+      <audio id="fx-k4" src="assets/sfx/key-press.mp3" data-start="17.17" data-duration="0.4" data-track-index="5" data-volume="0.3"></audio>
+      <audio id="fx-c2" src="assets/sfx/click-soft.mp3" data-start="20.08" data-duration="0.37" data-track-index="5" data-volume="0.35"></audio>
+      <audio id="fx-w5" src="assets/sfx/whoosh-short.mp3" data-start="22.32" data-duration="0.57" data-track-index="4" data-volume="0.18"></audio>
+      <audio id="fx-k5" src="assets/sfx/key-press.mp3" data-start="22.53" data-duration="0.4" data-track-index="5" data-volume="0.3"></audio>
+      <audio id="fx-w6" src="assets/sfx/whoosh-short.mp3" data-start="24.56" data-duration="0.57" data-track-index="4" data-volume="0.18"></audio>
+      <audio id="fx-k6" src="assets/sfx/key-press.mp3" data-start="24.77" data-duration="0.4" data-track-index="5" data-volume="0.3"></audio>
+      <audio id="fx-c3" src="assets/sfx/click-soft.mp3" data-start="28.24" data-duration="0.37" data-track-index="5" data-volume="0.35"></audio>
+      <audio id="fx-c4" src="assets/sfx/click-soft.mp3" data-start="29.28" data-duration="0.37" data-track-index="5" data-volume="0.35"></audio>
+      <audio id="fx-c5" src="assets/sfx/click-soft.mp3" data-start="31.0" data-duration="0.37" data-track-index="5" data-volume="0.35"></audio>
+      <audio id="fx-w7" src="assets/sfx/whoosh-short.mp3" data-start="32.4" data-duration="0.57" data-track-index="4" data-volume="0.18"></audio>
+      <audio id="fx-r1" src="assets/sfx/key-press.mp3" data-start="33.44" data-duration="0.4" data-track-index="5" data-volume="0.3"></audio>
+      <audio id="fx-r2" src="assets/sfx/key-press.mp3" data-start="34.32" data-duration="0.4" data-track-index="5" data-volume="0.3"></audio>
+      <audio id="fx-r3" src="assets/sfx/key-press.mp3" data-start="35.36" data-duration="0.4" data-track-index="5" data-volume="0.3"></audio>
+      <audio id="fx-w8" src="assets/sfx/whoosh-short.mp3" data-start="37.36" data-duration="0.57" data-track-index="4" data-volume="0.18"></audio>
+      <audio id="fx-k8" src="assets/sfx/key-press.mp3" data-start="37.57" data-duration="0.4" data-track-index="5" data-volume="0.3"></audio>
+    </div>
+
+    <script>
+      // word timings from Parakeet (transcript.json)
+      const W = [["Stop",0,.4],["charging",.4,.88],["your",.88,1.04],["phone",1.04,1.44],["like",1.44,1.68],["this.",1.68,2.08],
+        ["Myth",2.08,2.56],["or",2.56,2.72],["fact:",2.72,3.2],["charging",3.2,3.68],["overnight",3.68,4.32],["kills",4.32,4.64],["your",4.64,4.8],["battery?",4.8,5.44],
+        ["Mostly",5.44,5.84],["myth.",5.84,6.48],["Modern",6.48,6.88],["phones",6.88,7.36],["pause",7.36,7.68],["at",7.68,7.84],["80%,",7.84,8.56],["and",8.56,8.64],["finish",8.64,9.04],["right",9.04,9.28],["before",9.28,9.6],["you",9.6,9.68],["wake",9.68,10.08],["up.",10.08,10.48],
+        ["Just",10.48,10.8],["turn",10.8,11.12],["on",11.12,11.36],["optimized",11.36,12.08],["charging.",12.08,12.88],
+        ["Myth",12.88,13.28],["or",13.28,13.52],["fact:",13.52,14.08],["wait",14.08,14.4],["until",14.4,14.8],["0%",14.8,15.6],["before",15.6,16],["you",16,16.16],["charge?",16.16,16.96],
+        ["Myth.",16.96,17.6],["Draining",17.6,18.16],["to",18.16,18.4],["zero",18.4,18.8],["stresses",18.8,19.36],["the",19.36,19.44],["battery.",19.44,20.08],["Small",20.08,20.48],["top-ups",20.48,21.2],["are",21.2,21.36],["totally",21.36,21.76],["fine.",21.76,22.32],
+        ["Myth",22.32,22.72],["or",22.72,22.88],["fact:",22.88,23.44],["heat",23.44,23.76],["doesn't",23.76,24.08],["matter?",24.08,24.56],
+        ["Myth.",24.56,25.2],["Heat",25.2,25.52],["is",25.52,25.68],["the",25.68,25.76],["number",25.76,26],["one",26,26.24],["battery",26.24,26.72],["killer.",26.72,27.28],
+        ["So",27.28,27.6],["no",27.6,27.84],["charging",27.84,28.24],["under",28.24,28.48],["your",28.48,28.64],["pillow,",28.64,29.04],["no",29.04,29.28],["gaming",29.28,29.76],["while",29.76,29.92],["it",29.92,30.08],["charges,",30.08,30.56],
+        ["and",30.56,30.72],["never",30.72,30.96],["leave",30.96,31.12],["it",31.12,31.28],["in",31.28,31.44],["a",31.44,31.52],["hot",31.52,31.84],["car.",31.84,32.4],
+        ["Three",32.4,32.8],["rules:",32.8,33.44],["keep",33.44,33.68],["it",33.68,33.84],["cool,",33.84,34.32],["skip",34.32,34.72],["zero,",34.72,35.12],["and",35.12,35.36],["turn",35.36,35.68],["on",35.68,35.92],["optimized",35.92,36.64],["charging.",36.64,37.36],
+        ["Save",37.36,37.84],["this.",37.84,38.32],["Your",38.32,38.48],["battery",38.48,38.96],["will",38.96,39.12],["thank",39.12,39.52],["you.",39.52,39.8]];
+
+      // subtitle cues: a phrase each (break after punctuation, max 6 words); no lone last word
+      const cues = []; let g = [];
+      W.forEach((w, i) => { g.push(w); if (g.length === 6 || /[.,?:]$/.test(w[0]) || i === W.length - 1) { cues.push(g); g = []; } });
+      for (let i = cues.length - 1; i > 0; i--) if (cues[i].length === 1 && cues[i-1].length < 6 && !/[.?]$/.test(cues[i-1].at(-1)[0])) cues.splice(i - 1, 2, cues[i-1].concat(cues[i]));
+      const subHost = document.getElementById("subs");
+      cues.forEach((c, i) => {
+        const el = document.createElement("div");
+        el.className = "sub"; el.id = "sub" + i;
+        el.textContent = c.map(w => w[0]).join(" ");
+        subHost.appendChild(el);
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const IN = "inset(0% 100% 0% 0%)", SHOWN = "inset(0% 0% 0% 0%)", OUT = "inset(0% 0% 0% 100%)";
+      // plotter write-on / wipe-off for text
+      const wr = (sel, t, d = 0.45) => tl.fromTo(sel, { clipPath: IN }, { clipPath: SHOWN, duration: d, ease: "power1.inOut" }, t);
+      const wipe = (sel, t, d = 0.25) => tl.fromTo(sel, { clipPath: SHOWN }, { clipPath: OUT, duration: d, ease: "power1.in", immediateRender: false }, t);
+      // line draw-on (elements carry pathLength="1")
+      const dr = (sel, t, d = 0.6, st = 0.06) => tl.fromTo(sel, { strokeDashoffset: 1, fillOpacity: 0 }, { strokeDashoffset: 0, fillOpacity: 1, duration: d, ease: "power2.inOut", stagger: st }, t);
+      // scene change through a circle opening from the subject
+      const iris = (sel, t) => tl.fromTo(sel, { clipPath: "circle(0% at 450px 800px)" }, { clipPath: "circle(140% at 450px 800px)", duration: 0.45, ease: "power2.inOut" }, t);
+      const count = (sel, from, to, t, d, suffix = " %") => { const o = { v: from }; tl.to(o, { v: to, duration: d, ease: "power1.inOut", onUpdate: () => { document.querySelector(sel).textContent = Math.round(o.v) + suffix; } }, t); };
+
+      // 1 HOOK — complete at frame 0; the heat keeps rising
+      tl.fromTo("#hook-heat", { y: 0 }, { y: -14, duration: 1, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
+
+      // 2 Q1
+      iris("#w-q1", 2.08); wr("#q1-k", 2.3, 0.35); wr("#q1-t", 2.45, 0.6);
+      dr("#q1-art [pathLength]", 3.5, 0.6); wr("#q1-l", 4.1, 0.4);
+
+      // 3 A1
+      iris("#w-a1", 5.44); wr("#a1-t", 5.6, 0.45);
+      dr("#a1-batt [pathLength]", 6.1, 0.5);
+      tl.fromTo("#a1-fill", { scaleX: 0.1, transformOrigin: "0% 50%" }, { scaleX: 0.8, duration: 1.2, ease: "power1.inOut" }, 6.6);
+      dr("#a1-ruler [pathLength]", 6.6, 0.5); wr("#a1-r0, #a1-r80", 7.0, 0.3);
+      tl.from("#a1-lead circle", { scale: 0, transformOrigin: "50% 50%", duration: 0.2 }, 7.36); dr("#a1-lead path", 7.4, 0.3); wr("#a1-l1", 7.6, 0.4);
+      wipe("#a1-l1", 9.0); tl.set("#a1-l2", { clipPath: IN }, 0); wr("#a1-l2", 9.3, 0.4);
+      tl.to("#a1-fill", { scaleX: 1, duration: 0.7, ease: "power1.inOut" }, 9.3); wr("#a1-r100", 9.6, 0.3);
+      tl.from("#a1-tog", { y: 20, opacity: 0, duration: 0.35, ease: "expo.out" }, 10.5); tl.set("#a1-on", { opacity: 0 }, 0); wr("#a1-tl", 10.6, 0.5);
+      tl.to("#a1-knob", { x: 60, duration: 0.22, ease: "power3.out" }, 11.36).to("#a1-knob", { fill: "#141414", duration: 0.05 }, 11.5).set("#a1-on", { opacity: 1 }, 11.4);
+
+      // 4 Q2
+      iris("#w-q2", 12.88); wr("#q2-k", 13.1, 0.35); wr("#q2-t", 13.25, 0.6);
+      dr("#q2-batt [pathLength]", 13.7, 0.5);
+      tl.fromTo("#q2-fill", { scaleX: 0.7, transformOrigin: "0% 50%" }, { scaleX: 0.0, duration: 1.0, ease: "power1.in" }, 14.0);
+      count("#q2-n", 70, 0, 14.0, 1.0);
+      tl.to("#q2-out", { stroke: "#FF4D1A", duration: 0.1 }, 15.0);
+
+      // 5 A2
+      iris("#w-a2", 16.96); wr("#a2-t", 17.15, 0.4);
+      tl.set("#a2-fill", { scaleX: 0, transformOrigin: "0% 50%" }, 0);
+      dr("#a2-crack", 18.4, 0.5);
+      tl.from("#a2-lead circle", { scale: 0, transformOrigin: "50% 50%", duration: 0.2 }, 18.35); dr("#a2-lead path", 18.4, 0.3); wr("#a2-l1", 18.55, 0.35);
+      wipe("#a2-l1", 20.0);
+      tl.to("#a2-crack", { strokeDashoffset: -1, duration: 0.3, ease: "power2.in" }, 19.95)
+        .to("#a2-out", { stroke: "#141414", duration: 0.15 }, 20.08)
+        .to("#a2-fill", { scaleX: 0.4, duration: 0.35, ease: "back.out(1.4)" }, 20.08)
+        .to("#a2-fill", { scaleX: 0.6, duration: 0.35, ease: "back.out(1.4)" }, 20.9);
+      count("#a2-n", 0, 40, 20.08, 0.35); count("#a2-n", 40, 60, 20.9, 0.35);
+      tl.set("#a2-l2", { clipPath: IN }, 0); wr("#a2-l2", 20.4, 0.4);
+
+      // 6 Q3
+      iris("#w-q3", 22.32); wr("#q3-k", 22.5, 0.3); wr("#q3-t", 22.6, 0.45);
+      dr("#q3-art [pathLength]", 22.95, 0.45, 0.04);
+      tl.fromTo("#q3-merc", { scaleY: 0.1, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 1.0, ease: "power2.in" }, 23.3);
+
+      // 7 A3
+      iris("#w-a3", 24.56); wr("#a3-t", 24.75, 0.35); wr("#a3-t2", 25.2, 0.55);
+      dr("#a3-i1 [pathLength], #a3-i2 [pathLength], #a3-i3 [pathLength]", 27.3, 0.55, 0.03);
+      [["#a3-h1", "#a3-l1", 28.24], ["#a3-h2", "#a3-l2", 29.28], ["#a3-h3", "#a3-l3", 31.0]].forEach(([h, l, t]) => { dr(h + " [pathLength]", t, 0.4, 0.05); wr(l, t + 0.1, 0.35); });
+
+      // 8 RULES — the title block rules itself cell by cell
+      iris("#w-rules", 32.4);
+      dr("#tb-out", 32.55, 0.5); dr("#tb-h", 32.85, 0.3); wr("#tb-title", 32.9, 0.4);
+      dr("#tb-v", 33.2, 0.4);
+      [["#tb-r1", "#tb-n1, #tb-1", 33.44], ["#tb-r2", "#tb-n2, #tb-2", 34.32], ["#tb-r3", "#tb-n3, #tb-3", 35.36]].forEach(([r, x, t]) => { dr(r, t - 0.1, 0.3); wr(x, t, 0.4); });
+      wr("#tb-foot", 36.0, 0.5);
+
+      // 9 END
+      iris("#w-end", 37.36); wr("#end-t", 37.55, 0.45); wr("#end-m", 38.3, 0.6);
+      dr("#end-batt [pathLength]", 37.9, 0.5); dr("#end-mark", 37.8, 0.5);
+      tl.fromTo("#end-fill", { scaleX: 0.6, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.7, ease: "power1.inOut" }, 38.3);
+      count("#end-n", 60, 100, 38.3, 0.7);
+
+      // subtitles: one cue at a time, hard switch (no fades on type)
+      cues.forEach((c, i) => {
+        const start = Math.max(0.15, c[0][1]);
+        const end = i < cues.length - 1 ? cues[i + 1][0][1] : 40.3;
+        tl.set("#sub" + i, { opacity: 1 }, start).set("#sub" + i, { opacity: 0, visibility: "hidden" }, end);
+      });
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
