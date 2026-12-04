@@ -1,0 +1,9 @@
+assets/fonts/Nirmala*.ttf
+# leftovers from the abandoned Gemini voice attempt (not used by the video)
+samples/
+lines/
+voice-user.wav
+voice-user-transcript.json
+words-edge.json
+words-charon.json
+voice-charon.wav

@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="si" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!-- Style: Grid-Paper Sinhala Explainer. See ../GRID-EXPLAINER-STYLE.md -->
+    <style>
+      @font-face { font-family: "SinhalaUI"; src: url("assets/fonts/NirmalaB.ttf"); font-weight: 700; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #F8F8F8; }
+      body { font-family: "SinhalaUI", sans-serif; font-weight: 700; color: #111111; }
+      .paper { background-color: #F8F8F8; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M0 0.5H120M0.5 0V120' stroke='%23E6E6E6' stroke-width='2'/%3E%3C/svg%3E"); }
+      .layer, .wrap { position: absolute; inset: 0; }
+      #cam { position: absolute; left: 0; top: 0; width: 8640px; height: 1920px; }
+      svg text { font-family: "SinhalaUI", sans-serif; font-weight: 700; }
+      .k { stroke: #1A1A1A; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+      .kt { stroke: #1A1A1A; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+      .dr { stroke-dasharray: 1 1; }
+      /* soft fade of the picture into paper above the captions */
+      #fade { position: absolute; left: 0; top: 1130px; width: 1080px; height: 680px;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 190px); mask-image: linear-gradient(to bottom, transparent 0, #000 190px); }
+      #caps { position: absolute; left: 0; top: 1330px; width: 1080px; height: 160px; }
+      .cap { position: absolute; left: 0; top: 0; width: 1080px; text-align: center; font-size: 84px; line-height: 1.25; opacity: 0;
+        text-shadow: 0 0 6px #F8F8F8, 0 0 12px #F8F8F8; white-space: nowrap; }
+      .cap .w { color: #111111; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="68" data-width="1080" data-height="1920">
+      <svg width="0" height="0" style="position:absolute"><defs>
+        <g id="palm">
+          <path class="k" d="M-6 0 C-2 -110 8 -220 4 -300 L18 -300 C22 -220 14 -110 14 0 Z" fill="#B08355" />
+          <path class="kt" d="M0 -60 h12 M2 -120 h12 M4 -180 h12 M6 -240 h12" />
+          <g fill="#6DB24A" class="k">
+            <path d="M10 -300 C-40 -330 -90 -310 -115 -270 C-80 -290 -40 -300 10 -295 Z" />
+            <path d="M10 -300 C60 -335 105 -310 120 -265 C85 -290 50 -300 10 -295 Z" />
+            <path d="M10 -300 C-20 -350 -60 -360 -90 -340 C-50 -340 -20 -325 10 -300 Z" />
+            <path d="M10 -300 C40 -355 80 -360 105 -335 C70 -338 40 -325 10 -300 Z" />
+            <path d="M10 -300 C0 -250 -30 -220 -60 -205 C-40 -240 -15 -270 10 -300 Z" />
+          </g>
+          <circle cx="2" cy="-290" r="11" fill="#7A5230" class="k" /><circle cx="20" cy="-286" r="11" fill="#7A5230" class="k" />
+        </g>
+        <g id="germ">
+          <path class="k" fill="#7CC36B" d="M-26 -8 C-30 -30 -6 -34 4 -26 C18 -36 34 -20 28 -4 C38 10 24 30 8 26 C-4 36 -28 28 -26 12 C-36 6 -34 -4 -26 -8 Z" />
+          <path class="kt" d="M-20 -26 l-8 -8 M22 -26 l8 -8 M30 14 l9 4 M-30 14 l-9 5" />
+          <circle cx="-8" cy="-4" r="7" fill="#fff" class="kt" /><circle cx="10" cy="-4" r="7" fill="#fff" class="kt" />
+          <circle cx="-7" cy="-3" r="3" fill="#111" /><circle cx="11" cy="-3" r="3" fill="#111" />
+          <path class="kt" d="M-6 10 q7 7 14 0" />
+        </g>
+        <g id="cloud">
+          <path d="M-90 30 C-110 30 -110 0 -86 -2 C-84 -30 -46 -36 -34 -16 C-26 -46 22 -48 32 -18 C48 -34 84 -24 80 2 C104 2 104 30 84 30 Z" fill="#fff" stroke="#7FB7E0" stroke-width="5" stroke-linejoin="round" />
+        </g>
+        <g id="drop">
+          <path class="k" d="M0 -26 C10 -10 18 0 18 8 C18 18 9 22 0 22 C-9 22 -18 18 -18 8 C-18 0 -10 -10 0 -26 Z" fill="#5AA9E6" />
+          <path d="M-8 6 q0 8 7 10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" />
+        </g>
+        <pattern id="sand" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#E8D5A8" /><circle cx="8" cy="10" r="3" fill="#C9B27E" /><circle cx="28" cy="24" r="3" fill="#C9B27E" /><circle cx="16" cy="33" r="2" fill="#C9B27E" /></pattern>
+        <pattern id="soil" width="90" height="90" patternUnits="userSpaceOnUse"><rect width="90" height="90" fill="#C9A27E" /><ellipse cx="20" cy="25" rx="7" ry="5" fill="none" stroke="#8B6A48" stroke-width="3" /><ellipse cx="65" cy="62" rx="6" ry="4" fill="none" stroke="#8B6A48" stroke-width="3" /></pattern>
+      </defs></svg>
+
+      <div id="bg" class="layer paper clip" data-start="0" data-duration="68" data-track-index="0"></div>
+
+      <!-- THE WORLD: one long drawing, the camera travels over it. Panels of 1080 px:
+           P0 river · P1 intake · P2 mixing · P3 settling · P4 filter · P5 chlorine · P6 tower · P7 home -->
+      <div id="s-world" class="layer clip" data-start="0" data-duration="68" data-track-index="1" data-track-kind="graphics" style="z-index:1">
+        <div id="cam">
+          <svg width="8640" height="1400" viewBox="0 0 8640 1400" style="position:absolute;left:0;top:0">
+            <!-- sky clouds -->
+            <use href="#cloud" x="0" y="0" transform="translate(260 260)" />
+            <use href="#cloud" transform="translate(1900 200) scale(.8)" />
+            <use href="#cloud" transform="translate(3060 240) scale(.7)" />
+            <use href="#cloud" transform="translate(4000 180) scale(.9)" />
+            <use href="#cloud" transform="translate(6150 230) scale(.8)" />
+            <use href="#cloud" transform="translate(7900 220)" />
+
+            <!-- ground & soil cross-section -->
+            <rect x="-20" y="905" width="8700" height="520" fill="url(#soil)" />
+            <path class="k" d="M-20 905 H8660" fill="none" />
+            <rect x="-20" y="892" width="8700" height="16" fill="#8CC35A" />
+            <path class="k" d="M-20 892 H8660" fill="none" />
+
+            <!-- main underground pipe with flowing water -->
+            <path class="k" d="M1560 1060 H8320" fill="none" style="stroke-width:44" />
+            <path d="M1560 1060 H8320" fill="none" stroke="#7FB3D9" stroke-width="32" />
+            <path id="flow" d="M1560 1060 H8320" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 46" />
+
+            <!-- P0 RIVER -->
+            <g id="p0">
+              <use href="#palm" transform="translate(70 900) scale(.9)" />
+              <path class="k" d="M120 893 C200 893 215 1235 400 1245 L1000 1245 C1160 1238 1180 893 1300 893 Z" fill="#E8D5A8" />
+              <path id="river" d="M135 905 C210 905 225 1222 400 1230 L1000 1230 C1150 1222 1168 905 1286 905 Z" fill="#B8A07A" />
+              <path class="kt" d="M300 960 q30 -12 60 0 M640 1000 q30 -12 60 0 M920 950 q30 -12 60 0 M480 1110 q30 -12 60 0" stroke="#DCCBA8" />
+              <g id="mud"><circle cx="330" cy="1010" r="9" fill="#7D6340" /><circle cx="560" cy="1150" r="11" fill="#7D6340" /><circle cx="760" cy="1060" r="8" fill="#7D6340" /><circle cx="900" cy="1180" r="12" fill="#7D6340" /><circle cx="460" cy="1200" r="8" fill="#7D6340" /><circle cx="1050" cy="1110" r="9" fill="#7D6340" /></g>
+              <g id="leaves">
+                <path class="k" d="M330 910 C360 880 410 885 430 910 C400 930 360 932 330 910 Z" fill="#6DB24A" />
+                <path class="k" d="M760 912 C790 884 836 890 852 912 C826 932 790 934 760 912 Z" fill="#8CC35A" />
+              </g>
+              <g id="fish">
+                <g transform="translate(560 1050)"><path class="k" d="M-40 0 C-20 -26 26 -26 40 0 C26 26 -20 26 -40 0 Z" fill="#F28C38" /><path class="k" d="M38 0 L66 -20 L66 20 Z" fill="#F28C38" /><circle cx="-18" cy="-5" r="5" fill="#111" /></g>
+                <g transform="translate(870 1150) scale(-.8 .8)"><path class="k" d="M-40 0 C-20 -26 26 -26 40 0 C26 26 -20 26 -40 0 Z" fill="#F2B138" /><path class="k" d="M38 0 L66 -20 L66 20 Z" fill="#F2B138" /><circle cx="-18" cy="-5" r="5" fill="#111" /></g>
+              </g>
+            </g>
+
+            <!-- P1 INTAKE -->
+            <g id="p1">
+              <path class="k" d="M1210 1170 H1560 V860" fill="none" style="stroke-width:40" />
+              <path d="M1210 1170 H1560 V860" fill="none" stroke="#7FB3D9" stroke-width="28" />
+              <path id="intake-flow" d="M1210 1170 H1560 V860" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="12 40" />
+              <rect class="k" x="1190" y="1135" width="26" height="70" fill="#D9D9D6" /><path class="kt" d="M1190 1150 h26 M1190 1170 h26 M1190 1190 h26" />
+              <!-- pump house -->
+              <g id="pump">
+                <rect class="k" x="1460" y="700" width="380" height="192" fill="#EFEDE6" />
+                <path class="k" d="M1440 704 H1860 L1820 650 H1480 Z" fill="#C8513A" />
+                <rect class="k" x="1490" y="760" width="140" height="100" rx="18" fill="#3A62A0" />
+                <circle class="k" cx="1560" cy="810" r="30" fill="#7FB3D9" />
+                <path id="pump-fan" class="kt" d="M1560 786 V834 M1536 810 H1584" style="stroke-width:6" />
+                <rect class="k" x="1690" y="750" width="110" height="70" fill="#C3E1F2" /><path class="kt" d="M1745 750 v70 M1690 785 h110" />
+              </g>
+              <g id="up-arrows" fill="#F2C230" class="k"><path d="M1590 1000 l22 -36 l22 36 Z" /><path d="M1590 940 l22 -36 l22 36 Z" /></g>
+              <!-- inset bubble: the screen catches rubbish -->
+              <g id="in1">
+                <path class="k" d="M1300 230 H1980 Q2010 230 2010 260 V600 Q2010 630 1980 630 H1360 L1240 1060 L1320 630 H1300 Q1270 630 1270 600 V260 Q1270 230 1300 230 Z" fill="#C9E3F2" />
+                <path class="kt" d="M1340 330 h90 l-20 -14 m20 14 l-20 14 M1340 470 h90 l-20 -14 m20 14 l-20 14 M1340 560 h90 l-20 -14 m20 14 l-20 14" stroke="#5AA9E6" style="stroke-width:5" />
+                <g><rect class="k" x="1720" y="250" width="40" height="360" fill="#D9D9D6" /><path class="kt" d="M1720 290 h40 M1720 330 h40 M1720 370 h40 M1720 410 h40 M1720 450 h40 M1720 490 h40 M1720 530 h40 M1720 570 h40" /></g>
+                <g id="in1-leaf"><path class="k" d="M1600 320 C1640 280 1700 288 1716 320 C1690 350 1640 352 1600 320 Z" fill="#6DB24A" /></g>
+                <g id="in1-bottle"><g transform="translate(1660 440) rotate(-12)"><rect class="k" x="-50" y="-22" width="100" height="44" rx="16" fill="#E3F1FA" /><rect class="k" x="50" y="-10" width="16" height="20" fill="#3A62A0" /><rect x="-30" y="-22" width="40" height="44" fill="#F28C38" opacity=".8" /></g></g>
+                <g id="in1-stick"><path class="k" d="M1560 560 L1714 540" style="stroke-width:16;stroke:#7A5230" /><path class="k" d="M1560 560 L1714 540" fill="none" style="stroke-width:5" /></g>
+                <g id="in1-out"><path class="kt" d="M1800 330 h120 l-20 -14 m20 14 l-20 14 M1800 470 h120 l-20 -14 m20 14 l-20 14 M1800 560 h120 l-20 -14 m20 14 l-20 14" stroke="#5AA9E6" style="stroke-width:5" /></g>
+              </g>
+            </g>
+
+            <!-- P2 MIXING / ALUM -->
+            <g id="p2">
+              <path class="k" d="M2660 1060 V900" style="stroke-width:30" /><path d="M2660 1060 V900" stroke="#7FB3D9" stroke-width="18" />
+              <rect class="k" x="2340" y="640" width="640" height="260" fill="#F4F4F2" />
+              <rect id="mix-water" x="2348" y="690" width="624" height="203" fill="#B8A07A" />
+              <path class="kt" d="M2400 730 q30 -12 60 0 M2760 760 q30 -12 60 0" stroke="#DCCBA8" />
+              <rect class="k" x="2610" y="500" width="100" height="80" rx="12" fill="#3A62A0" />
+              <path class="k" d="M2660 580 V820" fill="none" />
+              <rect id="paddle" class="k" x="2580" y="810" width="160" height="20" rx="8" fill="#8E8E8A" />
+              <g id="sack">
+                <g transform="translate(2880 470) rotate(28)"><path class="k" d="M-70 -80 L70 -80 L80 80 Q0 100 -80 80 Z" fill="#F4EBDD" /><text x="0" y="16" text-anchor="middle" font-size="44" fill="#C8513A">ඇලම්</text></g>
+              </g>
+              <g id="powder" fill="#ffffff" stroke="#9A9A96" stroke-width="2"><circle cx="2820" cy="560" r="7" /><circle cx="2806" cy="590" r="6" /><circle cx="2830" cy="612" r="7" /><circle cx="2812" cy="640" r="6" /><circle cx="2826" cy="668" r="7" /></g>
+              <!-- inset: tiny mud bits clump together -->
+              <g id="in2">
+                <path class="k" d="M2210 150 H2770 Q2800 150 2800 180 V470 Q2800 500 2770 500 H2560 L2520 690 L2480 500 H2240 Q2210 500 2210 470 V180 Q2210 150 2240 150 Z" fill="#E6DCC6" />
+                <g id="bits" fill="#7D6340">
+                  <circle cx="2270" cy="200" r="9" /><circle cx="2360" cy="260" r="8" /><circle cx="2300" cy="420" r="9" /><circle cx="2420" cy="200" r="7" />
+                  <circle cx="2470" cy="330" r="9" /><circle cx="2400" cy="450" r="8" /><circle cx="2540" cy="210" r="9" /><circle cx="2610" cy="300" r="8" />
+                  <circle cx="2560" cy="440" r="9" /><circle cx="2700" cy="220" r="8" /><circle cx="2740" cy="360" r="9" /><circle cx="2660" cy="450" r="8" />
+                </g>
+              </g>
+            </g>
+
+            <!-- P3 SETTLING TANK -->
+            <g id="p3">
+              <path class="k" d="M3780 1060 V1180" style="stroke-width:30" /><path d="M3780 1060 V1180" stroke="#7FB3D9" stroke-width="18" />
+              <rect class="k" x="3330" y="760" width="900" height="430" fill="#F4F4F2" />
+              <rect id="set-water" x="3338" y="800" width="884" height="382" fill="#B8A07A" />
+              <g id="clumps" fill="#6E5535" class="k">
+                <circle cx="3420" cy="850" r="20" /><circle cx="3530" cy="930" r="16" /><circle cx="3640" cy="860" r="22" /><circle cx="3760" cy="990" r="18" />
+                <circle cx="3880" cy="880" r="20" /><circle cx="3990" cy="960" r="16" /><circle cx="4100" cy="870" r="21" /><circle cx="4170" cy="1000" r="15" />
+              </g>
+              <g id="clock">
+                <circle class="k" cx="3560" cy="470" r="80" fill="#fff" /><rect class="k" x="3544" y="372" width="32" height="20" fill="#8E8E8A" />
+                <path class="kt" d="M3560 400 v12 M3630 470 h-12 M3560 540 v-12 M3490 470 h12" />
+                <path id="clock-hand" d="M3560 470 L3610 470" stroke="#E63B37" stroke-width="7" stroke-linecap="round" />
+                <circle cx="3560" cy="470" r="8" fill="#111" />
+              </g>
+              <g id="lab-hours"><rect class="k" x="3690" y="430" width="270" height="86" rx="18" fill="#fff" /><text x="3825" y="490" text-anchor="middle" font-size="50" fill="#E63B37">පැය 2–4</text></g>
+            </g>
+
+            <!-- P4 FILTER -->
+            <g id="p4">
+              <rect class="k" x="4420" y="600" width="640" height="590" fill="#F4F4F2" />
+              <rect x="4428" y="640" width="624" height="132" fill="#C3E1F2" />
+              <rect x="4428" y="772" width="624" height="140" fill="url(#sand)" />
+              <rect x="4428" y="912" width="624" height="130" fill="#B5ADA0" />
+              <g fill="#9A9184" class="kt"><circle cx="4470" cy="950" r="20" /><circle cx="4540" cy="990" r="22" /><circle cx="4620" cy="945" r="20" /><circle cx="4700" cy="995" r="22" /><circle cx="4780" cy="950" r="20" /><circle cx="4860" cy="992" r="22" /><circle cx="4940" cy="948" r="20" /><circle cx="5010" cy="995" r="20" /></g>
+              <rect x="4428" y="1042" width="624" height="140" fill="#A8D8F5" />
+              <path class="kt" d="M4428 772 H5052 M4428 912 H5052 M4428 1042 H5052" />
+              <g id="drops4">
+                <g transform="translate(4520 700) scale(.8)"><use href="#drop" /></g><g transform="translate(4660 700) scale(.8)"><use href="#drop" /></g><g transform="translate(4800 700) scale(.8)"><use href="#drop" /></g><g transform="translate(4940 700) scale(.8)"><use href="#drop" /></g>
+              </g>
+              <g id="lab-sand"><path class="kt" d="M5040 840 H5110" /><circle cx="5040" cy="840" r="7" fill="#111" /><text x="5120" y="858" font-size="46" fill="#111">වැලි</text></g>
+              <g id="lab-gravel"><path class="kt" d="M5040 975 H5110" /><circle cx="5040" cy="975" r="7" fill="#111" /><text x="5120" y="993" font-size="46" fill="#111">බොරළු</text></g>
+              <!-- inset: sand grains trap tiny bits, then: germs still there -->
+              <g id="in4">
+                <path class="k" d="M4440 120 H5040 Q5070 120 5070 150 V470 Q5070 500 5040 500 H4790 L4740 700 L4720 500 H4470 Q4440 500 4440 470 V150 Q4440 120 4470 120 Z" fill="#F4ECD6" />
+                <g id="in4a">
+                  <g fill="#E8D5A8" class="k"><circle cx="4530" cy="210" r="56" /><circle cx="4660" cy="200" r="60" /><circle cx="4800" cy="215" r="56" /><circle cx="4940" cy="205" r="58" /><circle cx="4590" cy="340" r="60" /><circle cx="4730" cy="350" r="58" /><circle cx="4870" cy="345" r="60" /><circle cx="4990" cy="360" r="50" /><circle cx="4520" cy="440" r="44" /><circle cx="4800" cy="455" r="40" /></g>
+                  <g id="specks" fill="#5A4428"><circle cx="4596" cy="270" r="9" /><circle cx="4730" cy="280" r="8" /><circle cx="4870" cy="275" r="9" /><circle cx="4660" cy="410" r="8" /><circle cx="4930" cy="420" r="9" /></g>
+                </g>
+                <g id="in4b">
+                  <rect x="4448" y="128" width="614" height="364" rx="24" fill="#D7EEFA" />
+                  <g transform="translate(4560 230)"><use href="#germ" /></g><g transform="translate(4760 300) scale(1.2)"><use href="#germ" /></g><g transform="translate(4960 220) scale(.9)"><use href="#germ" /></g><g transform="translate(4600 410) scale(.9)"><use href="#germ" /></g><g transform="translate(4920 420)"><use href="#germ" /></g>
+                </g>
+              </g>
+            </g>
+
+            <!-- P5 CHLORINE -->
+            <g id="p5">
+              <path class="k" d="M5900 1060 V900" style="stroke-width:30" /><path d="M5900 1060 V900" stroke="#7FB3D9" stroke-width="18" />
+              <rect class="k" x="5560" y="660" width="700" height="240" fill="#F4F4F2" />
+              <rect x="5568" y="700" width="684" height="193" fill="#C3E1F2" />
+              <g id="germs5"><g transform="translate(5650 790) scale(.9)"><use href="#germ" /></g><g transform="translate(5780 840)"><use href="#germ" /></g><g transform="translate(6000 780) scale(.85)"><use href="#germ" /></g><g transform="translate(6150 840)"><use href="#germ" /></g></g>
+              <g id="cl-box"><path class="k" d="M5870 560 V420" fill="none" /><rect class="k" x="5810" y="330" width="160" height="120" rx="20" fill="#E9F3C2" /><text x="5890" y="412" text-anchor="middle" font-size="60" fill="#111" font-family="Inter">Cl</text><path class="k" d="M5890 450 V590" fill="none" /><rect class="k" x="5872" y="586" width="36" height="20" fill="#8E8E8A" /></g>
+              <g id="cl-drop"><g transform="translate(5890 640)"><path class="k" d="M0 -26 C10 -10 18 0 18 8 C18 18 9 22 0 22 C-9 22 -18 18 -18 8 C-18 0 -10 -10 0 -26 Z" fill="#D7E86A" /></g></g>
+              <g id="burst5" stroke="#F2C230" stroke-width="8" stroke-linecap="round"><path d="M5890 690 v-50 M5940 700 l36 -36 M5840 700 l-36 -36 M5960 740 h46 M5820 740 h-46" /></g>
+              <g id="shield"><path class="k" d="M6150 420 L6230 450 V520 C6230 570 6190 600 6150 615 C6110 600 6070 570 6070 520 V450 Z" fill="#5CB85C" /><path d="M6110 515 l28 28 l52 -58" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round" /></g>
+            </g>
+
+            <!-- P6 WATER TOWER -->
+            <g id="p6">
+              <path class="k" d="M7000 1060 V520" style="stroke-width:30" /><path d="M7000 1060 V520" stroke="#7FB3D9" stroke-width="18" />
+              <path class="k" d="M6830 900 L6870 520 M7170 900 L7130 520 M6850 710 H7150 M6845 760 L7155 600 M6845 600 L7155 760" fill="none" />
+              <rect class="k" x="6800" y="250" width="400" height="280" rx="40" fill="#F4F4F2" />
+              <rect id="tower-water" x="6810" y="330" width="380" height="190" rx="10" fill="#7FC0EA" />
+              <path class="k" d="M6780 260 Q7000 170 7220 260 Z" fill="#C8513A" />
+              <text x="7000" y="450" text-anchor="middle" font-size="54" fill="#1A1A1A">ජලය</text>
+              <g id="lab-km"><rect class="k" x="6560" y="1110" width="420" height="86" rx="18" fill="#fff" /><text x="6770" y="1170" text-anchor="middle" font-size="46" fill="#E63B37">කිලෝමීටර් ගාණක්</text></g>
+              <!-- small houses along the pipe -->
+              <g transform="translate(7330 760)"><rect class="k" x="0" y="20" width="150" height="112" fill="#F4EBDD" /><path class="k" d="M-16 24 L75 -40 L166 24 Z" fill="#C8513A" /><rect class="k" x="56" y="70" width="38" height="62" fill="#9B6A47" /></g>
+            </g>
+
+            <!-- P7 HOME: Aachchi at the garden tap -->
+            <g id="p7">
+              <use href="#palm" transform="translate(7640 900) scale(.85)" />
+              <g transform="translate(7700 0)"><rect class="k" x="0" y="660" width="330" height="232" fill="#F4EBDD" /><path class="k" d="M-30 664 L165 520 L360 664 Z" fill="#C8513A" /><rect class="k" x="40" y="720" width="90" height="80" fill="#C3E1F2" /><path class="kt" d="M85 720 v80 M40 760 h90" /><rect class="k" x="200" y="760" width="80" height="132" fill="#9B6A47" /></g>
+              <!-- tap -->
+              <path class="k" d="M8320 1060 V650" style="stroke-width:30" /><path d="M8320 1060 V650" stroke="#9FA9B3" stroke-width="18" />
+              <path class="k" d="M8320 640 H8262 V668" fill="none" style="stroke-width:22" /><path d="M8320 640 H8262 V668" fill="none" stroke="#9FA9B3" stroke-width="10" />
+              <rect class="k" x="8300" y="610" width="40" height="18" rx="6" fill="#E63B37" />
+              <path id="stream" d="M8262 672 C8262 690 8250 700 8240 720" stroke="#5AA9E6" stroke-width="10" fill="none" stroke-linecap="round" />
+              <!-- Aachchi -->
+              <g id="aachchi">
+                <path class="k" d="M8070 900 L8095 636 H8175 L8200 900 Z" fill="#8FC1E3" />
+                <path d="M8098 640 L8190 880 L8160 890 L8096 700 Z" fill="#4E8FCB" />
+                <path class="kt" d="M8098 640 L8190 880" />
+                <ellipse class="k" cx="8105" cy="905" rx="24" ry="10" fill="#5A3A26" /><ellipse class="k" cx="8165" cy="905" rx="24" ry="10" fill="#5A3A26" />
+                <g id="arm"><path class="k" d="M8170 652 C8200 660 8215 690 8222 712" fill="none" style="stroke-width:26" /><path d="M8170 652 C8200 660 8215 690 8222 712" fill="none" stroke="#9B6A47" stroke-width="16" stroke-linecap="round" />
+                  <g id="glass"><path class="k" d="M8206 700 L8254 700 L8248 770 L8212 770 Z" fill="#EAF5FB" /><path id="glass-water" d="M8210 730 L8251 730 L8248 770 L8212 770 Z" fill="#7FC0EA" /></g></g>
+                <path class="k" d="M8100 652 C8080 690 8078 730 8094 760" fill="none" style="stroke-width:26" /><path d="M8100 652 C8080 690 8078 730 8094 760" fill="none" stroke="#9B6A47" stroke-width="16" stroke-linecap="round" />
+                <rect x="8122" y="610" width="26" height="34" fill="#9B6A47" class="kt" />
+                <circle class="k" cx="8135" cy="568" r="54" fill="#9B6A47" />
+                <path class="k" d="M8082 560 C8080 510 8120 500 8140 508 C8170 500 8195 520 8190 560 C8175 530 8100 530 8082 560 Z" fill="#B8B8B8" />
+                <circle class="k" cx="8088" cy="522" r="22" fill="#B8B8B8" />
+                <circle class="kt" cx="8116" cy="572" r="15" fill="#fff" /><circle class="kt" cx="8156" cy="572" r="15" fill="#fff" /><path class="kt" d="M8131 572 h10" />
+                <circle cx="8118" cy="574" r="5" fill="#111" /><circle cx="8158" cy="574" r="5" fill="#111" />
+                <path class="kt" d="M8122 598 q14 10 28 0" />
+              </g>
+              <g id="burst7" stroke="#F2C230" stroke-width="8" stroke-linecap="round"><path d="M8230 670 v-40 M8270 680 l30 -30 M8190 680 l-30 -30 M8290 720 h40 M8170 720 h-40" /></g>
+            </g>
+
+            <!-- the hero drop that travels to the tap -->
+            <g id="hero"><circle cx="7000" cy="1060" r="30" fill="#F2C230" opacity=".45" /><circle cx="7000" cy="1060" r="16" fill="#F2C230" class="kt" /></g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- OVERLAY 1: well? rain? no. -->
+      <div id="s-guess" class="layer clip" data-start="6.0" data-duration="7.1" data-track-index="4" data-track-kind="graphics" style="z-index:10">
+        <div id="w-guess" class="wrap paper">
+          <svg width="1080" height="1400" viewBox="0 0 1080 1400" style="position:absolute;left:0;top:0">
+            <g id="well">
+              <path class="k" d="M170 700 V560 M430 700 V560" fill="none" />
+              <path class="k" d="M140 570 L300 470 L460 570 Z" fill="#C8513A" />
+              <path class="k" d="M170 620 H430" fill="none" /><rect class="k" x="285" y="620" width="30" height="60" fill="#9B6A47" />
+              <rect class="k" x="140" y="700" width="320" height="200" rx="16" fill="#D9D3C7" />
+              <path class="kt" d="M140 750 H460 M140 800 H460 M140 850 H460 M220 700 v50 M340 700 v50 M280 750 v50 M400 750 v50 M220 800 v50 M340 800 v50 M280 850 v50 M400 850 v50" />
+            </g>
+            <g id="rain">
+              <use href="#cloud" transform="translate(790 560) scale(1.5)" />
+              <path d="M720 660 l-14 40 M800 660 l-14 40 M880 660 l-14 40 M760 730 l-14 40 M840 730 l-14 40" stroke="#5AA9E6" stroke-width="8" stroke-linecap="round" />
+            </g>
+            <path id="x1" class="dr" pathLength="1" d="M160 520 L440 880 M440 520 L160 880" stroke="#E63B37" stroke-width="22" stroke-linecap="round" fill="none" />
+            <path id="x2" class="dr" pathLength="1" d="M650 480 L930 820 M930 480 L650 820" stroke="#E63B37" stroke-width="22" stroke-linecap="round" fill="none" />
+            <g id="trip">
+              <g transform="translate(220 760)"><circle class="k" r="110" fill="#B8A07A" /><path class="kt" d="M-70 -10 q35 -20 70 0 t70 0 M-60 40 q30 -18 60 0 t60 0" stroke="#fff" style="stroke-width:7" /></g>
+              <g transform="translate(860 760)"><circle class="k" r="110" fill="#C3E1F2" /><path class="k" d="M20 -60 V-20 H-30 V10" fill="none" style="stroke-width:22" /><path d="M20 -60 V-20 H-30 V10" fill="none" stroke="#9FA9B3" stroke-width="10" /><path d="M-30 20 v50" stroke="#5AA9E6" stroke-width="10" stroke-linecap="round" /></g>
+              <path id="trip-path" class="dr" pathLength="1" d="M330 740 C450 560 620 560 750 740" stroke="#E63B37" stroke-width="10" stroke-linecap="round" fill="none" />
+              <text x="540" y="560" text-anchor="middle" font-size="60" fill="#111">?</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- OVERLAY 2: less than 1 in 100 is drinkable -->
+      <div id="s-pct" class="layer clip" data-start="12.5" data-duration="4.1" data-track-index="5" data-track-kind="graphics" style="z-index:11">
+        <div id="w-pct" class="wrap paper">
+          <svg width="1080" height="1400" viewBox="0 0 1080 1400" style="position:absolute;left:0;top:0">
+            <g id="pct-grid"></g>
+            <g id="pct-one"><circle cx="249" cy="413" r="44" fill="#F2C230" opacity=".5" /><rect class="k" x="227" y="391" width="44" height="44" rx="10" fill="#1F7FD1" /></g>
+            <g id="pct-lab"><g transform="translate(540 270) rotate(-3)"><rect class="k" x="-230" y="-80" width="460" height="150" rx="26" fill="#E63B37" /><text x="0" y="40" text-anchor="middle" font-size="110" fill="#fff" font-family="Inter" font-weight="900">&lt; 1%</text></g></g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- OVERLAY 3: London, 1854 -->
+      <div id="s-london" class="layer clip" data-start="43.95" data-duration="5.55" data-track-index="4" data-track-kind="graphics" style="z-index:12">
+        <div id="w-london" class="wrap paper">
+          <svg width="1080" height="1400" viewBox="0 0 1080 1400" style="position:absolute;left:0;top:0">
+            <g id="map"><g transform="rotate(-2 540 680)">
+              <rect class="k" x="120" y="380" width="840" height="620" rx="12" fill="#EFE3C2" />
+              <path d="M120 820 C300 760 380 900 560 840 C720 790 820 860 960 800" stroke="#7FB7E0" stroke-width="40" fill="none" />
+              <path class="kt" d="M200 380 V1000 M360 380 V1000 M520 380 V760 M680 380 V1000 M840 380 V1000 M120 520 H960 M120 650 H960 M120 930 H960" stroke="#C9B48A" />
+              <text x="230" y="470" font-size="50" fill="#5A4428">ලන්ඩන්</text>
+              <circle id="pin" cx="610" cy="590" r="22" fill="#E63B37" class="k" />
+            </g></g>
+            <g id="year"><g transform="translate(540 300) rotate(-3)"><rect class="k" x="-170" y="-70" width="340" height="130" rx="22" fill="#E63B37" /><text x="0" y="36" text-anchor="middle" font-size="96" fill="#fff" font-family="Inter" font-weight="900">1854</text></g></g>
+            <g id="hpump">
+              <path d="M610 590 L760 720" stroke="#1A1A1A" stroke-width="4" stroke-dasharray="10 10" />
+              <circle class="k" cx="800" cy="860" r="190" fill="#fff" />
+              <rect class="k" x="770" y="760" width="60" height="200" rx="10" fill="#3D3D3D" />
+              <path class="k" d="M770 800 H720 V830" fill="none" style="stroke-width:18" /><path d="M770 800 H720 V830" fill="none" stroke="#3D3D3D" stroke-width="8" />
+              <path class="k" d="M830 780 L910 730" fill="none" style="stroke-width:14" />
+              <rect class="k" x="750" y="956" width="100" height="24" fill="#8E8E8A" />
+            </g>
+            <g id="germs-l"><g transform="translate(690 900) scale(.9)"><use href="#germ" /></g><g transform="translate(900 900) scale(.8)"><use href="#germ" /></g><g transform="translate(720 760) scale(.7)"><use href="#germ" /></g></g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- OVERLAY 4: end card -->
+      <div id="s-end" class="layer clip" data-start="63.55" data-duration="4.45" data-track-index="5" data-track-kind="graphics" style="z-index:13">
+        <div id="w-end" class="wrap paper">
+          <div id="end-pill" style="position:absolute;left:390px;top:330px;width:300px;height:70px;border-radius:35px;background:#111;color:#F2C230;font-size:38px;line-height:70px;text-align:center">AI Stories</div>
+          <div id="end-name" style="position:absolute;left:0;top:430px;width:1080px;text-align:center;font-size:120px;line-height:1.3">විශ්ව ලෝකය</div>
+          <svg width="1080" height="1400" viewBox="0 0 1080 1400" style="position:absolute;left:0;top:0">
+            <g transform="translate(540 800) scale(3.2)"><use href="#drop" /></g>
+            <g id="btn"><g transform="translate(540 1010)"><rect class="k" x="-230" y="-62" width="460" height="124" rx="62" fill="#E63B37" /><path d="M-150 -2 l26 26 l46 -50" stroke="#fff" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round" /><text x="40" y="24" text-anchor="middle" font-size="64" fill="#fff" font-family="Inter" font-weight="800">Follow</text></g></g>
+            <g id="hand"><g transform="translate(730 1080)"><path class="k" d="M0 0 V-40 C0 -56 22 -56 22 -40 V10 C26 -6 46 -4 46 12 C50 0 70 2 70 18 C74 8 92 10 92 26 V70 C92 100 70 120 40 120 H20 C0 120 -20 100 -30 80 L-50 40 C-58 24 -40 12 -28 24 L0 52 Z" fill="#F2C9A6" /></g></g>
+          </svg>
+        </div>
+      </div>
+
+      <div id="fade" class="paper clip" data-start="0" data-duration="68" data-track-index="6" style="z-index:30"></div>
+      <div id="caps" class="clip" data-start="0" data-duration="68" data-track-index="3" data-track-kind="captions" style="z-index:40"></div>
+
+      <audio id="vo" src="voice.mp3" data-start="0" data-duration="66.74" data-track-index="2" data-volume="1"></audio>
+    </div>
+
+    <script src="assets/words.js"></script>
+    <script>
+      const END = 68;
+      // ---- sound effects, placed once here: [file, time, volume]
+      const FX = [
+        ["whoosh-short", 2.3, .3], ["pop", 4.15, .3], ["pop", 4.43, .3], ["pop", 4.69, .3],
+        ["whoosh-short", 6.0, .3], ["pop", 6.2, .3], ["error", 7.45, .22], ["pop", 7.7, .3], ["error", 9.05, .22], ["pop", 10.3, .25],
+        ["whoosh-short", 12.5, .3], ["ping", 14.5, .3],
+        ["whoosh-short", 16.05, .3], ["pop", 17.3, .25], ["pop", 19.76, .3], ["click-soft", 20.18, .4], ["click-soft", 20.43, .4], ["click-soft", 20.94, .4],
+        ["whoosh-short", 22.85, .3], ["pop", 23.56, .3], ["pop", 25.24, .3], ["click-soft", 26.4, .4],
+        ["whoosh-short", 28.4, .3], ["pop", 29.66, .3], ["click-soft", 32.4, .4],
+        ["whoosh-short", 33.95, .3], ["pop", 35.0, .25], ["pop", 37.3, .3], ["pop", 42.33, .3],
+        ["whoosh-short", 43.95, .3], ["pop", 44.15, .3], ["pop", 46.4, .3], ["error", 47.07, .18],
+        ["whoosh-short", 48.95, .3], ["chime", 50.3, .3], ["sparkle", 51.1, .3], ["pop", 52.2, .3],
+        ["whoosh-short", 53.05, .3], ["pop", 54.9, .3], ["whoosh-short", 55.75, .3], ["chime", 57.2, .3],
+        ["chime", 61.07, .25], ["whoosh-short", 63.55, .3], ["pop", 64.0, .3], ["click-soft", 65.39, .5]
+      ];
+      const root = document.getElementById("root");
+      FX.forEach(([f, t, v], i) => {
+        const a = document.createElement("audio");
+        a.id = "fx" + i; a.src = "assets/sfx/" + f + ".mp3";
+        a.setAttribute("data-start", t); a.setAttribute("data-duration", 1.2); a.setAttribute("data-track-index", 7 + (i % 2)); a.setAttribute("data-volume", v);
+        root.appendChild(a);
+      });
+
+      // ---- 1% grid: 10 × 10 squares
+      const NS = "http://www.w3.org/2000/svg", grid = document.getElementById("pct-grid");
+      for (let r = 0; r < 10; r++) for (let c = 0; c < 10; c++) {
+        const q = document.createElementNS(NS, "rect");
+        q.setAttribute("x", 227 + c * 64); q.setAttribute("y", 391 + r * 64); q.setAttribute("width", 44); q.setAttribute("height", 44); q.setAttribute("rx", 10);
+        q.setAttribute("fill", "#DCDCD8"); q.setAttribute("class", "pq"); grid.appendChild(q);
+      }
+
+      // ---- captions: 2 words per cue (1 if long), never across a pause; the spoken word turns red
+      const W = window.WORDS, cues = [];
+      for (let i = 0; i < W.length; ) {
+        const a = W[i], b = W[i + 1];
+        if (b && b[1] - a[2] < 0.45 && (a[0] + b[0]).length <= 15) { cues.push([a, b]); i += 2; } else { cues.push([a]); i += 1; }
+      }
+      const capHost = document.getElementById("caps");
+      cues.forEach((c, i) => {
+        const el = document.createElement("div");
+        el.className = "cap"; el.id = "cap" + i;
+        el.innerHTML = c.map((w, j) => `<span class="w" id="cap${i}w${j}">${w[0]}</span>`).join(" ");
+        capHost.appendChild(el);
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const pop = (sel, t, d = 0.35) => tl.fromTo(sel, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: d, ease: "back.out(2)" }, t);
+      const draw = (sel, t, d = 0.4) => tl.fromTo(sel, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d, ease: "power2.out" }, t);
+      const P = n => -n * 1080;
+      const pan = (n, t, d = 0.8) => tl.to("#cam", { x: P(n), y: 0, scale: 1, duration: d, ease: "power2.inOut" }, t);
+      // whole-canvas scroll: overlays slide up from below, leave upward
+      const slideIn = (sel, t) => tl.fromTo(sel, { y: 1920 }, { y: 0, duration: 0.5, ease: "power2.inOut" }, t);
+      const slideOut = (sel, t) => tl.to(sel, { y: -1920, duration: 0.5, ease: "power2.inOut" }, t);
+
+      // the water keeps flowing in the pipes the whole film
+      tl.fromTo("#flow", { strokeDashoffset: 0 }, { strokeDashoffset: -60 * 45, duration: END, ease: "none" }, 0);
+      tl.fromTo("#intake-flow", { strokeDashoffset: 0 }, { strokeDashoffset: -52 * 45, duration: END, ease: "none" }, 0);
+      tl.fromTo("#stream", { strokeDasharray: "14 10", strokeDashoffset: 0 }, { strokeDashoffset: -24 * 60, duration: END, ease: "none" }, 0);
+      tl.fromTo("#paddle", { scaleX: 1, transformOrigin: "50% 50%" }, { scaleX: -1, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 100 }, 0);
+      tl.fromTo("#pump-fan", { rotation: 0, transformOrigin: "50% 50%" }, { rotation: 360 * 60, duration: END, ease: "none" }, 0);
+      tl.fromTo("#aachchi", { y: 0 }, { y: -3, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 55 }, 0);
+
+      // 1 HOOK — at home, then the camera rewinds the pipe to the river
+      tl.set("#cam", { x: P(7), y: 0, scale: 1, transformOrigin: "0 0" }, 0);
+      tl.fromTo("#glass-water", { scaleY: 0.2, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 2.2, ease: "none" }, 0);
+      tl.to("#cam", { x: P(0), duration: 1.3, ease: "power3.inOut" }, 2.3);
+      pop("#mud", 4.15); pop("#leaves", 4.43); pop("#fish", 4.69);
+
+      // 2 WRONG GUESS
+      slideIn("#w-guess", 6.0); pop("#well", 6.2); draw("#x1", 7.45, 0.3);
+      pop("#rain", 7.7); draw("#x2", 9.05, 0.3);
+      tl.to("#well, #rain, #x1, #x2", { opacity: 0, duration: 0.25 }, 10.15);
+      pop("#trip", 10.3, 0.4); draw("#trip-path", 10.6, 0.9);
+      tl.set("#cam", { x: P(1) }, 12.0);
+
+      // 3 LESS THAN 1%
+      slideIn("#w-pct", 12.5);
+      tl.fromTo(".pq", { fill: "#DCDCD8" }, { fill: "#C3E1F2", duration: 0.2, stagger: { each: 0.008, from: "start" } }, 13.1);
+      pop("#pct-one", 14.08, 0.4); pop("#pct-lab", 14.5, 0.35);
+      slideOut("#w-pct", 16.05);
+
+      // 4 INTAKE
+      pop("#pump", 17.26, 0.4); pop("#up-arrows", 18.0, 0.3);
+      tl.to("#up-arrows", { y: -24, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 7 }, 18.3);
+      pop("#in1", 19.76, 0.4);
+      tl.from("#in1-leaf", { x: -220, opacity: 0, duration: 0.4, ease: "power2.out" }, 20.18);
+      tl.from("#in1-bottle", { x: -240, opacity: 0, duration: 0.4, ease: "power2.out" }, 20.43);
+      tl.from("#in1-stick", { x: -200, opacity: 0, duration: 0.4, ease: "power2.out" }, 20.94);
+
+      // 5 ALUM — tiny bits clump together
+      pan(2, 22.85);
+      pop("#sack", 23.56, 0.35);
+      tl.fromTo("#powder circle", { y: -40, opacity: 0 }, { y: 120, opacity: 1, duration: 0.9, ease: "power1.in", stagger: 0.12 }, 23.9);
+      tl.to("#mix-water", { fill: "#A9936E", duration: 1 }, 24.3);
+      pop("#in2", 25.24, 0.4);
+      const clusters = [[2340, 330], [2500, 380], [2680, 320]];
+      gsap.utils.toArray("#bits circle").forEach((c, i) => {
+        const [cx, cy] = clusters[i % 3], k = Math.floor(i / 3);
+        const dx = cx + [-14, 12, -6, 10][k] - +c.getAttribute("cx"), dy = cy + [-10, -8, 12, 10][k] - +c.getAttribute("cy");
+        tl.to(c, { x: dx, y: dy, attr: { r: 15 }, duration: 0.9, ease: "power2.inOut" }, 26.28 + i * 0.03);
+      });
+
+      // 6 SETTLING
+      pan(3, 28.4);
+      pop("#clock", 29.6, 0.35); pop("#lab-hours", 29.85, 0.35);
+      tl.fromTo("#clock-hand", { rotation: 0, svgOrigin: "3560 470" }, { rotation: 720, duration: 3.2, ease: "power1.inOut" }, 29.9);
+      gsap.utils.toArray("#clumps circle").forEach((c, i) => tl.to(c, { y: 1160 - +c.getAttribute("cy") - +c.getAttribute("r"), duration: 1.0, ease: "power2.in" }, 31.66 + i * 0.12));
+      tl.to("#set-water", { fill: "#CFE3E8", duration: 2.2, ease: "power1.inOut" }, 31.7);
+
+      // 7 FILTER
+      pan(4, 33.95);
+      pop("#lab-sand", 35.0, 0.3); pop("#lab-gravel", 35.34, 0.3);
+      tl.fromTo("#drops4 use", { y: 0, opacity: 1 }, { y: 400, opacity: 1, duration: 1.4, ease: "power1.in", stagger: 0.18 }, 36.07);
+      tl.fromTo("#drops4 use", { y: 0 }, { y: 400, duration: 1.4, ease: "power1.in", stagger: 0.18, immediateRender: false }, 37.9);
+      tl.set("#in4b", { opacity: 0 }, 0);
+      pop("#in4", 37.3, 0.4); pop("#specks circle", 38.6, 0.25);
+      tl.to("#drops4 use", { opacity: 0, duration: 0.2 }, 39.4);
+      // 8 TWIST — clear, but germs
+      tl.to("#in4a", { opacity: 0, duration: 0.2 }, 40.5).to("#in4b", { opacity: 1, duration: 0.2 }, 40.5);
+      pop("#in4b use", 42.33, 0.35);
+      tl.to("#in4b use", { y: -10, duration: 0.4, ease: "sine.inOut", yoyo: true, repeat: 3 }, 42.8);
+      // London
+      slideIn("#w-london", 43.95); pop("#year", 44.15, 0.4);
+      pop("#map", 45.3, 0.4); pop("#pin", 45.8, 0.3);
+      pop("#hpump", 46.4, 0.4); pop("#germs-l use", 47.07, 0.35);
+      tl.set("#cam", { x: P(5) }, 46.0);
+      slideOut("#w-london", 48.95);
+
+      // 9 CHLORINE
+      tl.set("#burst5, #burst7", { opacity: 0 }, 0);
+      tl.fromTo("#cl-drop", { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3 }, 49.8);
+      tl.to("#cl-drop", { y: 90, duration: 0.3, ease: "power2.in" }, 50.1).set("#cl-drop", { opacity: 0 }, 50.4);
+      tl.fromTo("#burst5", { opacity: 0, scale: 0.6, transformOrigin: "50% 100%" }, { opacity: 1, scale: 1, duration: 0.25 }, 50.35).to("#burst5", { opacity: 0, duration: 0.3 }, 50.9);
+      tl.to("#germs5 use", { scale: 0, transformOrigin: "50% 50%", duration: 0.25, ease: "back.in(2)", stagger: 0.22 }, 51.1);
+      pop("#shield", 52.2, 0.4);
+
+      // 10 DISTRIBUTION
+      pan(6, 53.05);
+      tl.fromTo("#tower-water", { scaleY: 0.2, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 1.2, ease: "power1.inOut" }, 54.0);
+      pop("#lab-km", 54.9, 0.35);
+      tl.set("#hero", { opacity: 0 }, 0).set("#hero", { opacity: 1 }, 55.6);
+      tl.to("#hero", { x: 1320, duration: 1.4, ease: "power1.inOut" }, 55.75).to("#hero", { y: -400, duration: 0.5, ease: "power1.in" }, 57.15).set("#hero", { opacity: 0 }, 57.7);
+      tl.to("#cam", { x: P(7), duration: 1.4, ease: "power1.inOut" }, 55.75);
+
+      // 11 WRAP-UP — push in on Aachchi
+      tl.set("#glass-water", { scaleY: 1 }, 57.0);
+      const zs = 1.35, fx = 8170, fy = 720, sx = 540, sy = 860;
+      tl.to("#cam", { x: sx - fx * zs, y: sy - fy * zs, scale: zs, transformOrigin: "0 0", duration: 1.0, ease: "power2.inOut" }, 58.5);
+      tl.fromTo("#burst7", { opacity: 0, scale: 0.6, transformOrigin: "50% 100%" }, { opacity: 1, scale: 1, duration: 0.3 }, 61.0).to("#burst7", { opacity: 0, duration: 0.4 }, 62.6);
+
+      // 12 END CARD
+      slideIn("#w-end", 63.55);
+      pop("#btn", 64.0, 0.4);
+      tl.fromTo("#hand", { x: 120, y: 120, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 64.6);
+      tl.to("#btn", { scale: 0.92, transformOrigin: "50% 50%", duration: 0.1 }, 65.39).to("#btn", { scale: 1, duration: 0.2, ease: "back.out(3)" }, 65.49);
+
+      // ---- captions on the timeline
+      cues.forEach((c, i) => {
+        const start = i === 0 ? 0 : c[0][1];
+        const end = i < cues.length - 1 ? cues[i + 1][0][1] : END;
+        tl.fromTo("#cap" + i, { opacity: 0, scale: 0.92, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, start);
+        tl.set("#cap" + i, { opacity: 0 }, end);
+        c.forEach((w, j) => {
+          const wEnd = j < c.length - 1 ? c[j + 1][1] : end;
+          tl.set(`#cap${i}w${j}`, { color: "#E63B37" }, Math.max(start, w[1])).set(`#cap${i}w${j}`, { color: "#111111" }, wEnd);
+        });
+      });
+
+      tl.set({}, {}, END);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
