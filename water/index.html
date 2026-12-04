@@ -18,11 +18,11 @@
       .kt { stroke: #1A1A1A; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; fill: none; }
       .dr { stroke-dasharray: 1 1; }
       /* soft fade of the picture into paper above the captions */
-      #fade { position: absolute; left: 0; top: 1130px; width: 1080px; height: 680px;
+      #fade { position: absolute; left: 0; top: 1130px; width: 1080px; height: 790px;
         -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 190px); mask-image: linear-gradient(to bottom, transparent 0, #000 190px); }
       #caps { position: absolute; left: 0; top: 1330px; width: 1080px; height: 160px; }
       .cap { position: absolute; left: 60px; top: 0; width: 960px; text-align: center; font-size: 84px; line-height: 1.2; opacity: 0;
-        text-shadow: 0 0 6px #F8F8F8, 0 0 12px #F8F8F8; }
+        text-shadow: 3px 3px 0 #fff, -3px 3px 0 #fff, 3px -3px 0 #fff, -3px -3px 0 #fff, 0 4px 0 #fff, 0 -4px 0 #fff, 4px 0 0 #fff, -4px 0 0 #fff, 0 0 10px #F8F8F8; }
       .cap .w { color: #111111; }
     </style>
   </head>
@@ -57,6 +57,7 @@
         </g>
         <pattern id="sand" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#E8D5A8" /><circle cx="8" cy="10" r="3" fill="#C9B27E" /><circle cx="28" cy="24" r="3" fill="#C9B27E" /><circle cx="16" cy="33" r="2" fill="#C9B27E" /></pattern>
         <pattern id="soil" width="90" height="90" patternUnits="userSpaceOnUse"><rect width="90" height="90" fill="#C9A27E" /><ellipse cx="20" cy="25" rx="7" ry="5" fill="none" stroke="#8B6A48" stroke-width="3" /><ellipse cx="65" cy="62" rx="6" ry="4" fill="none" stroke="#8B6A48" stroke-width="3" /></pattern>
+        <filter id="wob" x="-1%" y="-1%" width="102%" height="102%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G" /></filter>
       </defs></svg>
 
       <div id="bg" class="layer paper clip" data-start="0.00" data-duration="92.92" data-track-index="0"></div>
@@ -65,14 +66,14 @@
            P0 river · P1 intake · P2 mixing · P3 settling · P4 filter · P5 chlorine · P6 tower · P7 home -->
       <div id="s-world" class="layer clip" data-start="0.00" data-duration="92.92" data-track-index="1" data-track-kind="graphics" style="z-index:1">
         <div id="cam">
-          <svg width="8640" height="1400" viewBox="0 0 8640 1400" style="position:absolute;left:0;top:0">
+          <svg width="8640" height="1400" viewBox="0 0 8640 1400" style="position:absolute;left:0;top:0;filter:url(#wob)">
             <!-- sky clouds -->
-            <use href="#cloud" x="0" y="0" transform="translate(260 260)" />
-            <use href="#cloud" transform="translate(1900 200) scale(.8)" />
-            <use href="#cloud" transform="translate(3060 240) scale(.7)" />
-            <use href="#cloud" transform="translate(4000 180) scale(.9)" />
-            <use href="#cloud" transform="translate(6150 230) scale(.8)" />
-            <use href="#cloud" transform="translate(7900 220)" />
+            <g transform="translate(260 260)"><use class="drift" href="#cloud" /></g>
+            <g transform="translate(1900 200) scale(.8)"><use class="drift" href="#cloud" /></g>
+            <g transform="translate(3060 240) scale(.7)"><use class="drift" href="#cloud" /></g>
+            <g transform="translate(4000 180) scale(.9)"><use class="drift" href="#cloud" /></g>
+            <g transform="translate(6150 230) scale(.8)"><use class="drift" href="#cloud" /></g>
+            <g transform="translate(7900 220)"><use class="drift" href="#cloud" /></g>
 
             <!-- ground & soil cross-section -->
             <rect x="-20" y="905" width="8700" height="520" fill="url(#soil)" />
@@ -87,23 +88,28 @@
 
             <!-- P0 RIVER -->
             <g id="p0">
-              <use href="#palm" transform="translate(70 900) scale(.9)" />
+              <ellipse cx="80" cy="898" rx="48" ry="8" fill="#000" opacity=".12" />
+              <g transform="translate(70 900) scale(.9)"><use class="sway" href="#palm" /></g>
               <path class="k" d="M120 893 C200 893 215 1235 400 1245 L1000 1245 C1160 1238 1180 893 1300 893 Z" fill="#E8D5A8" />
               <path id="river" d="M135 905 C210 905 225 1222 400 1230 L1000 1230 C1150 1222 1168 905 1286 905 Z" fill="#B8A07A" />
               <path class="kt" d="M300 960 q30 -12 60 0 M640 1000 q30 -12 60 0 M920 950 q30 -12 60 0 M480 1110 q30 -12 60 0" stroke="#DCCBA8" />
               <g id="mud"><circle cx="330" cy="1010" r="9" fill="#7D6340" /><circle cx="560" cy="1150" r="11" fill="#7D6340" /><circle cx="760" cy="1060" r="8" fill="#7D6340" /><circle cx="900" cy="1180" r="12" fill="#7D6340" /><circle cx="460" cy="1200" r="8" fill="#7D6340" /><circle cx="1050" cy="1110" r="9" fill="#7D6340" /></g>
+              <g id="bubbles" fill="none" stroke="#E6D9BC" stroke-width="3">
+                <circle cx="300" cy="1190" r="7" /><circle cx="430" cy="1215" r="9" /><circle cx="610" cy="1200" r="6" /><circle cx="740" cy="1215" r="10" /><circle cx="880" cy="1195" r="7" /><circle cx="1010" cy="1180" r="8" />
+              </g>
               <g id="leaves">
                 <path class="k" d="M330 910 C360 880 410 885 430 910 C400 930 360 932 330 910 Z" fill="#6DB24A" />
                 <path class="k" d="M760 912 C790 884 836 890 852 912 C826 932 790 934 760 912 Z" fill="#8CC35A" />
               </g>
               <g id="fish">
-                <g transform="translate(560 1050)"><path class="k" d="M-40 0 C-20 -26 26 -26 40 0 C26 26 -20 26 -40 0 Z" fill="#F28C38" /><path class="k" d="M38 0 L66 -20 L66 20 Z" fill="#F28C38" /><circle cx="-18" cy="-5" r="5" fill="#111" /></g>
-                <g transform="translate(870 1150) scale(-.8 .8)"><path class="k" d="M-40 0 C-20 -26 26 -26 40 0 C26 26 -20 26 -40 0 Z" fill="#F2B138" /><path class="k" d="M38 0 L66 -20 L66 20 Z" fill="#F2B138" /><circle cx="-18" cy="-5" r="5" fill="#111" /></g>
+                <g transform="translate(560 1050)"><g class="swim"><path class="k" d="M-40 0 C-20 -26 26 -26 40 0 C26 26 -20 26 -40 0 Z" fill="#F28C38" /><path class="k" d="M38 0 L66 -20 L66 20 Z" fill="#F28C38" /><circle cx="-18" cy="-5" r="5" fill="#111" /></g></g>
+                <g transform="translate(870 1150) scale(-.8 .8)"><g class="swim"><path class="k" d="M-40 0 C-20 -26 26 -26 40 0 C26 26 -20 26 -40 0 Z" fill="#F2B138" /><path class="k" d="M38 0 L66 -20 L66 20 Z" fill="#F2B138" /><circle cx="-18" cy="-5" r="5" fill="#111" /></g></g>
               </g>
             </g>
 
             <!-- P1 INTAKE -->
             <g id="p1">
+              <ellipse cx="1650" cy="896" rx="215" ry="12" fill="#000" opacity=".12" />
               <path class="k" d="M1210 1170 H1560 V860" fill="none" style="stroke-width:40" />
               <path d="M1210 1170 H1560 V860" fill="none" stroke="#7FB3D9" stroke-width="28" />
               <path id="intake-flow" d="M1210 1170 H1560 V860" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="12 40" />
@@ -132,6 +138,7 @@
 
             <!-- P2 MIXING / ALUM -->
             <g id="p2">
+              <ellipse cx="2660" cy="902" rx="340" ry="13" fill="#000" opacity=".12" />
               <path class="k" d="M2660 1060 V900" style="stroke-width:30" /><path d="M2660 1060 V900" stroke="#7FB3D9" stroke-width="18" />
               <rect class="k" x="2340" y="640" width="640" height="260" fill="#F4F4F2" />
               <rect id="mix-water" x="2348" y="690" width="624" height="203" fill="#B8A07A" />
@@ -202,6 +209,7 @@
 
             <!-- P5 CHLORINE -->
             <g id="p5">
+              <ellipse cx="5910" cy="902" rx="370" ry="13" fill="#000" opacity=".12" />
               <path class="k" d="M5900 1060 V900" style="stroke-width:30" /><path d="M5900 1060 V900" stroke="#7FB3D9" stroke-width="18" />
               <rect class="k" x="5560" y="660" width="700" height="240" fill="#F4F4F2" />
               <rect x="5568" y="700" width="684" height="193" fill="#C3E1F2" />
@@ -214,20 +222,25 @@
 
             <!-- P6 WATER TOWER -->
             <g id="p6">
+              <ellipse cx="7000" cy="900" rx="210" ry="12" fill="#000" opacity=".12" /><ellipse cx="7405" cy="894" rx="95" ry="8" fill="#000" opacity=".12" />
               <path class="k" d="M7000 1060 V520" style="stroke-width:30" /><path d="M7000 1060 V520" stroke="#7FB3D9" stroke-width="18" />
               <path class="k" d="M6830 900 L6870 520 M7170 900 L7130 520 M6850 710 H7150 M6845 760 L7155 600 M6845 600 L7155 760" fill="none" />
               <rect class="k" x="6800" y="250" width="400" height="280" rx="40" fill="#F4F4F2" />
               <rect id="tower-water" x="6810" y="330" width="380" height="190" rx="10" fill="#7FC0EA" />
               <path class="k" d="M6780 260 Q7000 170 7220 260 Z" fill="#C8513A" />
               <text x="7000" y="450" text-anchor="middle" font-size="54" fill="#1A1A1A">ජලය</text>
-              <g id="lab-km"><rect class="k" x="6560" y="1110" width="420" height="86" rx="18" fill="#fff" /><text x="6770" y="1170" text-anchor="middle" font-size="46" fill="#E63B37">කිලෝමීටර් ගාණක්</text></g>
+              <g id="lab-km"><rect class="k" x="7010" y="935" width="480" height="86" rx="18" fill="#fff" /><text x="7250" y="993" text-anchor="middle" font-size="40" fill="#E63B37">කිලෝමීටර් ගාණක්</text></g>
               <!-- small houses along the pipe -->
               <g transform="translate(7330 760)"><rect class="k" x="0" y="20" width="150" height="112" fill="#F4EBDD" /><path class="k" d="M-16 24 L75 -40 L166 24 Z" fill="#C8513A" /><rect class="k" x="56" y="70" width="38" height="62" fill="#9B6A47" /></g>
             </g>
 
             <!-- P7 HOME: Aachchi at the garden tap -->
             <g id="p7">
-              <use href="#palm" transform="translate(7640 900) scale(.85)" />
+              <ellipse cx="7650" cy="898" rx="46" ry="8" fill="#000" opacity=".12" />
+              <ellipse cx="7865" cy="899" rx="200" ry="11" fill="#000" opacity=".12" />
+              <ellipse cx="8140" cy="907" rx="80" ry="11" fill="#000" opacity=".14" />
+              <ellipse cx="8322" cy="898" rx="34" ry="7" fill="#000" opacity=".12" />
+              <g transform="translate(7640 900) scale(.85)"><use class="sway" href="#palm" /></g>
               <g transform="translate(7700 0)"><rect class="k" x="0" y="660" width="330" height="232" fill="#F4EBDD" /><path class="k" d="M-30 664 L165 520 L360 664 Z" fill="#C8513A" /><rect class="k" x="40" y="720" width="90" height="80" fill="#C3E1F2" /><path class="kt" d="M85 720 v80 M40 760 h90" /><rect class="k" x="200" y="760" width="80" height="132" fill="#9B6A47" /></g>
               <!-- tap -->
               <path class="k" d="M8320 1060 V650" style="stroke-width:30" /><path d="M8320 1060 V650" stroke="#9FA9B3" stroke-width="18" />
@@ -247,8 +260,8 @@
                 <circle class="k" cx="8135" cy="568" r="54" fill="#9B6A47" />
                 <path class="k" d="M8082 560 C8080 510 8120 500 8140 508 C8170 500 8195 520 8190 560 C8175 530 8100 530 8082 560 Z" fill="#B8B8B8" />
                 <circle class="k" cx="8088" cy="522" r="22" fill="#B8B8B8" />
-                <circle class="kt" cx="8116" cy="572" r="15" fill="#fff" /><circle class="kt" cx="8156" cy="572" r="15" fill="#fff" /><path class="kt" d="M8131 572 h10" />
-                <circle cx="8118" cy="574" r="5" fill="#111" /><circle cx="8158" cy="574" r="5" fill="#111" />
+                <g id="eyes"><circle class="kt" cx="8116" cy="572" r="15" fill="#fff" /><circle class="kt" cx="8156" cy="572" r="15" fill="#fff" /><path class="kt" d="M8131 572 h10" />
+                <circle cx="8118" cy="574" r="5" fill="#111" /><circle cx="8158" cy="574" r="5" fill="#111" /></g>
                 <path class="kt" d="M8122 598 q14 10 28 0" />
               </g>
               <g id="burst7" stroke="#F2C230" stroke-width="8" stroke-linecap="round"><path d="M8230 670 v-40 M8270 680 l30 -30 M8190 680 l-30 -30 M8290 720 h40 M8170 720 h-40" /></g>
@@ -263,7 +276,8 @@
       <!-- OVERLAY 1: well? rain? no. -->
       <div id="s-guess" class="layer clip" data-start="9.15" data-duration="8.00" data-track-index="4" data-track-kind="graphics" style="z-index:10">
         <div id="w-guess" class="wrap paper">
-          <svg width="1080" height="1400" viewBox="0 0 1080 1400" style="position:absolute;left:0;top:0">
+          <svg id="guess-svg" width="1080" height="1400" viewBox="60 170 960 1244" style="position:absolute;left:0;top:0;filter:url(#wob)">
+            <ellipse id="well-shadow" cx="300" cy="908" rx="190" ry="14" fill="#000" opacity=".12" />
             <g id="well">
               <path class="k" d="M170 700 V560 M430 700 V560" fill="none" />
               <path class="k" d="M140 570 L300 470 L460 570 Z" fill="#C8513A" />
@@ -272,7 +286,7 @@
               <path class="kt" d="M140 750 H460 M140 800 H460 M140 850 H460 M220 700 v50 M340 700 v50 M280 750 v50 M400 750 v50 M220 800 v50 M340 800 v50 M280 850 v50 M400 850 v50" />
             </g>
             <g id="rain">
-              <use href="#cloud" transform="translate(790 560) scale(1.5)" />
+              <g transform="translate(790 560) scale(1.5)"><use class="drift" href="#cloud" /></g>
               <path d="M720 660 l-14 40 M800 660 l-14 40 M880 660 l-14 40 M760 730 l-14 40 M840 730 l-14 40" stroke="#5AA9E6" stroke-width="8" stroke-linecap="round" />
             </g>
             <path id="x1" class="dr" pathLength="1" d="M160 520 L440 880 M440 520 L160 880" stroke="#E63B37" stroke-width="22" stroke-linecap="round" fill="none" />
@@ -289,19 +303,19 @@
 
       <!-- OVERLAY 2: less than 1 in 100 is drinkable -->
       <div id="s-pct" class="layer clip" data-start="16.16" data-duration="6.37" data-track-index="5" data-track-kind="graphics" style="z-index:11">
-        <div id="w-pct" class="wrap paper">
-          <svg width="1080" height="1400" viewBox="0 0 1080 1400" style="position:absolute;left:0;top:0">
+        <div id="w-pct" class="wrap paper"><div id="z-pct" class="wrap">
+          <svg width="1080" height="1400" viewBox="0 0 1080 1400" style="position:absolute;left:0;top:0;filter:url(#wob)">
             <g id="pct-grid"></g>
             <g id="pct-one"><circle cx="249" cy="413" r="44" fill="#F2C230" opacity=".5" /><rect class="k" x="227" y="391" width="44" height="44" rx="10" fill="#1F7FD1" /></g>
             <g id="pct-lab"><g transform="translate(540 270) rotate(-3)"><rect class="k" x="-230" y="-80" width="460" height="150" rx="26" fill="#E63B37" /><text x="0" y="40" text-anchor="middle" font-size="110" fill="#fff" font-family="Inter" font-weight="900">&lt; 1%</text></g></g>
           </svg>
-        </div>
+        </div></div>
       </div>
 
       <!-- OVERLAY 3: London, 1854 -->
       <div id="s-london" class="layer clip" data-start="57.59" data-duration="5.16" data-track-index="4" data-track-kind="graphics" style="z-index:12">
-        <div id="w-london" class="wrap paper">
-          <svg width="1080" height="1400" viewBox="0 0 1080 1400" style="position:absolute;left:0;top:0">
+        <div id="w-london" class="wrap paper"><div id="z-london" class="wrap" data-layout-allow-overlap>
+          <svg width="1080" height="1400" viewBox="0 0 1080 1400" style="position:absolute;left:0;top:0;filter:url(#wob)">
             <g id="map"><g transform="rotate(-2 540 680)">
               <rect class="k" x="120" y="380" width="840" height="620" rx="12" fill="#EFE3C2" />
               <path d="M120 820 C300 760 380 900 560 840 C720 790 820 860 960 800" stroke="#7FB7E0" stroke-width="40" fill="none" />
@@ -320,20 +334,20 @@
             </g>
             <g id="germs-l"><g transform="translate(690 900) scale(.9)"><use href="#germ" /></g><g transform="translate(900 900) scale(.8)"><use href="#germ" /></g><g transform="translate(720 760) scale(.7)"><use href="#germ" /></g></g>
           </svg>
-        </div>
+        </div></div>
       </div>
 
       <!-- OVERLAY 4: end card -->
       <div id="s-end" class="layer clip" data-start="87.30" data-duration="5.62" data-track-index="5" data-track-kind="graphics" style="z-index:13">
-        <div id="w-end" class="wrap paper">
+        <div id="w-end" class="wrap paper"><div id="z-end" class="wrap">
           <div id="end-pill" style="position:absolute;left:390px;top:330px;width:300px;height:70px;border-radius:35px;background:#111;color:#F2C230;font-size:38px;line-height:70px;text-align:center">AI Stories</div>
           <div id="end-name" style="position:absolute;left:0;top:430px;width:1080px;text-align:center;font-size:120px;line-height:1.3">විශ්ව ලෝකය</div>
-          <svg width="1080" height="1400" viewBox="0 0 1080 1400" style="position:absolute;left:0;top:0">
+          <svg width="1080" height="1400" viewBox="0 0 1080 1400" style="position:absolute;left:0;top:0;filter:url(#wob)">
             <g transform="translate(540 800) scale(3.2)"><use href="#drop" /></g>
             <g id="btn"><g transform="translate(540 1010)"><rect class="k" x="-230" y="-62" width="460" height="124" rx="62" fill="#E63B37" /><path d="M-150 -2 l26 26 l46 -50" stroke="#fff" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round" /><text x="40" y="24" text-anchor="middle" font-size="64" fill="#fff" font-family="Inter" font-weight="800">Follow</text></g></g>
             <g id="hand"><g transform="translate(730 1080)"><path class="k" d="M0 0 V-40 C0 -56 22 -56 22 -40 V10 C26 -6 46 -4 46 12 C50 0 70 2 70 18 C74 8 92 10 92 26 V70 C92 100 70 120 40 120 H20 C0 120 -20 100 -30 80 L-50 40 C-58 24 -40 12 -28 24 L0 52 Z" fill="#F2C9A6" /></g></g>
           </svg>
-        </div>
+        </div></div>
       </div>
 
       <div id="fade" class="paper clip" data-start="0.00" data-duration="92.92" data-track-index="6" style="z-index:30"></div>
@@ -403,7 +417,16 @@
       const pop = (sel, t, d = 0.35) => tl.fromTo(sel, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: d, ease: "back.out(2)" }, t);
       const draw = (sel, t, d = 0.4) => tl.fromTo(sel, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d, ease: "power2.out" }, t);
       const P = n => -n * 1080;
-      const pan = (n, t, d = 0.8) => tl.to("#cam", { x: P(n), y: 0, scale: 1, duration: d, ease: "power2.inOut" }, t);
+      // Z(): camera framing that puts world point (fx, fy) at screen (sx, sy) at zoom s
+      const Z = (fx, fy, s, sx = 540, sy = 760) => ({ x: sx - fx * s, y: sy - fy * s, scale: s });
+      // each station's drawing (world x0, x1, y0, y1): framed to fill the picture area above the captions
+      const BOX = { 1: [1180, 2020, 220, 1190], 2: [2200, 3000, 140, 1070], 3: [3320, 4240, 360, 1200],
+                    4: [4400, 5280, 110, 1200], 5: [5540, 6280, 320, 1070], 6: [6540, 7500, 160, 1200] };
+      const frame = (n, k = 1) => { const [x0, x1, y0, y1] = BOX[n]; const s = Math.min(980 / (x1 - x0), 1100 / (y1 - y0)) * k;
+        return Z((x0 + x1) / 2, (y0 + y1) / 2, s, 540, 690); };
+      const pan = (n, t, d = 0.8) => tl.to("#cam", { ...frame(n), duration: d, ease: "power2.inOut" }, t);
+      // slow push-in while a station is on screen: [station, from, to] in script time
+      const PUSH = [[1, 16.55, 22.85], [2, 23.65, 28.4], [3, 29.2, 33.95], [4, 34.75, 43.95], [5, 49.45, 53.05], [6, 53.85, 55.75]];
       // whole-canvas scroll: overlays slide up from below, leave upward
       const slideIn = (sel, t) => tl.fromTo(sel, { y: 1920 }, { y: 0, duration: 0.5, ease: "power2.inOut" }, t);
       const slideOut = (sel, t) => tl.to(sel, { y: -1920, duration: 0.5, ease: "power2.inOut" }, t);
@@ -417,20 +440,25 @@
       tl.fromTo("#aachchi", { y: 0 }, { y: -3, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 55 }, 0);
 
       // 1 HOOK — at home, then the camera rewinds the pipe to the river
-      tl.set("#cam", { x: P(7), y: 0, scale: 1, transformOrigin: "0 0" }, 0);
+      tl.set("#cam", { ...Z(8060, 720, 1.45), transformOrigin: "0 0" }, 0);
+      PUSH.forEach(([n, a, b]) => tl0.fromTo("#cam", { ...frame(n) }, { ...frame(n, 1.08), duration: M(b) - M(a), ease: "none", immediateRender: false }, M(a)));
+      tl0.to("#cam", { ...Z(8090, 715, 1.6), duration: M(2.3), ease: "none" }, 0);
       tl.fromTo("#glass-water", { scaleY: 0.2, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 2.2, ease: "none" }, 0);
-      tl.to("#cam", { x: P(0), duration: 1.3, ease: "power3.inOut" }, 2.3);
+      tl.to("#cam", { ...Z(640, 1000, 1.2), duration: 1.3, ease: "power3.inOut" }, 2.3);
+      tl0.to("#cam", { ...Z(670, 1010, 1.34), duration: M(6.0) - M(3.6), ease: "none" }, M(3.6));
       pop("#mud", 4.15); pop("#leaves", 4.43); pop("#fish", 4.69);
 
       // 2 WRONG GUESS
-      slideIn("#w-guess", 6.0); pop("#well", 6.2); draw("#x1", 7.45, 0.3);
+slideIn("#w-guess", 6.0);
+      tl0.fromTo("#guess-svg", { scale: 1 }, { scale: 1.07, transformOrigin: "50% 45%", duration: M(13.1) - M(6.0), ease: "none" }, M(6.0));
+      pop("#well, #well-shadow", 6.2); draw("#x1", 7.45, 0.3);
       pop("#rain", 7.7); draw("#x2", 9.05, 0.3);
-      tl.to("#well, #rain, #x1, #x2", { opacity: 0, duration: 0.25 }, 10.15);
+      tl.to("#well, #well-shadow, #rain, #x1, #x2", { opacity: 0, duration: 0.25 }, 10.15);
       pop("#trip", 10.3, 0.4); draw("#trip-path", 10.6, 0.9);
-      tl.set("#cam", { x: P(1) }, 12.0);
+      tl.set("#cam", { ...frame(1) }, 12.0);
 
       // 3 LESS THAN 1%
-      slideIn("#w-pct", 12.5);
+      slideIn("#w-pct", 12.5); tl0.fromTo("#z-pct", { scale: 1 }, { scale: 1.07, transformOrigin: "50% 40%", duration: M(16.55) - M(12.5), ease: "none" }, M(12.5));
       tl.fromTo(".pq", { fill: "#DCDCD8" }, { fill: "#C3E1F2", duration: 0.2, stagger: { each: 0.008, from: "start" } }, 13.1);
       pop("#pct-one", 14.08, 0.4); pop("#pct-lab", 14.5, 0.35);
       slideOut("#w-pct", 16.05);
@@ -476,10 +504,10 @@
       pop("#in4b use", 42.33, 0.35);
       tl.to("#in4b use", { y: -10, duration: 0.4, ease: "sine.inOut", yoyo: true, repeat: 3 }, 42.8);
       // London
-      slideIn("#w-london", 43.95); pop("#year", 44.15, 0.4);
+      slideIn("#w-london", 43.95); tl0.fromTo("#z-london", { scale: 1 }, { scale: 1.07, transformOrigin: "50% 45%", duration: M(49.45) - M(43.95), ease: "none" }, M(43.95)); pop("#year", 44.15, 0.4);
       pop("#map", 45.3, 0.4); pop("#pin", 45.8, 0.3);
       pop("#hpump", 46.4, 0.4); pop("#germs-l use", 47.07, 0.35);
-      tl.set("#cam", { x: P(5) }, 46.0);
+      tl.set("#cam", { ...frame(5) }, 46.0);
       slideOut("#w-london", 48.95);
 
       // 9 CHLORINE
@@ -496,7 +524,7 @@
       pop("#lab-km", 54.9, 0.35);
       tl.set("#hero", { opacity: 0 }, 0).set("#hero", { opacity: 1 }, 55.6);
       tl.to("#hero", { x: 1320, duration: 1.4, ease: "power1.inOut" }, 55.75).to("#hero", { y: -400, duration: 0.5, ease: "power1.in" }, 57.15).set("#hero", { opacity: 0 }, 57.7);
-      tl.to("#cam", { x: P(7), duration: 1.4, ease: "power1.inOut" }, 55.75);
+      tl.to("#cam", { ...Z(8060, 760, 1.3, 540, 690), duration: 1.4, ease: "power1.inOut" }, 55.75);
 
       // 11 WRAP-UP — push in on Aachchi
       tl.set("#glass-water", { scaleY: 1 }, 57.0);
@@ -505,10 +533,20 @@
       tl.fromTo("#burst7", { opacity: 0, scale: 0.6, transformOrigin: "50% 100%" }, { opacity: 1, scale: 1, duration: 0.3 }, 61.0).to("#burst7", { opacity: 0, duration: 0.4 }, 62.6);
 
       // 12 END CARD
-      slideIn("#w-end", 63.55);
+      slideIn("#w-end", 63.55); tl0.fromTo("#z-end", { scale: 1 }, { scale: 1.05, transformOrigin: "50% 40%", duration: END - M(63.55), ease: "none" }, M(63.55));
       pop("#btn", 64.0, 0.4);
       tl.fromTo("#hand", { x: 120, y: 120, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 64.6);
       tl.to("#btn", { scale: 0.92, transformOrigin: "50% 50%", duration: 0.1 }, 65.39).to("#btn", { scale: 1, duration: 0.2, ease: "back.out(3)" }, 65.49);
+
+      // ---- ambient motion (real time): nothing on screen ever stands still
+      tl0.fromTo(".drift", { x: -30 }, { x: 30, duration: 9, ease: "sine.inOut", yoyo: true, repeat: Math.ceil(END / 9) }, 0);
+      tl0.fromTo(".sway", { rotation: -2, transformOrigin: "50% 100%" }, { rotation: 2, duration: 2.2, ease: "sine.inOut", yoyo: true, repeat: Math.ceil(END / 2.2) }, 0);
+      tl0.fromTo(".swim", { x: -35 }, { x: 35, duration: 2.6, ease: "sine.inOut", yoyo: true, repeat: Math.ceil(END / 2.6), stagger: 0.7 }, 0);
+      tl0.fromTo("#leaves path", { y: 2 }, { y: -5, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: Math.ceil(END / 1.4), stagger: 0.5 }, 0);
+      gsap.utils.toArray("#bubbles circle").forEach((c, i) => {
+        tl0.fromTo(c, { y: 0, opacity: 0.9 }, { y: -270, opacity: 0, duration: 3.2, ease: "power1.out", repeat: Math.ceil(END / 3.2) }, i * 0.53);
+      });
+      for (let t = 1.3; t < END; t += 3.4) tl0.to("#eyes", { scaleY: 0.1, transformOrigin: "50% 50%", duration: 0.07, yoyo: true, repeat: 1 }, t);
 
       // ---- captions on the timeline
       cues.forEach((c, i) => {

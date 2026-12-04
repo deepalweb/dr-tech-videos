@@ -59,7 +59,11 @@ Google AI Studio (we do NOT call any Gemini API, and keep no key here); we merge
   so the scenes follow the new voice. Check the matched sentence starts it prints; fix any with `--starts` (one time per piece split at . , ! ? —, `-` = auto).
   Current `water/` uses the owner's AI Studio voice sped 1.15× (`atempo=1.15`).
 - **Font**: copy `C:\Windows\Fonts\NirmalaB.ttf` into `assets/fonts/` (git-ignored: Microsoft font, not redistributable).
-- **Finish**: loudness-normalise the render to −11 LUFS: `ffmpeg -i renders/x.mp4 -c:v copy -af loudnorm=I=-11:TP=-1:LRA=6 -c:a aac -b:a 192k out.mp4`.
+- **Finish**: loudness-normalise to −11 LUFS and re-encode (the camera motion + wobble filter make raw renders ~40 MB):
+  `ffmpeg -i renders/x.mp4 -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -movflags +faststart -af loudnorm=I=-11:TP=-1:LRA=6 -c:a aac -b:a 192k out.mp4` (~15 MB for 93 s).
+- **Visual polish (water/ has all of it)**: every station framed to its drawing (`BOX` + `frame()`), slow push-in while on screen (`PUSH`),
+  `#wob` SVG filter for hand-drawn lines, soft ground-shadow ellipses, ambient motion on real time (`.drift` clouds, `.sway` palms,
+  `.swim` fish, bubbles, blinks), cutaway cards slowly zooming, white-outlined captions. Wrap animated `<use>` in a positioned `<g>`.
 - Use `python -I -X utf8` when printing Sinhala (the Windows console is cp1252).
 
 ## Not solved yet
