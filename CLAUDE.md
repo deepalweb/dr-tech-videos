@@ -10,6 +10,10 @@ New PC? Run `setup.ps1` once (see README.md).
 | TikTok `@drtechai` | AI & digital-growth tips (best post: TikTok-ads tip, ~10× others) | **Dark Tech Keynote** or the dark Myth-or-Fact look |
 | FB `vishwalokayai` "විශ්ව ලෝකය AI Stories" | Sinhala horror / facts / strange stories | Horror: Liminal Found Footage or Woodcut; facts/explainers: **Grid-Paper Sinhala Explainer** (`GRID-EXPLAINER-STYLE.md`, main style) or Halftone Dossier; folk tales: Shadow Puppetry or Red Paper-cut. No copyrighted characters (Marvel etc.) |
 | same page, **Vishwa Denuma** series | "How things work" + local-angle knowledge, 30–40 s | **Cartoon style drawn in code** (`vishwa-denuma/CARTOON-STYLE.md`, mascot Denu); template `vishwa-denuma/01-ship-cartoon/`. Reference page: `vishwa-denuma/REFERENCE-onnaithin.md` |
+**Educational explainers: style by category** (owner's choice, Dec 2026): History → Halftone Dossier (`sigiriya/`, "CASE nnn" series),
+Science → Grid-Paper (`water/`, `style-tests/sci`), Technology → Line-Art Cutaway (`style-tests/tech`).
+**Stickman look** (idea from kaomei/stickman-video-director, drawn in code here, no image API): Claude decides per video and uses it
+only where it fits: DR TECH tips/humour and light "what if" stories. Never for History, Science diagrams or horror.
 Tips/how-to posts beat plain promos. Opuscar style guides: `opuscar-styles/` (index in its README).
 
 ## Folder map
@@ -21,6 +25,9 @@ Tips/how-to posts beat plain promos. Opuscar style guides: `opuscar-styles/` (in
 - `charge/` — video 1 in the dark Myth-or-Fact style. `sky/` — first test.
 - `STORYLINES.md`, `SCRIPT.md`, `charge-script.txt` — video 1's planning files (pattern for new videos).
 - `*.mp4` at the root — finished videos. Each project's `renders/` is git-ignored.
+
+**Project skills:** `.claude/skills/make-video` (idea → finished MP4) and `.claude/skills/post-video` (Windsor.ai posting,
+`upload.sh` for the public link). Use them; keep them in step with this file when the workflow changes.
 
 ## Workflow for a new video (keep it cheap: fewer rounds)
 1. Idea → 3 storylines (only if asked) → script (~100 words ≈ 35–40 s) → user approves.
@@ -65,6 +72,14 @@ Google AI Studio (we do NOT call any Gemini API, and keep no key here); we merge
   `#wob` SVG filter for hand-drawn lines, soft ground-shadow ellipses, ambient motion on real time (`.drift` clouds, `.sway` palms,
   `.swim` fish, bubbles, blinks), cutaway cards slowly zooming, white-outlined captions. Wrap animated `<use>` in a positioned `<g>`.
 - Use `python -I -X utf8` when printing Sinhala (the Windows console is cp1252).
+
+## Posting to Facebook (Windsor.ai connector, set up Dec 2026)
+- Windsor.ai has these connected: FB Pages **විශ්ව ලෝකය AI Stories** (`1000661203131992`), **DR TECH** (`202083859663677`), Deal Finder; Instagram drtechservice; TikTok (TikTok posts stay private until TikTok approves Windsor's app).
+- Facebook pulls the video from a **public URL** (this repo is private). Upload the finished MP4 to Litterbox (72 h link; the first try can 504, so retry):
+  `curl -s -F reqtype=fileupload -F time=72h -F fileToUpload=@video.mp4 https://litterbox.catbox.moe/resources/internals/api.php`
+- Then run `execute_action` connector `facebook_organic`, action `create_reel` (3–90 s, 9:16), with `{video_url, description}`. For longer videos use `create_video_post` (can be scheduled).
+- **Always show the owner the page, video and caption and get a "yes" before posting.** Check the post afterwards at `facebook.com/reel/<video id>`.
+- First post: Sigiriya (video3), 2026-12-06, reel 1875233243825178.
 
 ## Not solved yet
 - **Sinhala font**: Nirmala UI is a stand-in; an open heavy rounded Sinhala font would match the style better.

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="si" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!-- Style test: HISTORY = Halftone Dossier (../../opuscar-styles/halftone-dossier/STYLE.md), vertical, Sinhala -->
+    <style>
+      @font-face { font-family: "SinhalaUI"; src: url("assets/fonts/NirmalaB.ttf"); font-weight: 700; font-display: block; }
+      :root { --paper: #EFE3C8; --ink: #2B1D14; --teal: #2E7D7A; --mus: #E2A72E; --red: #D6402B; --rock: #C98A4B; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); }
+      body { font-family: "SinhalaUI", sans-serif; font-weight: 700; color: var(--ink); }
+      .layer { position: absolute; inset: 0; }
+      #page { position: absolute; inset: 0; }
+      .k { stroke: var(--ink); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+      .kt { stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+      .chip { position: absolute; top: 296px; opacity: 0; height: 64px; padding: 0 28px; border-radius: 32px; font-size: 34px; line-height: 64px; }
+      #hl { position: absolute; left: 120px; top: 356px; font-size: 150px; opacity: 0; line-height: 1.15; color: var(--ink); text-shadow: 9px 9px 0 var(--teal); }
+      #sub { position: absolute; left: 128px; top: 556px; font-size: 42px; opacity: 0; color: var(--ink); }
+      #caps { position: absolute; left: 0; top: 1140px; width: 1080px; height: 200px; }
+      .cap { position: absolute; left: 450px; top: 0; white-space: nowrap; opacity: 0;
+        background: var(--ink); color: var(--paper); font-size: 56px; line-height: 1; padding: 26px 40px 30px; border-radius: 70px;
+        box-shadow: 10px 10px 0 var(--teal); }
+      .cap b { color: var(--mus); font-weight: 700; }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1080" data-height="1920">
+      <svg width="0" height="0" style="position:absolute"><defs>
+        <filter id="boil" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="3" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" /></filter>
+        <filter id="rough" x="-5%" y="-10%" width="110%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" result="g" />
+          <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.45" result="m" />
+          <feComposite in="SourceGraphic" in2="m" operator="in" result="c" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="1" seed="9" result="d" />
+          <feDisplacementMap in="c" in2="d" scale="6" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="paperfx"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="2" /><feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.32  0 0 0 0 0.18  0 0 0 0.18 0" /></filter>
+        <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="4" /><feColorMatrix values="0 0 0 0 0.17  0 0 0 0 0.11  0 0 0 0 0.08  0 0 0 0.9 -0.55" /></filter>
+        <pattern id="numdots" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(15)"><circle cx="11" cy="11" r="6.5" fill="#B9781C" /></pattern>
+        <clipPath id="rockclip"><path id="rockpath" d="M180 1300 C196 1190 226 1070 258 970 C286 870 296 790 332 742 C392 690 700 684 768 728 C830 772 856 870 872 990 C884 1090 892 1200 900 1300 Z" /></clipPath>
+        <clipPath id="jungleclip"><path id="junglepath" d="M0 1300 C40 1240 110 1236 150 1270 C190 1222 270 1220 310 1262 C350 1230 420 1228 460 1266 C510 1236 580 1234 620 1270 C660 1226 740 1224 780 1264 C820 1232 900 1230 940 1268 C980 1236 1050 1236 1080 1262 L1080 2140 L0 2140 Z" /></clipPath>
+      </defs></svg>
+
+      <div id="bg" class="layer clip" data-start="0" data-duration="12" data-track-index="0" style="background:var(--paper)">
+        <svg width="1080" height="1920" style="position:absolute;inset:0"><rect width="1080" height="1920" filter="url(#paperfx)" /><rect width="1080" height="1920" filter="url(#grain)" opacity=".5" />
+          <line x1="540" y1="0" x2="540" y2="1920" stroke="#2B1D14" stroke-width="2" opacity=".06" />
+          <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#2B1D14" stroke-width="60" opacity=".06" /></svg>
+      </div>
+
+      <div id="s-file" class="layer clip" data-start="0" data-duration="12" data-track-index="1" data-track-kind="graphics" style="z-index:1">
+        <div id="page">
+          <!-- exhibit: the rock -->
+          <svg width="1080" height="1920" style="position:absolute;inset:0" data-layout-allow-overflow>
+            <g transform="translate(171 196) scale(0.68)"><g id="rock" opacity="0">
+              <g id="rock-body" filter="url(#boil)">
+                <use href="#rockpath" fill="#C98A4B" />
+                <g id="rockdots" clip-path="url(#rockclip)" style="mix-blend-mode:multiply"></g>
+                <path class="kt" d="M300 930 C360 960 420 955 470 990 M640 900 C700 930 760 925 800 960 M260 1100 C340 1120 420 1110 480 1150 M600 1080 C680 1100 760 1110 850 1140" opacity=".7" />
+                <use href="#rockpath" fill="none" class="k" />
+              </g>
+              <g id="palace" opacity="0" filter="url(#boil)">
+                <path class="k" fill="#E9D9B5" d="M372 724 v-34 h70 v34 M470 716 v-52 h96 v52 M590 716 v-40 h60 v40 M672 720 v-28 h54 v28" />
+                <path class="kt" d="M470 686 h96 M490 664 v-10 h56 v10" />
+              </g>
+              <g id="stairs" filter="url(#boil)"><path class="kt" d="M500 1300 L512 1190 M580 1300 L568 1190 M504 1266 h72 M508 1236 h64 M511 1210 h58" /></g>
+              <g id="paws" filter="url(#boil)">
+                <path class="k" fill="#E9D9B5" d="M392 1300 C386 1240 410 1196 452 1192 C488 1190 504 1224 500 1300 Z" />
+                <path class="k" fill="#E9D9B5" d="M580 1300 C576 1224 592 1190 628 1192 C670 1196 694 1240 688 1300 Z" />
+                <path class="kt" d="M420 1300 v-34 M446 1300 v-40 M472 1300 v-34 M608 1300 v-34 M634 1300 v-40 M660 1300 v-34" />
+              </g>
+            </g></g>
+            <!-- dimension: 180 m -->
+            <g id="dim" opacity="0"><path id="dim-line" d="M836 1080 V686" stroke="#2B1D14" stroke-width="4" fill="none" />
+              <path d="M816 1080 h40 M816 686 h40" stroke="#2B1D14" stroke-width="4" />
+              <text id="dim-lab" x="880" y="660" text-anchor="end" font-family="Inter" font-weight="900" font-size="64" fill="#D6402B">180 m</text></g>
+            <!-- jungle -->
+            <g id="jungle" opacity="0" transform="translate(0 -218)"><use href="#junglepath" fill="#3E8574" /><g id="jungledots" clip-path="url(#jungleclip)" style="mix-blend-mode:multiply"></g>
+              <path d="M0 1300 C40 1240 110 1236 150 1270 C190 1222 270 1220 310 1262 C350 1230 420 1228 460 1266 C510 1236 580 1234 620 1270 C660 1226 740 1224 780 1264 C820 1232 900 1230 940 1268 C980 1236 1050 1236 1080 1262" class="k" fill="none" />
+              </g>
+            <!-- exhibit tag -->
+            <g id="tag" opacity="0" transform="translate(128 640) rotate(-6)"><rect x="0" y="0" width="230" height="74" rx="8" fill="#E9D9B5" class="k" stroke-width="5" />
+              <text x="115" y="50" text-anchor="middle" font-size="36" fill="#2B1D14">සාක්ෂි 01</text></g>
+            <!-- stamp -->
+            <g id="stamp-wrap" opacity="0" transform="translate(450 890) rotate(-9)" data-layout-allow-overlap data-layout-allow-overflow><g id="stamp" filter="url(#rough)" opacity=".93">
+              <rect x="-290" y="-96" width="580" height="192" rx="26" fill="#EFE3C8" fill-opacity=".55" stroke="#D6402B" stroke-width="12" />
+              <rect x="-268" y="-76" width="536" height="152" rx="16" fill="none" stroke="#D6402B" stroke-width="5" />
+              <text x="0" y="14" text-anchor="middle" font-size="72" fill="#D6402B">ලෝක උරුමයක්</text>
+              <text x="0" y="62" text-anchor="middle" font-family="Inter" font-weight="900" font-size="34" letter-spacing="6" fill="#D6402B">UNESCO · 1982</text></g></g>
+          </svg>
+          <!-- giant halftone numeral behind the exhibit -->
+          <svg id="num-svg" width="1080" height="1920" style="position:absolute;inset:0">
+            <g id="num477" opacity="0" data-layout-allow-overlap><text x="980" y="1700" text-anchor="end" font-family="Inter" font-weight="900" font-size="300" fill="#E2A72E" letter-spacing="-8">477</text>
+              <text x="980" y="1700" text-anchor="end" font-family="Inter" font-weight="900" font-size="300" fill="url(#numdots)" letter-spacing="-8" opacity=".85" style="mix-blend-mode:multiply">477</text></g>
+          </svg>
+          <!-- headline + HUD -->
+          <div id="hl">සීගිරිය</div>
+          <div id="sub">සිංහගිරි පර්වතයේ <span style="color:var(--red)">රහස</span></div>
+          <div id="chip1" class="chip" style="left:120px;background:var(--ink);color:var(--paper)">ගොනුව 01</div>
+          <div id="chip2" class="chip" style="left:384px;border:4px solid var(--ink);line-height:56px">ඉතිහාසය</div>
+          <div id="rec" class="chip" style="right:192px;font-family:Inter;font-weight:900;font-size:30px;letter-spacing:3px"><span id="recdot" style="color:var(--red)">●</span> CASE 477</div>
+        </div>
+        <div id="caps">
+          <div id="cap0" class="cap">ක්‍රි.ව. 477 දී <b>කාශ්‍යප</b> රජු</div>
+          <div id="cap1" class="cap">ගල මුදුනේ <b>මාළිගාවක්</b></div>
+          <div id="cap2" class="cap"><b>මීටර් 180</b>ක් උඩ</div>
+          <div id="cap3" class="cap">අද <b>ලෝක උරුමයක්</b></div>
+        </div>
+        <div id="flash"></div>
+        <svg id="wipe" width="1080" height="1920" style="position:absolute;inset:0"><g id="wipe-a" fill="#E2A72E"></g><g id="wipe-b" fill="#2E7D7A"></g></svg>
+      </div>
+
+      <audio id="fx-wh1" src="assets/sfx/whoosh.mp3" data-start="0" data-duration="0.57" data-track-index="3" data-volume="0.35"></audio>
+      <audio id="fx-p1" src="assets/sfx/pop.mp3" data-start="0.35" data-duration="0.5" data-track-index="4" data-volume="0.5"></audio>
+      <audio id="fx-p2" src="assets/sfx/pop.mp3" data-start="1.05" data-duration="0.5" data-track-index="5" data-volume="0.5"></audio>
+      <audio id="fx-p3" src="assets/sfx/pop.mp3" data-start="1.7" data-duration="0.5" data-track-index="4" data-volume="0.45"></audio>
+      <audio id="fx-sp" src="assets/sfx/sparkle.mp3" data-start="4.4" data-duration="1.2" data-track-index="5" data-volume="0.35"></audio>
+      <audio id="fx-ws" src="assets/sfx/whoosh-short.mp3" data-start="6.2" data-duration="0.6" data-track-index="4" data-volume="0.3"></audio>
+      <audio id="fx-st" src="assets/sfx/impact-bass-1.mp3" data-start="8.6" data-duration="1.4" data-track-index="5" data-volume="0.7"></audio>
+      <audio id="fx-wh2" src="assets/sfx/whoosh.mp3" data-start="11.35" data-duration="0.57" data-track-index="3" data-volume="0.35"></audio>
+      <audio id="fx-c1" src="assets/sfx/click-soft.mp3" data-start="1.9" data-duration="0.4" data-track-index="6" data-volume="0.3"></audio>
+      <audio id="fx-c2" src="assets/sfx/click-soft.mp3" data-start="4.7" data-duration="0.4" data-track-index="6" data-volume="0.3"></audio>
+      <audio id="fx-c3" src="assets/sfx/click-soft.mp3" data-start="6.9" data-duration="0.4" data-track-index="6" data-volume="0.3"></audio>
+    </div>
+
+    <script>
+      // ---- halftone: a rotated grid of dots whose size follows a density field (built once, deterministic)
+      const NS = "http://www.w3.org/2000/svg";
+      function halftone(g, x0, y0, x1, y1, step, ang, dens, color, k = 0.68) {
+        const a = ang * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, R = Math.hypot(x1 - x0, y1 - y0) / 2 + step;
+        let d = "";
+        for (let u = -R; u <= R; u += step) for (let v = -R; v <= R; v += step) {
+          const x = cx + u * ca - v * sa, y = cy + u * sa + v * ca;
+          if (x < x0 - step || x > x1 + step || y < y0 - step || y > y1 + step) continue;
+          const r = Math.max(0, Math.min(1, dens(x, y))) * step * k;
+          if (r < 1.2) continue;
+          d += `M${(x - r).toFixed(1)} ${y.toFixed(1)}a${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(2 * r).toFixed(1)} 0a${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(-2 * r).toFixed(1)} 0`;
+        }
+        const p = document.createElementNS(NS, "path"); p.setAttribute("d", d); p.setAttribute("fill", color); document.querySelector(g).appendChild(p);
+      }
+      // rock: lit from the right, darker to the left and at the base; teal overprint at the foot
+      halftone("#rockdots", 180, 690, 900, 1310, 22, 15, (x, y) => 0.12 + 0.62 * (1 - (x - 190) / 700) + 0.15 * (y - 720) / 580, "#7A4520");
+      halftone("#rockdots", 180, 690, 900, 1310, 24, 75, (x, y) => (y - 1000) / 400, "#2E7D7A", 0.6);
+      halftone("#jungledots", 0, 1220, 1080, 2140, 20, 45, (x, y) => Math.min(0.62, 0.25 + (y - 1230) / 300), "#1F4D44");
+      // dot-wipe grid
+      for (const id of ["#wipe-a", "#wipe-b"]) for (let i = 0; i < 9; i++) for (let j = 0; j < 16; j++) {
+        const c = document.createElementNS(NS, "circle"); c.setAttribute("cx", 60 + i * 120); c.setAttribute("cy", 60 + j * 120); c.setAttribute("r", 0); c.dataset.o = i + j; document.querySelector(id).appendChild(c);
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const END = 12;
+      const up = (sel, t, d = 0.4, from = 140) => tl.fromTo(sel, { y: from, opacity: 0 }, { y: 0, opacity: 1, duration: d, ease: "back.out(1.8)" }, t);
+      const popIn = (sel, t, d = 0.35) => tl.fromTo(sel, { scale: 0, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: d, ease: "back.out(2.2)" }, t);
+      const wipe = (id, t, open) => gsap.utils.toArray(id + " circle").forEach(c => {
+        const o = +c.dataset.o * 0.018;
+        open ? tl.fromTo(c, { attr: { r: 88 } }, { attr: { r: 0 }, duration: 0.3, ease: "power2.in" }, t + o)
+             : tl.fromTo(c, { attr: { r: 0 } }, { attr: { r: 88 }, duration: 0.3, ease: "power2.out", immediateRender: false }, t + o);
+      });
+
+
+      // 0 open: dot wipe off the page, headline squashes in
+      wipe("#wipe-a", 0, true);
+      tl.fromTo("#hl", { y: -90, scaleY: 1.25, scaleX: 0.85, opacity: 0, transformOrigin: "0% 100%" }, { y: 0, scaleY: 1, scaleX: 1, opacity: 1, duration: 0.45, ease: "back.out(2.5)" }, 0.3);
+      up("#sub", 0.65, 0.35, 40);
+      popIn("#chip1", 0.8, 0.3); popIn("#chip2", 0.9, 0.3); popIn("#rec", 1.0, 0.3);
+      tl.to("#recdot", { opacity: 0.15, duration: 0.01, yoyo: true, repeat: 21, repeatDelay: 0.5 }, 1.3);
+
+      // 1 exhibit rises: the rock and the jungle, giant numeral behind
+      up("#jungle", 0.95, 0.45, 260);
+      tl.fromTo("#rock", { y: 700, opacity: 1 }, { y: 0, opacity: 1, duration: 0.55, ease: "back.out(1.3)" }, 1.0);
+      tl.fromTo("#num477", { scale: 0.2, opacity: 0, transformOrigin: "70% 70%" }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)" }, 1.65);
+      popIn("#tag", 2.4, 0.3);
+
+      // 2 palace on top: flash + push in
+      tl.set("#palace", { opacity: 1 }, 4.4);
+      tl.fromTo("#palace", { y: -120, scaleY: 1.4, transformOrigin: "50% 100%" }, { y: 0, scaleY: 1, duration: 0.4, ease: "bounce.out" }, 4.4);
+      tl.fromTo("#flash", { opacity: 0.45 }, { opacity: 0, duration: 0.35, immediateRender: false }, 4.75);
+      tl.fromTo("#page", { scale: 1 }, { scale: 1.06, transformOrigin: "50% 55%", duration: 4.2, ease: "none" }, 4.4);
+
+      // 3 height dimension grows
+      tl.set("#dim", { opacity: 1 }, 6.2);
+      tl.fromTo("#dim-line", { strokeDasharray: 600, strokeDashoffset: 600 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, 6.2);
+      popIn("#dim-lab", 6.65, 0.3);
+
+      // 4 the stamp slams (silence before it: the clicks stop), shake + flash
+      tl.set("#stamp-wrap", { opacity: 1 }, 8.6);
+      tl.fromTo("#stamp", { scale: 2.6, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.09, ease: "power2.in" }, 8.6)
+        .to("#stamp", { scale: 1.04, duration: 0.08, yoyo: true, repeat: 1 }, 8.69);
+      tl.fromTo("#flash", { opacity: 0.5 }, { opacity: 0, duration: 0.3, immediateRender: false }, 8.69);
+      [18, -14, 10, -6, 3, 0].forEach((x, i) => tl.to("#s-file", { x, y: -x * 0.6, duration: 0.04, ease: "none" }, 8.69 + i * 0.04));
+      tl.to("#page", { scale: 1.09, duration: 2.4, ease: "none" }, 8.6);
+
+      // 5 out: teal dot wipe
+      wipe("#wipe-b", 11.35, false);
+
+      // captions: the caption bar pops in, keyword in mustard
+      [[0, 1.9, 4.55], [1, 4.7, 6.75], [2, 6.9, 8.5], [3, 8.95, 11.2]].forEach(([i, a, b]) => {
+        tl.fromTo("#cap" + i, { opacity: 0, scale: 0.6, xPercent: -50 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, a);
+        tl.set("#cap" + i, { opacity: 0 }, b);
+      });
+
+      tl.set({}, {}, END);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
