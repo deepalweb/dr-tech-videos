@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="si" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="assets/words.js"></script>
+    <!-- Vishwalokaya · විද්‍යාව · How soap removes dirt. Style: dark microscope glow (2D SVG, no WebGL) -->
+    <style>
+      @font-face { font-family: "SinhalaUI"; src: url("assets/fonts/NirmalaB.ttf"); font-weight: 700; font-display: block; }
+      :root { --cy: #4FE3FF; --or: #FFB23E; --ye: #FFD84A; --deep: #040B16; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--deep); }
+      body { font-family: "SinhalaUI", sans-serif; font-weight: 700; color: #fff; }
+      .layer { position: absolute; inset: 0; }
+      svg text { font-family: "SinhalaUI", sans-serif; font-weight: 700; }
+      .hl { position: absolute; left: 120px; top: 380px; width: 768px; text-align: center; font-size: 70px; line-height: 1.22; opacity: 0;
+        text-shadow: 0 0 22px rgba(79,227,255,.55), 0 5px 0 #000, 0 0 10px #000; }
+      .hl b { color: var(--ye); font-weight: 700; }
+      .hl.big { font-size: 84px; }
+      .lab { position: absolute; font-size: 42px; line-height: 1; padding: 20px 30px 24px; border-radius: 40px; white-space: nowrap; opacity: 0; color: #fff; }
+      .chip { position: absolute; top: 296px; left: 120px; height: 62px; padding: 0 30px; border-radius: 31px; font-size: 34px; line-height: 56px;
+        border: 3px solid var(--cy); color: var(--cy); background: rgba(4,11,22,.6); box-shadow: 0 0 18px rgba(79,227,255,.4); }
+      #caps { position: absolute; left: 0; top: 1150px; width: 1080px; height: 120px; }
+      .cap { position: absolute; left: 480px; top: 0; white-space: nowrap; opacity: 0; font-size: 50px; line-height: 1.1; color: #fff;
+        text-shadow: 4px 0 0 #000, -4px 0 0 #000, 0 4px 0 #000, 0 -4px 0 #000, 3px 3px 0 #000, -3px 3px 0 #000, 3px -3px 0 #000, -3px -3px 0 #000, 0 8px 14px rgba(0,0,0,.8); }
+      .cap b { color: var(--ye); font-weight: 700; }
+      #micro { clip-path: circle(0px at 540px 960px); }
+      #sd { clip-path: circle(0px at 540px 760px); }
+      #flash { position: absolute; inset: 0; background: #DFFBFF; opacity: 0; }
+      .stamp { position: absolute; left: 120px; width: 768px; text-align: center; font-size: 80px; color: var(--ye); opacity: 0;
+        text-shadow: 5px 0 0 #000, -5px 0 0 #000, 0 5px 0 #000, 0 -5px 0 #000, 4px 4px 0 #000, -4px 4px 0 #000, 0 0 30px rgba(255,216,74,.6); }
+      .brand { position: absolute; left: 120px; width: 768px; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="29" data-width="1080" data-height="1920">
+      <svg width="0" height="0" style="position:absolute"><defs>
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+        <filter id="softglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+        <filter id="blur30"><feGaussianBlur stdDeviation="30" /></filter>
+        <radialGradient id="realbg" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#173B55" /><stop offset=".55" stop-color="#0A1C2C" /><stop offset="1" stop-color="#03080F" /></radialGradient>
+        <radialGradient id="microbg" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#0D4A6E" /><stop offset=".5" stop-color="#062539" /><stop offset="1" stop-color="#010A12" /></radialGradient>
+        <radialGradient id="headg" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#E8FFFF" /><stop offset=".45" stop-color="#4FD8FF" /><stop offset="1" stop-color="#0B6FB0" /></radialGradient>
+        <radialGradient id="oilg" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="#FFE29A" /><stop offset=".5" stop-color="#E0A030" /><stop offset="1" stop-color="#7A4A08" /></radialGradient>
+        <linearGradient id="skinG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6A3C2C" /><stop offset=".25" stop-color="#3E2219" /><stop offset="1" stop-color="#1A0D09" /></linearGradient>
+        <linearGradient id="handG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C98C63" /><stop offset="1" stop-color="#8A5638" /></linearGradient>
+        <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8F1F7" /><stop offset=".5" stop-color="#8FA5B5" /><stop offset="1" stop-color="#4A5A66" /></linearGradient>
+        <!-- hand (palm to viewer, fingers up, origin = bottom of palm) -->
+        <g id="handshape">
+          <rect x="-82" y="-10" width="164" height="270" rx="40" />
+          <rect x="-105" y="-215" width="210" height="235" rx="80" />
+          <rect x="-104" y="-345" width="46" height="175" rx="23" />
+          <rect x="-54" y="-388" width="48" height="210" rx="24" />
+          <rect x="0" y="-378" width="48" height="200" rx="24" />
+          <rect x="52" y="-335" width="44" height="160" rx="22" />
+          <rect x="-150" y="-215" width="44" height="125" rx="22" transform="rotate(-24 -128 -95)" />
+        </g>
+        <g id="hand">
+          <use href="#handshape" fill="none" stroke="#FFD9B8" stroke-width="12" stroke-linejoin="round" opacity=".9" />
+          <use href="#handshape" fill="url(#handG)" />
+          <path d="M-80 -190 C-40 -170 20 -175 70 -200 M-60 -120 C-20 -100 30 -110 70 -130" stroke="#6E4027" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7" />
+        </g>
+        <!-- grime on a hand (local coords) -->
+        <g id="grimeart">
+          <path d="M-60 -150 c18 -14 40 -6 44 12 c4 20 -22 30 -40 22 c-14 -6 -14 -24 -4 -34Z" fill="#3B2A1E" opacity=".85" />
+          <path d="M20 -90 c22 -8 46 6 40 24 c-6 18 -36 18 -46 6 c-8 -10 -6 -24 6 -30Z" fill="#4A3624" opacity=".8" />
+          <ellipse cx="-20" cy="-260" rx="16" ry="30" fill="#3B2A1E" opacity=".75" />
+          <ellipse cx="30" cy="-250" rx="14" ry="24" fill="#4A3624" opacity=".7" />
+          <ellipse cx="0" cy="-40" rx="46" ry="20" fill="#C99A3A" opacity=".45" />
+          <ellipse cx="50" cy="-170" rx="22" ry="12" fill="#C99A3A" opacity=".5" />
+          <circle cx="-70" cy="-60" r="9" fill="#2E2016" /><circle cx="64" cy="-40" r="7" fill="#2E2016" /><circle cx="-34" cy="-310" r="6" fill="#2E2016" />
+        </g>
+        <!-- soap molecules: head at 0,0, oil-loving tail pointing to -x -->
+        <g id="molbig">
+          <path d="M-60 0 L-98 -24 L-136 24 L-174 -24 L-212 24 L-250 -24 L-288 24 L-326 -24 L-364 24 L-402 -24 L-440 0" fill="none" stroke="#FFB23E" stroke-width="16" stroke-linejoin="round" stroke-linecap="round" filter="url(#glow)" />
+          <circle r="66" fill="url(#headg)" stroke="#CFFAFF" stroke-width="4" filter="url(#glow)" />
+          <ellipse cx="-20" cy="-24" rx="20" ry="12" fill="#fff" opacity=".7" />
+        </g>
+        <g id="molsm">
+          <path d="M-20 0 L-40 -12 L-60 12 L-80 -12 L-100 12 L-120 -12 L-140 12 L-158 0" fill="none" stroke="#FFB23E" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" />
+          <circle r="24" fill="url(#headg)" stroke="#CFFAFF" stroke-width="3" />
+          <ellipse cx="-7" cy="-9" rx="8" ry="5" fill="#fff" opacity=".7" />
+        </g>
+        <path id="spark" d="M0 -30 L7 -7 L30 0 L7 7 L0 30 L-7 7 L-30 0 L-7 -7 Z" fill="#FFF6C8" />
+        <g id="dirt"><path d="M-12 -8 L4 -14 L14 -2 L8 12 L-8 10 Z" fill="#3B2A1E" stroke="#7A5C44" stroke-width="2" /></g>
+      </defs></svg>
+
+      <!-- 0 · real-world background (bathroom dark) -->
+      <div id="bg" class="layer clip" data-start="0" data-duration="29" data-track-index="0">
+        <svg width="1080" height="1920" style="position:absolute;inset:0"><rect width="1080" height="1920" fill="url(#realbg)" />
+          <ellipse cx="540" cy="700" rx="380" ry="520" fill="#5FD3FF" opacity=".08" filter="url(#blur30)" />
+          <g stroke="#9FD8F0" stroke-width="2" opacity=".07"><path d="M0 1500 H1080 M0 1620 H1080 M0 1740 H1080 M180 1500 V1920 M420 1500 V1920 M660 1500 V1920 M900 1500 V1920" /></g></svg>
+      </div>
+
+      <!-- A · dirty hands + soap -->
+      <div id="sa" class="layer clip" data-start="0" data-duration="29" data-track-index="1">
+        <svg id="pa" width="1080" height="1920" style="position:absolute;inset:0">
+          <g transform="translate(360 1130) rotate(14) scale(-.82 .82)"><g id="hl"><use href="#hand" /><g class="grimeA"><use href="#grimeart" /></g></g></g>
+          <g transform="translate(720 1130) rotate(-14) scale(.82)"><g id="hr"><use href="#hand" /><g class="grimeA"><use href="#grimeart" /></g></g></g>
+          <g transform="translate(540 975) rotate(-8)"><g id="soap" style="opacity:0">
+            <rect x="-92" y="-52" width="184" height="104" rx="44" fill="#E3F6FF" stroke="#9FE6FF" stroke-width="5" filter="url(#glow)" />
+            <path d="M-60 -30 C-30 -40 30 -40 60 -30" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" opacity=".8" /></g></g>
+          <g id="foam"></g>
+          <g transform="translate(540 940)"><circle id="lens" r="0" fill="none" stroke="#4FE3FF" stroke-width="10" filter="url(#softglow)" /></g>
+        </svg>
+      </div>
+
+      <!-- micro world (M intro, B molecule, C micelle), opened by the lens -->
+      <div id="micro" class="layer clip" data-start="0" data-duration="29" data-track-index="2">
+        <svg id="pm" width="1080" height="1920" style="position:absolute;inset:0">
+          <rect width="1080" height="1920" fill="url(#microbg)" />
+          <g opacity=".5" filter="url(#blur30)"><circle cx="250" cy="600" r="160" fill="#1E7FA8" /><circle cx="850" cy="1150" r="200" fill="#145E82" /></g>
+          <g id="motes"></g>
+          <!-- skin surface -->
+          <g id="skin">
+            <path d="M0 990 C120 960 240 1010 360 985 C480 960 600 1010 720 985 C840 960 960 1010 1080 980 L1080 1920 L0 1920 Z" fill="url(#skinG)" />
+            <path d="M0 990 C120 960 240 1010 360 985 C480 960 600 1010 720 985 C840 960 960 1010 1080 980" fill="none" stroke="#E7A27E" stroke-width="5" opacity=".7" filter="url(#glow)" />
+            <g stroke="#8A4E3A" stroke-width="3" fill="none" opacity=".45"><path d="M60 1080 l120 -20 l90 50 M300 1060 l140 30 l60 -40 M560 1090 l120 -30 l100 40 M800 1060 l150 30 M120 1200 l160 20 l80 -50 M420 1220 l130 -30 l120 40 M700 1210 l160 -20" /></g>
+          </g>
+          <!-- M · oil and dirt on skin -->
+          <g id="sm">
+            <g id="m-oil1" transform="translate(300 960)"><g class="bob"><ellipse rx="78" ry="52" fill="url(#oilg)" filter="url(#glow)" /><ellipse cx="-24" cy="-18" rx="20" ry="10" fill="#fff" opacity=".7" /></g></g>
+            <g id="m-oil2" transform="translate(720 975)"><g class="bob"><ellipse rx="56" ry="38" fill="url(#oilg)" filter="url(#glow)" /><ellipse cx="-16" cy="-12" rx="14" ry="7" fill="#fff" opacity=".7" /></g></g>
+            <g id="m-dirt"></g>
+          </g>
+          <!-- B · one soap molecule -->
+          <g id="sb" style="opacity:0">
+            <g transform="translate(250 820)"><g id="b-oil"><circle r="70" fill="url(#oilg)" filter="url(#glow)" /><ellipse cx="-22" cy="-24" rx="20" ry="11" fill="#fff" opacity=".7" /><use href="#dirt" x="18" y="14" /></g></g>
+            <g id="b-drops" fill="#7FDBFF" opacity=".85" filter="url(#glow)">
+              <path d="M690 650 c-14 18 -16 30 0 34 c16 -4 14 -16 0 -34Z" /><path d="M860 690 c-12 16 -14 26 0 30 c14 -4 12 -14 0 -30Z" />
+              <path d="M860 930 c-14 18 -16 30 0 34 c16 -4 14 -16 0 -34Z" /><path d="M700 960 c-12 16 -14 26 0 30 c14 -4 12 -14 0 -30Z" /></g>
+            <g transform="translate(790 820)"><g id="b-mol"><use href="#molbig" /></g></g>
+            <path id="b-arr1" d="M760 680 L782 740" stroke="#4FE3FF" stroke-width="6" stroke-linecap="round" fill="none" />
+            <path id="b-arr2" d="M440 945 L520 860" stroke="#FFB23E" stroke-width="6" stroke-linecap="round" fill="none" />
+          </g>
+          <!-- C · micelle -->
+          <g id="sc" style="opacity:0">
+            <g transform="translate(540 820) scale(.85)"><g id="mic">
+              <g id="c-oil"><path d="M-100 -20 C-96 -80 -30 -108 20 -100 C80 -92 108 -40 102 10 C96 70 40 104 -16 100 C-76 96 -104 40 -100 -20Z" fill="url(#oilg)" filter="url(#glow)" />
+                <ellipse cx="-34" cy="-46" rx="26" ry="13" fill="#fff" opacity=".6" /><use href="#dirt" x="-20" y="20" /><use href="#dirt" x="34" y="-10" /><use href="#dirt" x="20" y="50" /></g>
+              <g id="c-mols"></g>
+              <circle id="c-ring" r="250" fill="none" stroke="#4FE3FF" stroke-width="4" opacity="0" filter="url(#glow)" />
+            </g></g>
+            <g id="c-clean" opacity="0"><use href="#spark" x="420" y="1000" /><use href="#spark" x="640" y="990" transform="scale(1)" /></g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- D · rinse under the tap (real world again) -->
+      <div id="sd" class="layer clip" data-start="0" data-duration="29" data-track-index="3">
+        <svg id="pd" width="1080" height="1920" style="position:absolute;inset:0">
+          <rect width="1080" height="1920" fill="url(#realbg)" />
+          <ellipse cx="540" cy="800" rx="300" ry="520" fill="#7FE0FF" opacity=".1" filter="url(#blur30)" />
+          <g id="tap" transform="translate(0 90)">
+            <rect x="560" y="590" width="400" height="46" rx="14" fill="url(#chrome)" />
+            <rect x="512" y="572" width="96" height="96" rx="26" fill="url(#chrome)" />
+            <rect x="528" y="650" width="64" height="40" rx="10" fill="#5B6B77" />
+            <rect x="780" y="548" width="34" height="48" rx="8" fill="url(#chrome)" /><rect x="730" y="530" width="134" height="26" rx="13" fill="url(#chrome)" />
+          </g>
+          <g transform="translate(0 90)"><g id="stream" filter="url(#glow)">
+            <path d="M560 690 V910" stroke="#BFF2FF" stroke-width="30" opacity=".55" stroke-linecap="round" />
+            <path id="st1" d="M552 690 V910" stroke="#fff" stroke-width="6" stroke-dasharray="46 34" opacity=".8" />
+            <path id="st2" d="M570 690 V910" stroke="#9FE6FF" stroke-width="5" stroke-dasharray="30 40" opacity=".8" />
+          </g></g>
+          <g transform="translate(360 1130) rotate(14) scale(-.82 .82)"><g id="dhl"><use href="#hand" /><g class="grimeD"><use href="#grimeart" /></g></g></g>
+          <g transform="translate(720 1130) rotate(-14) scale(.82)"><g id="dhr"><use href="#hand" /><g class="grimeD"><use href="#grimeart" /></g></g></g>
+          <g id="dfoam"></g>
+          <g id="wash"></g>
+          <g id="splash" fill="#BFF2FF" opacity=".9"><circle cx="500" cy="985" r="9" /><circle cx="610" cy="990" r="7" /><circle cx="470" cy="1010" r="6" /><circle cx="640" cy="1015" r="8" /></g>
+          <g id="dspark"><use href="#spark" x="380" y="900" /><use href="#spark" x="700" y="880" /><use href="#spark" x="300" y="1050" /><use href="#spark" x="780" y="1040" /><use href="#spark" x="540" y="1090" /></g>
+        </svg>
+      </div>
+
+      <!-- E · brand -->
+      <div id="se" class="layer clip" data-start="0" data-duration="29" data-track-index="4" style="opacity:0">
+        <svg width="1080" height="1920" style="position:absolute;inset:0"><rect width="1080" height="1920" fill="url(#microbg)" /><g id="ebub"></g>
+          <g transform="translate(504 560)" filter="url(#softglow)"><circle r="70" fill="none" stroke="#4FE3FF" stroke-width="8" /><circle r="34" fill="url(#headg)" /><path d="M-20 -10 a26 26 0 0 1 30 -16" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" /></g></svg>
+        <div id="e-t1" class="brand" style="top:690px;line-height:1.2;white-space:nowrap;font-size:96px;text-shadow:0 0 30px rgba(79,227,255,.7),0 6px 0 #000">විශ්ව ලෝකය</div>
+        <div id="e-t2" class="brand" style="top:850px;line-height:1;font-family:Inter;font-weight:900;font-size:84px;letter-spacing:4px;color:var(--cy);text-shadow:0 0 30px rgba(79,227,255,.8)">AI Stories</div>
+      </div>
+
+      <!-- top layer: chip, headlines, labels, captions -->
+      <div id="s-top" class="layer clip" data-start="0" data-duration="29" data-track-index="8">
+        <div id="chip" class="chip">විද්‍යාව</div>
+        <div id="h-a" class="hl">සබන් ඇත්තටම වැඩ කරන්නේ <b>කොහොමද?</b></div>
+        <div id="h-m" class="hl big">මේක පුදුම <b>විද්‍යාවක්!</b></div>
+        <div id="h-b" class="hl big">සබන් අණුවේ <b>රහස!</b></div>
+        <div id="h-c" class="hl">තෙල් වටේ <b>සබන් අණු!</b></div>
+        <div id="h-c2" class="hl"><span style="font-family:Inter;font-weight:900;font-size:72px;color:var(--ye)">Micelle</span><br><span style="font-size:46px">කුණු වටකරගන්නා ව්‍යුහය</span></div>
+        <div id="h-d" class="hl">වතුරෙන් සෝදා <b>ඉවත් කරන්න!</b></div>
+        <div id="h-d2" class="hl big">සබන් + වතුර =<br><b>පිරිසිදු අත්</b></div>
+        <div id="l-head" class="lab" style="left:330px;top:590px;background:#0B6FB0;box-shadow:0 0 24px rgba(79,227,255,.7);border:3px solid #9FEFFF">වතුරට කැමති කොටස</div>
+        <div id="l-tail" class="lab" style="left:140px;top:950px;background:#A8620E;box-shadow:0 0 24px rgba(255,178,62,.7);border:3px solid #FFD08A">තෙල්වලට කැමති කොටස</div>
+        <div id="c-loose" class="stamp" style="top:1000px;font-size:64px;white-space:nowrap">කුණු ලිහිල් වෙනවා!</div>
+        <div id="caps"></div>
+        <div id="flash"></div>
+      </div>
+
+      <audio id="vo" src="voice.wav" data-start="0" data-duration="26" data-track-index="14" data-volume="1"></audio>
+      <audio id="music" src="assets/music.mp3" data-start="0" data-duration="29" data-track-index="9" data-volume="1"></audio>
+      <audio id="fx-i0" src="assets/sfx/impact-bass-1.mp3" data-start="0" data-duration="1.2" data-track-index="10" data-volume="0.4"></audio>
+      <audio id="fx-p0" src="assets/sfx/pop.mp3" data-start="0.9" data-duration="0.5" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx-lens" src="assets/sfx/whoosh-cinematic.mp3" data-start="3.6" data-duration="1.6" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="fx-sp0" src="assets/sfx/sparkle.mp3" data-start="4.7" data-duration="1.2" data-track-index="13" data-volume="0.25"></audio>
+      <audio id="fx-w1" src="assets/sfx/whoosh.mp3" data-start="6.85" data-duration="0.6" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="fx-p1" src="assets/sfx/pop.mp3" data-start="7.25" data-duration="0.5" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx-pi1" src="assets/sfx/ping.mp3" data-start="9.85" data-duration="0.8" data-track-index="13" data-volume="0.22"></audio>
+      <audio id="fx-pi2" src="assets/sfx/ping.mp3" data-start="12.4" data-duration="0.8" data-track-index="13" data-volume="0.22"></audio>
+      <audio id="fx-r1" src="assets/sfx/riser.mp3" data-start="13.8" data-duration="3.0" data-track-index="12" data-volume="0.2"></audio>
+      <audio id="fx-sp1" src="assets/sfx/sparkle.mp3" data-start="17.4" data-duration="1.2" data-track-index="13" data-volume="0.25"></audio>
+      <audio id="fx-w2" src="assets/sfx/whoosh.mp3" data-start="18.2" data-duration="0.6" data-track-index="10" data-volume="0.22"></audio>
+      <audio id="fx-i1" src="assets/sfx/impact-bass-1.mp3" data-start="18.6" data-duration="1.2" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx-w3" src="assets/sfx/whoosh-cinematic.mp3" data-start="19.4" data-duration="1.6" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="fx-sp2" src="assets/sfx/sparkle.mp3" data-start="23.2" data-duration="1.2" data-track-index="13" data-volume="0.28"></audio>
+      <audio id="fx-ch" src="assets/sfx/chime.mp3" data-start="26.2" data-duration="1.3" data-track-index="11" data-volume="0.3"></audio>
+    </div>
+
+    <script>
+      // ---- timing: sentence starts in the voice (update after alignment) ----
+      const S = { s1: 0, s1b: 1.86, s1c: 3.02, s2: 7.06, s2b: 9.36, wat: 9.85, s2c: 11.33, oil: 11.85, stick: 12.4, s3: 13.77, s3b: 15.36, mic: 17.6, lift: 18.2, s4: 19.31, s4b: 23.0, vend: 25.82, brand: 26.1, END: 29 };
+
+      const NS = "http://www.w3.org/2000/svg";
+      let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); document.querySelector(parent).appendChild(e); return e; };
+
+      // motes floating in the micro world
+      const motes = []; for (let i = 0; i < 44; i++) motes.push(mk("circle", { cx: 60 + rnd() * 960, cy: 300 + rnd() * 1500, r: 1.5 + rnd() * 3.5, fill: "#8FE9FF", opacity: (0.15 + rnd() * 0.4).toFixed(2) }, "#motes"));
+      // dirt specks in M
+      const dirts = []; for (let i = 0; i < 9; i++) { const o = mk("g", { transform: `translate(${(170 + rnd() * 700).toFixed(0)} ${(700 + rnd() * 250).toFixed(0)}) scale(${(1 + rnd()).toFixed(2)})` }, "#m-dirt"); const u = document.createElementNS(NS, "g"); u.innerHTML = '<use href="#dirt" />'; o.appendChild(u); dirts.push(u); }
+      // foam bubbles on the soap
+      const foam = []; for (let i = 0; i < 16; i++) { const a = rnd() * Math.PI * 2, d = 40 + rnd() * 120; foam.push(mk("circle", { cx: (540 + Math.cos(a) * d * 1.3).toFixed(0), cy: (930 + Math.sin(a) * d * 0.7).toFixed(0), r: (8 + rnd() * 20).toFixed(0), fill: "rgba(255,255,255,.18)", stroke: "#F2FDFF", "stroke-width": 3, opacity: 0 }, "#foam")); }
+      const dfoam = []; for (let i = 0; i < 12; i++) { const a = rnd() * Math.PI * 2, d = 40 + rnd() * 110; dfoam.push(mk("circle", { cx: (540 + Math.cos(a) * d * 1.4).toFixed(0), cy: (960 + Math.sin(a) * d * 0.6).toFixed(0), r: (8 + rnd() * 18).toFixed(0), fill: "rgba(255,255,255,.2)", stroke: "#F2FDFF", "stroke-width": 3 }, "#dfoam")); }
+      // micelle molecules (tails inward)
+      const N = 14, mols = [];
+      for (let i = 0; i < N; i++) {
+        const g1 = mk("g", { transform: `rotate(${(i * 360 / N).toFixed(1)})` }, "#c-mols");
+        const g2 = document.createElementNS(NS, "g"); g2.setAttribute("transform", "translate(215 0)"); g1.appendChild(g2);
+        const g3 = document.createElementNS(NS, "g"); g3.setAttribute("opacity", "0"); g2.appendChild(g3);
+        const u = document.createElementNS(NS, "use"); u.setAttribute("href", "#molsm"); g3.appendChild(u); mols.push(g3);
+      }
+      // dirt carried away in D: tiny micelles falling off the hands
+      const wash = []; for (let i = 0; i < 10; i++) { const g = mk("g", { transform: `translate(${(420 + rnd() * 240).toFixed(0)} ${(1000 + rnd() * 60).toFixed(0)})` }, "#wash"); const h = document.createElementNS(NS, "g"); h.setAttribute("opacity", "0"); g.appendChild(h);
+        h.innerHTML = '<circle r="16" fill="#E0A030" /><circle r="22" fill="none" stroke="#4FE3FF" stroke-width="5" stroke-dasharray="6 5" />'; wash.push(h); }
+      // brand bubbles
+      const ebub = []; for (let i = 0; i < 14; i++) ebub.push(mk("circle", { cx: (140 + rnd() * 760).toFixed(0), cy: (1100 + rnd() * 600).toFixed(0), r: (6 + rnd() * 22).toFixed(0), fill: "rgba(79,227,255,.08)", stroke: "#4FE3FF", "stroke-width": 2, opacity: ".6" }, "#ebub"));
+
+      const tl = gsap.timeline({ paused: true });
+      const END = S.END;
+      const popIn = (sel, t, d = 0.35) => tl.fromTo(sel, { scale: 0, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: d, ease: "back.out(2.2)" }, t);
+      const hlIn = (sel, t) => tl.fromTo(sel, { y: 50, opacity: 0, scale: 0.9 }, { y: 0, opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, t);
+      const hlOut = (sel, t) => tl.to(sel, { opacity: 0, y: -30, duration: 0.25, ease: "power2.in" }, t);
+      const slam = (sel, t) => { tl.fromTo(sel, { scale: 2.4, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.12, ease: "power2.in" }, t)
+        .to(sel, { scale: 1.05, duration: 0.08, yoyo: true, repeat: 1 }, t + 0.12);
+        tl.fromTo("#flash", { opacity: 0.35 }, { opacity: 0, duration: 0.3, immediateRender: false }, t + 0.12); };
+      const loop = (sel, vars, from, start, dur, until) => tl.fromTo(sel, from, { ...vars, duration: dur, ease: "sine.inOut", yoyo: true, repeat: Math.max(1, Math.floor((until - start) / dur)), immediateRender: false }, start);
+
+      popIn("#chip", 0.3, 0.3);
+      motes.forEach((m, i) => { const d = 2.5 + (i % 5) * 0.6; loop(m, { y: -(30 + (i % 7) * 12) }, { y: 0 }, 0, d, END); });
+
+      // A · dirty hands, soap, foam
+      tl.fromTo("#hl, #hr", { y: 420 }, { y: 0, duration: 0.6, ease: "back.out(1.3)" }, 0.0);
+      hlIn("#h-a", 0.35);
+      popIn("#soap", 0.9, 0.35);
+      loop("#hl, #hr", { x: 18 }, { x: 0 }, 1.2, 0.22, S.s1c + 0.9);
+      tl.fromTo(foam, { opacity: 0, scale: 0, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", stagger: 0.12 }, 1.4);
+      tl.to(".grimeA", { opacity: 0.55, duration: 2 }, 1.6);
+      // lens into the microscopic world
+      tl.fromTo("#lens", { attr: { r: 0 } }, { attr: { r: 80 }, duration: 0.3, ease: "back.out(2)" }, S.s1c + 0.2);
+      tl.fromTo("#pa", { scale: 1 }, { scale: 1.5, transformOrigin: "540px 940px", duration: 0.9, ease: "power2.in" }, S.s1c + 0.6);
+      tl.fromTo("#micro", { clipPath: "circle(0px at 540px 940px)" }, { clipPath: "circle(80px at 540px 940px)", duration: 0.3 }, S.s1c + 0.2);
+      tl.to("#micro", { clipPath: "circle(1500px at 540px 940px)", duration: 0.9, ease: "power2.in" }, S.s1c + 0.6);
+      tl.to("#lens", { attr: { r: 1300 }, opacity: 0, duration: 0.9, ease: "power2.in" }, S.s1c + 0.6);
+
+      // M · hidden universe: oil + dirt on skin
+      const M = S.s1c + 1.5;
+      hlOut("#h-a", M - 0.1);
+      slam("#h-m", M + 0.2);
+      loop("#sm .bob", { y: -14 }, { y: 0 }, M, 0.9, S.s2);
+      dirts.forEach((d, i) => loop(d, { y: -(20 + i * 4), x: (i % 2 ? 10 : -10) }, { y: 0, x: 0 }, M, 1.1 + (i % 3) * 0.3, S.s2));
+
+      // B · the soap molecule
+      hlOut("#h-m", S.s2 - 0.2);
+      tl.to("#skin, #sm", { y: 500, opacity: 0, duration: 0.45, ease: "power2.in" }, S.s2 - 0.2);
+      tl.set("#sb", { opacity: 1 }, S.s2);
+      hlIn("#h-b", S.s2 + 0.05);
+      tl.fromTo("#b-mol", { scale: 0, opacity: 0, svgOrigin: "0 0" }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.8)" }, S.s2 + 0.2);
+      tl.fromTo("#b-mol", { rotation: -8, svgOrigin: "0 0" }, { rotation: 8, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 3, immediateRender: false }, S.s2 + 0.7);
+      popIn("#b-oil", S.s2 + 0.6, 0.4);
+      tl.fromTo("#b-drops", { opacity: 0 }, { opacity: 0.85, duration: 0.4 }, S.s2 + 0.8);
+      // head loves water
+      tl.fromTo("#b-arr1", { strokeDasharray: 80, strokeDashoffset: 80 }, { strokeDashoffset: 0, duration: 0.3 }, S.wat);
+      popIn("#l-head", S.wat, 0.35);
+      tl.to("#b-drops", { x: -40, duration: 1.2, ease: "power1.inOut" }, S.wat + 0.2);
+      tl.fromTo("#b-mol", { scale: 1, svgOrigin: "0 0" }, { scale: 1.08, duration: 0.25, yoyo: true, repeat: 3, immediateRender: false }, S.wat + 0.1);
+      // tail sticks to oil
+      tl.fromTo("#b-arr2", { strokeDasharray: 120, strokeDashoffset: 120 }, { strokeDashoffset: 0, duration: 0.3 }, S.oil);
+      popIn("#l-tail", S.oil, 0.35);
+      tl.to("#b-mol", { x: -48, duration: 0.5, ease: "back.in(1.5)" }, S.stick - 0.15);
+      tl.fromTo("#b-oil", { scaleX: 1, svgOrigin: "0 0" }, { scaleX: 0.88, scaleY: 1.1, duration: 0.12, yoyo: true, repeat: 3, immediateRender: false }, S.stick + 0.35);
+
+      // C · micelle
+      hlOut("#h-b", S.s3 - 0.2);
+      tl.to("#l-head, #l-tail", { opacity: 0, duration: 0.25 }, S.s3 - 0.2);
+      tl.to("#sb", { opacity: 0, scale: 0.7, transformOrigin: "540px 820px", duration: 0.4, ease: "power2.in" }, S.s3 - 0.2);
+      tl.to("#skin", { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, S.s3);
+      tl.set("#sc", { opacity: 1 }, S.s3);
+      hlIn("#h-c", S.s3 + 0.1);
+      popIn("#c-oil", S.s3 + 0.15, 0.45);
+      tl.fromTo(mols, { x: 620, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: "power3.out", stagger: 0.17 }, S.s3 + 0.5);
+      const LIFT = S.lift;
+      tl.fromTo("#mic", { rotation: 0, svgOrigin: "0 0" }, { rotation: 50, duration: S.s4 - (S.s3 + 1.5), ease: "none" }, S.s3 + 1.5);
+      tl.fromTo("#c-ring", { opacity: 0 }, { opacity: 0.9, duration: 0.3, yoyo: true, repeat: 3 }, S.mic - 0.3);
+      hlOut("#h-c", S.mic - 0.2);
+      hlIn("#h-c2", S.mic);
+      tl.to("#mic", { y: -115, duration: 1.0, ease: "power2.inOut" }, LIFT);
+      tl.fromTo("#c-clean", { opacity: 0 }, { opacity: 1, duration: 0.3 }, LIFT + 0.6);
+      slam("#c-loose", LIFT + 0.4);
+
+      // D · rinse
+      hlOut("#h-c2", S.s4 + 0.1);
+      tl.to("#c-loose", { opacity: 0, duration: 0.2 }, S.s4 + 0.7);
+      tl.fromTo("#sd", { clipPath: "circle(0px at 540px 760px)" }, { clipPath: "circle(1500px at 540px 760px)", duration: 0.8, ease: "power2.in" }, S.s4 + 0.4);
+      hlIn("#h-d", S.s4 + 0.9);
+      tl.fromTo("#stream", { scaleY: 0, svgOrigin: "560 690" }, { scaleY: 1, duration: 0.35, ease: "power2.out" }, S.s4 + 0.6);
+      tl.fromTo("#st1", { strokeDashoffset: 0 }, { strokeDashoffset: -800, duration: S.brand - S.s4, ease: "none" }, S.s4 + 0.2);
+      tl.fromTo("#st2", { strokeDashoffset: 0 }, { strokeDashoffset: -1000, duration: S.brand - S.s4, ease: "none" }, S.s4 + 0.2);
+      loop("#splash", { y: -12, opacity: 0.4 }, { y: 0, opacity: 0.9 }, S.s4 + 0.5, 0.2, S.brand);
+      loop("#dhl, #dhr", { x: 14 }, { x: 0 }, S.s4 + 0.4, 0.26, S.s4b);
+      tl.fromTo(wash, { y: 0, opacity: 0 }, { y: 520, opacity: 1, duration: 1.4, ease: "power1.in", stagger: 0.22 }, S.s4 + 0.7);
+      tl.to(wash, { opacity: 0, duration: 0.3, stagger: 0.22 }, S.s4 + 1.8);
+      tl.to(".grimeD", { opacity: 0, duration: 2.2, ease: "power1.in" }, S.s4 + 0.8);
+      tl.to(dfoam, { opacity: 0, y: 160, duration: 1.0, stagger: 0.12 }, S.s4 + 1.0);
+      hlOut("#h-d", S.s4b - 0.1);
+      hlIn("#h-d2", S.s4b + 0.1);
+      tl.fromTo("#dspark use", { scale: 0, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(3)", stagger: 0.12 }, S.s4b + 0.2);
+      tl.fromTo("#dspark use", { rotation: 0, transformOrigin: "50% 50%" }, { rotation: 90, duration: 2.5, ease: "none", immediateRender: false }, S.s4b + 0.5);
+
+      // E · brand
+      hlOut("#h-d2", S.brand - 0.2);
+      tl.to("#chip", { opacity: 0, duration: 0.2 }, S.brand - 0.2);
+      tl.fromTo("#se", { opacity: 0 }, { opacity: 1, duration: 0.5 }, S.brand);
+      tl.fromTo("#e-t1", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "back.out(2)" }, S.brand + 0.2);
+      tl.fromTo("#e-t2", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "back.out(2)" }, S.brand + 0.4);
+      tl.fromTo(ebub, { y: 0 }, { y: -500, duration: END - S.brand, ease: "none", stagger: 0.05 }, S.brand);
+
+      // captions: short phrases at the voice's pauses, longest word in yellow
+      const FIX = {};
+      const W = window.WORDS || [], cues = []; let g = [];
+      const SENT = [1.9, 3.02, 7.06, 9.52, 11.33, 13.77, 15.36, 19.44, 23.1]; // sentence/comma starts in the voice
+      W.forEach((w, i) => { g.push(w); const nx = W[i + 1];
+        const brk = !nx || SENT.some(t => Math.abs(nx[1] - t) < 0.03);
+        if (brk || g.length === 4 || nx[1] - w[2] > 0.2 || g.map(x => x[0]).join(" ").length + nx[0].length + 1 > 18) {
+          const prev = cues[cues.length - 1];
+          if (brk && g.length === 1 && prev && !prev.ended && prev.length < 4) prev.push(...g); else cues.push(g);
+          cues[cues.length - 1].ended = brk; g = []; } });
+      const box = document.querySelector("#caps");
+      cues.forEach((c, i) => {
+        const key = c.reduce((a, b) => (b[0].length > a[0].length ? b : a));
+        const d = document.createElement("div"); d.className = "cap"; d.id = "cap" + i;
+        d.innerHTML = c.map(w => { const t = FIX[w[0]] || w[0]; return w === key && c.length > 1 ? `<b>${t}</b>` : t; }).join(" ");
+        box.appendChild(d);
+        const start = i === 0 ? 0.05 : c[0][1], end = i < cues.length - 1 ? cues[i + 1][0][1] : S.vend + 0.2;
+        tl.fromTo(d, { opacity: 0, scale: 0.7, xPercent: -50 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2.4)" }, start);
+        tl.set(d, { opacity: 0 }, end);
+      });
+
+      tl.set({}, {}, END);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

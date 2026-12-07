@@ -28,6 +28,7 @@ Tips/how-to posts beat plain promos. Opuscar style guides: `opuscar-styles/` (in
 
 **Project skills:** `.claude/skills/make-video` (idea → finished MP4) and `.claude/skills/post-video` (Windsor.ai posting,
 `upload.sh` for the public link). Use them; keep them in step with this file when the workflow changes.
+Owner-facing guide: `HOW-TO-MAKE-VIDEOS.md` (update it too when the owner's steps change).
 
 ## Workflow for a new video (keep it cheap: fewer rounds)
 1. Idea → 3 storylines (only if asked) → script (~100 words ≈ 35–40 s) → user approves.
