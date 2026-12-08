@@ -26,9 +26,11 @@ Science diagrams or horror: it makes them look like a joke. No copyrighted chara
 
 ## 2. Script
 
-About 100 words ≈ 35–40 s (Reels must be 3–90 s; longer becomes a normal video post).
-Hook in the first 3 s (a number, a question, a "no electricity, yet…"), one idea per sentence, and end with a
-follow/next-case line. Owner approves the script before any voice work, unless they already sent the voice.
+About 100 words ≈ 30–45 s (Reels must be 3–90 s; longer becomes a normal video post).
+Write it on the 8-beat plan in `improve-video` (hook in 2 s, promise, value early, two open loops, best point last,
+one ask that loops back to the start), using the row for the video's type. Run the draft through the
+`improve-video` skill's script check before showing it. Owner approves the script before any voice work, unless they
+already sent the voice.
 
 ## 3. Voice
 
@@ -73,6 +75,8 @@ Rules learned the hard way (each one broke a render before):
 1. `check --json`: fix every error.
 2. `snapshot --at t1,t2,...` (one per scene + caption changes). **Look at the frames** for overlaps, cut-off text,
    wrong spellings, empty scenes.
+   Before rendering, check the build rules of `improve-video`: speech from frame 1, a visual change every 3–4 s,
+   progress chip for steps, comment card and loop ending.
 3. `render --output renders/<name>.mp4` (~3 min per 40 s; run in background).
 4. Compress + loudness, save to the repo root as `videoN-<topic>.mp4`:
 ```

@@ -26,7 +26,7 @@ Tips/how-to posts beat plain promos. Opuscar style guides: `opuscar-styles/` (in
 - `STORYLINES.md`, `SCRIPT.md`, `charge-script.txt` — video 1's planning files (pattern for new videos).
 - `*.mp4` at the root — finished videos. Each project's `renders/` is git-ignored.
 
-**Project skills:** `.claude/skills/make-video` (idea → finished MP4) and `.claude/skills/post-video` (Windsor.ai posting,
+**Project skills:** `.claude/skills/make-video` (idea → finished MP4), `.claude/skills/improve-video` (retention rules + `audit.sh` to measure a video) and `.claude/skills/post-video` (Windsor.ai posting,
 `upload.sh` for the public link). Use them; keep them in step with this file when the workflow changes.
 Owner-facing guide: `HOW-TO-MAKE-VIDEOS.md` (update it too when the owner's steps change).
 

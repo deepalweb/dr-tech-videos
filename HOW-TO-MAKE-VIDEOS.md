@@ -121,6 +121,7 @@ TikTok caption (shorter, with TikTok hashtags).
 | `give me 5 topic ideas for history` | Topic list to choose from |
 | `make it 3 minutes` | Long video, voice in 5–7 parts |
 | `post it` | Caption → your yes → posted |
+| `improve video4` / `why do people stop watching?` | Measures the video (hook, pauses, slow parts) and lists the fixes |
 | `commit and push` | Saves everything to GitHub (do this at the end of the day) |
 | `pull` | Gets the latest work on another PC |
 
