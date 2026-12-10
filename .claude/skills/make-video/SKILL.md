@@ -34,9 +34,11 @@ already sent the voice.
 
 ## 3. Voice
 
-- **Sinhala (standard):** the owner records it in Google AI Studio, in parts of ≤ ~6 lines, and sends the files **plus
-  the exact text** of each. Don't call any Gemini API and keep no keys here. If the text is missing, ask for it once;
-  alignment needs it.
+- **Sinhala (standard, since 2026-12-09):** generate it here: `python -I -X utf8 tools/gemini_tts.py script.txt voice.wav`
+  (key and model in the git-ignored `.env`; never print the key). It splits into parts of ≤ 6 lines and prints each length.
+  Send the owner `voice.wav` to **listen once** (Sinhala TTS is a Preview feature; we can't hear it) before building.
+  Fallback: the owner records in Google AI Studio in parts of ≤ ~6 lines and sends the files **plus the exact text**
+  of each. If the text is missing, ask for it once; alignment needs it.
   1. Check each part's length and end (cut-off at ~48 s).
   2. Join: `ffmpeg -f concat` with ~0.35 s gaps; `atempo=1.15` if slow; save `voice.wav`.
   3. Owner-pasted timestamps often don't match the real audio. Trust the audio.

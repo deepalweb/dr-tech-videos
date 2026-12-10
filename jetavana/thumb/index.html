@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="si" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="assets/words.js"></script>
+    <script src="assets/rig.js"></script>
+    <!-- Vishwalokaya · ඉතිහාසය · ගොනුව 06: Jetavanaramaya. Style: Halftone Dossier (scene from ../yoda-ela). Voice: Gemini TTS. Facts: SCRIPT.md -->
+    <style>
+      @font-face { font-family: "SinhalaUI"; src: url("assets/fonts/NirmalaB.ttf"); font-weight: 700; font-display: block; }
+      :root { --paper: #EFE3C8; --ink: #2B1D14; --teal: #2E7D7A; --mus: #E2A72E; --red: #D6402B; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); }
+      body { font-family: "SinhalaUI", sans-serif; font-weight: 700; color: var(--ink); }
+      .layer { position: absolute; inset: 0; }
+      .ph { opacity: 0; }
+      svg text { font-family: "SinhalaUI", sans-serif; font-weight: 700; }
+      .k { stroke: var(--ink); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+      .ks { stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+      .kt { stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+      .num { font-family: "Inter"; font-weight: 900; letter-spacing: -4px; }
+      .chip { position: absolute; top: 296px; height: 64px; padding: 0 28px; border-radius: 32px; font-size: 34px; line-height: 64px; }
+      .hl { position: absolute; left: 120px; top: 392px; font-size: 80px; line-height: 1.15; color: var(--ink); text-shadow: 6px 6px 0 var(--teal); white-space: nowrap; }
+      .hl span { display: inline-block; }
+      #caps { position: absolute; left: 0; top: 1120px; width: 1080px; height: 120px; }
+      .cap { position: absolute; left: 450px; top: 0; white-space: nowrap; opacity: 0;
+        background: var(--ink); color: var(--paper); font-size: 56px; line-height: 1; padding: 26px 40px 30px; border-radius: 60px; box-shadow: 10px 10px 0 var(--teal); }
+      .cap b { color: var(--mus); font-weight: 700; }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+      #caps, #pbar, #tag122 { display: none !important; }
+      #thumb { position: absolute; left: 60px; top: 1250px; width: 960px; z-index: 9; background: #F6EED9; border: 8px solid #2B1D14; border-radius: 30px; box-shadow: 12px 12px 0 #2E7D7A; padding: 28px 40px 34px; text-align: center; }
+      #thumb .l1 { font-size: 76px; color: #2B1D14; white-space: nowrap; line-height: 1.2; }
+      #thumb .l2 { font-size: 104px; color: #D6402B; white-space: nowrap; line-height: 1.15; }
+      #thumb .pill { display: inline-block; margin-top: 14px; padding: 8px 30px 14px; border-radius: 40px; background: #2B1D14; color: #F6EED9; font-size: 44px; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="71.2" data-width="1080" data-height="1920">
+      <svg width="0" height="0" style="position:absolute"><defs>
+        <filter id="boil" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="3" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" /></filter>
+        <filter id="rough" x="-5%" y="-10%" width="110%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" result="g" />
+          <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.45" result="m" />
+          <feComposite in="SourceGraphic" in2="m" operator="in" result="c" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="1" seed="9" result="d" />
+          <feDisplacementMap in="c" in2="d" scale="6" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="paperfx"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="2" /><feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.32  0 0 0 0 0.18  0 0 0 0.18 0" /></filter>
+        <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="4" /><feColorMatrix values="0 0 0 0 0.17  0 0 0 0 0.11  0 0 0 0 0.08  0 0 0 0.9 -0.55" /></filter>
+        <pattern id="numdots" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(15)"><circle cx="11" cy="11" r="6.5" fill="#B9781C" /></pattern>
+        <pattern id="earth" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="22" height="22" fill="#D9B98A" /><circle cx="11" cy="11" r="5" fill="#A9773F" /></pattern>
+        <pattern id="green" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="20" height="20" fill="#5E9C6A" /><circle cx="10" cy="10" r="4.5" fill="#3E7550" /></pattern>
+        <pattern id="waterdots" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><rect width="18" height="18" fill="#9FCFCB" /><circle cx="9" cy="9" r="3.5" fill="#5FA9A4" /></pattern>
+      </defs></svg>
+
+      <div id="bg" class="layer clip" data-start="0" data-duration="71.2" data-track-index="0" style="background:var(--paper)">
+        <svg width="1080" height="1920" style="position:absolute;inset:0"><rect width="1080" height="1920" filter="url(#paperfx)" /><rect width="1080" height="1920" filter="url(#grain)" opacity=".5" />
+          <line x1="540" y1="0" x2="540" y2="1920" stroke="#2B1D14" stroke-width="2" opacity=".06" />
+          <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#2B1D14" stroke-width="60" opacity=".06" /></svg>
+      </div>
+
+
+      <div id="scene" class="layer clip" data-start="0" data-duration="71.2" data-track-index="15" data-track-kind="graphics" style="z-index:0">
+        <svg width="1080" height="1920" style="position:absolute;inset:0" data-layout-allow-overlap data-layout-allow-overflow>
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7EFD9" /><stop offset=".5" stop-color="#F6DDAE" /><stop offset="1" stop-color="#EDBE86" /></linearGradient>
+            <linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9773F" /><stop offset=".45" stop-color="#7A5230" /><stop offset="1" stop-color="#2B1D14" /></linearGradient>
+            <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".9" /><stop offset="1" stop-color="#FFE9A8" stop-opacity="0" /></radialGradient>
+            <pattern id="dots2" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="8" cy="8" r="3.2" fill="#2B1D14" opacity=".22" /></pattern>
+            <pattern id="hilldots" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="18" height="18" fill="#6FA7A1" /><circle cx="9" cy="9" r="4" fill="#2E7D7A" /></pattern>
+            <g id="cloudshape"><circle cx="0" cy="0" r="34" /><circle cx="46" cy="-16" r="46" /><circle cx="100" cy="0" r="36" /><rect x="0" y="0" width="100" height="36" /><rect x="-34" y="-2" width="170" height="38" rx="19" /></g>
+            <g id="frond"><path d="M0 0 C40 -64 120 -60 190 6 C130 -14 60 -16 0 0 Z" /></g>
+          </defs>
+          <rect width="1080" height="1260" fill="url(#sky)" />
+          <rect width="1080" height="1260" fill="url(#dots2)" opacity=".5" />
+          <circle cx="950" cy="620" r="300" fill="url(#glow)" />
+          <!-- sun -->
+          <g transform="translate(950 625) scale(.78)"><g id="rays" stroke="#2B1D14" stroke-width="5" stroke-linejoin="round" fill="#F2C14E">
+            <path d="M-12 -118 L0 -176 L12 -118Z" /><path d="M-12 -118 L0 -176 L12 -118Z" transform="rotate(30)" /><path d="M-12 -118 L0 -176 L12 -118Z" transform="rotate(60)" /><path d="M-12 -118 L0 -176 L12 -118Z" transform="rotate(90)" /><path d="M-12 -118 L0 -176 L12 -118Z" transform="rotate(120)" /><path d="M-12 -118 L0 -176 L12 -118Z" transform="rotate(150)" /><path d="M-12 -118 L0 -176 L12 -118Z" transform="rotate(180)" /><path d="M-12 -118 L0 -176 L12 -118Z" transform="rotate(210)" /><path d="M-12 -118 L0 -176 L12 -118Z" transform="rotate(240)" /><path d="M-12 -118 L0 -176 L12 -118Z" transform="rotate(270)" /><path d="M-12 -118 L0 -176 L12 -118Z" transform="rotate(300)" /><path d="M-12 -118 L0 -176 L12 -118Z" transform="rotate(330)" /></g>
+            <circle r="96" fill="#F2C14E" stroke="#2B1D14" stroke-width="7" /><circle r="96" fill="url(#numdots)" opacity=".55" /></g>
+          <!-- clouds -->
+          <g transform="translate(300 735) scale(.8)"><g id="cl1"><use href="#cloudshape" fill="#2B1D14" stroke="#2B1D14" stroke-width="12" /><use href="#cloudshape" fill="#FFF8E6" /></g></g>
+          <g transform="translate(70 770) scale(.7)"><g id="cl2"><use href="#cloudshape" fill="#2B1D14" stroke="#2B1D14" stroke-width="12" /><use href="#cloudshape" fill="#FFF8E6" /></g></g>
+          <g transform="translate(800 790) scale(.8)"><g id="cl3"><use href="#cloudshape" fill="#2B1D14" stroke="#2B1D14" stroke-width="12" /><use href="#cloudshape" fill="#FFF8E6" /></g></g>
+          <!-- birds -->
+          <g transform="translate(700 690)"><g id="b1"><path d="M-24 0 Q-12 -20 0 0 Q12 -20 24 0" fill="none" stroke="#2B1D14" stroke-width="6" stroke-linecap="round" /></g></g>
+          <g transform="translate(770 650) scale(.8)"><g id="b2"><path d="M-24 0 Q-12 -20 0 0 Q12 -20 24 0" fill="none" stroke="#2B1D14" stroke-width="6" stroke-linecap="round" /></g></g>
+          <g transform="translate(640 740) scale(.65)"><g id="b3"><path d="M-24 0 Q-12 -20 0 0 Q12 -20 24 0" fill="none" stroke="#2B1D14" stroke-width="6" stroke-linecap="round" /></g></g>
+          <!-- far hills, near hills -->
+          <path d="M0 880 Q130 770 300 850 T620 820 T900 800 T1080 840 V1200 H0Z" fill="url(#hilldots)" stroke="#2B1D14" stroke-width="6" stroke-linejoin="round" />
+          <path d="M0 960 Q200 880 420 950 T800 930 T1080 950 V1200 H0Z" fill="#5E9C6A" stroke="#2B1D14" stroke-width="6" stroke-linejoin="round" />
+          <path d="M0 960 Q200 880 420 950 T800 930 T1080 950 V1200 H0Z" fill="url(#green)" opacity=".6" />
+          <!-- palms (right) -->
+          <g transform="translate(1000 1130)"><g id="palm1">
+            <path d="M0 0 C26 -90 -14 -200 24 -330" fill="none" stroke="#2B1D14" stroke-width="30" stroke-linecap="round" /><path d="M0 0 C26 -90 -14 -200 24 -330" fill="none" stroke="#B98A52" stroke-width="18" stroke-linecap="round" />
+            <g transform="translate(24 -330)" fill="#3E7550" stroke="#2B1D14" stroke-width="6" stroke-linejoin="round">
+              <use href="#frond" transform="rotate(-160)" /><use href="#frond" transform="rotate(-120)" /><use href="#frond" transform="rotate(-70)" /><use href="#frond" transform="rotate(-20)" /><use href="#frond" transform="rotate(20)" /><use href="#frond" transform="rotate(-200)" />
+              <circle cx="-6" cy="14" r="12" fill="#8A5A34" /><circle cx="14" cy="16" r="12" fill="#8A5A34" /></g></g></g>
+          <g transform="translate(1062 1130) scale(.7)"><g id="palm2">
+            <path d="M0 0 C-20 -80 20 -170 -10 -260" fill="none" stroke="#2B1D14" stroke-width="30" stroke-linecap="round" /><path d="M0 0 C-20 -80 20 -170 -10 -260" fill="none" stroke="#B98A52" stroke-width="18" stroke-linecap="round" />
+            <g transform="translate(-10 -260)" fill="#5E9C6A" stroke="#2B1D14" stroke-width="7" stroke-linejoin="round">
+              <use href="#frond" transform="rotate(-160)" /><use href="#frond" transform="rotate(-110)" /><use href="#frond" transform="rotate(-60)" /><use href="#frond" transform="rotate(-10)" /><use href="#frond" transform="rotate(30)" /></g></g></g>
+          <!-- soil strata under the ground line -->
+          <path d="M0 1228 H1080 V1340 Q900 1326 700 1346 T330 1336 T0 1344 Z" fill="url(#earth)" stroke="#2B1D14" stroke-width="6" stroke-linejoin="round" />
+          <path d="M0 1344 Q160 1326 330 1336 T700 1346 T1080 1340 V1500 Q850 1480 620 1506 T240 1494 T0 1510 Z" fill="#B58A52" stroke="#2B1D14" stroke-width="6" stroke-linejoin="round" />
+          <path d="M0 1344 Q160 1326 330 1336 T700 1346 T1080 1340 V1500 Q850 1480 620 1506 T240 1494 T0 1510 Z" fill="url(#dots2)" />
+          <path d="M0 1510 Q240 1494 620 1506 T1080 1500 V1920 H0Z" fill="url(#deep)" stroke="#2B1D14" stroke-width="6" />
+          <path d="M0 1510 Q240 1494 620 1506 T1080 1500 V1920 H0Z" fill="url(#dots2)" />
+          <g fill="#E9D9B5" stroke="#2B1D14" stroke-width="5">
+            <ellipse cx="120" cy="1290" rx="22" ry="14" /><ellipse cx="420" cy="1296" rx="16" ry="10" /><ellipse cx="760" cy="1284" rx="24" ry="14" /><ellipse cx="960" cy="1300" rx="14" ry="9" />
+            <ellipse cx="250" cy="1420" rx="26" ry="16" /><ellipse cx="560" cy="1440" rx="18" ry="11" /><ellipse cx="880" cy="1410" rx="28" ry="17" /><ellipse cx="90" cy="1600" rx="30" ry="18" fill="#9AA0A8" /><ellipse cx="700" cy="1650" rx="34" ry="20" fill="#9AA0A8" /><ellipse cx="420" cy="1740" rx="24" ry="14" fill="#9AA0A8" /><ellipse cx="950" cy="1790" rx="26" ry="15" fill="#9AA0A8" /></g>
+          <g fill="none" stroke="#2B1D14" stroke-width="5" stroke-linecap="round" opacity=".55"><path d="M180 1232 C190 1290 150 1330 170 1390" /><path d="M640 1232 C620 1280 660 1320 640 1380" /><path d="M900 1232 C910 1270 880 1300 900 1350" /></g>
+        </svg>
+      </div>
+
+      <div id="stage" class="layer clip" data-start="0" data-duration="71.2" data-track-index="1" data-track-kind="graphics" style="z-index:1">
+        <svg id="stsvg" width="1080" height="1920" style="position:absolute;inset:0" data-layout-allow-overlap data-layout-allow-overflow>
+          <defs>
+            <pattern id="brickpat" width="64" height="32" patternUnits="userSpaceOnUse"><rect width="64" height="32" fill="#B5643C" /><path d="M0 0 H64 M0 16 H64 M32 0 V16 M0 16 V32 M64 16 V32" stroke="#2B1D14" stroke-width="3" /></pattern>
+            <pattern id="sand" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><rect width="16" height="16" fill="#F2C14E" /><circle cx="8" cy="8" r="3.5" fill="#B9781C" /></pattern>
+            <pattern id="clay" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width="16" height="16" fill="#C46A3E" /><circle cx="8" cy="8" r="4" fill="#8A3E22" /></pattern>
+            <pattern id="rock" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="24" height="24" fill="#8C8F96" /><circle cx="12" cy="12" r="5" fill="#5E6168" /></pattern>
+            <pattern id="stones" width="40" height="28" patternUnits="userSpaceOnUse"><rect width="40" height="28" fill="#A9773F" /><ellipse cx="12" cy="9" rx="10" ry="7" fill="#9AA0A8" stroke="#2B1D14" stroke-width="2.5" /><ellipse cx="31" cy="20" rx="9" ry="6" fill="#B7BCC3" stroke="#2B1D14" stroke-width="2.5" /></pattern>
+            <pattern id="pyr" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="18" height="18" fill="#E7C27A" /><circle cx="9" cy="9" r="4" fill="#B9781C" /></pattern>
+            <g id="eleph">
+              <g fill="#9AA0A8" class="ks"><rect x="-88" y="-78" width="36" height="78" rx="10" /><rect x="-44" y="-78" width="36" height="78" rx="10" /><rect x="34" y="-78" width="36" height="78" rx="10" /><rect x="74" y="-78" width="36" height="78" rx="10" /></g>
+              <g fill="#8A5A34" class="ks"><rect x="-92" y="-28" width="44" height="28" rx="6" /><rect x="-48" y="-28" width="44" height="28" rx="6" /><rect x="30" y="-28" width="44" height="28" rx="6" /><rect x="70" y="-28" width="44" height="28" rx="6" /></g>
+              <g stroke="#E9D9B5" stroke-width="3"><path d="M-84 -14 H-56 M-40 -14 H-12 M38 -14 H66 M78 -14 H106" /></g>
+              <ellipse cx="0" cy="-130" rx="118" ry="78" fill="#9AA0A8" class="k" /><ellipse cx="0" cy="-130" rx="118" ry="78" fill="url(#dots2)" />
+              <path d="M-114 -150 q-30 20 -22 60" fill="none" stroke="#2B1D14" stroke-width="7" stroke-linecap="round" />
+              <path d="M150 -150 Q182 -90 166 -30 Q156 -20 144 -30 Q156 -90 124 -126Z" fill="#9AA0A8" class="ks" />
+              <circle cx="112" cy="-168" r="58" fill="#9AA0A8" class="k" />
+              <path d="M74 -206 Q24 -168 60 -112 Q100 -126 100 -176Z" fill="#B7BCC3" class="ks" />
+              <circle cx="128" cy="-180" r="6" fill="#2B1D14" /><path d="M140 -128 q24 12 34 -8" stroke="#FFF8E6" stroke-width="9" fill="none" stroke-linecap="round" />
+            </g>
+            <g id="house"><path d="M-26 0 V-34 H26 V0Z" fill="#FFF8E6" class="ks" /><path d="M-34 -32 L0 -60 L34 -32Z" fill="#D6402B" class="ks" /><rect x="-7" y="-18" width="14" height="18" fill="#2B1D14" /></g>
+            <clipPath id="panelclip"><rect x="90" y="520" width="900" height="640" rx="24" /></clipPath>
+          </defs>
+          <rect x="-60" y="1160" width="1200" height="70" fill="url(#earth)" class="k" />
+
+          <!-- A · hook: the stupa as it was, then the two pyramids -->
+          <g id="pyrs" class="ph">
+            <g transform="translate(0 1160)"><g id="py1"><path d="M0 0 L240 -738 L480 0Z" fill="url(#pyr)" class="k" /><path d="M240 -738 L300 0" stroke="#2B1D14" stroke-width="4" opacity=".4" /></g></g>
+            <g transform="translate(190 1160)"><g id="py2"><path d="M0 0 L230 -722 L460 0Z" fill="url(#pyr)" class="k" /><path d="M230 -722 L290 0" stroke="#2B1D14" stroke-width="4" opacity=".4" /></g></g>
+            <g transform="translate(240 540)"><g id="pb1"><circle r="40" fill="#2E7D7A" class="ks" /><text y="16" text-anchor="middle" class="num" font-size="46" fill="#FFF8E6">1</text></g></g>
+            <g transform="translate(420 560)"><g id="pb2"><circle r="40" fill="#2E7D7A" class="ks" /><text y="16" text-anchor="middle" class="num" font-size="46" fill="#FFF8E6">2</text></g></g>
+          </g>
+          <g id="stupaA"></g>
+          <g transform="translate(780 500)"><g id="pb3" class="ph"><circle r="46" fill="#D6402B" class="ks" /><text y="18" text-anchor="middle" class="num" font-size="54" fill="#FFF8E6">3</text></g></g>
+          <g id="ruler" class="ph">
+            <path d="M1040 1160 V543" stroke="#2B1D14" stroke-width="8" /><path d="M1020 543 H1060 M1020 1160 H1060" stroke="#2B1D14" stroke-width="8" />
+            <g stroke="#2B1D14" stroke-width="4"><path d="M1030 1037 H1050 M1030 913 H1050 M1030 790 H1050 M1030 666 H1050" /></g>
+          </g>
+          <g transform="translate(905 840)"><g id="tag122" class="ph"><rect x="-80" y="-34" width="160" height="68" rx="34" fill="#E2A72E" class="ks" /><text y="14" text-anchor="middle" class="num" font-size="40" fill="#2B1D14">122 m</text></g></g>
+
+          <!-- B · promise: 3 secrets -->
+          <g transform="translate(210 930)"><g id="bd1" class="ph"><circle r="70" fill="#E2A72E" class="k" /><text y="28" text-anchor="middle" class="num" font-size="84" fill="#2B1D14">1</text><text y="124" text-anchor="middle" font-size="40" fill="#2B1D14">ගඩොල්</text></g></g>
+          <g transform="translate(440 930)"><g id="bd2" class="ph"><circle r="70" fill="#2E7D7A" class="k" /><text y="28" text-anchor="middle" class="num" font-size="84" fill="#FFF8E6">2</text><text y="124" text-anchor="middle" font-size="40" fill="#2B1D14">අත්තිවාරම</text></g></g>
+          <g transform="translate(670 930)"><g id="bd3" class="ph"><circle r="70" fill="#D6402B" class="k" /><text y="28" text-anchor="middle" class="num" font-size="84" fill="#FFF8E6">3</text><text y="124" text-anchor="middle" font-size="40" fill="#2B1D14">රහස?</text></g></g>
+
+          <!-- C · clue 1: bricks, 93 million, 8,000 houses -->
+          <g id="wall" class="ph"></g>
+          <g id="cast1"></g>
+          <g id="houses" class="ph"></g>
+          <g transform="translate(540 760)"><g id="tag8000" class="ph"><rect x="-200" y="-38" width="400" height="76" rx="38" fill="#E2A72E" class="ks" /><text y="16" text-anchor="middle" font-size="44" fill="#2B1D14">ගෙවල් 8,000ක්!</text></g></g>
+          <g transform="translate(740 560)"><g id="tennent" class="ph"><rect x="-150" y="-60" width="300" height="120" rx="12" fill="#FFF8E6" class="k" /><path d="M-120 30 L-80 -30 L-70 -24 L-110 36Z" fill="#E2A72E" class="ks" /><text x="20" y="-6" text-anchor="middle" font-size="36" fill="#2B1D14">ටෙනන්ට්</text><text x="20" y="34" text-anchor="middle" font-family="Inter" font-weight="900" font-size="28" fill="#2B1D14">E. TENNENT</text></g></g>
+          <g id="press" class="ph"><g id="stupaP"></g>
+            <g stroke="#D6402B" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M380 1060 V1150 M350 1120 L380 1150 L410 1120" /><path d="M540 1060 V1150 M510 1120 L540 1150 L570 1120" /><path d="M700 1060 V1150 M670 1120 L700 1150 L730 1120" /></g>
+            <text x="740" y="820" class="num" font-size="220" fill="#D6402B">?</text></g>
+
+          <!-- D · clue 2: the foundation, cut away -->
+          <g id="fnd" class="ph">
+            <rect x="90" y="520" width="900" height="640" rx="24" fill="#F6EED9" />
+            <g clip-path="url(#panelclip)">
+              <rect x="90" y="520" width="900" height="180" fill="#F7EFD9" />
+              <rect x="90" y="700" width="900" height="320" fill="url(#earth)" />
+              <rect x="90" y="1020" width="900" height="140" fill="url(#rock)" />
+              <path d="M90 1020 H990" stroke="#2B1D14" stroke-width="6" />
+              <g stroke="#2B1D14" stroke-width="4" fill="none" opacity=".6"><path d="M200 1060 l30 30 l-10 40 M620 1040 l-20 40 l30 30 M860 1070 l20 50" /></g>
+              <path d="M330 700 L370 1020 H710 L750 700Z" fill="#7A5230" class="ks" />
+              <g id="fill1"><path d="M370 1020 L352 870 H728 L710 1020Z" fill="url(#stones)" class="ks" /></g>
+              <g id="fill2"><path d="M352 870 L333 706 H747 L728 870Z" fill="url(#stones)" class="ks" /></g>
+              <path d="M90 700 H990" stroke="#2B1D14" stroke-width="6" />
+              <g id="stupaF"></g>
+              <g id="elA"></g><g id="elB"></g>
+            </g>
+            <rect x="90" y="520" width="900" height="640" rx="24" fill="none" class="k" />
+            <g id="dim85" class="ph"><path d="M790 706 V1014" stroke="#D6402B" stroke-width="7" /><path d="M770 706 H810 M770 1014 H810" stroke="#D6402B" stroke-width="7" />
+              <g transform="translate(790 860)"><rect x="-70" y="-30" width="140" height="60" rx="30" fill="#D6402B" class="ks" /><text y="12" text-anchor="middle" class="num" font-size="34" fill="#FFF8E6">8.5 m</text></g></g>
+            <g transform="translate(250 1090)"><g id="lb-rock" class="ph"><rect x="-130" y="-32" width="260" height="64" rx="32" fill="#E2A72E" class="ks" /><text y="13" text-anchor="middle" font-size="36" fill="#2B1D14">ගල් පාෂාණය</text></g></g>
+            <g transform="translate(250 590)"><g id="mvs" class="ph"><rect x="-120" y="-40" width="240" height="80" rx="10" fill="#E9D9B5" class="ks" /><rect x="-136" y="-46" width="20" height="92" rx="8" fill="#8A5A34" class="ks" /><rect x="116" y="-46" width="20" height="92" rx="8" fill="#8A5A34" class="ks" /><text y="12" text-anchor="middle" font-size="36" fill="#2B1D14">මහාවංසය</text></g></g>
+            <g transform="translate(690 600)"><g id="lb-boot" class="ph"><rect x="-170" y="-34" width="340" height="68" rx="34" fill="#E2A72E" class="ks" /><text y="13" text-anchor="middle" font-size="34" fill="#2B1D14">හම බැඳපු කකුල්!</text></g></g>
+          </g>
+
+          <!-- E · clue 3: inside one brick -->
+          <g id="brick" class="ph">
+            <rect x="240" y="760" width="600" height="250" rx="14" fill="#B5643C" class="k" />
+            <g id="bsand" class="ph"><rect x="240" y="760" width="360" height="250" rx="14" fill="url(#sand)" class="k" /></g>
+            <g id="bclay" class="ph"><rect x="600" y="760" width="210" height="250" fill="url(#clay)" class="k" /></g>
+            <rect x="240" y="760" width="600" height="250" rx="14" fill="none" class="k" />
+            <g id="lsand" class="ph"><rect x="270" y="1030" width="290" height="66" rx="33" fill="#F2C14E" class="ks" /><text x="415" y="1076" text-anchor="middle" font-size="38" fill="#2B1D14">වැලි 60%</text></g>
+            <g id="lclay" class="ph"><rect x="580" y="1030" width="260" height="66" rx="33" fill="#C46A3E" class="ks" /><text x="710" y="1076" text-anchor="middle" font-size="38" fill="#FFF8E6">මැටි 35%</text></g>
+            <g id="mag"><circle cx="760" cy="720" r="80" fill="#FFF8E6" fill-opacity=".35" stroke="#2B1D14" stroke-width="12" /><path d="M816 776 L900 860" stroke="#2B1D14" stroke-width="22" stroke-linecap="round" /><text x="760" y="752" text-anchor="middle" class="num" font-size="100" fill="#D6402B">?</text></g>
+            <g id="sq1" class="ph"><rect x="490" y="840" width="90" height="90" fill="#FFF8E6" fill-opacity=".6" stroke="#D6402B" stroke-width="7" stroke-dasharray="12 8" /><text x="535" y="900" text-anchor="middle" class="num" font-size="28" fill="#2B1D14">1 cm²</text></g>
+            <g transform="translate(535 840) scale(.75)"><g id="kg44" class="ph"><path d="M-80 -10 L-60 -150 H60 L80 -10Z" fill="#5E6168" class="k" /><path d="M-30 -150 Q-30 -200 0 -200 Q30 -200 30 -150" fill="none" stroke="#2B1D14" stroke-width="14" /><text y="-60" text-anchor="middle" class="num" font-size="44" fill="#FFF8E6">44 kg</text></g></g>
+          </g>
+
+          <!-- F · the paddy-heap shape spreads the load -->
+          <g id="shape" class="ph"><g id="stupaS"></g>
+            <g id="arrows" fill="none" stroke="#2E7D7A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+              <path class="ar" d="M540 760 C470 770 410 840 380 960" /><path class="ar" d="M540 760 C610 770 670 840 700 960" />
+              <path class="ar" d="M540 760 C420 790 330 900 300 1100" /><path class="ar" d="M540 760 C660 790 750 900 780 1100" />
+            </g>
+            <g transform="translate(220 620)"><g id="paddy" class="ph"><path d="M-110 50 Q-60 -70 0 -76 Q60 -70 110 50Z" fill="url(#sand)" class="k" /><text y="100" text-anchor="middle" font-size="36" fill="#2B1D14">වී ගොඩ</text></g></g>
+          </g>
+
+          <!-- G · still standing today -->
+          <g id="today" class="ph"><g id="stupaT"></g>
+            <g transform="translate(300 1010)"><g id="tag71" class="ph"><rect x="-150" y="-36" width="300" height="72" rx="36" fill="#E2A72E" class="ks" /><text y="14" text-anchor="middle" font-size="38" fill="#2B1D14">අදත් · 71 m</text></g></g>
+          </g>
+
+          <!-- H · the ask -->
+          <g id="files" class="ph">
+            <g transform="translate(260 960)"><g id="f1"><path d="M-90 -70 H-20 L0 -50 H90 V70 H-90Z" fill="#E2A72E" class="k" /><text y="40" text-anchor="middle" class="num" font-size="80" fill="#2B1D14">?</text></g></g>
+            <g transform="translate(540 960)"><g id="f2"><path d="M-90 -70 H-20 L0 -50 H90 V70 H-90Z" fill="#2E7D7A" class="k" /><text y="40" text-anchor="middle" class="num" font-size="80" fill="#FFF8E6">?</text></g></g>
+            <g transform="translate(820 960)"><g id="f3"><path d="M-90 -70 H-20 L0 -50 H90 V70 H-90Z" fill="#D6402B" class="k" /><text y="40" text-anchor="middle" class="num" font-size="80" fill="#FFF8E6">?</text></g></g>
+          </g>
+        </svg>
+      </div>
+
+      <div id="over" class="layer clip" data-start="0" data-duration="71.2" data-track-index="2" data-track-kind="graphics" style="z-index:2">
+        <div id="t-name" class="hl ph"><span>ජේතවනා<span style="color:var(--red)">රාමය</span></span></div>
+        <div id="t-ch1" class="hl ph"><span>1 · <span style="color:var(--red)">ගඩොල්</span></span></div>
+        <div id="t-ch2" class="hl ph"><span>2 · <span style="color:var(--red)">අත්තිවාරම</span></span></div>
+        <div id="t-loop" class="hl ph" style="font-size:72px"><span>ලොකුම <span style="color:var(--red)">රහස?</span></span></div>
+        <div id="t-ch3" class="hl ph" style="font-size:72px"><span>3 · <span style="color:var(--red)">ගඩොලේ රහස</span></span></div>
+        <div id="t-shape" class="hl ph" style="font-size:72px"><span>වී ගොඩ <span style="color:var(--red)">හැඩය</span></span></div>
+        <div id="t-ask" class="hl ph" style="font-size:72px"><span>ඊළඟ <span style="color:var(--red)">ගොනුව?</span></span></div>
+        <svg id="cbub" class="layer ph" width="1080" height="1920" style="position:absolute;inset:0" data-layout-allow-overlap data-layout-allow-overflow>
+          <g transform="translate(130 560)"><g id="cbub-g"><path class="k" fill="#F6EED9" d="M0 0 H560 Q590 0 590 30 V100 Q590 130 560 130 H110 L60 176 L70 130 H30 Q0 130 0 100 V30 Q0 0 0 0 Z" />
+            <text x="295" y="86" text-anchor="middle" font-size="54" fill="#2B1D14">Comment කරන්න</text></g></g>
+        </svg>
+      </div>
+
+      <div id="s-top" class="layer clip" data-start="0" data-duration="71.2" data-track-index="8" data-track-kind="captions" style="z-index:5">
+        <svg width="1080" height="1920" style="position:absolute;inset:0"><defs><radialGradient id="vg" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#2B1D14" stop-opacity="0" /><stop offset="1" stop-color="#2B1D14" stop-opacity=".38" /></radialGradient></defs><rect width="1080" height="1920" fill="url(#vg)" /></svg>
+        <svg id="wipe" width="1080" height="1920" style="position:absolute;inset:0"><g id="wp1" fill="#E2A72E"></g><g id="wp2" fill="#2E7D7A"></g><g id="wp3" fill="#2B1D14"></g><g id="wp4" fill="#D6402B"></g><g id="wp5" fill="#E2A72E"></g><g id="wp0" fill="#E2A72E"></g></svg>
+        <div id="chip1" class="chip" style="left:120px;background:var(--ink);color:var(--paper)">ගොනුව 06</div>
+        <div id="chip2" class="chip" style="left:384px;border:4px solid var(--ink);background:var(--paper);line-height:56px">ඉතිහාසය</div>
+        <div id="rec" class="chip" style="right:192px;background:var(--paper);font-family:Inter;font-weight:900;font-size:30px;letter-spacing:3px"><span id="recdot" style="color:var(--red)">●</span> CASE 06</div>
+        <div id="pbar" style="position:absolute;left:120px;top:1262px;width:840px;height:14px;border-radius:7px;background:rgba(43,29,20,.35)"><div id="pfill" style="position:absolute;inset:0;border-radius:7px;background:#E2A72E;transform-origin:0 50%;transform:scaleX(0)"></div><div style="position:absolute;left:194px;top:-4px;width:6px;height:22px;background:#2B1D14"></div><div style="position:absolute;left:361px;top:-4px;width:6px;height:22px;background:#2B1D14"></div><div style="position:absolute;left:555px;top:-4px;width:6px;height:22px;background:#2B1D14"></div></div>
+        <div id="caps"></div><div id="thumb"><div class="l1">ලෝකයේ 3 වෙනි උසම</div><div class="l2">ලංකාවේ!</div><div class="pill">ජේතවනාරාමය · මීටර් 122</div></div>
+        <div id="flash"></div>
+      </div>
+
+      <audio id="vo" src="voice.wav" data-start="0" data-duration="70.49" data-track-index="9" data-volume="1"></audio>
+      <audio id="music" src="assets/music.mp3" data-start="0" data-duration="71.2" data-track-index="14" data-volume="1"></audio>
+      <audio id="fx0" src="assets/sfx/whoosh.mp3" data-start="0.00" data-duration="0.57" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="fx1" src="assets/sfx/pop.mp3" data-start="2.40" data-duration="0.72" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx2" src="assets/sfx/impact-bass-1.mp3" data-start="4.92" data-duration="1.4" data-track-index="12" data-volume="0.25"></audio>
+      <audio id="fx3" src="assets/sfx/riser.mp3" data-start="6.10" data-duration="1.4" data-track-index="13" data-volume="0.18"></audio>
+      <audio id="fx4" src="assets/sfx/ping.mp3" data-start="6.70" data-duration="1.32" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="fx5" src="assets/sfx/whoosh.mp3" data-start="8.21" data-duration="0.57" data-track-index="11" data-volume="0.25"></audio>
+      <audio id="fx6" src="assets/sfx/pop.mp3" data-start="9.40" data-duration="0.72" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="fx7" src="assets/sfx/pop.mp3" data-start="9.80" data-duration="0.72" data-track-index="13" data-volume="0.3"></audio>
+      <audio id="fx8" src="assets/sfx/impact-bass-2.mp3" data-start="12.99" data-duration="1.4" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="fx9" src="assets/sfx/pop.mp3" data-start="14.40" data-duration="0.72" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx10" src="assets/sfx/pop.mp3" data-start="14.80" data-duration="0.72" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="fx11" src="assets/sfx/pop.mp3" data-start="15.20" data-duration="0.72" data-track-index="13" data-volume="0.3"></audio>
+      <audio id="fx12" src="assets/sfx/whoosh-short.mp3" data-start="16.38" data-duration="0.57" data-track-index="10" data-volume="0.22"></audio>
+      <audio id="fx13" src="assets/sfx/ping.mp3" data-start="18.63" data-duration="1.32" data-track-index="11" data-volume="0.25"></audio>
+      <audio id="fx14" src="assets/sfx/sparkle.mp3" data-start="21.00" data-duration="1.4" data-track-index="12" data-volume="0.22"></audio>
+      <audio id="fx15" src="assets/sfx/pop.mp3" data-start="22.60" data-duration="0.72" data-track-index="13" data-volume="0.3"></audio>
+      <audio id="fx16" src="assets/sfx/click-soft.mp3" data-start="24.49" data-duration="0.37" data-track-index="10" data-volume="0.4"></audio>
+      <audio id="fx17" src="assets/sfx/error.mp3" data-start="27.09" data-duration="1.4" data-track-index="11" data-volume="0.18"></audio>
+      <audio id="fx18" src="assets/sfx/impact-bass-1.mp3" data-start="29.40" data-duration="1.4" data-track-index="12" data-volume="0.25"></audio>
+      <audio id="fx19" src="assets/sfx/whoosh-short.mp3" data-start="30.52" data-duration="0.57" data-track-index="13" data-volume="0.22"></audio>
+      <audio id="fx20" src="assets/sfx/pop.mp3" data-start="32.27" data-duration="0.72" data-track-index="10" data-volume="0.3"></audio>
+      <audio id="fx21" src="assets/sfx/ping.mp3" data-start="33.48" data-duration="1.32" data-track-index="11" data-volume="0.22"></audio>
+      <audio id="fx22" src="assets/sfx/click-soft.mp3" data-start="36.15" data-duration="0.37" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="fx23" src="assets/sfx/impact-bass-2.mp3" data-start="36.95" data-duration="1.4" data-track-index="13" data-volume="0.3"></audio>
+      <audio id="fx24" src="assets/sfx/pop.mp3" data-start="38.46" data-duration="0.72" data-track-index="10" data-volume="0.3"></audio>
+      <audio id="fx25" src="assets/sfx/impact-bass-1.mp3" data-start="39.90" data-duration="1.4" data-track-index="11" data-volume="0.22"></audio>
+      <audio id="fx26" src="assets/sfx/impact-bass-2.mp3" data-start="40.50" data-duration="1.4" data-track-index="12" data-volume="0.18"></audio>
+      <audio id="fx27" src="assets/sfx/impact-bass-2.mp3" data-start="41.46" data-duration="1.4" data-track-index="13" data-volume="0.18"></audio>
+      <audio id="fx28" src="assets/sfx/pop.mp3" data-start="41.94" data-duration="0.72" data-track-index="10" data-volume="0.3"></audio>
+      <audio id="fx29" src="assets/sfx/impact-bass-2.mp3" data-start="42.42" data-duration="1.4" data-track-index="11" data-volume="0.18"></audio>
+      <audio id="fx30" src="assets/sfx/whoosh-short.mp3" data-start="43.93" data-duration="0.57" data-track-index="12" data-volume="0.22"></audio>
+      <audio id="fx31" src="assets/sfx/riser.mp3" data-start="44.60" data-duration="1.4" data-track-index="13" data-volume="0.16"></audio>
+      <audio id="fx32" src="assets/sfx/sparkle.mp3" data-start="48.74" data-duration="1.4" data-track-index="10" data-volume="0.22"></audio>
+      <audio id="fx33" src="assets/sfx/sparkle.mp3" data-start="50.34" data-duration="1.4" data-track-index="11" data-volume="0.2"></audio>
+      <audio id="fx34" src="assets/sfx/click-soft.mp3" data-start="51.90" data-duration="0.37" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="fx35" src="assets/sfx/ping.mp3" data-start="53.05" data-duration="1.32" data-track-index="13" data-volume="0.22"></audio>
+      <audio id="fx36" src="assets/sfx/impact-bass-1.mp3" data-start="53.75" data-duration="1.4" data-track-index="10" data-volume="0.35"></audio>
+      <audio id="fx37" src="assets/sfx/whoosh-short.mp3" data-start="56.89" data-duration="0.57" data-track-index="11" data-volume="0.22"></audio>
+      <audio id="fx38" src="assets/sfx/pop.mp3" data-start="57.98" data-duration="0.72" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="fx39" src="assets/sfx/chime.mp3" data-start="59.34" data-duration="1.4" data-track-index="13" data-volume="0.25"></audio>
+      <audio id="fx40" src="assets/sfx/whoosh.mp3" data-start="61.69" data-duration="0.57" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="fx41" src="assets/sfx/pop.mp3" data-start="64.38" data-duration="0.72" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx42" src="assets/sfx/whoosh-short.mp3" data-start="66.77" data-duration="0.57" data-track-index="12" data-volume="0.22"></audio>
+      <audio id="fx43" src="assets/sfx/pop.mp3" data-start="67.40" data-duration="0.72" data-track-index="13" data-volume="0.28"></audio>
+      <audio id="fx44" src="assets/sfx/pop.mp3" data-start="67.65" data-duration="0.72" data-track-index="10" data-volume="0.28"></audio>
+      <audio id="fx45" src="assets/sfx/pop.mp3" data-start="67.90" data-duration="0.72" data-track-index="11" data-volume="0.28"></audio>
+      <audio id="fx46" src="assets/sfx/click-soft.mp3" data-start="69.63" data-duration="0.37" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="fx47" src="assets/sfx/whoosh-short.mp3" data-start="70.00" data-duration="0.57" data-track-index="13" data-volume="0.22"></audio>
+    </div>
+
+    <script>
+      const NS = "http://www.w3.org/2000/svg";
+      const W = window.WORDS, R = window.Rig;
+      const END = 71.2;
+      for (let w = 0; w <= 5; w++) for (let i = 0; i < 9; i++) for (let j = 0; j < 16; j++) {
+        const c = document.createElementNS(NS, "circle"); c.setAttribute("cx", 60 + i * 120); c.setAttribute("cy", 60 + j * 120); c.setAttribute("r", 0); c.dataset.o = i + j; document.querySelector("#wp" + w).appendChild(c);
+      }
+      // the stupa (base centre at 0,0, 656 high at s=1): white as built, brick-red as it stands today
+      const STUPA = (fill, over) => `<rect x="-270" y="-40" width="540" height="40" fill="#E9D9B5" class="ks"/>
+        <rect x="-240" y="-62" width="480" height="24" fill="${fill}" class="ks"/><rect x="-232" y="-84" width="464" height="24" fill="${fill}" class="ks"/><rect x="-224" y="-104" width="448" height="22" fill="${fill}" class="ks"/>
+        <path d="M-220 -102 C-222 -330 -118 -430 0 -430 C118 -430 222 -330 220 -102Z" fill="${fill}" class="k"/>
+        <path d="M-220 -102 C-222 -330 -118 -430 0 -430 C118 -430 222 -330 220 -102Z" fill="${over}" opacity=".5"/>
+        <rect x="-62" y="-482" width="124" height="56" fill="${fill}" class="ks"/><rect x="-42" y="-522" width="84" height="42" fill="${fill}" class="ks"/>
+        <path d="M-36 -520 L0 -650 L36 -520Z" fill="${fill}" class="ks"/><g stroke="#2B1D14" stroke-width="4"><path d="M-30 -545 H30 M-24 -570 H24 M-18 -595 H18 M-12 -620 H12"/></g>
+        <circle cy="-656" r="10" fill="#E2A72E" class="ks"/>`;
+      const stupa = (id, cx, base, s, today) => { document.getElementById(id).innerHTML = `<g transform="translate(${cx} ${base}) scale(${s})">${today ? STUPA("#B5643C", "url(#brickpat)") : STUPA("#FFF8E6", "url(#dots2)")}</g>`; };
+      stupa("stupaA", 780, 1160, 0.94); stupa("stupaP", 540, 1050, 0.6); stupa("stupaF", 540, 700, 0.3); stupa("stupaS", 540, 1160, 0.62); stupa("stupaT", 760, 1160, 0.85, true);
+      // number cards (label above, big number below), made once
+      const over = document.querySelector("#over");
+      [["c3", "එදා ලෝකයේ උසම", "3 වෙනි", 190], ["c122", "උස", "122 m", 190], ["c93", "ගඩොල්", "මිලියන 93+", 130], ["c44", "1 cm² ට", "44 kg", 190], ["c1700", "අවුරුදු", "1,700+", 170]].forEach(([id, l, n, fs], i) => {
+        const s = document.createElementNS(NS, "svg"); s.id = id; s.setAttribute("width", 1080); s.setAttribute("height", 1920);
+        s.setAttribute("class", "layer" + (i ? " ph" : "")); s.setAttribute("style", "position:absolute;inset:0");
+        s.innerHTML = `<text x="120" y="470" font-size="54" fill="#2B1D14">${l}</text><text x="120" y="655" class="num" font-size="${fs}" fill="#E2A72E">${n}</text><text x="120" y="655" class="num" font-size="${fs}" fill="url(#numdots)" opacity=".85" data-layout-ignore style="mix-blend-mode:multiply">${n}</text>`;
+        over.insertBefore(s, over.firstChild);
+      });
+      // clue 1: a brick wall grows row by row, then 8,000 houses
+      const wall = document.querySelector("#wall");
+      for (let i = 0; i < 10; i++) wall.insertAdjacentHTML("beforeend", `<rect class="wrow ks" id="wr${i}" x="420" y="${1128 - i * 32}" width="540" height="32" fill="url(#brickpat)"/>`);
+      const houses = document.querySelector("#houses"); let hn = 0;
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 8; c++) houses.insertAdjacentHTML("beforeend", `<g transform="translate(${170 + c * 105 + (r % 2) * 40} ${880 + r * 80})"><g class="hs" id="hs${hn++}"><use href="#house"/></g></g>`);
+      // clue 2: two elephants stamp the foundation (outer: place, mid: rise with the fill, inner: stamp)
+      [["elA", 450, "e1"], ["elB", 640, "e2"]].forEach(([g, x, id]) => { document.getElementById(g).innerHTML = `<g transform="translate(${x} 870) scale(.55)"><g id="${id}m"><g id="${id}"><use href="#eleph"/></g></g></g>`; });
+      // paddy-heap arrows follow the dome down to the ground
+      const AR = ["M540 905 C470 915 425 990 410 1150", "M540 905 C610 915 655 990 670 1150", "M540 905 C440 930 360 1030 330 1160", "M540 905 C640 930 720 1030 750 1160"];
+      document.querySelectorAll(".ar").forEach((p, i) => { p.setAttribute("d", AR[i]); p.setAttribute("stroke-dasharray", "400"); p.setAttribute("stroke-dashoffset", "400"); });
+      // a worker carries bricks in (character kit, history colours)
+      const wk = R.make(document.getElementById("cast1"), { x: 0, y: 1160 - 118 * 1.2, s: 1.2, skin: "#C98B5E", shirt: "#E9D9B5", bottom: "sarong", pants: "#D6402B", hair: "short", shoes: "#8A5A34" });
+      wk.root.setAttribute("opacity", 0);
+
+      const tl = gsap.timeline({ paused: true });
+      const popIn = (sel, t, d = 0.35) => tl.fromTo(sel, { scale: 0, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: d, ease: "back.out(2.2)", immediateRender: false }, t);
+      const show = (sel, t, d = 0.25) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d, immediateRender: false }, t);
+      const hide = (sel, t, d = 0.2) => tl.to(sel, { opacity: 0, duration: d }, t);
+      const punch = (sel, t) => tl.fromTo(sel, { scale: 1.15, opacity: 0, transformOrigin: "0% 60%" }, { scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, t);
+      const shake = (sel, t) => [16, -12, 9, -5, 3, 0].forEach((x, i) => tl.to(sel, { x, y: -x * 0.6, duration: 0.04, ease: "none" }, t + i * 0.04));
+      const wipe = (w, t) => gsap.utils.toArray("#wp" + w + " circle").forEach(c => {
+        const o = +c.dataset.o * 0.014;
+        tl.fromTo(c, { attr: { r: 0 } }, { attr: { r: 88 }, duration: 0.22, ease: "power2.out", immediateRender: false }, t - 0.45 + o);
+        tl.fromTo(c, { attr: { r: 88 } }, { attr: { r: 0 }, duration: 0.22, ease: "power2.in", immediateRender: false }, t + 0.02 + o);
+      });
+      const bob = (sel, t, d, n, amt) => tl.fromTo(sel, { y: 0 }, { y: amt, duration: d, ease: "sine.inOut", yoyo: true, repeat: n, immediateRender: false }, t);
+
+      popIn("#chip1", 0.6, 0.3); popIn("#chip2", 0.7, 0.3); popIn("#rec", 0.8, 0.3);
+      tl.to("#recdot", { opacity: 0.15, duration: 0.01, yoyo: true, repeat: 200, repeatDelay: 0.55 }, 1.2);
+      tl.fromTo("#pfill", { scaleX: 0 }, { scaleX: 1, duration: END - 0.4, ease: "none" }, 0);
+      [[0, 16.68], [16.68, 30.82], [30.82, 44.23], [44.23, 57.19], [57.19, 61.69], [61.69, 67.07], [67.07, 70.3]].forEach(([a, b]) => {
+        tl.fromTo("#stage", { scale: 1 }, { scale: 1.05, transformOrigin: "50% 60%", duration: b - a, ease: "none", immediateRender: false }, a);
+      });
+      // scene life
+      tl.to("#rays", { rotation: 40, transformOrigin: "50% 50%", duration: END, ease: "none" }, 0);
+      tl.fromTo("#cl1", { x: -80 }, { x: 160, duration: END, ease: "none" }, 0);
+      tl.fromTo("#cl2", { x: -40 }, { x: 200, duration: END, ease: "none" }, 0);
+      tl.fromTo("#cl3", { x: 60 }, { x: -160, duration: END, ease: "none" }, 0);
+      [["#b1", 0.35, 14], ["#b2", 0.42, 10], ["#b3", 0.3, 8]].forEach(([b, d, a]) => {
+        tl.fromTo(b, { scaleY: 1, y: 0 }, { scaleY: -0.5, y: a, duration: d, yoyo: true, repeat: Math.floor(END / d) - 1, ease: "sine.inOut", transformOrigin: "50% 100%" }, 0);
+        tl.fromTo(b, { x: 0 }, { x: -60, duration: END, ease: "none" }, 0);
+      });
+      tl.fromTo("#palm1", { rotation: -1.6, transformOrigin: "50% 100%" }, { rotation: 1.6, duration: 2.4, yoyo: true, repeat: 28, ease: "sine.inOut" }, 0);
+      tl.fromTo("#palm2", { rotation: 1.8, transformOrigin: "50% 100%" }, { rotation: -1.8, duration: 2.1, yoyo: true, repeat: 32, ease: "sine.inOut" }, 0);
+
+      // A · hook: the stupa, "3rd tallest", 122 m, behind only two pyramids
+      tl.fromTo("#c3", { scale: 1.15, transformOrigin: "0% 60%" }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, 0);
+      popIn("#pb3", 2.4); tl.fromTo("#stupaA", { scale: 1 }, { scale: 1.03, transformOrigin: "72% 100%", duration: 0.25, yoyo: true, repeat: 1, immediateRender: false }, 4.92);
+      hide("#c3", 5.95, 0.15); punch("#c122", 6.08);
+      tl.fromTo("#ruler", { opacity: 0, scaleY: 0, transformOrigin: "50% 100%" }, { opacity: 1, scaleY: 1, duration: 0.6, ease: "power2.out", immediateRender: false }, 6.1);
+      popIn("#tag122", 6.7);
+      hide("#c122", 8.05, 0.15);
+      show("#pyrs", 8.21, 0.1); tl.fromTo("#py1", { y: 760 }, { y: 0, duration: 0.6, ease: "power3.out", immediateRender: false }, 8.21);
+      tl.fromTo("#py2", { y: 760 }, { y: 0, duration: 0.6, ease: "power3.out", immediateRender: false }, 8.45);
+      popIn("#pb1", 9.4); popIn("#pb2", 9.8);
+
+      // B · the file name and the promise
+      hide("#pyrs, #ruler, #tag122, #pb3, #pb1, #pb2", 11.7, 0.15);
+      tl.fromTo("#chip1", { scale: 1 }, { scale: 1.12, transformOrigin: "50% 50%", duration: 0.2, yoyo: true, repeat: 3, immediateRender: false }, 11.85);
+      punch("#t-name", 12.99);
+      hide("#stupaA", 14.2, 0.15);
+      popIn("#bd1", 14.4); popIn("#bd2", 14.8); popIn("#bd3", 15.2); bob("#bd3", 15.6, 0.25, 3, -10);
+
+      // C · clue 1: bricks
+      wipe(1, 16.68);
+      hide("#t-name, #bd1, #bd2, #bd3", 16.5, 0.1);
+      show("#t-ch1", 16.7, 0.1);
+      wk.a.x = -140; wk.apply(); tl.set(wk.root, { opacity: 1 }, 16.7);
+      R.walk(tl, wk, 16.75, 1.5, 300); R.pose(tl, wk, "point", 18.3);
+      show("#wall", 17.7, 0.05);
+      for (let i = 0; i < 10; i++) tl.fromTo("#wr" + i, { scaleY: 0, opacity: 0, transformOrigin: "50% 100%" }, { scaleY: 1, opacity: 1, duration: 0.18, ease: "back.out(2)", immediateRender: false }, 17.76 + i * 0.26);
+      hide("#t-ch1", 18.5, 0.12); punch("#c93", 18.63);
+      hide("#c93, #wall", 20.85, 0.15); tl.set(wk.root, { opacity: 0 }, 20.95);
+      show("#houses", 21.0, 0.05);
+      for (let i = 0; i < 32; i++) popIn("#hs" + i, 21.0 + i * 0.07, 0.25);
+      popIn("#tag8000", 22.6);
+      popIn("#tennent", 24.49); tl.fromTo("#tennent", { rotation: -4 }, { rotation: 4, transformOrigin: "50% 50%", duration: 0.5, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, 24.9);
+      // loop 1: how did the ground hold it?
+      hide("#houses, #tag8000, #tennent", 26.9, 0.15);
+      show("#press", 27.09, 0.15); bob("#press g[stroke]", 27.3, 0.3, 7, 14); shake("#stage", 29.4);
+
+      // D · clue 2: the foundation
+      wipe(2, 30.82);
+      hide("#press", 30.65, 0.1);
+      show("#t-ch2", 30.85, 0.1);
+      tl.fromTo("#fnd", { opacity: 0, scale: 0.9, transformOrigin: "50% 60%" }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)", immediateRender: false }, 32.27);
+      tl.set("#stupaF, #elA, #elB", { opacity: 0 }, 0);
+      tl.fromTo("#dim85", { opacity: 0, scaleY: 0, transformOrigin: "50% 0%" }, { opacity: 1, scaleY: 1, duration: 0.45, ease: "power2.out", immediateRender: false }, 33.48);
+      popIn("#lb-rock", 36.15); tl.fromTo("#fnd rect[fill='url(#rock)']", { opacity: 0.6 }, { opacity: 1, duration: 0.2, yoyo: true, repeat: 3, immediateRender: false }, 36.15);
+      tl.set("#stupaF", { opacity: 1 }, 36.9); tl.fromTo("#stupaF", { y: -260 }, { y: 0, duration: 0.45, ease: "bounce.out", immediateRender: false }, 36.9);
+      popIn("#mvs", 38.46);
+      // back in time: elephants stamp the stones down
+      hide("#stupaF, #dim85, #lb-rock", 39.7, 0.12); tl.set("#fill2", { opacity: 0 }, 39.8);
+      tl.set("#elA, #elB", { opacity: 1 }, 39.82);
+      tl.fromTo("#e1, #e2", { y: -300 }, { y: 0, duration: 0.35, ease: "bounce.out", immediateRender: false }, 39.82);
+      for (let k = 0; k < 7; k++) { tl.to("#e1", { y: -40, duration: 0.17, yoyo: true, repeat: 1, ease: "sine.out" }, 40.3 + k * 0.48); tl.to("#e2", { y: -40, duration: 0.17, yoyo: true, repeat: 1, ease: "sine.out" }, 40.54 + k * 0.48); }
+      tl.set("#fill2", { opacity: 1 }, 40.9); tl.fromTo("#fill2", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 2.4, ease: "none", immediateRender: false }, 40.9);
+      tl.to("#e1m, #e2m", { y: -298, duration: 2.4, ease: "none" }, 40.9);
+      popIn("#lb-boot", 41.94); bob("#lb-boot", 42.4, 0.3, 3, -10);
+
+      // E · loop 2 + clue 3: inside one brick
+      wipe(3, 44.23);
+      hide("#fnd, #t-ch2, #mvs, #lb-boot", 44.05, 0.1);
+      show("#t-loop", 44.3, 0.1); show("#brick", 44.3, 0.1); bob("#mag", 44.6, 0.35, 5, -16);
+      hide("#t-loop, #mag", 47.15, 0.12); show("#t-ch3", 47.31, 0.1);
+      tl.fromTo("#bsand", { opacity: 0, scaleX: 0, transformOrigin: "0% 50%" }, { opacity: 1, scaleX: 1, duration: 0.6, ease: "power2.out", immediateRender: false }, 48.74); popIn("#lsand", 49.1);
+      tl.fromTo("#bclay", { opacity: 0, scaleX: 0, transformOrigin: "0% 50%" }, { opacity: 1, scaleX: 1, duration: 0.5, ease: "power2.out", immediateRender: false }, 50.34); popIn("#lclay", 50.6);
+      hide("#t-ch3", 51.75, 0.12); popIn("#sq1", 51.9);
+      punch("#c44", 53.05);
+      tl.set("#kg44", { opacity: 1 }, 53.3); tl.fromTo("#kg44", { y: -420 }, { y: 0, duration: 0.6, ease: "bounce.out", immediateRender: false }, 53.3);
+      shake("#stage", 53.75);
+
+      // F · the paddy-heap shape spreads the load
+      wipe(4, 57.19);
+      hide("#brick, #c44, #kg44, #sq1, #lsand, #lclay", 57.0, 0.1);
+      show("#t-shape", 57.22, 0.1); show("#shape", 57.22, 0.1);
+      popIn("#paddy", 57.98);
+      document.querySelectorAll(".ar").forEach((p, i) => tl.to(p, { strokeDashoffset: 0, duration: 0.8, ease: "power2.out" }, 59.34 + i * 0.15));
+
+      // G · still standing, 1,700 years later
+      hide("#shape, #t-shape", 61.55, 0.15);
+      show("#today", 61.69, 0.25); punch("#c1700", 61.69);
+      tl.fromTo("#stupaT", { y: 40 }, { y: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, 61.69);
+      popIn("#tag71", 64.38);
+
+      // H · the one ask
+      wipe(5, 67.07);
+      hide("#today, #c1700", 66.9, 0.1);
+      show("#t-ask", 67.1, 0.1); show("#files", 67.1, 0.05);
+      popIn("#f1", 67.4); popIn("#f2", 67.65); popIn("#f3", 67.9); bob("#f2", 68.4, 0.3, 3, -12);
+      show("#cbub", 69.63, 0.05);
+      tl.fromTo("#cbub-g", { scale: 0, opacity: 0, transformOrigin: "10% 100%" }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2.2)" }, 69.63);
+
+      // I · loop back to the first picture
+      wipe(0, 70.3);
+      hide("#t-ask, #cbub, #files", 70.15, 0.1);
+      show("#stupaA", 70.3, 0.1); show("#c3", 70.3, 0.1);
+      tl.fromTo("#c3", { scale: 1.15, transformOrigin: "0% 60%" }, { scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 70.3);
+
+      // captions: short phrases at the voice's pauses, longest word in mustard
+      const cues = []; let g = [];
+      W.forEach((w, i) => { g.push(w); const nx = W[i + 1];
+        if (!nx || g.length === 4 || nx[1] - w[2] > 0.2 || g.map(x => x[0]).join(" ").length + nx[0].length + 1 > 17) { cues.push(g); g = []; } });
+      const box = document.querySelector("#caps");
+      cues.forEach((c, i) => {
+        const key = c.reduce((a, b) => (b[0].length > a[0].length ? b : a));
+        const d = document.createElement("div"); d.className = "cap"; d.id = "cap" + i;
+        d.innerHTML = c.map(w => (w === key && c.length > 1 ? `<b>${w[0]}</b>` : w[0])).join(" ");
+        box.appendChild(d);
+        const start = i === 0 ? 0.05 : c[0][1], end = i < cues.length - 1 ? cues[i + 1][0][1] : 70.3;
+        tl.fromTo(d, { opacity: 0, scale: 0.7, xPercent: -50 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2.4)" }, start);
+        tl.set(d, { opacity: 0 }, end);
+      });
+
+      tl.set({}, {}, END);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

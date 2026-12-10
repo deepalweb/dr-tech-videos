@@ -49,7 +49,12 @@ Want a different style? Just say so.
 Claude writes about **100 words (35–40 seconds)**: a strong hook in the first 3 seconds, one idea per sentence, and a
 follow line at the end. Read it and reply `ok` or tell Claude what to change.
 
-## Step 4: Record the Sinhala voice (Google AI Studio)
+## Step 4: Sinhala voice
+
+**New (Dec 2026): Claude can make the voice itself** with the Gemini API (`tools/gemini_tts.py`; your key is in the git-ignored `.env`).
+You only listen to the result and say `ok` or which word is wrong. The manual AI Studio way below still works as a fallback.
+
+### Fallback: record it in Google AI Studio
 
 1. Open Google AI Studio's speech generation.
 2. Paste the script in **parts of up to about 6 lines**. Longer text gets cut off at about 48 seconds.

@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="si" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!-- Vishwalokaya · ආන්දරේ කතා 01: ආන්දරේ මැරුණු හැටි. Cartoon people from assets/rig.js (../characters). Voice: Gemini TTS -->
+    <style>
+      @font-face { font-family: "SinhalaUI"; src: url("assets/fonts/NirmalaB.ttf"); font-weight: 700; font-display: block; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #E9B97A; }
+      body { font-family: "SinhalaUI", sans-serif; font-weight: 700; color: #22252C; }
+      .layer { position: absolute; inset: 0; }
+      .ph { opacity: 0; }
+      .k { stroke: #22252C; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+      .ks { stroke: #22252C; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+      .hl { position: absolute; left: 540px; white-space: nowrap; text-align: center; font-size: 74px; line-height: 1.2; }
+      .mk { background: #FFC93C; padding: 4px 26px 12px; border-radius: 22px; border: 6px solid #22252C; box-shadow: 8px 8px 0 #22252C; }
+      .pill { position: absolute; left: 540px; top: 300px; padding: 8px 28px 12px; border-radius: 34px; background: #22252C; color: #fff; font-size: 34px; white-space: nowrap; }
+      .bub { position: absolute; padding: 16px 30px 22px; border-radius: 40px; background: #fff; border: 6px solid #22252C; font-size: 46px; white-space: nowrap; box-shadow: 8px 8px 0 rgba(34,37,44,.25); }
+      .bub::after { content: ""; position: absolute; bottom: -34px; width: 0; height: 0; border: 18px solid transparent; border-top: 26px solid #22252C; }
+      .bub.l::after { left: 60px; } .bub.r::after { right: 60px; }
+      .coin { position: absolute; left: 540px; padding: 14px 40px 20px; border-radius: 60px; background: #FFC93C; border: 7px solid #22252C; font-size: 54px; white-space: nowrap; box-shadow: 10px 10px 0 #22252C; }
+      .coin span { font-family: "Inter"; font-weight: 900; font-size: 80px; }
+      #caps { position: absolute; left: 0; top: 1120px; width: 1080px; height: 120px; }
+      .cap { position: absolute; left: 540px; top: 0; white-space: nowrap; opacity: 0; background: #fff; border: 6px solid #22252C; font-size: 48px; line-height: 1; padding: 20px 32px 26px; border-radius: 30px; box-shadow: 8px 8px 0 #22252C; }
+      .cap b { font-weight: 700; background: #FFC93C; padding: 0 10px 4px; border-radius: 12px; }
+      #wipe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #FFC93C; border-left: 14px solid #22252C; border-right: 14px solid #22252C; transform: translateX(-120%); }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+      #caps, #bA2, #flash, #wipe { display: none !important; }
+      #thumb { position: absolute; inset: 0; }
+      #thumb .t1 { position: absolute; left: 540px; top: 300px; transform: translateX(-50%); padding: 8px 30px 14px; border-radius: 36px; background: #22252C; color: #fff; font-size: 42px; white-space: nowrap; }
+      #thumb .t2 { position: absolute; left: 540px; top: 1160px; transform: translateX(-50%); font-size: 80px; white-space: nowrap; }
+      #thumb .t3 { position: absolute; left: 540px; top: 1330px; transform: translateX(-50%); font-size: 58px; white-space: nowrap; color: #fff; -webkit-text-stroke: 14px #22252C; paint-order: stroke fill; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="75.6" data-width="1080" data-height="1920">
+      <svg id="art" class="clip" width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0" data-start="0" data-duration="75.6" data-track-index="0">
+        <defs><clipPath id="abovemat"><rect x="0" y="0" width="1080" height="1046" /></clipPath></defs>
+      </svg>
+      <div class="layer clip" id="ov" data-start="0" data-duration="75.6" data-track-index="1">
+        <div id="hk" class="hl" style="top:330px"><span class="mk">මළ මිනිය නැඟිට්ටා!</span></div>
+        <div id="cb1" class="coin ph" style="top:500px">රත්තරන් කාසි <span>100</span></div>
+        <div id="ttl" class="ph"><div class="pill">ආන්දරේ කතා · 01</div><div class="hl" style="top:380px"><span class="mk">ආන්දරේ මැරුණු හැටි</span></div></div>
+        <div id="bA1" class="bub l ph" style="left:140px;top:380px">මගේ නෝනා මැරුණා!</div>
+        <div id="bW1" class="bub l ph" style="left:140px;top:380px">අනේ, ආන්දරේ මැරුණා!</div>
+        <div id="bK" class="bub l ph" style="left:110px;top:370px">මැරුණේ නෝනා!</div>
+        <div id="bQ" class="bub r ph" style="left:380px;top:370px">නෑ, මැරුණේ ආන්දරේ!</div>
+        <div id="qq" class="hl ph" style="top:330px"><span class="mk">ආන්දරේට අහුවුණාද?</span></div>
+        <div id="cb2" class="coin ph" style="top:330px">රත්තරන් කාසි <span>100</span></div>
+        <div id="bA2" class="bub l ph" style="left:120px;top:400px">මුලින්ම මැරුණේ මම!</div>
+        <div id="mo" class="ph"><div class="pill">කතාවේ පාඩම</div><div class="hl" style="top:370px;font-size:66px">ලොකුම ධනය<br />රත්තරන් නෙවෙයි</div><div id="mo2" class="hl ph" style="top:560px;font-size:66px"><span class="mk">ඉක්මනින් හිතන මොළය</span></div></div>
+        <div id="as" class="ph"><div class="hl" style="top:330px;font-size:70px">ඊළඟ ආන්දරේ කතාව?</div><div id="as2" class="hl ph" style="top:470px"><span class="mk">Comment කරන්න</span></div></div>
+        <div id="caps"></div><div id="thumb"><div class="t1">ආන්දරේ කතා · 01</div><div class="t2"><span class="mk">මළ මිනිය නැඟිට්ටා!</span></div><div class="t3">රත්තරන් කාසි 100ක් වෙනුවෙන්!</div></div>
+        <div id="flash"></div>
+        <div id="wipe"></div>
+      </div>
+      <audio id="vo" src="voice.wav" data-start="0" data-duration="75.04" data-track-index="9" data-volume="1"></audio>
+      <audio id="fx0" src="assets/sfx/whoosh.mp3" data-start="0.00" data-duration="0.57" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="fx1" src="assets/sfx/sparkle.mp3" data-start="2.23" data-duration="1.4" data-track-index="11" data-volume="0.25"></audio>
+      <audio id="fx2" src="assets/sfx/whoosh-short.mp3" data-start="4.40" data-duration="0.57" data-track-index="12" data-volume="0.22"></audio>
+      <audio id="fx3" src="assets/sfx/whoosh-short.mp3" data-start="9.25" data-duration="0.57" data-track-index="13" data-volume="0.22"></audio>
+      <audio id="fx4" src="assets/sfx/impact-bass-2.mp3" data-start="11.80" data-duration="1.4" data-track-index="10" data-volume="0.2"></audio>
+      <audio id="fx5" src="assets/sfx/whoosh-short.mp3" data-start="13.40" data-duration="0.57" data-track-index="11" data-volume="0.22"></audio>
+      <audio id="fx6" src="assets/sfx/pop.mp3" data-start="17.97" data-duration="0.72" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="fx7" src="assets/sfx/sparkle.mp3" data-start="20.50" data-duration="1.4" data-track-index="13" data-volume="0.22"></audio>
+      <audio id="fx8" src="assets/sfx/whoosh-short.mp3" data-start="23.15" data-duration="0.57" data-track-index="10" data-volume="0.22"></audio>
+      <audio id="fx9" src="assets/sfx/pop.mp3" data-start="26.62" data-duration="0.72" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx10" src="assets/sfx/sparkle.mp3" data-start="28.10" data-duration="1.4" data-track-index="12" data-volume="0.22"></audio>
+      <audio id="fx11" src="assets/sfx/whoosh-short.mp3" data-start="29.70" data-duration="0.57" data-track-index="13" data-volume="0.22"></audio>
+      <audio id="fx12" src="assets/sfx/impact-bass-1.mp3" data-start="31.40" data-duration="1.4" data-track-index="10" data-volume="0.3"></audio>
+      <audio id="fx13" src="assets/sfx/whoosh-short.mp3" data-start="32.65" data-duration="0.57" data-track-index="11" data-volume="0.22"></audio>
+      <audio id="fx14" src="assets/sfx/pop.mp3" data-start="34.21" data-duration="0.72" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="fx15" src="assets/sfx/pop.mp3" data-start="37.00" data-duration="0.72" data-track-index="13" data-volume="0.3"></audio>
+      <audio id="fx16" src="assets/sfx/whoosh-short.mp3" data-start="38.75" data-duration="0.57" data-track-index="10" data-volume="0.22"></audio>
+      <audio id="fx17" src="assets/sfx/whoosh-short.mp3" data-start="42.05" data-duration="0.57" data-track-index="11" data-volume="0.22"></audio>
+      <audio id="fx18" src="assets/sfx/ping.mp3" data-start="47.40" data-duration="1.32" data-track-index="12" data-volume="0.25"></audio>
+      <audio id="fx19" src="assets/sfx/sparkle.mp3" data-start="54.72" data-duration="1.4" data-track-index="13" data-volume="0.25"></audio>
+      <audio id="fx20" src="assets/sfx/impact-bass-1.mp3" data-start="57.05" data-duration="1.4" data-track-index="10" data-volume="0.35"></audio>
+      <audio id="fx21" src="assets/sfx/pop.mp3" data-start="57.10" data-duration="0.72" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx22" src="assets/sfx/pop.mp3" data-start="60.30" data-duration="0.72" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="fx23" src="assets/sfx/pop.mp3" data-start="63.45" data-duration="0.72" data-track-index="13" data-volume="0.3"></audio>
+      <audio id="fx24" src="assets/sfx/sparkle.mp3" data-start="64.85" data-duration="1.4" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="fx25" src="assets/sfx/whoosh-short.mp3" data-start="66.40" data-duration="0.57" data-track-index="11" data-volume="0.22"></audio>
+      <audio id="fx26" src="assets/sfx/chime.mp3" data-start="69.86" data-duration="1.4" data-track-index="12" data-volume="0.25"></audio>
+      <audio id="fx27" src="assets/sfx/whoosh-short.mp3" data-start="71.40" data-duration="0.57" data-track-index="13" data-volume="0.22"></audio>
+      <audio id="fx28" src="assets/sfx/pop.mp3" data-start="74.09" data-duration="0.72" data-track-index="10" data-volume="0.3"></audio>
+      <audio id="fx29" src="assets/sfx/whoosh-short.mp3" data-start="74.70" data-duration="0.57" data-track-index="11" data-volume="0.22"></audio>
+      <audio id="music" src="assets/music.mp3" data-start="0" data-duration="75.6" data-track-index="8" data-volume="1"></audio>
+    </div>
+    <script src="assets/words.js"></script>
+    <script src="assets/rig.js"></script>
+    <script>
+      const END = 75.6, tl = gsap.timeline({ paused: true }), R = Rig, NS = "http://www.w3.org/2000/svg";
+      const svg = document.getElementById("art");
+      const mk = (tag, at, p) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); p.appendChild(e); return e; };
+      const grp = (p, html) => { const g = mk("g", {}, p); if (html) g.innerHTML = html; return g; };
+
+      // ---------- backgrounds (flat cartoon, CARTOON-STYLE palette) ----------
+      const roofBeams = `<rect width="1080" height="300" fill="#7A4E2E"/><path d="M0 300 H1080" class="k" fill="none"/>` +
+        [90, 330, 570, 810, 1050].map(x => `<rect x="${x - 26}" y="0" width="52" height="300" fill="#5E3A20"/>`).join("");
+      const BG = {
+        hut: `<rect width="1080" height="1920" fill="#E9B97A"/>${roofBeams}
+          <path d="M140 420 q40 30 18 80 M930 700 q-30 40 -10 90 M330 760 q20 30 0 60" stroke="#C98B5E" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <g transform="translate(600 400)"><rect class="k" width="270" height="230" rx="8" fill="#CFEAF7"/><path d="M0 170 q70 -50 140 -14 t130 -6 V230 H0Z" fill="#7CC36B"/><path class="k" d="M90 0 V230 M180 0 V230" fill="none"/><rect class="k" width="270" height="230" rx="8" fill="none"/></g>
+          <rect y="960" width="1080" height="960" fill="#A9764B"/><path class="k" d="M0 960 H1080" fill="none"/><path d="M0 1180 H1080" stroke="#93643D" stroke-width="6"/><path d="M0 1330 H1080" stroke="#93643D" stroke-width="6"/><path d="M0 1500 H1080" stroke="#93643D" stroke-width="6"/><path d="M0 1700 H1080" stroke="#93643D" stroke-width="6"/><ellipse cx="760" cy="1420" rx="150" ry="34" fill="#93643D"/>
+          <g transform="translate(150 960)"><path class="k" d="M-62 -2 Q-78 -70 -40 -100 L-40 -122 L40 -122 L40 -100 Q78 -70 62 -2Z" fill="#C2693E"/><path d="M-50 -70 H50" stroke="#8E4426" stroke-width="7"/></g>`,
+        mat: `<rect class="k" x="70" y="1000" width="940" height="112" rx="14" fill="#F2C98A"/>` +
+          [140, 230, 320, 410, 500, 590, 680, 770, 860, 950].map(x => `<path d="M${x} 1006 V1106" stroke="#D9A35F" stroke-width="8"/>`).join(""),
+        palace: `<rect width="1080" height="1920" fill="#FFE3A3"/><rect width="1080" height="300" fill="#C7322B"/>
+          <path d="M0 300 ${Array.from({ length: 12 }, (_, i) => `q45 50 90 0`).join(" ")} V300Z" fill="#FFC93C" class="ks"/>
+          <path class="k" d="M250 960 V560 Q540 300 830 560 V960Z" fill="#FFD27A"/>
+          ${[95, 985].map(x => `<rect class="k" x="${x - 55}" y="380" width="110" height="580" fill="#E8453C"/><rect class="k" x="${x - 75}" y="360" width="150" height="46" rx="8" fill="#FFC93C"/><rect class="k" x="${x - 75}" y="920" width="150" height="46" rx="8" fill="#FFC93C"/>`).join("")}
+          <rect y="960" width="1080" height="960" fill="#F2C98A"/><path class="k" d="M0 960 H1080" fill="none"/><path d="M0 1100 H1080" stroke="#E2B574" stroke-width="5"/><path d="M0 1260 H1080" stroke="#E2B574" stroke-width="5"/><path d="M0 1450 H1080" stroke="#E2B574" stroke-width="5"/><path d="M0 1680 H1080" stroke="#E2B574" stroke-width="5"/>
+          <path class="k" d="M430 960 H650 L800 1920 H280Z" fill="#E8453C"/>`,
+        throne: `<g transform="translate(700 960)"><path class="k" d="M-140 0 V-440 Q0 -560 140 -440 V0Z" fill="#E8453C"/><path d="M-100 -40 V-410 Q0 -500 100 -410 V-40Z" fill="#C7322B"/><circle class="ks" cx="0" cy="-470" r="26" fill="#FFC93C"/><rect class="k" x="-180" y="-170" width="360" height="70" rx="20" fill="#FFC93C"/></g>`,
+        curtains: [[180, 1], [900, -1]].map(([x, d]) => `<path class="k" d="M${x - 90 * d} 300 Q${x - 20 * d} 640 ${x - 70 * d} 960 H${x + 90 * d} Q${x + 30 * d} 640 ${x + 90 * d} 300Z" fill="#8E5BC9"/><path d="M${x - 40 * d} 320 Q${x + 10 * d} 640 ${x - 20 * d} 940" stroke="#B48AE0" stroke-width="10" fill="none"/>`).join("") +
+          `<rect class="k" x="420" y="820" width="240" height="140" rx="40" fill="#E86FA0"/>`,
+        night: `<rect width="1080" height="1920" fill="#1E2A4F"/>` +
+          [[120, 380], [260, 520], [420, 340], [560, 600], [700, 360], [980, 560], [880, 330], [320, 700], [180, 820]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#FFF3C4"/>`).join("") +
+          `<g id="moon"><circle cx="800" cy="500" r="96" fill="#FFF3C4"/><circle cx="770" cy="480" r="16" fill="#EADFA8"/><circle cx="830" cy="540" r="11" fill="#EADFA8"/></g>
+          <path d="M0 1010 V780 H130 V660 l60 -80 60 80 V780 H400 V600 l140 -160 140 160 V780 H830 V660 l60 -80 60 80 V780 H1080 V1010Z" fill="#141B33"/>
+          ${[[505, 640], [555, 640], [180, 720], [890, 720], [300, 840], [760, 840], [530, 860]].map(([x, y]) => `<rect x="${x}" y="${y}" width="26" height="40" rx="12" fill="#FFC93C"/>`).join("")}
+          <rect y="1010" width="1080" height="910" fill="#183526"/>`,
+        village: `<rect width="1080" height="1920" fill="#CFEAF7"/><circle cx="200" cy="420" r="70" fill="#FFC93C" class="ks"/>
+          <path d="M0 860 Q260 700 520 860 T1080 820 V1000 H0Z" fill="#9BD484" class="ks"/>
+          <rect y="960" width="1080" height="960" fill="#7CC36B"/><path class="k" d="M0 960 H1080" fill="none"/>
+          <path d="M300 1920 Q420 1300 520 960 H600 Q640 1300 760 1920Z" fill="#F2C98A"/>
+          <g transform="translate(110 960)"><path class="k" d="M0 0 Q-10 -300 30 -520" fill="none" stroke-width="30" stroke="#22252C"/><path d="M0 0 Q-10 -300 30 -520" fill="none" stroke-width="18" stroke="#A9764B"/>
+            ${[-150, -100, -40, 20, 80, 140].map(a => `<path class="ks" d="M30 -520 q${Math.cos(a * Math.PI / 180) * 90} ${Math.sin(a * Math.PI / 180) * 60 - 40} ${Math.cos(a * Math.PI / 180) * 180} ${Math.sin(a * Math.PI / 180) * 120 + 30} q${-Math.cos(a * Math.PI / 180) * 70} -20 ${-Math.cos(a * Math.PI / 180) * 180} ${-Math.sin(a * Math.PI / 180) * 120 - 30}Z" fill="#4CB86A"/>`).join("")}</g>
+          <g transform="translate(0 0)"><rect class="k" x="620" y="650" width="380" height="310" fill="#E9B97A"/><path class="k" d="M580 670 L810 450 L1040 670Z" fill="#C99A4A"/><path d="M640 640 L810 480 M700 650 L810 520 M980 640 L810 480" stroke="#A97A2A" stroke-width="6"/><rect class="k" x="760" y="780" width="100" height="180" rx="6" fill="#5A3A22"/><rect class="k" x="660" y="740" width="70" height="70" fill="#5A3A22"/></g>`,
+        card: `<rect width="1080" height="1920" fill="#FFC93C"/><g id="rays">` + Array.from({ length: 12 }, (_, i) => `<path d="M540 900 L${540 + 1600 * Math.cos(i * Math.PI / 6)} ${900 + 1600 * Math.sin(i * Math.PI / 6)} L${540 + 1600 * Math.cos(i * Math.PI / 6 + .22)} ${900 + 1600 * Math.sin(i * Math.PI / 6 + .22)}Z" fill="#fff" opacity=".28"/>`).join("") + `</g>
+          <rect y="1090" width="1080" height="830" fill="#F2B21E"/><path class="k" d="M0 1090 H1080" fill="none"/>`,
+      };
+
+      // ---------- cast ----------
+      const P = {
+        andare: { shirt: "#FFFDF7", bottom: "sarong", pants: "#3D8BD9", hair: "bun", mustache: true, skin: "#B97B52" },
+        wife: { shirt: "#E86FA0", bottom: "dress", hair: "bun", skin: "#C98B5E" },
+        king: { shirt: "#E8453C", bottom: "dress", hair: "short", crown: true, mustache: true, necklace: true, skin: "#C98B5E" },
+        queen: { shirt: "#8E5BC9", bottom: "dress", hair: "long", crown: true, necklace: true, skin: "#C98B5E" },
+      };
+      const who = (p, preset, x, ground, s, extra) => R.make(p, Object.assign({}, P[preset], { x, y: ground - 118 * s, s }, extra || {}));
+
+      // ---------- scenes ----------
+      const scenes = [];
+      function scene(id, t0, t1, bgs) {
+        const outer = mk("g", { id, class: t0 === 0 ? "" : "ph" }, svg), cam = mk("g", {}, outer);
+        bgs.forEach(b => grp(cam, BG[b]));
+        scenes.push({ outer, cam, t0, t1 });
+        return cam;
+      }
+      // white cloth over a body lying on the mat (head at left), feet out at the right
+      function cloth(p, x, withHead) {
+        const g = grp(p);
+        for (const dy of [0, 22]) mk("ellipse", { class: "ks", cx: x + 372, cy: 1052 + dy, rx: 14, ry: 22, fill: "#B97B52" }, g);
+        mk("path", { class: "k", d: `M${x} 1092 Q${x + 4} 1040 ${x + 120} 1036 Q${x + 230} 1018 ${x + 360} 1044 Q${x + 372} 1070 ${x + 362} 1094 Q${x + 180} 1104 ${x} 1092Z`, fill: "#FFFDF7" }, g);
+        const head = withHead ? mk("path", { class: "k", d: `M${x + 6} 1060 Q${x + 6} 970 ${x + 70} 968 Q${x + 134} 970 ${x + 134} 1050Z`, fill: "#FFFDF7" }, g) : null;
+        return head;
+      }
+      function coins(p, x0, y0, x1, y1, t, n) {
+        for (let i = 0; i < n; i++) {
+          const c = grp(p, `<circle class="ks" cx="${x0}" cy="${y0}" r="24" fill="#FFC93C"/><circle cx="${x0}" cy="${y0}" r="12" fill="none" stroke="#E0A21E" stroke-width="5"/>`);
+          c.setAttribute("opacity", 0);
+          const dx = x1 - x0 + (i % 3 - 1) * 40, dy = y1 - y0 + (i % 2) * 20, st = t + i * .09;
+          tl.set(c, { opacity: 1 }, st);
+          tl.to(c, { x: dx, duration: .55, ease: "none" }, st);
+          tl.to(c, { keyframes: [{ y: Math.min(dy, 0) - 160, duration: .25, ease: "power2.out" }, { y: dy, duration: .3, ease: "power2.in" }] }, st);
+        }
+      }
+      function rain(p, x, t, n) {
+        for (let i = 0; i < n; i++) {
+          const cx = x + ((i * 97) % 300) - 150, c = grp(p, `<circle class="ks" cx="${cx}" cy="250" r="24" fill="#FFC93C"/><circle cx="${cx}" cy="250" r="12" fill="none" stroke="#E0A21E" stroke-width="5"/>`);
+          c.setAttribute("opacity", 0); tl.set(c, { opacity: 1 }, t + i * .12);
+          tl.fromTo(c, { y: 0 }, { y: 780 + (i % 4) * 30, duration: .7, ease: "power2.in", immediateRender: false }, t + i * .12);
+        }
+      }
+
+      // S1 hook 0–4.6: the twist (Andare up, wife under the cloth)
+      let c = scene("s1", 0, 4.6, ["hut"]);
+      const k1 = who(c, "king", 760, 960, 1.15), q1 = who(c, "queen", 935, 960, 1.15);
+      R.pose(tl, k1, "scared", 0, .01); R.face(tl, k1, "o", 0); R.pose(tl, q1, "scared", 0, .01); R.face(tl, q1, "o", 0);
+      grp(c, BG.mat); cloth(c, 560, true);
+      const a1g = mk("g", { "clip-path": "url(#abovemat)" }, c);
+      const a1 = who(a1g, "andare", 140, 1060 + 118 * 1.25, 1.25);
+      Object.assign(a1.a, { hipL: 90, hipR: 90 }); a1.apply();
+      R.pose(tl, a1, "cheer", 0, .01); R.face(tl, a1, "open", 0);
+      cloth(c, 70, false);
+      R.pose(tl, a1, { neck: 8 }, .4, .3); R.pose(tl, a1, { neck: -8 }, 1.0, .3); R.pose(tl, a1, { neck: 0 }, 1.6, .3);
+      R.blink(tl, k1, 1.2); R.blink(tl, q1, 1.5);
+      coins(c, 820, 700, 260, 900, 2.3, 8);
+
+      // S2 title 4.6–9.45: village, Andare walks in, then points at you
+      c = scene("s2", 4.6, 9.45, ["village"]);
+      const a2 = who(c, "andare", 0, 1100, 1.5);
+      a2.a.x = -300; a2.apply();
+      R.walk(tl, a2, 4.75, 1.6, 420); R.wave(tl, a2, 6.4, .8); R.pose(tl, a2, "point", 7.25); R.talk(tl, a2, 7.25, 1.5);
+      R.blink(tl, a2, 6.0); R.blink(tl, a2, 8.6);
+
+      // S3 9.45–13.6: poor hut, empty pot
+      c = scene("s3", 9.45, 13.6, ["hut"]);
+      const a3 = who(c, "andare", 300, 1100, 1.5), w3 = who(c, "wife", 790, 1100, 1.5, { flip: true });
+      const pot = grp(c, `<g transform="translate(540 1100)"><g id="pot3"><path class="k" d="M-90 -2 Q-110 -100 -56 -140 L-56 -170 L56 -170 L56 -140 Q110 -100 90 -2Z" fill="#C2693E"/><path d="M-70 -100 H70" stroke="#8E4426" stroke-width="8"/></g></g>`);
+      R.pose(tl, a3, "sad", 9.6); R.face(tl, a3, "sad", 9.6); R.pose(tl, w3, "sad", 9.8); R.face(tl, w3, "sad", 9.8);
+      tl.to("#pot3", { rotation: 24, transformOrigin: "50% 100%", duration: .3, ease: "back.out(2)" }, 11.8);
+      tl.fromTo("#pot3", { y: 0 }, { y: -30, duration: .15, yoyo: true, repeat: 1, ease: "power1.out", immediateRender: false }, 11.8);
+      R.pose(tl, w3, "shrug", 12.2); R.face(tl, w3, "flat", 12.2); R.blink(tl, a3, 10.6);
+
+      // S4 13.6–23.35: palace, Andare cries to the king, gets coins + a white cloth
+      c = scene("s4", 13.6, 23.35, ["palace", "throne"]);
+      const k4 = who(c, "king", 800, 1100, 1.5, { flip: true }), a4 = who(c, "andare", 0, 1100, 1.5);
+      a4.a.x = -300; a4.apply();
+      R.face(tl, a4, "cry", 13.7); R.walk(tl, a4, 13.7, 1.9, 420);
+      R.pose(tl, a4, "scared", 15.8); R.talk(tl, a4, 17.15, 1.9, "cry", ["cry", "sad"]);
+      R.face(tl, k4, "o", 18.0); R.pose(tl, k4, "scared", 18.0);
+      R.pose(tl, k4, "stand", 19.5); R.face(tl, k4, "sad", 19.5); R.talk(tl, k4, 19.8, 1.4, "sad", ["sad", "o"]);
+      R.pose(tl, k4, "point", 20.4); coins(c, 680, 700, 430, 1010, 20.5, 6);
+      const rag = grp(c, `<g><rect class="ks" x="580" y="760" width="110" height="70" rx="10" fill="#FFFDF7"/><path d="M590 790 H680" stroke="#D8D2C2" stroke-width="5"/></g>`);
+      rag.setAttribute("opacity", 0); tl.set(rag, { opacity: 1 }, 21.85); tl.to(rag, { x: -300, y: 120, duration: .5, ease: "power2.out" }, 21.85);
+      R.pose(tl, a4, { shL: -40, elL: 100, shR: 40, elR: -100 }, 21.9); R.face(tl, a4, "smile", 22.3); R.pose(tl, a4, { neck: -12 }, 22.3, .3);
+      R.blink(tl, k4, 14.8); R.blink(tl, k4, 16.6);
+
+      // S5 23.35–29.9: queen's room, the wife cries, queen pays
+      c = scene("s5", 23.35, 29.9, ["palace", "curtains"]);
+      const q5 = who(c, "queen", 800, 1100, 1.5, { flip: true }), w5 = who(c, "wife", 0, 1100, 1.5);
+      w5.a.x = -300; w5.apply();
+      R.face(tl, w5, "cry", 23.4); R.walk(tl, w5, 23.45, 1.9, 420); R.pose(tl, w5, "scared", 25.4);
+      R.talk(tl, w5, 26.06, 1.45, "cry", ["cry", "sad"]); R.face(tl, q5, "o", 26.6); R.pose(tl, q5, "scared", 26.6);
+      R.pose(tl, q5, "point", 28.0); R.face(tl, q5, "sad", 28.0); coins(c, 680, 700, 430, 1010, 28.1, 6);
+      R.face(tl, w5, "smile", 29.0); R.pose(tl, w5, { neck: -12, shL: -40, elL: 100, shR: 40, elR: -100 }, 29.0);
+      R.blink(tl, q5, 24.6);
+
+      // S6 29.9–32.85: that night
+      c = scene("s6", 29.9, 32.85, ["night"]);
+      const bolt = grp(c, `<path class="k" d="M560 560 L470 760 H540 L480 960 L660 700 H580 L640 560Z" fill="#FFC93C"/>`);
+      bolt.setAttribute("opacity", 0); tl.set(bolt, { opacity: 1 }, 31.4); tl.fromTo(bolt, { scale: .3, svgOrigin: "560 760" }, { scale: 1, duration: .3, ease: "back.out(3)", immediateRender: false }, 31.4);
+
+      // S7 32.85–38.95: king vs queen argue
+      c = scene("s7", 32.85, 38.95, ["palace", "curtains"]);
+      const k7 = who(c, "king", 330, 1100, 1.5), q7 = who(c, "queen", 750, 1100, 1.5, { flip: true });
+      R.face(tl, k7, "angry", 32.9); R.face(tl, q7, "angry", 32.9);
+      R.pose(tl, k7, "point", 33.0); R.pose(tl, k7, { lean: 8 }, 34.2, .3); R.talk(tl, k7, 34.21, .9, "angry", ["angry", "open"]);
+      R.pose(tl, k7, { lean: 0 }, 35.3, .3); R.pose(tl, k7, "hips", 35.6);
+      R.pose(tl, q7, "point", 35.7); R.pose(tl, q7, { lean: 8 }, 36.8, .3); R.talk(tl, q7, 36.82, 1.6, "angry", ["angry", "open"]);
+      tl.fromTo(q7.a, { y: 0 }, { y: -40, duration: .14, yoyo: true, repeat: 1, ease: "power1.out", immediateRender: false, onUpdate: q7.apply }, 36.82);
+
+      // S8 38.95–42.25: king and queen walk to the hut
+      c = scene("s8", 38.95, 42.25, ["village"]);
+      const k8 = who(c, "king", 0, 1100, 1.35), q8 = who(c, "queen", 0, 1100, 1.35);
+      k8.a.x = -150; q8.a.x = -380; k8.apply(); q8.apply();
+      R.face(tl, k8, "flat", 39); R.face(tl, q8, "flat", 39);
+      R.walk(tl, k8, 39.05, 3.0, 560); R.walk(tl, q8, 39.15, 3.0, 640);
+
+      // S9 42.25–66.6: the hut, two "dead" under white cloths ... Andare sits up
+      c = scene("s9", 42.25, 66.6, ["hut"]);
+      const k9 = who(c, "king", 760, 960, 1.15), q9 = who(c, "queen", 935, 960, 1.15);
+      grp(c, BG.mat);
+      const wifeHead = cloth(c, 560, true);
+      const a9g = mk("g", { "clip-path": "url(#abovemat)" }, c);
+      const a9 = who(a9g, "andare", 140, 1060 + 118 * 1.25, 1.25);
+      Object.assign(a9.a, { hipL: 90, hipR: 90, y: 330 }); a9.apply();
+      const andHead = cloth(c, 70, true);
+      const w9g = mk("g", { "clip-path": "url(#abovemat)" }, c);
+      const w9 = who(w9g, "wife", 630, 1060 + 118 * 1.25, 1.25);
+      Object.assign(w9.a, { hipL: 90, hipR: 90, y: 330 }); w9.apply();
+      cloth(c, 560, false); // her cloth body covers her legs when she sits up
+      R.pose(tl, k9, "scared", 42.3); R.face(tl, k9, "o", 42.3); R.pose(tl, q9, "scared", 42.4); R.face(tl, q9, "o", 42.4);
+      const cam9 = scenes[scenes.length - 1].cam, V = { s: 1, fx: 540, fy: 820 };
+      const camAp = () => cam9.setAttribute("transform", `translate(${540 - V.s * V.fx} ${820 - V.s * V.fy}) scale(${V.s})`);
+      const camTo = (t, sc, fx, fy, d, e = "power2.inOut") => tl.to(V, { s: sc, fx: Math.min(Math.max(fx, 540 / sc), 1080 - 540 / sc), fy, duration: d, ease: e, onUpdate: camAp }, t);
+      camTo(43.3, 1.2, 500, 980, 1.2);
+      tl.to(andHead, { rotation: 4, svgOrigin: "140 1060", duration: .12, yoyo: true, repeat: 5, ease: "sine.inOut" }, 47.6);
+      camTo(47.4, 1.45, 200, 1000, 1.4);
+      camTo(50.66, 1, 540, 820, .8);
+      R.pose(tl, k9, "pointUp", 50.7); R.face(tl, k9, "smile", 50.7); R.talk(tl, k9, 51.96, 4.4, "smile");
+      R.pose(tl, q9, "hips", 51.0); R.face(tl, q9, "smile", 51.0);
+      // the pop-up
+      tl.to(andHead, { scaleY: .1, svgOrigin: "140 1060", duration: .2, ease: "power2.in" }, 57.0);
+      R.pose(tl, a9, Object.assign({ y: 0 }, R.POSES.cheer), 57.05, .45, "back.out(1.4)"); R.face(tl, a9, "open", 57.05);
+      camTo(57.05, 1.18, 300, 900, .35, "power3.out");
+      R.pose(tl, k9, "scared", 57.2); R.face(tl, k9, "o", 57.2); R.pose(tl, q9, "scared", 57.25); R.face(tl, q9, "o", 57.25);
+      R.pose(tl, a9, "point", 59.4); R.pose(tl, a9, { shR: 40, elR: -150 }, 60.3); R.talk(tl, a9, 60.3, 1.3, "open");
+      camTo(62.2, 1, 540, 820, .6);
+      R.talk(tl, k9, 62.24, 3.6, "open"); R.talk(tl, q9, 62.3, 3.6, "open");
+      R.pose(tl, k9, "stand", 62.24); R.pose(tl, q9, "stand", 62.3);
+      tl.fromTo([k9.a, q9.a], { lean: -4 }, { lean: 4, duration: .18, yoyo: true, repeat: 15, ease: "sine.inOut", immediateRender: false, onUpdate: () => { k9.apply(); q9.apply(); } }, 62.3);
+      tl.to(wifeHead, { scaleY: .1, svgOrigin: "630 1060", duration: .2, ease: "power2.in" }, 63.4);
+      R.pose(tl, w9, Object.assign({ y: 0 }, R.POSES.cheer), 63.45, .45, "back.out(1.4)"); R.face(tl, w9, "open", 63.45);
+      R.pose(tl, a9, "cheer", 64.8); rain(c, 330, 64.85, 10);
+      [k9, q9].forEach((ch, i) => { R.blink(tl, ch, 44.5 + i * .4); R.blink(tl, ch, 53 + i * .5); });
+
+      // S10 moral 66.6–71.6
+      c = scene("s10", 66.6, 71.6, ["card"]);
+      const a10 = who(c, "andare", 470, 1100, 1.2);
+      const bulb = grp(c, `<g><circle class="k" cx="800" cy="820" r="62" fill="#FFF3C4"/><rect class="k" x="776" y="878" width="48" height="40" rx="8" fill="#9AA3B5"/>${[0, 45, 90, 135, 180].map(a => `<path d="M${800 - 95 * Math.cos(a * Math.PI / 180)} ${820 - 95 * Math.sin(a * Math.PI / 180)} L${800 - 125 * Math.cos(a * Math.PI / 180)} ${820 - 125 * Math.sin(a * Math.PI / 180)}" stroke="#22252C" stroke-width="8" stroke-linecap="round"/>`).join("")}</g>`);
+      bulb.setAttribute("opacity", 0);
+      R.pose(tl, a10, "think", 66.8); R.face(tl, a10, "flat", 66.8);
+      tl.set(bulb, { opacity: 1 }, 69.86); tl.fromTo(bulb, { scale: .2, svgOrigin: "800 820" }, { scale: 1, duration: .35, ease: "back.out(2.5)", immediateRender: false }, 69.86);
+      R.pose(tl, a10, "pointUp", 69.9); R.face(tl, a10, "open", 69.9);
+
+      // S11 ask 71.6–74.9
+      c = scene("s11", 71.6, 74.9, ["card"]);
+      const a11 = who(c, "andare", 400, 1100, 1.25), w11 = who(c, "wife", 680, 1100, 1.25, { flip: true });
+      R.wave(tl, a11, 71.8, 1.8); R.wave(tl, w11, 72.1, 1.6); R.talk(tl, a11, 71.68, 1.9);
+      R.pose(tl, a11, "point", 74.0); R.pose(tl, w11, "point", 74.0);
+
+      // ---------- scene switches, push-ins, wipes ----------
+      scenes.forEach((s, i) => {
+        if (i > 0) { tl.set(scenes[i - 1].outer, { opacity: 0 }, s.t0); tl.set(s.outer, { opacity: 1 }, s.t0);
+          tl.fromTo("#wipe", { x: -1300 }, { x: 1300, duration: .42, ease: "power2.inOut", immediateRender: false }, s.t0 - .21); }
+        if (s.outer.id !== "s9") tl.fromTo(s.cam, { scale: 1, svgOrigin: "540 960" }, { scale: 1.07, svgOrigin: "540 960", duration: s.t1 - s.t0, ease: "none", immediateRender: false }, s.t0);
+      });
+      // loop: back to the hook picture for the last 0.7 s
+      tl.set(scenes[scenes.length - 1].outer, { opacity: 0 }, 74.9); tl.set(scenes[0].outer, { opacity: 1 }, 74.9);
+      tl.fromTo("#wipe", { x: -1300 }, { x: 1300, duration: .42, ease: "power2.inOut", immediateRender: false }, 74.69);
+      gsap.set("#rays", { svgOrigin: "540 900" }); document.querySelectorAll("#rays").forEach(r => tl.fromTo(r, { rotation: 0 }, { rotation: 30, duration: 9, ease: "none", svgOrigin: "540 900", immediateRender: false }, 66.6));
+      tl.fromTo("#moon", { y: 30 }, { y: -10, duration: 3, ease: "none", immediateRender: false }, 29.9);
+
+      // ---------- overlays ----------
+      const pop = (sel, t, out) => { tl.fromTo(sel, { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .3, ease: "back.out(2.2)", immediateRender: false }, t); if (out) tl.to(sel, { opacity: 0, duration: .15 }, out); };
+      gsap.set(".hl, .pill, .coin", { xPercent: -50 });
+      tl.fromTo("#hk", { scale: 1.15 }, { scale: 1, duration: .35, ease: "back.out(2)" }, 0); tl.to("#hk", { opacity: 0, duration: .15 }, 4.5);
+      pop("#cb1", 2.23, 4.5);
+      pop("#ttl", 4.75, 9.35); tl.fromTo("#ttl .hl", { rotation: 0 }, { rotation: -3, duration: .12, yoyo: true, repeat: 5, immediateRender: false }, 7.25);
+      pop("#bA1", 17.97, 19.6); pop("#bW1", 26.62, 28.0); pop("#bK", 34.21, 35.6); pop("#bQ", 37.0, 38.85);
+      pop("#qq", 47.4, 50.6); pop("#cb2", 54.72, 56.9); pop("#bA2", 60.3, 62.2);
+      pop("#mo", 66.75, 71.5); pop("#mo2", 69.86); pop("#as", 71.68, 74.85); pop("#as2", 74.09);
+      tl.fromTo("#flash", { opacity: .9 }, { opacity: 0, duration: .35, immediateRender: false }, 57.05);
+      // the hook text and coin come back with the loop picture
+      tl.set("#hk", { opacity: 1, scale: 1 }, 74.9);
+
+      // ---------- captions: short phrases at the voice's pauses, longest word on the yellow marker ----------
+      const W = window.WORDS, cues = []; let g = [];
+      W.forEach((w, i) => { g.push(w); const nx = W[i + 1];
+        if (!nx || g.length === 4 || nx[1] - w[2] > 0.2 || g.map(x => x[0]).join(" ").length + nx[0].length + 1 > 18) { cues.push(g); g = []; } });
+      const box = document.querySelector("#caps");
+      cues.forEach((cu, i) => {
+        const key = cu.reduce((a, b) => (b[0].length > a[0].length ? b : a));
+        const d = document.createElement("div"); d.className = "cap";
+        d.innerHTML = cu.map(w => (w === key && cu.length > 1 ? `<b>${w[0]}</b>` : w[0])).join(" ");
+        box.appendChild(d);
+        const start = i === 0 ? 0.05 : cu[0][1], end = i < cues.length - 1 ? cues[i + 1][0][1] : 74.9;
+        tl.fromTo(d, { opacity: 0, scale: 0.7, xPercent: -50 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2.4)" }, start);
+        tl.set(d, { opacity: 0 }, end);
+      });
+
+      tl.set({}, {}, END);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

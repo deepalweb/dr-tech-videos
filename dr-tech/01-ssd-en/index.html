@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!-- DR TECH 01 (English): laptop slow? SSD upgrade. Style: ../../vishwa-denuma/CARTOON-STYLE.md -->
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #CFEAF7; }
+      body { font-family: "Archivo Black", "Inter", sans-serif; color: #22252C; }
+      .layer, .scene, .wrap { position: absolute; inset: 0; }
+      .art { position: absolute; left: 0; top: 0; overflow: visible; }
+      .k { stroke: #22252C; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+      .ks { stroke: #22252C; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+      .pill { position: absolute; left: 120px; top: 300px; padding: 8px 22px; border-radius: 30px; background: #22252C; color: #fff; font-family: "Inter"; font-weight: 900; font-size: 28px; letter-spacing: 2px; }
+      .title { position: absolute; left: 120px; width: 768px; top: 370px; font-size: 66px; line-height: 1.08; text-transform: uppercase; }
+      .mk { background: #FFC93C; padding: 0 10px; border-radius: 10px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+      .tag { position: absolute; padding: 10px 22px; border-radius: 18px; border: 5px solid #22252C; font-size: 36px; text-transform: uppercase; white-space: nowrap; }
+      .card { position: absolute; top: 560px; width: 300px; height: 380px; border-radius: 34px; border: 6px solid #22252C; text-align: center; padding-top: 200px; }
+      .card .lbl { font-size: 36px; text-transform: uppercase; }
+      .card .n { font-family: "Inter"; font-weight: 900; font-size: 46px; margin-top: 6px; }
+      .win { position: absolute; left: 120px; top: 420px; width: 768px; height: 420px; background: #fff; border: 6px solid #22252C; border-radius: 26px; overflow: hidden; }
+      .win .bar { height: 76px; background: #33415C; color: #fff; font-family: "Inter"; font-weight: 900; font-size: 34px; padding: 16px 28px; }
+      .row { position: absolute; left: 0; width: 756px; height: 84px; }
+      .row .l { position: absolute; left: 28px; top: 16px; font-size: 40px; }
+      .row .trk { position: absolute; left: 230px; top: 20px; width: 360px; height: 44px; border: 4px solid #22252C; border-radius: 22px; background: #EEF0F3; overflow: hidden; }
+      .row .f { height: 100%; width: 100%; transform-origin: 0 50%; }
+      .row .pc { position: absolute; left: 600px; top: 16px; width: 136px; text-align: right; font-family: "Inter"; font-weight: 900; font-size: 40px; }
+      #subs { position: absolute; left: 0; top: 1000px; width: 1080px; height: 208px; overflow: visible; }
+      .sub { position: absolute; left: 120px; width: 660px; bottom: 0; text-align: center; opacity: 0; }
+      .sub span { display: inline-block; max-width: 660px; padding: 10px 26px 14px; border-radius: 24px; background: #fff; border: 5px solid #22252C; font-size: 60px; line-height: 1.12; text-transform: uppercase; }
+      .sub b { font-weight: inherit; background: #FFC93C; padding: 0 8px; border-radius: 8px; }
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-t11n" id="root" data-composition-id="main" data-start="0" data-duration="54.15" data-width="1080" data-height="1920">
+      <audio data-playback-rate="0.64" id="generated_audio_december_05_2026_-_11_01am" data-hf-id="hf-eb994363-b8e9-4184-b632-30770ffbee82" class="clip" src="Generated%20Audio%20December%2005%2C%202026%20-%2011_01AM.wav" data-start="0" data-duration="54.15" data-track-index="0" data-volume="1" style="z-index: 31" data-media-start="0" data-fade-out="1.37"></audio>
+      <svg data-hf-id="hf-8rgt" width="0" height="0" style="position:absolute"><defs data-hf-id="hf-mh0t">
+        <symbol data-hf-id="hf-9kpi" id="laptop" viewBox="0 0 600 420" overflow="visible">
+          <rect data-hf-id="hf-r1su" class="k" x="60" y="0" width="480" height="320" rx="20" fill="#33415C" />
+          <rect data-hf-id="hf-dd47" x="88" y="26" width="424" height="268" rx="8" fill="#FFFDF7" />
+          <path data-hf-id="hf-7ko5" class="k" d="M0 330 H600 L572 400 Q568 412 552 412 H48 Q32 412 28 400 Z" fill="#C9CED6" />
+          <rect data-hf-id="hf-p6ou" class="ks" x="250" y="345" width="100" height="16" rx="6" fill="#9AA0A8" />
+        </symbol>
+        <symbol data-hf-id="hf-vj5x" id="hdd" viewBox="0 0 300 220" overflow="visible">
+          <rect data-hf-id="hf-qlmo" class="k" x="0" y="0" width="300" height="220" rx="18" fill="#9AA0A8" />
+          <circle data-hf-id="hf-x4fc" class="k" cx="120" cy="110" r="80" fill="#D9DEE5" /><circle data-hf-id="hf-x6it" cx="120" cy="110" r="16" fill="#22252C" />
+          <path data-hf-id="hf-7tmm" class="k" d="M250 190 L170 90" stroke-width="12" />
+          <circle data-hf-id="hf-tq6l" cx="18" cy="18" r="6" fill="#22252C" /><circle data-hf-id="hf-89pk" cx="282" cy="18" r="6" fill="#22252C" /><circle data-hf-id="hf-59xk" cx="18" cy="202" r="6" fill="#22252C" /><circle data-hf-id="hf-s1bf" cx="282" cy="202" r="6" fill="#22252C" />
+        </symbol>
+        <symbol data-hf-id="hf-lpl2" id="ssd" viewBox="0 0 320 120" overflow="visible">
+          <rect data-hf-id="hf-dowh" class="k" x="0" y="0" width="320" height="120" rx="10" fill="#4CB86A" />
+          <rect data-hf-id="hf-p5u8" x="26" y="25" width="80" height="70" rx="6" fill="#22252C" /><rect data-hf-id="hf-gyhl" x="122" y="25" width="80" height="70" rx="6" fill="#22252C" /><rect data-hf-id="hf-hljt" x="218" y="35" width="50" height="50" rx="6" fill="#22252C" />
+          <path data-hf-id="hf-r74e" d="M296 16 V104" stroke="#FFC93C" stroke-width="16" stroke-dasharray="8 6" />
+        </symbol>
+        <symbol data-hf-id="hf-ikly" id="folder" viewBox="0 0 110 86" overflow="visible">
+          <path data-hf-id="hf-2x53" class="ks" d="M0 14 Q0 4 10 4 H40 L50 16 H100 Q110 16 110 26 V76 Q110 86 100 86 H10 Q0 86 0 76 Z" fill="#FFC93C" />
+          <path data-hf-id="hf-p1fm" d="M14 34 H96" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7" />
+        </symbol>
+        <symbol data-hf-id="hf-0hk1" id="tech" viewBox="0 0 220 300" overflow="visible">
+          <rect data-hf-id="hf-43hp" class="ks" x="74" y="228" width="26" height="58" rx="10" fill="#33415C" /><rect data-hf-id="hf-ptes" class="ks" x="112" y="228" width="26" height="58" rx="10" fill="#33415C" />
+          <ellipse data-hf-id="hf-zbvp" class="ks" cx="84" cy="290" rx="22" ry="11" fill="#22252C" /><ellipse data-hf-id="hf-6190" class="ks" cx="128" cy="290" rx="22" ry="11" fill="#22252C" />
+          <path data-hf-id="hf-vwrl" d="M148 162 L174 226" stroke="#22252C" stroke-width="24" stroke-linecap="round" /><path data-hf-id="hf-slm5" d="M148 162 L174 226" stroke="#C98B5E" stroke-width="13" stroke-linecap="round" />
+          <path data-hf-id="hf-g338" d="M62 166 L44 226" stroke="#22252C" stroke-width="24" stroke-linecap="round" /><path data-hf-id="hf-ds90" d="M62 166 L44 226" stroke="#C98B5E" stroke-width="13" stroke-linecap="round" />
+          <rect data-hf-id="hf-bfm1" class="k" x="56" y="140" width="98" height="100" rx="32" fill="#3D8BD9" />
+          <text data-hf-id="hf-umrh" x="105" y="205" text-anchor="middle" style="font-family:'Archivo Black';font-size:30px;fill:#fff">DR</text>
+          <circle data-hf-id="hf-ava4" class="k" cx="106" cy="92" r="56" fill="#C98B5E" />
+          <path data-hf-id="hf-59ie" class="ks" d="M52 88 Q52 32 106 34 Q160 32 160 88 Q148 58 106 60 Q64 58 52 88 Z" fill="#22252C" />
+          <circle data-hf-id="hf-nfz1" cx="86" cy="96" r="7" fill="#22252C" /><circle data-hf-id="hf-j95s" cx="126" cy="96" r="7" fill="#22252C" />
+          <path data-hf-id="hf-jv0j" d="M88 120 Q106 134 124 120" fill="none" stroke="#22252C" stroke-width="5" stroke-linecap="round" />
+          <rect data-hf-id="hf-8gsy" class="ks" x="140" y="222" width="76" height="52" rx="8" fill="#E8453C" /><path data-hf-id="hf-06e6" class="ks" d="M162 222 V210 H194 V222" fill="none" />
+        </symbol>
+        <symbol data-hf-id="hf-ktyk" id="techwave" viewBox="0 0 220 300" overflow="visible">
+          <rect data-hf-id="hf-cqqp" class="ks" x="74" y="228" width="26" height="58" rx="10" fill="#33415C" /><rect data-hf-id="hf-7duk" class="ks" x="112" y="228" width="26" height="58" rx="10" fill="#33415C" />
+          <ellipse data-hf-id="hf-rqyh" class="ks" cx="84" cy="290" rx="22" ry="11" fill="#22252C" /><ellipse data-hf-id="hf-hip8" class="ks" cx="128" cy="290" rx="22" ry="11" fill="#22252C" />
+          <path data-hf-id="hf-wsbw" d="M150 160 L182 92" stroke="#22252C" stroke-width="24" stroke-linecap="round" /><path data-hf-id="hf-e83w" d="M150 160 L182 92" stroke="#C98B5E" stroke-width="13" stroke-linecap="round" /><circle data-hf-id="hf-2trq" class="ks" cx="184" cy="86" r="14" fill="#C98B5E" />
+          <path data-hf-id="hf-zza4" d="M62 166 L44 226" stroke="#22252C" stroke-width="24" stroke-linecap="round" /><path data-hf-id="hf-xtoc" d="M62 166 L44 226" stroke="#C98B5E" stroke-width="13" stroke-linecap="round" />
+          <rect data-hf-id="hf-o4ot" class="k" x="56" y="140" width="98" height="100" rx="32" fill="#3D8BD9" />
+          <text data-hf-id="hf-50b5" x="105" y="205" text-anchor="middle" style="font-family:'Archivo Black';font-size:30px;fill:#fff">DR</text>
+          <circle data-hf-id="hf-w5hw" class="k" cx="106" cy="92" r="56" fill="#C98B5E" />
+          <path data-hf-id="hf-xsyy" class="ks" d="M52 88 Q52 32 106 34 Q160 32 160 88 Q148 58 106 60 Q64 58 52 88 Z" fill="#22252C" />
+          <circle data-hf-id="hf-w0j5" cx="86" cy="96" r="7" fill="#22252C" /><circle data-hf-id="hf-mp08" cx="126" cy="96" r="7" fill="#22252C" />
+          <path data-hf-id="hf-fs2h" d="M84 116 Q106 142 128 116 Z" fill="#fff" stroke="#22252C" stroke-width="5" stroke-linejoin="round" />
+        </symbol>
+        <symbol data-hf-id="hf-betg" id="clock" viewBox="-80 -80 160 160" overflow="visible">
+          <circle data-hf-id="hf-664i" class="k" cx="0" cy="0" r="70" fill="#fff" />
+          <path data-hf-id="hf-76bq" d="M0 -58 V-46 M58 0 H46 M0 58 V46 M-58 0 H-46" stroke="#22252C" stroke-width="6" stroke-linecap="round" />
+        </symbol>
+      </defs></svg>
+
+      <div data-hf-id="hf-bz5q" id="bg" class="layer clip" data-start="0" data-duration="36.6" data-track-index="0" style="background:#CFEAF7"></div>
+
+      <!-- 1 HOOK: slow laptop -->
+      <div data-hf-id="hf-5my3" id="s1" class="scene clip" data-start="0" data-duration="4.03" data-track-index="1" data-track-kind="graphics" style="z-index:1">
+        <div data-hf-id="hf-je9l" data-layout-allow-overlap="" class="wrap" id="w1" style="background:#CFEAF7">
+          <svg data-hf-id="hf-gg8a" class="art" width="1080" height="1920" viewBox="0 0 1080 1920">
+            <rect data-hf-id="hf-xb6b" class="k" x="-10" y="1010" width="1100" height="60" fill="#B5835A" />
+            <use data-hf-id="hf-5dgv" href="#laptop" x="140" y="600" width="600" height="420" />
+            <circle data-hf-id="hf-2nch" cx="440" cy="760" r="56" fill="none" stroke="#D9DEE5" stroke-width="16" />
+            <g data-hf-id="hf-r7gb" id="spin"><path data-hf-id="hf-1l1d" d="M440 704 A56 56 0 0 1 496 760" fill="none" stroke="#3D8BD9" stroke-width="16" stroke-linecap="round" /></g>
+          </svg>
+          <div data-hf-id="hf-j4wd" class="pill">DR TECH · LAPTOP TIP</div>
+          <div data-hf-id="hf-5y7e" class="title" id="t1" style="font-size:110px">Laptop<br data-hf-id="hf-x5px"><span data-hf-id="hf-vsx1" class="mk">slow?</span></div>
+          <div data-hf-id="hf-76rk" id="t1b" class="tag" style="left:500px;top:520px;background:#E8453C;color:#fff">Don't buy new!</div>
+        </div>
+      </div>
+
+      <!-- 2 HARD DISK cut-away -->
+      <div data-hf-id="hf-sw73" id="s2" class="scene clip" data-start="3.68" data-duration="4.99" data-track-index="7" data-track-kind="graphics" style="z-index:2">
+        <div data-hf-id="hf-jawu" data-layout-allow-overlap="" class="wrap" id="w2" style="background:#FFF4DD">
+          <svg data-hf-id="hf-6x9q" class="art" width="1080" height="1920" viewBox="0 0 1080 1920">
+            <rect data-hf-id="hf-v0ly" class="k" x="180" y="560" width="560" height="420" rx="30" fill="#9AA0A8" />
+            <circle data-hf-id="hf-d5qf" cx="208" cy="588" r="7" fill="#22252C" /><circle data-hf-id="hf-7hqz" cx="712" cy="588" r="7" fill="#22252C" /><circle data-hf-id="hf-8mcc" cx="208" cy="952" r="7" fill="#22252C" /><circle data-hf-id="hf-w5q8" cx="712" cy="952" r="7" fill="#22252C" />
+            <g data-hf-id="hf-kd70" id="plat">
+              <circle data-hf-id="hf-g17r" class="k" cx="400" cy="770" r="170" fill="#D9DEE5" />
+              <circle data-hf-id="hf-3zlt" cx="400" cy="770" r="125" fill="none" stroke="#B8BEC8" stroke-width="5" /><circle data-hf-id="hf-uti7" cx="400" cy="770" r="80" fill="none" stroke="#B8BEC8" stroke-width="5" />
+              <path data-hf-id="hf-9kev" d="M400 770 L400 600 A170 170 0 0 1 520 650 Z" fill="#fff" opacity=".7" />
+              <circle data-hf-id="hf-fh60" class="k" cx="400" cy="770" r="30" fill="#9AA0A8" />
+            </g>
+            <g data-hf-id="hf-j0dr" id="arm"><path data-hf-id="hf-vjvx" class="k" d="M640 932 L490 748 L506 734 L662 914 Z" fill="#FFC93C" /><circle data-hf-id="hf-6m9h" class="k" cx="650" cy="920" r="34" fill="#33415C" /></g>
+          </svg>
+          <div data-hf-id="hf-yvvl" class="title" style="top:320px">Old laptop?<br data-hf-id="hf-rsrt">Hard <span data-hf-id="hf-z6f8" class="mk">disk</span> inside</div>
+          <div data-hf-id="hf-945z" id="t2" class="tag" style="left:470px;top:500px;background:#E8453C;color:#fff">Spinning disk</div>
+        </div>
+      </div>
+
+      <!-- 3 SLOW: clock, progress bar, snail -->
+      <div data-hf-id="hf-wdcs" id="s3" class="scene clip" data-start="8.32" data-duration="3.55" data-track-index="1" data-track-kind="graphics" style="z-index:3">
+        <div data-hf-id="hf-eqtj" data-layout-allow-overlap="" class="wrap" id="w3" style="background:#CFEAF7">
+          <svg data-hf-id="hf-7bkr" class="art" width="1080" height="1920" viewBox="0 0 1080 1920">
+            <use data-hf-id="hf-fom7" href="#clock" x="140" y="570" width="300" height="300" />
+            <g data-hf-id="hf-4gq8" id="mh"><path data-hf-id="hf-i42h" d="M290 720 V610" stroke="#22252C" stroke-width="10" stroke-linecap="round" /></g>
+            <path data-hf-id="hf-k8w1" d="M290 720 H360" stroke="#22252C" stroke-width="12" stroke-linecap="round" /><circle data-hf-id="hf-ue2e" cx="290" cy="720" r="12" fill="#E8453C" />
+            <rect data-hf-id="hf-kusp" class="k" x="500" y="620" width="340" height="56" rx="28" fill="#fff" />
+            <rect data-hf-id="hf-ocb9" id="pf" x="508" y="628" width="0" height="40" rx="20" fill="#4CB86A" />
+            <g data-hf-id="hf-06r2" id="snail">
+              <rect data-hf-id="hf-8hwf" class="ks" x="530" y="868" width="180" height="26" rx="13" fill="#F2C98A" />
+              <path data-hf-id="hf-d306" d="M700 860 L694 818 M714 860 L722 820" stroke="#22252C" stroke-width="4" stroke-linecap="round" /><circle data-hf-id="hf-tz4l" cx="694" cy="816" r="6" fill="#22252C" /><circle data-hf-id="hf-n109" cx="722" cy="818" r="6" fill="#22252C" />
+              <circle data-hf-id="hf-mb8a" class="ks" cx="705" cy="864" r="18" fill="#F2C98A" />
+              <circle data-hf-id="hf-aysb" class="k" cx="600" cy="846" r="42" fill="#E8453C" />
+              <path data-hf-id="hf-8jwp" class="ks" d="M600 846 m-6 0 a6 6 0 1 1 12 0 a14 14 0 1 1 -28 0 a24 24 0 1 1 48 0" fill="none" />
+            </g>
+          </svg>
+          <div data-hf-id="hf-fv1v" class="title" style="top:320px">Slow start.<br data-hf-id="hf-szow"><span data-hf-id="hf-9lx4" class="mk">Slow</span> apps.</div>
+          <div data-hf-id="hf-9hlc" id="t3" class="tag" style="left:500px;top:700px;background:#fff">Loading…</div>
+        </div>
+      </div>
+
+      <!-- 4 TASK MANAGER check -->
+      <div data-hf-id="hf-yc5p" id="s4" class="scene clip" data-start="11.52" data-duration="5.47" data-track-index="7" data-track-kind="graphics" style="z-index:4">
+        <div data-hf-id="hf-fzlc" data-layout-allow-overlap="" class="wrap" id="w4" style="background:#FFF4DD">
+          <div data-hf-id="hf-h7ak" class="title" style="top:320px;font-size:56px">Check it <span data-hf-id="hf-48lo" class="mk">yourself</span></div>
+          <div data-hf-id="hf-ufap" id="tm" class="win">
+            <div data-hf-id="hf-zmex" class="bar">Task Manager</div>
+            <div data-hf-id="hf-xcwi" class="row" style="top:100px"><div data-hf-id="hf-7xsu" class="l">CPU</div><div data-hf-id="hf-l3rt" class="trk"><div data-hf-id="hf-knv2" id="f1" class="f" style="background:#4CB86A"></div></div><div data-hf-id="hf-iozp" class="pc">18%</div></div>
+            <div data-hf-id="hf-9jv5" class="row" style="top:200px"><div data-hf-id="hf-ebzr" class="l">Memory</div><div data-hf-id="hf-wqi5" class="trk"><div data-hf-id="hf-wmtf" id="f2" class="f" style="background:#3D8BD9"></div></div><div data-hf-id="hf-kwss" class="pc">46%</div></div>
+            <div data-hf-id="hf-mpe8" class="row" id="dr" style="top:300px"><div data-hf-id="hf-kvhl" class="l">Disk</div><div data-hf-id="hf-xxf8" class="trk"><div data-hf-id="hf-k8gu" id="f3" class="f" style="background:#E8453C"></div></div><div data-hf-id="hf-ke9a" class="pc" id="dp" style="color:#E8453C">0%</div></div>
+          </div>
+          <div data-hf-id="hf-j1by" id="t4" class="tag" style="left:120px;top:880px;background:#fff">Ctrl + Shift + Esc</div>
+        </div>
+      </div>
+
+      <!-- 5 SWAP: HDD out, SSD in -->
+      <div data-hf-id="hf-lbuh" id="s5" class="scene clip" data-start="16.64" data-duration="4.35" data-track-index="1" data-track-kind="graphics" style="z-index:5">
+        <div data-hf-id="hf-qi9p" data-layout-allow-overlap="" class="wrap" id="w5" style="background:#CFEAF7">
+          <svg data-hf-id="hf-7pvs" class="art" width="1080" height="1920" viewBox="0 0 1080 1920">
+            <rect data-hf-id="hf-yyqu" class="k" x="150" y="560" width="620" height="420" rx="30" fill="#C9CED6" />
+            <rect data-hf-id="hf-58wl" class="k" x="260" y="620" width="400" height="300" rx="16" fill="#33415C" />
+            <g data-hf-id="hf-6m62" id="hdd5"><use data-hf-id="hf-pz8r" href="#hdd" x="310" y="660" width="300" height="220" />
+              <g data-hf-id="hf-6amy" id="x5"><path data-hf-id="hf-nu5u" d="M380 690 L540 850 M540 690 L380 850" stroke="#E8453C" stroke-width="22" stroke-linecap="round" /></g></g>
+            <g data-hf-id="hf-gs7c" id="ssd5"><use data-hf-id="hf-qu77" href="#ssd" x="300" y="710" width="320" height="120" /></g>
+            <g data-hf-id="hf-teme" id="star5" fill="#FFC93C" class="ks"><path data-hf-id="hf-pjtg" d="M690 640 l12 26 26 12 -26 12 -12 26 -12 -26 -26 -12 26 -12 z" /><path data-hf-id="hf-f18i" d="M230 880 l9 20 20 9 -20 9 -9 20 -9 -20 -20 -9 20 -9 z" /></g>
+          </svg>
+          <div data-hf-id="hf-h1hf" id="t5a" class="title" style="top:320px;font-size:80px">The <span data-hf-id="hf-zi7w" class="mk">problem</span></div>
+          <div data-hf-id="hf-cdkz" id="t5b" class="title" style="top:320px;font-size:80px">The fix: <span data-hf-id="hf-ctvp" class="mk">SSD</span></div>
+        </div>
+      </div>
+
+      <!-- 6 NO MOVING PARTS + minutes vs seconds -->
+      <div data-hf-id="hf-4391" id="s6" class="scene clip" data-start="20.64" data-duration="4.67" data-track-index="7" data-track-kind="graphics" style="z-index:6">
+        <div data-hf-id="hf-t48i" data-layout-allow-overlap="" class="wrap" id="w6" style="background:#FFF4DD">
+          <div data-hf-id="hf-4sv1" class="title" style="top:320px">No <span data-hf-id="hf-nlc7" class="mk">moving</span><br data-hf-id="hf-sldv">parts</div>
+          <div data-hf-id="hf-plo2" id="c1" class="card" style="left:120px;background:#fff"><div data-hf-id="hf-wabo" class="lbl">Hard disk</div><div data-hf-id="hf-nryn" class="n" style="color:#E8453C">Minutes</div></div>
+          <div data-hf-id="hf-wykx" id="c2" class="card" style="left:480px;background:#E3F5E7"><div data-hf-id="hf-5p74" class="lbl">SSD</div><div data-hf-id="hf-y6ab" class="n" style="color:#2E8B4A">Seconds</div></div>
+          <svg data-hf-id="hf-4xql" class="art" width="1080" height="1920" viewBox="0 0 1080 1920">
+            <g data-hf-id="hf-rnoz" id="ssd6"><use data-hf-id="hf-y2ql" href="#ssd" x="240" y="620" width="480" height="180" /></g>
+            <g data-hf-id="hf-om97" id="k1"><use data-hf-id="hf-3lxm" href="#clock" x="200" y="590" width="140" height="140" /><g data-hf-id="hf-suz2" id="h1"><path data-hf-id="hf-iqrv" d="M270 660 V610" stroke="#E8453C" stroke-width="8" stroke-linecap="round" /></g></g>
+            <g data-hf-id="hf-fydc" id="k2"><use data-hf-id="hf-0kgz" href="#clock" x="560" y="590" width="140" height="140" /><g data-hf-id="hf-owv1" id="h2"><path data-hf-id="hf-k893" d="M630 660 V610" stroke="#2E8B4A" stroke-width="8" stroke-linecap="round" /></g></g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 7 FILES KEPT -->
+      <div data-hf-id="hf-opag" id="s7" class="scene clip" data-start="24.96" data-duration="3.79" data-track-index="1" data-track-kind="graphics" style="z-index:7">
+        <div data-hf-id="hf-qih7" data-layout-allow-overlap="" class="wrap" id="w7" style="background:#CFEAF7">
+          <svg data-hf-id="hf-5c1m" class="art" width="1080" height="1920" viewBox="0 0 1080 1920">
+            <use data-hf-id="hf-ouv2" href="#hdd" x="120" y="660" width="280" height="205" />
+            <use data-hf-id="hf-kms8" href="#ssd" x="540" y="720" width="320" height="120" />
+            <g data-hf-id="hf-q7wb" id="fo1"><use data-hf-id="hf-uiy5" href="#folder" x="130" y="560" width="110" height="86" /></g>
+            <g data-hf-id="hf-fceo" id="fo2"><use data-hf-id="hf-9q6z" href="#folder" x="200" y="560" width="110" height="86" /></g>
+            <g data-hf-id="hf-g42h" id="fo3"><use data-hf-id="hf-9wvu" href="#folder" x="270" y="560" width="110" height="86" /></g>
+            <g data-hf-id="hf-calk" id="ok7"><circle data-hf-id="hf-jia6" class="k" cx="700" cy="920" r="50" fill="#4CB86A" /><path data-hf-id="hf-blgi" d="M676 920 L694 940 L726 902" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" /></g>
+          </svg>
+          <div data-hf-id="hf-6yqr" class="title" style="top:320px">Windows + files:<br data-hf-id="hf-qluq"><span data-hf-id="hf-qcj0" class="mk">all kept</span></div>
+        </div>
+      </div>
+
+      <!-- 8 HOME SERVICE -->
+      <div data-hf-id="hf-2yfx" id="s8" class="scene clip" data-start="28.4" data-duration="3.79" data-track-index="7" data-track-kind="graphics" style="z-index:8">
+        <div data-hf-id="hf-phge" data-layout-allow-overlap="" class="wrap" id="w8" style="background:#CFEAF7">
+          <svg data-hf-id="hf-5qcn" class="art" width="1080" height="1920" viewBox="0 0 1080 1920">
+            <rect data-hf-id="hf-qlp2" class="k" x="-10" y="930" width="1100" height="120" fill="#7CC36B" />
+            <path data-hf-id="hf-hnid" class="k" d="M520 700 L690 560 L860 700 Z" fill="#E8453C" />
+            <rect data-hf-id="hf-yzgq" class="k" x="550" y="700" width="280" height="230" fill="#FFFDF7" />
+            <rect data-hf-id="hf-z5bk" class="k" x="650" y="800" width="80" height="130" fill="#B5835A" />
+            <rect data-hf-id="hf-acxp" class="ks" x="575" y="730" width="60" height="60" fill="#8FD0F0" /><rect data-hf-id="hf-mxyi" class="ks" x="745" y="730" width="60" height="60" fill="#8FD0F0" />
+            <g data-hf-id="hf-8tm9" id="tech8"><use data-hf-id="hf-2rv4" href="#tech" x="300" y="640" width="220" height="300" /></g>
+          </svg>
+          <div data-hf-id="hf-f8hy" class="title" style="top:320px">We come to<br data-hf-id="hf-q7jp">your <span data-hf-id="hf-b4tq" class="mk">home</span></div>
+          <div data-hf-id="hf-jhtb" id="t8" class="tag" style="left:120px;top:970px;background:#22252C;color:#fff">Home service · Colombo</div>
+        </div>
+      </div>
+
+      <!-- 9 END CARD -->
+      <div data-hf-id="hf-nbzx" id="s9" class="scene clip" data-start="31.84" data-duration="4.76" data-track-index="1" data-track-kind="graphics" style="z-index:9">
+        <div data-hf-id="hf-r4cr" data-layout-allow-overlap="" class="wrap" id="w9" style="background:#FFC93C">
+          <div data-hf-id="hf-5tcu" class="pill">CALL · WHATSAPP</div>
+          <div data-hf-id="hf-d2ob" class="title" style="top:360px;font-size:120px">DR TECH</div>
+          <div data-hf-id="hf-b11d" id="num" style="position:absolute;left:120px;top:530px;width:768px;padding:18px 0 22px;background:#fff;border:6px solid #22252C;border-radius:30px;text-align:center;font-size:80px">076 084 6996</div>
+          <div data-hf-id="hf-3fmz" id="t9" class="tag" style="left:120px;top:700px;background:#22252C;color:#fff">Home service · Colombo</div>
+          <div data-hf-id="hf-y80i" id="t9b" style="position:absolute;left:120px;top:790px;font-family:'Inter';font-weight:900;font-size:32px;letter-spacing:2px">LAPTOPS · PCS · PRINTERS</div>
+          <svg data-hf-id="hf-64no" class="art" width="1080" height="1920" viewBox="0 0 1080 1920"><g data-hf-id="hf-81yg" id="tech9"><use data-hf-id="hf-mpxf" href="#techwave" x="560" y="840" width="260" height="355" /></g></svg>
+        </div>
+      </div>
+
+      <div data-hf-id="hf-6255" id="subs" class="clip" data-start="0" data-duration="36.6" data-track-index="3" data-track-kind="captions" style="z-index:20"></div>
+
+      
+      <audio data-hf-id="hf-830e" id="fx1" src="assets/sfx/pop.mp3" data-start="2.3" data-duration="0.72" data-track-index="5" data-volume="0.35"></audio>
+      <audio data-hf-id="hf-gckc" id="fx2" src="assets/sfx/whoosh-short.mp3" data-start="3.68" data-duration="0.57" data-track-index="4" data-volume="0.25"></audio>
+      <audio data-hf-id="hf-t2db" id="fx3" src="assets/sfx/pop.mp3" data-start="6.64" data-duration="0.72" data-track-index="5" data-volume="0.35"></audio>
+      <audio data-hf-id="hf-vcr2" id="fx4" src="assets/sfx/whoosh-short.mp3" data-start="8.32" data-duration="0.57" data-track-index="4" data-volume="0.25"></audio>
+      <audio data-hf-id="hf-xth6" id="fx5" src="assets/sfx/whoosh-short.mp3" data-start="11.52" data-duration="0.57" data-track-index="5" data-volume="0.25"></audio>
+      <audio data-hf-id="hf-p3y4" id="fx6" src="assets/sfx/click.mp3" data-start="12.8" data-duration="0.37" data-track-index="4" data-volume="0.4"></audio>
+      <audio data-hf-id="hf-kymb" id="fx7" src="assets/sfx/pop.mp3" data-start="15.6" data-duration="0.72" data-track-index="5" data-volume="0.35"></audio>
+      <audio data-hf-id="hf-27zg" id="fx8" src="assets/sfx/whoosh-short.mp3" data-start="16.64" data-duration="0.57" data-track-index="4" data-volume="0.25"></audio>
+      <audio data-hf-id="hf-8bbs" id="fx9" src="assets/sfx/whoosh-short.mp3" data-start="18.2" data-duration="0.57" data-track-index="5" data-volume="0.25"></audio>
+      <audio data-hf-id="hf-8fui" id="fx10" src="assets/sfx/sparkle.mp3" data-start="19.6" data-duration="1.8" data-track-index="4" data-volume="0.25"></audio>
+      <audio data-hf-id="hf-o11k" id="fx11" src="assets/sfx/whoosh-short.mp3" data-start="20.64" data-duration="0.57" data-track-index="5" data-volume="0.25"></audio>
+      <audio data-hf-id="hf-umpn" id="fx12" src="assets/sfx/pop.mp3" data-start="22.1" data-duration="0.72" data-track-index="4" data-volume="0.35"></audio>
+      <audio data-hf-id="hf-64uo" id="fx13" src="assets/sfx/pop.mp3" data-start="23.7" data-duration="0.72" data-track-index="5" data-volume="0.35"></audio>
+      <audio data-hf-id="hf-tfxt" id="fx14" src="assets/sfx/whoosh-short.mp3" data-start="24.96" data-duration="0.57" data-track-index="4" data-volume="0.25"></audio>
+      <audio data-hf-id="hf-qn37" id="fx15" src="assets/sfx/pop.mp3" data-start="26.9" data-duration="0.72" data-track-index="5" data-volume="0.35"></audio>
+      <audio data-hf-id="hf-dvqy" id="fx16" src="assets/sfx/whoosh-short.mp3" data-start="28.4" data-duration="0.57" data-track-index="4" data-volume="0.25"></audio>
+      <audio data-hf-id="hf-fojn" id="fx17" src="assets/sfx/pop.mp3" data-start="30.2" data-duration="0.72" data-track-index="5" data-volume="0.35"></audio>
+      <audio data-hf-id="hf-gz86" id="fx18" src="assets/sfx/whoosh-short.mp3" data-start="31.84" data-duration="0.57" data-track-index="4" data-volume="0.25"></audio>
+      <audio data-hf-id="hf-ko11" id="fx19" src="assets/sfx/sparkle.mp3" data-start="32.4" data-duration="1.8" data-track-index="5" data-volume="0.25"></audio>
+    </div>
+
+    <script>
+      const W = [["Laptop",0,0.64],["slow?",0.64,1.2],["don't",1.2,1.52],["buy",1.52,1.76],["a",1.76,1.84],["new",1.84,2.08],["one",2.08,2.24],["yet.",2.24,2.72],["Watch",2.72,3.2],["this.",3.2,3.68],["Many",3.68,4.08],["older",4.08,4.48],["laptops",4.48,5.2],["still",5.2,5.36],["use",5.36,5.6],["a",5.6,5.68],["hard",5.68,6],["disk",6,6.24],["with",6.4,6.56],["a",6.56,6.64],["spinning",6.64,7.12],["platter",7.12,7.6],["inside.",7.6,8.32],["That's",8.32,8.64],["why",8.64,8.96],["starting",8.96,9.36],["up",9.36,9.6],["and",9.6,9.76],["opening",9.76,10.16],["apps",10.16,10.56],["takes",10.56,10.88],["forever.",10.88,11.52],["Check",11.52,11.84],["it",11.84,12],["yourself.",12,12.8],["Open",12.8,13.28],["Task",13.28,13.68],["Manager.",13.68,14],["Is",14.4,14.64],["Disk",14.64,14.8],["stuck",15.04,15.36],["at",15.36,15.52],["100%?",15.52,16.64],["Then",16.64,16.88],["the",16.88,17.04],["hard",17.04,17.36],["disk",17.36,17.6],["is",17.76,18],["the",18,18.16],["problem.",18.16,18.56],["The",18.72,18.88],["fix",18.88,19.36],["is",19.36,19.52],["an",19.52,19.68],["SSD.",19.68,20.64],["No",20.64,20.96],["moving",20.96,21.36],["parts.",21.36,22],["A",22,22.16],["boot",22.16,22.56],["that",22.56,22.72],["took",22.72,22.96],["minutes",22.96,23.36],["often",23.36,23.68],["drops",23.68,24.16],["to",24.16,24.32],["seconds.",24.32,24.96],["Your",24.96,25.2],["Windows",25.2,25.76],["and",25.76,25.92],["your",25.92,26.08],["files",26.08,26.56],["stay",26.56,26.88],["exactly",26.88,27.44],["as",27.44,27.68],["they",27.68,28],["are.",28,28.4],["DR",28.4,29.04],["TECH",29.04,29.44],["comes",29.44,29.68],["to",29.68,29.76],["your",29.76,29.92],["home",29.92,30.16],["and",30.16,30.32],["does",30.32,30.56],["the",30.56,30.72],["upgrade",30.72,31.2],["for",31.2,31.36],["you.",31.36,31.84],["Call",31.84,32.08],["or",32.16,32.32],["WhatsApp",32.32,32.8],["us",33.12,33.28],["today.",33.28,33.52]];
+      const KEY = /^(slow\?|disk|spinning|forever\.|yourself\.|100%\?|problem\.|SSD\.|moving|minutes|seconds\.|exactly|home)$/i;
+      const CUT = 31.84;
+      const words = W.filter(w => w[1] < CUT);
+      const cues = []; let g = [];
+      words.forEach((w, i) => { g.push(w); if (g.length === 3 || /[.,?]$/.test(w[0]) || i === words.length - 1) { cues.push(g); g = []; } });
+      for (let i = cues.length - 1; i > 0; i--) if (cues[i].length === 1 && cues[i-1].length < 4 && !/[.?]$/.test(cues[i-1].at(-1)[0])) cues.splice(i - 1, 2, cues[i-1].concat(cues[i]));
+      const subHost = document.getElementById("subs");
+      cues.forEach((c, i) => { const el = document.createElement("div"); el.className = "sub"; el.id = "sub" + i; el.innerHTML = "<span>" + c.map(w => KEY.test(w[0]) ? "<b>" + w[0] + "</b>" : w[0]).join(" ") + "</span>"; subHost.appendChild(el); });
+
+      const tl = gsap.timeline({ paused: true });
+      const popIn = (sel, t, extra = {}) => tl.fromTo(sel, { scale: 0.3, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)", ...extra }, t);
+      const whip = (sel, t) => tl.fromTo(sel, { x: 1080 }, { x: 0, duration: 0.35, ease: "power3.out" }, t);
+      const bob = (sel, t, d, n, amt = 8) => tl.fromTo(sel, { y: 0 }, { y: amt, duration: d, ease: "sine.inOut", yoyo: true, repeat: n }, t);
+      const turn = (sel, origin, deg, t, d) => tl.fromTo(sel, { rotation: 0, svgOrigin: origin }, { rotation: deg, svgOrigin: origin, duration: d, ease: "none" }, t);
+
+      // 1 hook: spinner never stops
+      turn("#spin", "440 760", 360 * 5, 0, 4.0);
+      tl.fromTo("#t1", { scale: 1 }, { scale: 1.06, duration: 0.18, yoyo: true, repeat: 1, transformOrigin: "0% 50%" }, 0.64);
+      popIn("#t1b", 2.3);
+      tl.fromTo("#t1b", { rotation: 0 }, { rotation: -5, duration: 0.12, yoyo: true, repeat: 3 }, 2.75);
+
+      // 2 hard disk: platter spins, arm twitches
+      whip("#w2", 3.68);
+      turn("#plat", "400 770", 360 * 8, 3.68, 5.0);
+      tl.fromTo("#arm", { rotation: -10, svgOrigin: "650 920" }, { rotation: 8, svgOrigin: "650 920", duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 17 }, 4.0);
+      popIn("#t2", 6.64);
+
+      // 3 slow
+      whip("#w3", 8.32);
+      turn("#mh", "290 720", 360 * 3, 8.32, 3.55);
+      tl.fromTo("#pf", { attr: { width: 0 } }, { attr: { width: 46 }, duration: 3.2, ease: "power1.out" }, 8.5);
+      tl.fromTo("#snail", { x: 0 }, { x: 50, duration: 3.5, ease: "none" }, 8.32);
+      popIn("#t3", 9.2);
+      tl.fromTo("#t3", { opacity: 1 }, { opacity: 0.35, duration: 0.3, yoyo: true, repeat: 5 }, 9.7);
+
+      // 4 Task Manager: Disk hits 100%
+      whip("#w4", 11.52);
+      popIn("#tm", 12.8); popIn("#t4", 13.3);
+      tl.fromTo("#f1", { scaleX: 0 }, { scaleX: 0.18, duration: 0.6, ease: "power2.out" }, 13.2);
+      tl.fromTo("#f2", { scaleX: 0 }, { scaleX: 0.46, duration: 0.6, ease: "power2.out" }, 13.4);
+      tl.fromTo("#f3", { scaleX: 0 }, { scaleX: 1, duration: 1.6, ease: "power1.in" }, 14.2);
+      { const o = { v: 0 }; tl.to(o, { v: 100, duration: 1.6, ease: "power1.in", onUpdate: () => { document.getElementById("dp").textContent = Math.round(o.v) + "%"; } }, 14.2); }
+      tl.fromTo("#dr", { backgroundColor: "rgba(232,69,60,0)" }, { backgroundColor: "rgba(232,69,60,0.22)", duration: 0.2, yoyo: true, repeat: 3 }, 15.8);
+      tl.fromTo("#tm", { x: 0 }, { x: 10, duration: 0.06, yoyo: true, repeat: 5 }, 15.8);
+
+      // 5 swap
+      whip("#w5", 16.64);
+      tl.set("#ssd5", { x: 800 }, 0).set("#t5b", { opacity: 0 }, 0).set("#star5", { opacity: 0 }, 0);
+      popIn("#x5", 17.3);
+      tl.to("#hdd5", { x: -800, duration: 0.5, ease: "power2.in" }, 18.2);
+      tl.to("#t5a", { opacity: 0, duration: 0.15 }, 18.6);
+      popIn("#t5b", 18.75);
+      tl.to("#ssd5", { x: 0, duration: 0.5, ease: "back.out(1.6)" }, 19.3);
+      popIn("#star5", 19.7);
+
+      // 6 no moving parts, then minutes vs seconds
+      whip("#w6", 20.64);
+      tl.set("#c1, #c2, #k1, #k2", { opacity: 0 }, 0);
+      popIn("#ssd6", 20.9);
+      tl.to("#ssd6", { opacity: 0, y: -40, duration: 0.25 }, 21.85);
+      popIn("#c1", 22.1); popIn("#k1", 22.15);
+      turn("#h1", "270 660", 70, 22.4, 2.9);
+      popIn("#c2", 23.7); popIn("#k2", 23.75);
+      turn("#h2", "630 660", 360 * 4, 23.9, 1.4);
+
+      // 7 files hop across
+      whip("#w7", 24.96);
+      tl.set("#ok7", { opacity: 0 }, 0);
+      ["#fo1", "#fo2", "#fo3"].forEach((f, i) => {
+        const t = 25.4 + i * 0.4, dx = 440 - i * 70 + i * 60;
+        tl.to(f, { keyframes: [{ x: dx / 2, y: -150, duration: 0.28, ease: "power2.out" }, { x: dx, y: 60, duration: 0.28, ease: "power2.in" }] }, t);
+      });
+      popIn("#ok7", 26.88);
+
+      // 8 home service
+      whip("#w8", 28.4);
+      tl.fromTo("#tech8", { x: -560 }, { x: 0, duration: 1.1, ease: "power1.out" }, 28.6);
+      bob("#tech8", 28.6, 0.14, 7, -14);
+      popIn("#t8", 30.2);
+
+      // 9 end card
+      whip("#w9", 31.84);
+      popIn("#num", 32.2);
+      tl.fromTo("#num", { scale: 1 }, { scale: 1.05, duration: 0.22, yoyo: true, repeat: 3, transformOrigin: "50% 50%" }, 33.4);
+      popIn("#t9", 32.6); popIn("#t9b", 32.8);
+      tl.fromTo("#tech9", { rotation: 0, svgOrigin: "690 1195" }, { rotation: 4, svgOrigin: "690 1195", duration: 0.3, yoyo: true, repeat: 11, ease: "sine.inOut" }, 32.1);
+
+      cues.forEach((c, i) => {
+        const start = Math.max(0.15, c[0][1]);
+        const end = i < cues.length - 1 ? cues[i + 1][0][1] : CUT;
+        tl.fromTo("#sub" + i, { opacity: 0, scale: 0.85, transformOrigin: "50% 100%" }, { opacity: 1, scale: 1, duration: 0.14, ease: "back.out(2)" }, start).set("#sub" + i, { opacity: 0, visibility: "hidden" }, end);
+      });
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

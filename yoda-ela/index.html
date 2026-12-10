@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="si" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="assets/words.js"></script>
+    <!-- Vishwalokaya · ඉතිහාසය · ගොනුව 05: Yoda Ela + tank cascade. Style: Halftone Dossier (scene from ../bisokotuwa). Voice: Gemini TTS (tools/gemini_tts.py) -->
+    <style>
+      @font-face { font-family: "SinhalaUI"; src: url("assets/fonts/NirmalaB.ttf"); font-weight: 700; font-display: block; }
+      :root { --paper: #EFE3C8; --ink: #2B1D14; --teal: #2E7D7A; --mus: #E2A72E; --red: #D6402B; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); }
+      body { font-family: "SinhalaUI", sans-serif; font-weight: 700; color: var(--ink); }
+      .layer { position: absolute; inset: 0; }
+      .ph { opacity: 0; }
+      svg text { font-family: "SinhalaUI", sans-serif; font-weight: 700; }
+      .k { stroke: var(--ink); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+      .ks { stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+      .kt { stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+      .num { font-family: "Inter"; font-weight: 900; letter-spacing: -4px; }
+      .chip { position: absolute; top: 296px; height: 64px; padding: 0 28px; border-radius: 32px; font-size: 34px; line-height: 64px; }
+      .hl { position: absolute; left: 120px; top: 392px; font-size: 80px; line-height: 1.15; color: var(--ink); text-shadow: 6px 6px 0 var(--teal); white-space: nowrap; }
+      .hl span { display: inline-block; }
+      #caps { position: absolute; left: 0; top: 1120px; width: 1080px; height: 120px; }
+      .cap { position: absolute; left: 450px; top: 0; white-space: nowrap; opacity: 0;
+        background: var(--ink); color: var(--paper); font-size: 56px; line-height: 1; padding: 26px 40px 30px; border-radius: 60px; box-shadow: 10px 10px 0 var(--teal); }
+      .cap b { color: var(--mus); font-weight: 700; }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="68.6" data-width="1080" data-height="1920">
+      <svg width="0" height="0" style="position:absolute"><defs>
+        <filter id="boil" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="3" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" /></filter>
+        <filter id="rough" x="-5%" y="-10%" width="110%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" result="g" />
+          <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.45" result="m" />
+          <feComposite in="SourceGraphic" in2="m" operator="in" result="c" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="1" seed="9" result="d" />
+          <feDisplacementMap in="c" in2="d" scale="6" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="paperfx"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="2" /><feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.32  0 0 0 0 0.18  0 0 0 0.18 0" /></filter>
+        <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="4" /><feColorMatrix values="0 0 0 0 0.17  0 0 0 0 0.11  0 0 0 0 0.08  0 0 0 0.9 -0.55" /></filter>
+        <pattern id="numdots" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(15)"><circle cx="11" cy="11" r="6.5" fill="#B9781C" /></pattern>
+        <pattern id="earth" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="22" height="22" fill="#D9B98A" /><circle cx="11" cy="11" r="5" fill="#A9773F" /></pattern>
+        <pattern id="green" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="20" height="20" fill="#5E9C6A" /><circle cx="10" cy="10" r="4.5" fill="#3E7550" /></pattern>
+        <pattern id="waterdots" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><rect width="18" height="18" fill="#9FCFCB" /><circle cx="9" cy="9" r="3.5" fill="#5FA9A4" /></pattern>
+      </defs></svg>
+
+      <div id="bg" class="layer clip" data-start="0" data-duration="68.6" data-track-index="0" style="background:var(--paper)">
+        <svg width="1080" height="1920" style="position:absolute;inset:0"><rect width="1080" height="1920" filter="url(#paperfx)" /><rect width="1080" height="1920" filter="url(#grain)" opacity=".5" />
+          <line x1="540" y1="0" x2="540" y2="1920" stroke="#2B1D14" stroke-width="2" opacity=".06" />
+          <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#2B1D14" stroke-width="60" opacity=".06" /></svg>
+      </div>
+
+
+      <div id="scene" class="layer clip" data-start="0" data-duration="68.6" data-track-index="15" data-track-kind="graphics" style="z-index:0">
+        <svg width="1080" height="1920" style="position:absolute;inset:0" data-layout-allow-overlap data-layout-allow-overflow>
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7EFD9" /><stop offset=".5" stop-color="#F6DDAE" /><stop offset="1" stop-color="#EDBE86" /></linearGradient>
+            <linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9773F" /><stop offset=".45" stop-color="#7A5230" /><stop offset="1" stop-color="#2B1D14" /></linearGradient>
+            <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".9" /><stop offset="1" stop-color="#FFE9A8" stop-opacity="0" /></radialGradient>
+            <pattern id="dots2" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="8" cy="8" r="3.2" fill="#2B1D14" opacity=".22" /></pattern>
+            <pattern id="hilldots" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="18" height="18" fill="#6FA7A1" /><circle cx="9" cy="9" r="4" fill="#2E7D7A" /></pattern>
+            <g id="cloudshape"><circle cx="0" cy="0" r="34" /><circle cx="46" cy="-16" r="46" /><circle cx="100" cy="0" r="36" /><rect x="0" y="0" width="100" height="36" /><rect x="-34" y="-2" width="170" height="38" rx="19" /></g>
+            <g id="frond"><path d="M0 0 C40 -64 120 -60 190 6 C130 -14 60 -16 0 0 Z" /></g>
+          </defs>
+          <rect width="1080" height="1260" fill="url(#sky)" />
+          <rect width="1080" height="1260" fill="url(#dots2)" opacity=".5" />
+          <circle cx="950" cy="620" r="300" fill="url(#glow)" />
+          <!-- sun -->
+          <g transform="translate(950 625) scale(.78)"><g id="rays" stroke="#2B1D14" stroke-width="5" stroke-linejoin="round" fill="#F2C14E">
+            <path d="M-12 -118 L0 -176 L12 -118Z" /><path d="M-12 -118 L0 -176 L12 -118Z" transform="rotate(30)" /><path d="M-12 -118 L0 -176 L12 -118Z" transform="rotate(60)" /><path d="M-12 -118 L0 -176 L12 -118Z" transform="rotate(90)" /><path d="M-12 -118 L0 -176 L12 -118Z" transform="rotate(120)" /><path d="M-12 -118 L0 -176 L12 -118Z" transform="rotate(150)" /><path d="M-12 -118 L0 -176 L12 -118Z" transform="rotate(180)" /><path d="M-12 -118 L0 -176 L12 -118Z" transform="rotate(210)" /><path d="M-12 -118 L0 -176 L12 -118Z" transform="rotate(240)" /><path d="M-12 -118 L0 -176 L12 -118Z" transform="rotate(270)" /><path d="M-12 -118 L0 -176 L12 -118Z" transform="rotate(300)" /><path d="M-12 -118 L0 -176 L12 -118Z" transform="rotate(330)" /></g>
+            <circle r="96" fill="#F2C14E" stroke="#2B1D14" stroke-width="7" /><circle r="96" fill="url(#numdots)" opacity=".55" /></g>
+          <!-- clouds -->
+          <g transform="translate(300 735) scale(.8)"><g id="cl1"><use href="#cloudshape" fill="#2B1D14" stroke="#2B1D14" stroke-width="12" /><use href="#cloudshape" fill="#FFF8E6" /></g></g>
+          <g transform="translate(70 770) scale(.7)"><g id="cl2"><use href="#cloudshape" fill="#2B1D14" stroke="#2B1D14" stroke-width="12" /><use href="#cloudshape" fill="#FFF8E6" /></g></g>
+          <g transform="translate(800 790) scale(.8)"><g id="cl3"><use href="#cloudshape" fill="#2B1D14" stroke="#2B1D14" stroke-width="12" /><use href="#cloudshape" fill="#FFF8E6" /></g></g>
+          <!-- birds -->
+          <g transform="translate(700 690)"><g id="b1"><path d="M-24 0 Q-12 -20 0 0 Q12 -20 24 0" fill="none" stroke="#2B1D14" stroke-width="6" stroke-linecap="round" /></g></g>
+          <g transform="translate(770 650) scale(.8)"><g id="b2"><path d="M-24 0 Q-12 -20 0 0 Q12 -20 24 0" fill="none" stroke="#2B1D14" stroke-width="6" stroke-linecap="round" /></g></g>
+          <g transform="translate(640 740) scale(.65)"><g id="b3"><path d="M-24 0 Q-12 -20 0 0 Q12 -20 24 0" fill="none" stroke="#2B1D14" stroke-width="6" stroke-linecap="round" /></g></g>
+          <!-- far hills, near hills -->
+          <path d="M0 880 Q130 770 300 850 T620 820 T900 800 T1080 840 V1200 H0Z" fill="url(#hilldots)" stroke="#2B1D14" stroke-width="6" stroke-linejoin="round" />
+          <path d="M0 960 Q200 880 420 950 T800 930 T1080 950 V1200 H0Z" fill="#5E9C6A" stroke="#2B1D14" stroke-width="6" stroke-linejoin="round" />
+          <path d="M0 960 Q200 880 420 950 T800 930 T1080 950 V1200 H0Z" fill="url(#green)" opacity=".6" />
+          <!-- palms (right) -->
+          <g transform="translate(1000 1130)"><g id="palm1">
+            <path d="M0 0 C26 -90 -14 -200 24 -330" fill="none" stroke="#2B1D14" stroke-width="30" stroke-linecap="round" /><path d="M0 0 C26 -90 -14 -200 24 -330" fill="none" stroke="#B98A52" stroke-width="18" stroke-linecap="round" />
+            <g transform="translate(24 -330)" fill="#3E7550" stroke="#2B1D14" stroke-width="6" stroke-linejoin="round">
+              <use href="#frond" transform="rotate(-160)" /><use href="#frond" transform="rotate(-120)" /><use href="#frond" transform="rotate(-70)" /><use href="#frond" transform="rotate(-20)" /><use href="#frond" transform="rotate(20)" /><use href="#frond" transform="rotate(-200)" />
+              <circle cx="-6" cy="14" r="12" fill="#8A5A34" /><circle cx="14" cy="16" r="12" fill="#8A5A34" /></g></g></g>
+          <g transform="translate(1062 1130) scale(.7)"><g id="palm2">
+            <path d="M0 0 C-20 -80 20 -170 -10 -260" fill="none" stroke="#2B1D14" stroke-width="30" stroke-linecap="round" /><path d="M0 0 C-20 -80 20 -170 -10 -260" fill="none" stroke="#B98A52" stroke-width="18" stroke-linecap="round" />
+            <g transform="translate(-10 -260)" fill="#5E9C6A" stroke="#2B1D14" stroke-width="7" stroke-linejoin="round">
+              <use href="#frond" transform="rotate(-160)" /><use href="#frond" transform="rotate(-110)" /><use href="#frond" transform="rotate(-60)" /><use href="#frond" transform="rotate(-10)" /><use href="#frond" transform="rotate(30)" /></g></g></g>
+          <!-- soil strata under the ground line -->
+          <path d="M0 1228 H1080 V1340 Q900 1326 700 1346 T330 1336 T0 1344 Z" fill="url(#earth)" stroke="#2B1D14" stroke-width="6" stroke-linejoin="round" />
+          <path d="M0 1344 Q160 1326 330 1336 T700 1346 T1080 1340 V1500 Q850 1480 620 1506 T240 1494 T0 1510 Z" fill="#B58A52" stroke="#2B1D14" stroke-width="6" stroke-linejoin="round" />
+          <path d="M0 1344 Q160 1326 330 1336 T700 1346 T1080 1340 V1500 Q850 1480 620 1506 T240 1494 T0 1510 Z" fill="url(#dots2)" />
+          <path d="M0 1510 Q240 1494 620 1506 T1080 1500 V1920 H0Z" fill="url(#deep)" stroke="#2B1D14" stroke-width="6" />
+          <path d="M0 1510 Q240 1494 620 1506 T1080 1500 V1920 H0Z" fill="url(#dots2)" />
+          <g fill="#E9D9B5" stroke="#2B1D14" stroke-width="5">
+            <ellipse cx="120" cy="1290" rx="22" ry="14" /><ellipse cx="420" cy="1296" rx="16" ry="10" /><ellipse cx="760" cy="1284" rx="24" ry="14" /><ellipse cx="960" cy="1300" rx="14" ry="9" />
+            <ellipse cx="250" cy="1420" rx="26" ry="16" /><ellipse cx="560" cy="1440" rx="18" ry="11" /><ellipse cx="880" cy="1410" rx="28" ry="17" /><ellipse cx="90" cy="1600" rx="30" ry="18" fill="#9AA0A8" /><ellipse cx="700" cy="1650" rx="34" ry="20" fill="#9AA0A8" /><ellipse cx="420" cy="1740" rx="24" ry="14" fill="#9AA0A8" /><ellipse cx="950" cy="1790" rx="26" ry="15" fill="#9AA0A8" /></g>
+          <g fill="none" stroke="#2B1D14" stroke-width="5" stroke-linecap="round" opacity=".55"><path d="M180 1232 C190 1290 150 1330 170 1390" /><path d="M640 1232 C620 1280 660 1320 640 1380" /><path d="M900 1232 C910 1270 880 1300 900 1350" /></g>
+        </svg>
+      </div>
+
+      <div id="stage" class="layer clip" data-start="0" data-duration="68.6" data-track-index="1" data-track-kind="graphics" style="z-index:1">
+        <svg width="1080" height="1920" style="position:absolute;inset:0" data-layout-allow-overlap data-layout-allow-overflow>
+          <defs>
+            <g id="wkdef">
+              <rect x="-16" y="-62" width="32" height="62" rx="12" fill="#D6402B" class="ks" />
+              <circle cx="0" cy="-86" r="22" fill="#C98B5E" class="ks" />
+              <path d="M-26 -94 Q0 -128 26 -94 Z" fill="#E9D9B5" class="ks" /><circle cx="-8" cy="-86" r="3.2" fill="#2B1D14" /><circle cx="9" cy="-86" r="3.2" fill="#2B1D14" /><path d="M-8 -76 Q0 -68 9 -76" fill="none" stroke="#2B1D14" stroke-width="3" stroke-linecap="round" />
+              <path d="M-14 0 V30 M14 0 V30" stroke="#2B1D14" stroke-width="10" stroke-linecap="round" />
+              <path d="M12 -50 L-42 -72" stroke="#2B1D14" stroke-width="18" stroke-linecap="round" /><path d="M12 -50 L-42 -72" stroke="#C98B5E" stroke-width="9" stroke-linecap="round" />
+            </g>
+            <g id="tankdef">
+              <rect x="0" y="0" width="230" height="170" fill="url(#waterdots)" class="ks" />
+              <path d="M0 0 H230" stroke="#2E7D7A" stroke-width="8" />
+            </g>
+          </defs>
+          <rect x="-60" y="1160" width="1200" height="70" fill="url(#earth)" class="k" />
+
+          <!-- HOOK: the long canal, visible at frame 0 -->
+          <g id="hookcanal">
+            <path d="M-20 1096 L1100 1118" stroke="#2B1D14" stroke-width="54" fill="none" /><path d="M-20 1096 L1100 1118" stroke="#5FA9A4" stroke-width="38" fill="none" />
+            <path id="fl-h" d="M-20 1096 L1100 1118" stroke="#FFF8E6" stroke-width="6" fill="none" stroke-dasharray="16 26" stroke-linecap="round" />
+            <g stroke="#2B1D14" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M120 1030 H960 M120 1030 l24 -18 M120 1030 l24 18 M960 1030 l-24 -18 M960 1030 l-24 18" /></g>
+            <g transform="translate(540 1030)"><g id="tag87"><rect x="-120" y="-34" width="240" height="68" rx="34" fill="#E2A72E" class="ks" /><text x="0" y="14" text-anchor="middle" font-family="Inter" font-weight="900" font-size="42" fill="#2B1D14">87 km</text></g></g>
+          </g>
+          <g transform="translate(170 1130) scale(1.2)"><g id="wk1"><use href="#wkdef" /></g></g>
+
+          <!-- 10 cm ruler -->
+          <g transform="translate(120 880)"><g id="ruler" class="ph">
+            <rect width="460" height="76" rx="8" fill="#F2C14E" class="ks" />
+            <g stroke="#2B1D14" stroke-width="4"><path d="M46 0 v30 M92 0 v30 M138 0 v30 M184 0 v30 M230 0 v44 M276 0 v30 M322 0 v30 M368 0 v30 M414 0 v30" /></g>
+            <text x="230" y="68" text-anchor="middle" font-family="Inter" font-weight="900" font-size="26" fill="#2B1D14">10 cm</text>
+            <rect x="480" y="10" width="170" height="56" rx="28" fill="#D6402B" class="ks" /><text x="565" y="50" text-anchor="middle" font-family="Inter" font-weight="900" font-size="34" fill="#FFF8E6">= 1 km</text>
+          </g></g>
+
+          <!-- no laptop, no GPS -->
+          <g transform="translate(190 880)"><g id="ic-lap" class="ph"><rect x="0" y="0" width="170" height="108" rx="10" fill="#9AA0A8" class="ks" /><rect x="14" y="14" width="142" height="80" fill="#3B2A1D" /><path d="M-24 120 H194 L176 138 H-6 Z" fill="#B9A27E" class="ks" /></g></g>
+          <g transform="translate(520 860)"><g id="ic-gps" class="ph"><path d="M60 0 C20 0 0 30 0 60 C0 100 60 150 60 150 C60 150 120 100 120 60 C120 30 100 0 60 0 Z" fill="#D6402B" class="ks" /><circle cx="60" cy="58" r="22" fill="#FFF8E6" class="ks" /></g></g>
+          <g transform="translate(190 880)"><g id="x-lap" class="ph"><path d="M-10 -10 L180 150 M180 -10 L-10 150" stroke="#D6402B" stroke-width="18" stroke-linecap="round" /></g></g>
+          <g transform="translate(520 860)"><g id="x-gps" class="ph"><path d="M-10 -10 L130 160 M130 -10 L-10 160" stroke="#D6402B" stroke-width="18" stroke-linecap="round" /></g></g>
+
+          <!-- three ways badges -->
+          <g transform="translate(200 930)"><g id="bd1" class="ph"><circle r="70" fill="#E2A72E" class="k" /><text y="28" text-anchor="middle" class="num" font-size="84" fill="#2B1D14">1</text><text y="124" text-anchor="middle" font-size="40" fill="#2B1D14">බැස්ම</text></g></g>
+          <g transform="translate(430 930)"><g id="bd2" class="ph"><circle r="70" fill="#2E7D7A" class="k" /><text y="28" text-anchor="middle" class="num" font-size="84" fill="#FFF8E6">2</text><text y="124" text-anchor="middle" font-size="40" fill="#2B1D14">දාමය</text></g></g>
+          <g transform="translate(660 930)"><g id="bd3" class="ph"><circle r="70" fill="#D6402B" class="k" /><text y="28" text-anchor="middle" class="num" font-size="84" fill="#FFF8E6">3</text><text y="124" text-anchor="middle" font-size="40" fill="#2B1D14">තාම වැඩ</text></g></g>
+
+          <!-- CHAPTER 1: two tanks and a canal -->
+          <g id="tanks" class="ph">
+            <path d="M-60 900 H300 L250 1160 H-60 Z" fill="url(#waterdots)" /><path d="M-60 900 H320" stroke="#2E7D7A" stroke-width="8" />
+            <path class="k" fill="url(#earth)" d="M250 1160 L330 940 H400 L480 1160 Z" />
+            <path d="M760 1050 H1140 V1160 H700 Z" fill="url(#waterdots)" /><path d="M770 1050 H1140" stroke="#2E7D7A" stroke-width="8" />
+            <path class="k" fill="url(#earth)" d="M690 1160 L740 1030 H790 L830 1160 Z" />
+          </g>
+          <g id="canal-n" class="ph"><path d="M440 1040 L735 1068" stroke="#2B1D14" stroke-width="46" fill="none" /><path d="M440 1040 L735 1068" stroke="#5FA9A4" stroke-width="30" fill="none" /><path id="fl-n" d="M440 1040 L735 1068" stroke="#FFF8E6" stroke-width="6" fill="none" stroke-dasharray="14 22" stroke-linecap="round" /></g>
+          <g id="canal-s" class="ph"><path d="M440 960 L735 1135" stroke="#2B1D14" stroke-width="46" fill="none" /><path d="M440 960 L735 1135" stroke="#5FA9A4" stroke-width="30" fill="none" /><path id="fl-s" d="M440 960 L735 1135" stroke="#FFF8E6" stroke-width="8" fill="none" stroke-dasharray="26 14" stroke-linecap="round" />
+            <g fill="#5FA9A4" stroke="#2B1D14" stroke-width="3"><circle cx="760" cy="1120" r="9" /><circle cx="790" cy="1100" r="7" /><circle cx="775" cy="1085" r="6" /></g>
+            <path d="M560 1000 l22 30 -18 26 24 34" fill="none" stroke="#D6402B" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /></g>
+          <g id="canal-f" class="ph"><path d="M440 1070 L735 1070" stroke="#2B1D14" stroke-width="46" fill="none" /><path d="M440 1070 L735 1070" stroke="#8FB9B5" stroke-width="30" fill="none" />
+            <path d="M560 1030 l60 80 M620 1030 l-60 80" stroke="#D6402B" stroke-width="14" stroke-linecap="round" /></g>
+          <g transform="translate(80 830)"><g id="lb-kala" class="ph"><rect width="190" height="64" rx="8" fill="#E2A72E" class="ks" /><text x="95" y="46" text-anchor="middle" font-size="40" fill="#2B1D14">කලා වැව</text></g></g>
+          <g transform="translate(830 960)"><g id="lb-tissa" class="ph"><rect width="210" height="64" rx="8" fill="#E2A72E" class="ks" /><text x="105" y="46" text-anchor="middle" font-size="40" fill="#2B1D14">තිස්ස වැව</text></g></g>
+          <g transform="translate(560 900)"><g id="lb-fine" class="ph"><rect x="-150" y="-36" width="300" height="72" rx="36" fill="#5E9C6A" class="ks" /><text x="0" y="14" text-anchor="middle" font-family="Inter" font-weight="900" font-size="38" fill="#FFF8E6">10 cm / km ✓</text></g></g>
+
+          <!-- CHAPTER 2: tank cascade -->
+          <g id="cas" class="ph">
+            <g id="tk1" class="ph"><g transform="translate(20 905)"><use href="#tankdef" /></g><path class="k" fill="url(#earth)" d="M250 905 H320 L372 1160 H228 Z" /></g>
+            <g id="tk2" class="ph"><g transform="translate(380 990)"><g id="w2"><rect width="220" height="170" fill="url(#waterdots)" class="ks" /><path d="M0 0 H220" stroke="#2E7D7A" stroke-width="8" /></g></g><path class="k" fill="url(#earth)" d="M600 990 H670 L722 1160 H578 Z" /></g>
+            <g id="tk3" class="ph"><g transform="translate(730 1075)"><g id="w3"><rect width="230" height="85" fill="url(#waterdots)" class="ks" /><path d="M0 0 H230" stroke="#2E7D7A" stroke-width="8" /></g></g></g>
+            <g id="sp1" class="ph"><path id="spp1" d="M300 905 Q352 898 362 990" fill="none" stroke="#2E7D7A" stroke-width="14" stroke-linecap="round" stroke-dasharray="14 18" /></g>
+            <g id="sp2" class="ph"><path id="spp2" d="M650 990 Q712 982 724 1075" fill="none" stroke="#2E7D7A" stroke-width="14" stroke-linecap="round" stroke-dasharray="14 18" /></g>
+          </g>
+          <g transform="translate(490 940)"><g id="x-single" class="ph"><path d="M-70 -70 L70 70 M70 -70 L-70 70" stroke="#D6402B" stroke-width="18" stroke-linecap="round" /></g></g>
+          <g transform="translate(540 850)"><g id="lb-drop" class="ph"><rect x="-270" y="-36" width="540" height="72" rx="36" fill="#E2A72E" class="ks" /><text x="0" y="13" text-anchor="middle" font-size="33" fill="#2B1D14">බිංදුවක්වත් අපතේ නැහැ ✓</text></g></g>
+
+          <!-- CHAPTER 3: thousands of village tanks, still working -->
+          <g id="grid" class="ph"></g>
+          <g transform="translate(820 1130)"><g id="farmer" class="ph"><use href="#wkdef" /></g></g>
+          <g id="paddy" class="ph"><rect x="560" y="1118" width="520" height="42" fill="url(#green)" class="ks" />
+            <g stroke="#2B1D14" stroke-width="3" opacity=".5"><path d="M600 1118 v42 M650 1118 v42 M700 1118 v42 M750 1118 v42 M900 1118 v42 M950 1118 v42 M1000 1118 v42 M1050 1118 v42" /></g></g>
+          <g transform="translate(120 800)"><g id="tag-k" class="ph"><rect width="400" height="68" rx="34" fill="#E2A72E" class="ks" /><text x="200" y="48" text-anchor="middle" font-size="40" fill="#2B1D14">අදත් දහස් ගණන්!</text></g></g>
+
+          <!-- LESSON cards -->
+          <g transform="translate(120 860)"><g id="ls1" class="ph"><rect width="210" height="250" rx="22" fill="#FFF8E6" class="k" /><rect x="40" y="46" width="130" height="86" fill="url(#waterdots)" class="ks" /><path d="M40 46 H170" stroke="#2E7D7A" stroke-width="7" /><text x="105" y="196" text-anchor="middle" font-size="40" fill="#2B1D14">ගබඩා</text><text x="105" y="232" text-anchor="middle" font-size="26" fill="#2B1D14">එක තැනක</text></g></g>
+          <g transform="translate(355 860)"><g id="ls2" class="ph"><rect width="210" height="250" rx="22" fill="#FFF8E6" class="k" /><path d="M36 90 C80 30 130 150 176 90" fill="none" stroke="#2E7D7A" stroke-width="14" stroke-linecap="round" stroke-dasharray="14 16" /><path d="M150 62 L184 92 L146 112" fill="none" stroke="#2E7D7A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" /><text x="105" y="196" text-anchor="middle" font-size="36" fill="#2B1D14">හෙමිහිට</text><text x="105" y="232" text-anchor="middle" font-size="26" fill="#2B1D14">ඊළඟ තැනට</text></g></g>
+          <g transform="translate(590 860)"><g id="ls3" class="ph"><rect width="210" height="250" rx="22" fill="#FFF8E6" class="k" /><path d="M105 40 C70 90 62 110 62 128 C62 156 82 172 105 172 C128 172 148 156 148 128 C148 110 140 90 105 40 Z" fill="#5FA9A4" class="ks" /><text x="105" y="200" text-anchor="middle" font-size="40" fill="#2B1D14">හැම</text><text x="105" y="234" text-anchor="middle" font-size="26" fill="#2B1D14">බිංදුවක්ම</text></g></g>
+        </svg>
+      </div>
+
+      <div id="over" class="layer clip" data-start="0" data-duration="68.6" data-track-index="2" data-track-kind="graphics" style="z-index:2">
+        <div id="t-ch1" class="hl ph"><span>1 · <span style="color:var(--red)">බැස්ම</span></span></div>
+        <div id="t-fine" class="hl ph" style="font-size:72px"><span>සියුම්, <span style="color:var(--red)">සමාන</span> බැස්ම</span></div>
+        <div id="t-ch2" class="hl ph"><span>2 · <span style="color:var(--red)">දාමය</span></span></div>
+        <div id="t-ch3" class="hl ph"><span>3 · තාම <span style="color:var(--red)">වැඩ!</span></span></div>
+        <div id="t-less" class="hl ph" style="font-size:72px"><span>ඉගෙන ගන්න <span style="color:var(--red)">දේ</span></span></div>
+        <div id="t-ask" class="hl ph" style="font-size:72px"><span>ඔයාගේ <span style="color:var(--red)">ගමේ වැව?</span></span></div>
+        <svg id="cbub" class="layer ph" width="1080" height="1920" style="position:absolute;inset:0" data-layout-allow-overlap data-layout-allow-overflow>
+          <g transform="translate(130 530)"><g id="cbub-g"><path class="k" fill="#F6EED9" d="M0 0 H560 Q590 0 590 30 V100 Q590 130 560 130 H110 L60 176 L70 130 H30 Q0 130 0 100 V30 Q0 0 0 0 Z" />
+            <text x="295" y="86" text-anchor="middle" font-size="54" fill="#2B1D14">Comment කරන්න</text></g></g>
+        </svg>
+      </div>
+
+      <div id="s-top" class="layer clip" data-start="0" data-duration="68.6" data-track-index="8" data-track-kind="captions" style="z-index:5">
+        <svg width="1080" height="1920" style="position:absolute;inset:0"><defs><radialGradient id="vg" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#2B1D14" stop-opacity="0" /><stop offset="1" stop-color="#2B1D14" stop-opacity=".38" /></radialGradient></defs><rect width="1080" height="1920" fill="url(#vg)" /></svg>
+        <svg id="wipe" width="1080" height="1920" style="position:absolute;inset:0"><g id="wp1" fill="#E2A72E"></g><g id="wp2" fill="#2E7D7A"></g><g id="wp3" fill="#2B1D14"></g><g id="wp4" fill="#D6402B"></g><g id="wp5" fill="#E2A72E"></g><g id="wp0" fill="#E2A72E"></g></svg>
+        <div id="chip1" class="chip" style="left:120px;background:var(--ink);color:var(--paper)">ගොනුව 05</div>
+        <div id="chip2" class="chip" style="left:384px;border:4px solid var(--ink);background:var(--paper);line-height:56px">ඉතිහාසය</div>
+        <div id="rec" class="chip" style="right:192px;background:var(--paper);font-family:Inter;font-weight:900;font-size:30px;letter-spacing:3px"><span id="recdot" style="color:var(--red)">●</span> CASE 05</div>
+        <div id="pbar" style="position:absolute;left:120px;top:1262px;width:840px;height:14px;border-radius:7px;background:rgba(43,29,20,.35)"><div id="pfill" style="position:absolute;inset:0;border-radius:7px;background:#E2A72E;transform-origin:0 50%;transform:scaleX(0)"></div><div style="position:absolute;left:227px;top:-4px;width:6px;height:22px;background:#2B1D14"></div><div style="position:absolute;left:433px;top:-4px;width:6px;height:22px;background:#2B1D14"></div><div style="position:absolute;left:601px;top:-4px;width:6px;height:22px;background:#2B1D14"></div></div>
+        <div id="caps"></div>
+        <div id="flash"></div>
+      </div>
+
+      <audio id="vo" src="voice.wav" data-start="0" data-duration="67.39" data-track-index="9" data-volume="1"></audio>
+      <audio id="music" src="assets/music.mp3" data-start="0" data-duration="68.6" data-track-index="14" data-volume="1"></audio>
+      <audio id="fx0" src="assets/sfx/whoosh.mp3" data-start="0.0" data-duration="0.57" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="fx1" src="assets/sfx/pop.mp3" data-start="2.98" data-duration="0.5" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx2" src="assets/sfx/pop.mp3" data-start="7.28" data-duration="0.5" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="fx3" src="assets/sfx/error.mp3" data-start="11.42" data-duration="0.6" data-track-index="13" data-volume="0.18"></audio>
+      <audio id="fx4" src="assets/sfx/error.mp3" data-start="12.28" data-duration="0.6" data-track-index="10" data-volume="0.18"></audio>
+      <audio id="fx5" src="assets/sfx/whoosh-short.mp3" data-start="17.89" data-duration="0.57" data-track-index="11" data-volume="0.22"></audio>
+      <audio id="fx6" src="assets/sfx/pop.mp3" data-start="16.0" data-duration="0.5" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="fx7" src="assets/sfx/pop.mp3" data-start="16.6" data-duration="0.5" data-track-index="13" data-volume="0.3"></audio>
+      <audio id="fx8" src="assets/sfx/pop.mp3" data-start="17.2" data-duration="0.5" data-track-index="10" data-volume="0.3"></audio>
+      <audio id="fx9" src="assets/sfx/click-soft.mp3" data-start="21.24" data-duration="0.37" data-track-index="11" data-volume="0.4"></audio>
+      <audio id="fx10" src="assets/sfx/impact-bass-1.mp3" data-start="24.37" data-duration="1.2" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="fx11" src="assets/sfx/error.mp3" data-start="27.4" data-duration="0.6" data-track-index="13" data-volume="0.18"></audio>
+      <audio id="fx12" src="assets/sfx/ping.mp3" data-start="32.76" data-duration="0.8" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="fx13" src="assets/sfx/whoosh.mp3" data-start="34.94" data-duration="0.57" data-track-index="11" data-volume="0.25"></audio>
+      <audio id="fx14" src="assets/sfx/pop.mp3" data-start="38.62" data-duration="0.5" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="fx15" src="assets/sfx/sparkle.mp3" data-start="40.16" data-duration="1.2" data-track-index="13" data-volume="0.22"></audio>
+      <audio id="fx16" src="assets/sfx/click-soft.mp3" data-start="42.61" data-duration="0.37" data-track-index="10" data-volume="0.4"></audio>
+      <audio id="fx17" src="assets/sfx/ping.mp3" data-start="45.07" data-duration="0.8" data-track-index="11" data-volume="0.25"></audio>
+      <audio id="fx18" src="assets/sfx/whoosh.mp3" data-start="48.7" data-duration="0.57" data-track-index="12" data-volume="0.25"></audio>
+      <audio id="fx19" src="assets/sfx/pop.mp3" data-start="52.22" data-duration="0.5" data-track-index="13" data-volume="0.3"></audio>
+      <audio id="fx20" src="assets/sfx/pop.mp3" data-start="54.9" data-duration="0.5" data-track-index="10" data-volume="0.3"></audio>
+      <audio id="fx21" src="assets/sfx/whoosh-short.mp3" data-start="56.35" data-duration="0.57" data-track-index="11" data-volume="0.22"></audio>
+      <audio id="fx22" src="assets/sfx/pop.mp3" data-start="58.39" data-duration="0.5" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="fx23" src="assets/sfx/pop.mp3" data-start="60.31" data-duration="0.5" data-track-index="13" data-volume="0.3"></audio>
+      <audio id="fx24" src="assets/sfx/pop.mp3" data-start="62.17" data-duration="0.5" data-track-index="10" data-volume="0.3"></audio>
+      <audio id="fx25" src="assets/sfx/whoosh-short.mp3" data-start="64.25" data-duration="0.57" data-track-index="11" data-volume="0.22"></audio>
+      <audio id="fx26" src="assets/sfx/click-soft.mp3" data-start="66.41" data-duration="0.37" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="fx27" src="assets/sfx/whoosh-short.mp3" data-start="67.3" data-duration="0.57" data-track-index="13" data-volume="0.22"></audio>
+    </div>
+
+    <script>
+      const NS = "http://www.w3.org/2000/svg";
+      const W = window.WORDS;
+      for (let w = 0; w <= 5; w++) for (let i = 0; i < 9; i++) for (let j = 0; j < 16; j++) {
+        const c = document.createElementNS(NS, "circle"); c.setAttribute("cx", 60 + i * 120); c.setAttribute("cy", 60 + j * 120); c.setAttribute("r", 0); c.dataset.o = i + j; document.querySelector("#wp" + w).appendChild(c);
+      }
+      // number cards (label above, big number below), made once
+      const over = document.querySelector("#over");
+      [["c87", "දිග ඇළක්", "87 km"], ["c10", "කිලෝමීටරයකට", "10 cm"], ["c1500", "අවුරුදු කලින්", "1,500"], ["c3", "ක්‍රම", "3"]].forEach(([id, l, n], i) => {
+        const s = document.createElementNS(NS, "svg"); s.id = id; s.setAttribute("width", 1080); s.setAttribute("height", 1920);
+        s.setAttribute("class", "layer" + (i ? " ph" : "")); s.setAttribute("style", "position:absolute;inset:0");
+        s.innerHTML = `<text x="120" y="470" font-size="54" fill="#2B1D14">${l}</text><text x="120" y="655" class="num" font-size="190" fill="#E2A72E">${n}</text><text x="120" y="655" class="num" font-size="190" fill="url(#numdots)" opacity=".85" style="mix-blend-mode:multiply">${n}</text>`;
+        over.insertBefore(s, over.firstChild);
+      });
+      // chapter 3: thousands of small tanks
+      const grid = document.querySelector("#grid");
+      const P = [[80, 930], [200, 1010], [330, 880], [460, 1070], [600, 900], [720, 1000], [850, 880], [960, 960], [150, 1100], [300, 1020], [520, 980], [650, 1090], [790, 940], [930, 1060], [60, 860], [420, 940], [560, 1060], [880, 1000]];
+      P.forEach(([x, y], i) => {
+        grid.insertAdjacentHTML("beforeend", `<g transform="translate(${x} ${y})"><g class="gt" id="gt${i}"><ellipse rx="52" ry="22" fill="#8A5A34" class="ks" /><ellipse rx="42" ry="14" cy="-2" fill="url(#waterdots)" stroke="#2E7D7A" stroke-width="3" /></g></g>`);
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const END = 68.6;
+      const popIn = (sel, t, d = 0.35) => tl.fromTo(sel, { scale: 0, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: d, ease: "back.out(2.2)" }, t);
+      const show = (sel, t, d = 0.25) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d, immediateRender: false }, t);
+      const hide = (sel, t, d = 0.2) => tl.to(sel, { opacity: 0, duration: d }, t);
+      const punch = (sel, t) => tl.fromTo(sel, { scale: 1.15, opacity: 0, transformOrigin: "0% 60%" }, { scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, t);
+      const shake = (sel, t) => [16, -12, 9, -5, 3, 0].forEach((x, i) => tl.to(sel, { x, y: -x * 0.6, duration: 0.04, ease: "none" }, t + i * 0.04));
+      const wipe = (w, t) => gsap.utils.toArray("#wp" + w + " circle").forEach(c => {
+        const o = +c.dataset.o * 0.014;
+        tl.fromTo(c, { attr: { r: 0 } }, { attr: { r: 88 }, duration: 0.22, ease: "power2.out", immediateRender: false }, t - 0.45 + o);
+        tl.fromTo(c, { attr: { r: 88 } }, { attr: { r: 0 }, duration: 0.22, ease: "power2.in", immediateRender: false }, t + 0.02 + o);
+      });
+      const bob = (sel, t, d, n, amt) => tl.fromTo(sel, { y: 0 }, { y: amt, duration: d, ease: "sine.inOut", yoyo: true, repeat: n, immediateRender: false }, t);
+      const flow = (sel, t, len, d) => tl.fromTo(sel, { strokeDashoffset: 0 }, { strokeDashoffset: -len, duration: d, ease: "none", immediateRender: false }, t);
+
+      popIn("#chip1", 0.6, 0.3); popIn("#chip2", 0.7, 0.3); popIn("#rec", 0.8, 0.3);
+      tl.to("#recdot", { opacity: 0.15, duration: 0.01, yoyo: true, repeat: 200, repeatDelay: 0.55 }, 1.2);
+      tl.fromTo("#pfill", { scaleX: 0 }, { scaleX: 1, duration: END - 0.4, ease: "none" }, 0);
+      // slow camera push, reset at every chapter wipe
+      const CAM = "50% 60%";
+      [[0, 18.5], [18.5, 35.4], [35.4, 49.1], [49.1, 56.65], [56.65, 64.5], [64.5, 67.6]].forEach(([a, b]) => {
+        tl.fromTo("#stage", { scale: 1 }, { scale: 1.05, transformOrigin: CAM, duration: b - a, ease: "none", immediateRender: false }, a);
+      });
+
+      // scene life
+      tl.to("#rays", { rotation: 40, transformOrigin: "50% 50%", duration: END, ease: "none" }, 0);
+      tl.fromTo("#cl1", { x: -80 }, { x: 160, duration: END, ease: "none" }, 0);
+      tl.fromTo("#cl2", { x: -40 }, { x: 200, duration: END, ease: "none" }, 0);
+      tl.fromTo("#cl3", { x: 60 }, { x: -160, duration: END, ease: "none" }, 0);
+      [["#b1", 0.35, 14], ["#b2", 0.42, 10], ["#b3", 0.3, 8]].forEach(([b, d, a]) => {
+        tl.fromTo(b, { scaleY: 1, y: 0 }, { scaleY: -0.5, y: a, duration: d, yoyo: true, repeat: Math.floor(END / d) - 1, ease: "sine.inOut", transformOrigin: "50% 100%" }, 0);
+        tl.fromTo(b, { x: 0 }, { x: -60, duration: END, ease: "none" }, 0);
+      });
+      tl.fromTo("#palm1", { rotation: -1.6, transformOrigin: "50% 100%" }, { rotation: 1.6, duration: 2.4, yoyo: true, repeat: 27, ease: "sine.inOut" }, 0);
+      tl.fromTo("#palm2", { rotation: 1.8, transformOrigin: "50% 100%" }, { rotation: -1.8, duration: 2.1, yoyo: true, repeat: 31, ease: "sine.inOut" }, 0);
+      flow("#fl-h", 0, -400, 12);
+
+      // A · hook: 87 km canal, visible from frame 0; the engineer waves
+      bob("#wk1", 0.4, 0.25, 3, -12);
+      tl.fromTo("#tag87", { scale: 1 }, { scale: 1.08, duration: 0.3, yoyo: true, repeat: 3, transformOrigin: "50% 50%", ease: "sine.inOut", immediateRender: false }, 0.5);
+
+      // B · 10 cm per km
+      hide("#c87", 2.85, 0.15); punch("#c10", 2.98); show("#ruler", 3.18, 0.2);
+      tl.fromTo("#ruler", { x: -60 }, { x: 0, duration: 0.4, ease: "back.out(1.8)", immediateRender: false }, 3.18);
+      hide("#tag87", 2.9, 0.15);
+
+      // C · 1,500 years, no computers, no GPS
+      hide("#c10", 7.08, 0.15); hide("#ruler", 7.08, 0.15);
+      punch("#c1500", 7.28);
+      popIn("#ic-lap", 11.06); popIn("#ic-gps", 12.03);
+      tl.fromTo("#x-lap", { opacity: 0, scale: 0.3, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(3)" }, 11.45);
+      tl.fromTo("#x-gps", { opacity: 0, scale: 0.3, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(3)" }, 12.45);
+      shake("#over", 11.5); shake("#over", 12.54);
+
+      // D · the promise: 3 ways
+      hide("#c1500, #ic-lap, #ic-gps, #x-lap, #x-gps, #hookcanal, #wk1", 13.3, 0.15);
+      punch("#c3", 13.44);
+      popIn("#bd1", 16.0); popIn("#bd2", 16.6); popIn("#bd3", 17.2);
+
+      // E · chapter 1: the slope
+      wipe(1, 18.5);
+      hide("#c3, #bd1, #bd2, #bd3, #hookcanal, #wk1", 18.35, 0.1);
+      show("#t-ch1", 18.55, 0.1); show("#tanks", 18.55, 0.05); show("#canal-n", 18.55, 0.05);
+      flow("#fl-n", 18.55, -300, 6);
+      popIn("#lb-kala", 21.24); popIn("#lb-tissa", 22.0);
+      // too steep: rushes and breaks the canal
+      hide("#canal-n, #lb-kala, #lb-tissa", 23.63, 0.1); show("#canal-s", 23.73, 0.1);
+      flow("#fl-s", 23.73, -240, 1.6);
+      shake("#stage", 26.3);
+      // too flat: water stands still
+      hide("#canal-s", 27.17, 0.1); show("#canal-f", 27.27, 0.1);
+      // 87 km of fine, even slope
+      hide("#canal-f", 29.63, 0.1); show("#canal-n", 29.73, 0.1);
+      hide("#t-ch1", 29.63, 0.1); show("#t-fine", 29.73, 0.1);
+      popIn("#lb-fine", 31.98);
+
+      // F · chapter 2: the cascade
+      wipe(2, 35.4);
+      hide("#tanks, #canal-n, #lb-fine, #t-fine, #stage-dummy", 35.25, 0.1);
+      show("#t-ch2", 35.46, 0.1); show("#cas", 35.46, 0.05); show("#tk2", 35.5, 0.2);
+      tl.fromTo("#tk2", { y: 60 }, { y: 0, duration: 0.4, ease: "back.out(1.8)", immediateRender: false }, 35.5);
+      tl.fromTo("#x-single", { opacity: 0, scale: 0.3, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(3)" }, 38.62);
+      hide("#x-single", 40.05, 0.1);
+      show("#tk1", 40.16, 0.2); show("#tk3", 40.36, 0.2);
+      tl.fromTo("#tk1", { x: -80 }, { x: 0, duration: 0.45, ease: "back.out(1.8)", immediateRender: false }, 40.16);
+      tl.fromTo("#tk3", { x: 80 }, { x: 0, duration: 0.45, ease: "back.out(1.8)", immediateRender: false }, 40.36);
+      show("#sp1", 42.52, 0.1); flow("#spp1", 42.52, -150, 2.4);
+      tl.fromTo("#w2", { scaleY: 0.45, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 1.6, ease: "power1.out", immediateRender: false }, 42.7);
+      show("#sp2", 44.35, 0.1); flow("#spp2", 44.35, -150, 2.4);
+      tl.fromTo("#w3", { scaleY: 0.35, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 1.6, ease: "power1.out", immediateRender: false }, 44.55);
+      popIn("#lb-drop", 45.99);
+
+      // G · chapter 3: still working
+      wipe(3, 49.05);
+      hide("#cas, #sp1, #sp2, #lb-drop, #t-ch2", 48.9, 0.1);
+      show("#t-ch3", 49.1, 0.1); show("#grid", 49.1, 0.05); show("#paddy", 49.1, 0.1);
+      P.forEach((_, i) => popIn("#gt" + i, 52.06 + i * 0.1, 0.3));
+      popIn("#tag-k", 53.0);
+      show("#farmer", 54.59, 0.2); bob("#farmer", 54.9, 0.25, 5, -10);
+
+      // H · the lesson: store, pass on slowly, use every drop
+      wipe(4, 56.65);
+      hide("#grid, #paddy, #farmer, #tag-k, #t-ch3", 56.5, 0.1);
+      show("#t-less", 56.7, 0.1);
+      popIn("#ls1", 58.39); popIn("#ls2", 60.31); popIn("#ls3", 62.17);
+      bob("#ls3", 62.9, 0.4, 3, -8);
+
+      // I · the one ask
+      wipe(5, 64.5);
+      hide("#ls1, #ls2, #ls3, #t-less", 64.35, 0.1);
+      show("#t-ask", 64.55, 0.1); show("#grid", 64.55, 0.1);
+      P.forEach((_, i) => tl.set("#gt" + i, { opacity: 1, scale: 1 }, 62.2));
+      show("#cbub", 66.41, 0.05);
+      tl.fromTo("#cbub-g", { scale: 0, opacity: 0, transformOrigin: "10% 100%" }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2.2)" }, 66.41);
+      bob("#cbub-g", 66.9, 0.4, 2, -8);
+
+      // J · loop back to the first picture
+      wipe(0, 67.6);
+      hide("#t-ask, #cbub, #grid", 67.4, 0.1);
+      show("#c87", 67.6, 0.1); show("#hookcanal", 67.6, 0.1); show("#tag87", 67.6, 0.1); show("#wk1", 67.6, 0.1);
+      tl.fromTo("#c87", { scale: 1.15, transformOrigin: "0% 60%" }, { scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 67.6);
+
+      // captions: short phrases at the voice's pauses, longest word in mustard
+      const FIX = { "1500කට": "1,500කට" };
+      const cues = []; let g = [];
+      W.forEach((w, i) => { g.push(w); const nx = W[i + 1];
+        if (!nx || g.length === 4 || nx[1] - w[2] > 0.2 || g.map(x => x[0]).join(" ").length + nx[0].length + 1 > 20) { cues.push(g); g = []; } });
+      const box = document.querySelector("#caps");
+      cues.forEach((c, i) => {
+        const key = c.reduce((a, b) => (b[0].length > a[0].length ? b : a));
+        const d = document.createElement("div"); d.className = "cap"; d.id = "cap" + i;
+        d.innerHTML = c.map(w => { const t = FIX[w[0]] || w[0]; return w === key && c.length > 1 ? `<b>${t}</b>` : t; }).join(" ");
+        box.appendChild(d);
+        const start = i === 0 ? 0.05 : c[0][1], end = i < cues.length - 1 ? cues[i + 1][0][1] : 68.2;
+        tl.fromTo(d, { opacity: 0, scale: 0.7, xPercent: -50 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2.4)" }, start);
+        tl.set(d, { opacity: 0 }, end);
+      });
+
+      tl.set({}, {}, END);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

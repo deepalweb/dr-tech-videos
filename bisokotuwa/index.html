@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="si" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="assets/words.js"></script>
+    <!-- Vishwalokaya · ඉතිහාසය · ගොනුව 04: the bisokotuwa. Style: Halftone Dossier (template ../hist1505). Voice: Gemini TTS (tools/gemini_tts.py) -->
+    <style>
+      @font-face { font-family: "SinhalaUI"; src: url("assets/fonts/NirmalaB.ttf"); font-weight: 700; font-display: block; }
+      :root { --paper: #EFE3C8; --ink: #2B1D14; --teal: #2E7D7A; --mus: #E2A72E; --red: #D6402B; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); }
+      body { font-family: "SinhalaUI", sans-serif; font-weight: 700; color: var(--ink); }
+      .layer { position: absolute; inset: 0; }
+      .ph { opacity: 0; }
+      svg text { font-family: "SinhalaUI", sans-serif; font-weight: 700; }
+      .k { stroke: var(--ink); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+      .ks { stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+      .kt { stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+      .num { font-family: "Inter"; font-weight: 900; letter-spacing: -4px; }
+      .chip { position: absolute; top: 296px; height: 64px; padding: 0 28px; border-radius: 32px; font-size: 34px; line-height: 64px; }
+      .hl { position: absolute; left: 120px; top: 392px; font-size: 80px; line-height: 1.15; color: var(--ink); text-shadow: 6px 6px 0 var(--teal); white-space: nowrap; }
+      .hl span { display: inline-block; }
+      #caps { position: absolute; left: 0; top: 1140px; width: 1080px; height: 120px; }
+      .cap { position: absolute; left: 450px; top: 0; white-space: nowrap; opacity: 0;
+        background: var(--ink); color: var(--paper); font-size: 56px; line-height: 1; padding: 26px 40px 30px; border-radius: 60px; box-shadow: 10px 10px 0 var(--teal); }
+      .cap b { color: var(--mus); font-weight: 700; }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="42.8" data-width="1080" data-height="1920">
+      <svg width="0" height="0" style="position:absolute"><defs>
+        <filter id="boil" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="3" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" /></filter>
+        <filter id="rough" x="-5%" y="-10%" width="110%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" result="g" />
+          <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.45" result="m" />
+          <feComposite in="SourceGraphic" in2="m" operator="in" result="c" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="1" seed="9" result="d" />
+          <feDisplacementMap in="c" in2="d" scale="6" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="paperfx"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="2" /><feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.32  0 0 0 0 0.18  0 0 0 0.18 0" /></filter>
+        <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="4" /><feColorMatrix values="0 0 0 0 0.17  0 0 0 0 0.11  0 0 0 0 0.08  0 0 0 0.9 -0.55" /></filter>
+        <pattern id="numdots" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(15)"><circle cx="11" cy="11" r="6.5" fill="#B9781C" /></pattern>
+        <pattern id="earth" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="22" height="22" fill="#D9B98A" /><circle cx="11" cy="11" r="5" fill="#A9773F" /></pattern>
+        <pattern id="green" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="20" height="20" fill="#5E9C6A" /><circle cx="10" cy="10" r="4.5" fill="#3E7550" /></pattern>
+        <pattern id="waterdots" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><rect width="18" height="18" fill="#9FCFCB" /><circle cx="9" cy="9" r="3.5" fill="#5FA9A4" /></pattern>
+      </defs></svg>
+
+      <div id="bg" class="layer clip" data-start="0" data-duration="42.8" data-track-index="0" style="background:var(--paper)">
+        <svg width="1080" height="1920" style="position:absolute;inset:0"><rect width="1080" height="1920" filter="url(#paperfx)" /><rect width="1080" height="1920" filter="url(#grain)" opacity=".5" />
+          <line x1="540" y1="0" x2="540" y2="1920" stroke="#2B1D14" stroke-width="2" opacity=".06" />
+          <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#2B1D14" stroke-width="60" opacity=".06" /></svg>
+      </div>
+
+
+      <div id="scene" class="layer clip" data-start="0" data-duration="42.8" data-track-index="15" data-track-kind="graphics" style="z-index:0">
+        <svg width="1080" height="1920" style="position:absolute;inset:0" data-layout-allow-overlap data-layout-allow-overflow>
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7EFD9" /><stop offset=".5" stop-color="#F6DDAE" /><stop offset="1" stop-color="#EDBE86" /></linearGradient>
+            <linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9773F" /><stop offset=".45" stop-color="#7A5230" /><stop offset="1" stop-color="#2B1D14" /></linearGradient>
+            <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".9" /><stop offset="1" stop-color="#FFE9A8" stop-opacity="0" /></radialGradient>
+            <pattern id="dots2" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="8" cy="8" r="3.2" fill="#2B1D14" opacity=".22" /></pattern>
+            <pattern id="hilldots" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="18" height="18" fill="#6FA7A1" /><circle cx="9" cy="9" r="4" fill="#2E7D7A" /></pattern>
+            <g id="cloudshape"><circle cx="0" cy="0" r="34" /><circle cx="46" cy="-16" r="46" /><circle cx="100" cy="0" r="36" /><rect x="0" y="0" width="100" height="36" /><rect x="-34" y="-2" width="170" height="38" rx="19" /></g>
+            <g id="frond"><path d="M0 0 C40 -64 120 -60 190 6 C130 -14 60 -16 0 0 Z" /></g>
+          </defs>
+          <rect width="1080" height="1260" fill="url(#sky)" />
+          <rect width="1080" height="1260" fill="url(#dots2)" opacity=".5" />
+          <circle cx="950" cy="620" r="300" fill="url(#glow)" />
+          <!-- sun -->
+          <g transform="translate(950 625) scale(.78)"><g id="rays" stroke="#2B1D14" stroke-width="5" stroke-linejoin="round" fill="#F2C14E">
+            <path d="M-12 -118 L0 -176 L12 -118Z" /><path d="M-12 -118 L0 -176 L12 -118Z" transform="rotate(30)" /><path d="M-12 -118 L0 -176 L12 -118Z" transform="rotate(60)" /><path d="M-12 -118 L0 -176 L12 -118Z" transform="rotate(90)" /><path d="M-12 -118 L0 -176 L12 -118Z" transform="rotate(120)" /><path d="M-12 -118 L0 -176 L12 -118Z" transform="rotate(150)" /><path d="M-12 -118 L0 -176 L12 -118Z" transform="rotate(180)" /><path d="M-12 -118 L0 -176 L12 -118Z" transform="rotate(210)" /><path d="M-12 -118 L0 -176 L12 -118Z" transform="rotate(240)" /><path d="M-12 -118 L0 -176 L12 -118Z" transform="rotate(270)" /><path d="M-12 -118 L0 -176 L12 -118Z" transform="rotate(300)" /><path d="M-12 -118 L0 -176 L12 -118Z" transform="rotate(330)" /></g>
+            <circle r="96" fill="#F2C14E" stroke="#2B1D14" stroke-width="7" /><circle r="96" fill="url(#numdots)" opacity=".55" /></g>
+          <!-- clouds -->
+          <g transform="translate(300 735) scale(.8)"><g id="cl1"><use href="#cloudshape" fill="#2B1D14" stroke="#2B1D14" stroke-width="12" /><use href="#cloudshape" fill="#FFF8E6" /></g></g>
+          <g transform="translate(70 770) scale(.7)"><g id="cl2"><use href="#cloudshape" fill="#2B1D14" stroke="#2B1D14" stroke-width="12" /><use href="#cloudshape" fill="#FFF8E6" /></g></g>
+          <g transform="translate(800 790) scale(.8)"><g id="cl3"><use href="#cloudshape" fill="#2B1D14" stroke="#2B1D14" stroke-width="12" /><use href="#cloudshape" fill="#FFF8E6" /></g></g>
+          <!-- birds -->
+          <g transform="translate(700 600)"><g id="b1"><path d="M-24 0 Q-12 -20 0 0 Q12 -20 24 0" fill="none" stroke="#2B1D14" stroke-width="6" stroke-linecap="round" /></g></g>
+          <g transform="translate(770 560) scale(.8)"><g id="b2"><path d="M-24 0 Q-12 -20 0 0 Q12 -20 24 0" fill="none" stroke="#2B1D14" stroke-width="6" stroke-linecap="round" /></g></g>
+          <g transform="translate(640 650) scale(.65)"><g id="b3"><path d="M-24 0 Q-12 -20 0 0 Q12 -20 24 0" fill="none" stroke="#2B1D14" stroke-width="6" stroke-linecap="round" /></g></g>
+          <!-- far hills, near hills -->
+          <path d="M0 880 Q130 770 300 850 T620 820 T900 800 T1080 840 V1200 H0Z" fill="url(#hilldots)" stroke="#2B1D14" stroke-width="6" stroke-linejoin="round" />
+          <path d="M0 960 Q200 880 420 950 T800 930 T1080 950 V1200 H0Z" fill="#5E9C6A" stroke="#2B1D14" stroke-width="6" stroke-linejoin="round" />
+          <path d="M0 960 Q200 880 420 950 T800 930 T1080 950 V1200 H0Z" fill="url(#green)" opacity=".6" />
+          <!-- palms (right) -->
+          <g transform="translate(1000 1130)"><g id="palm1">
+            <path d="M0 0 C26 -90 -14 -200 24 -330" fill="none" stroke="#2B1D14" stroke-width="30" stroke-linecap="round" /><path d="M0 0 C26 -90 -14 -200 24 -330" fill="none" stroke="#B98A52" stroke-width="18" stroke-linecap="round" />
+            <g transform="translate(24 -330)" fill="#3E7550" stroke="#2B1D14" stroke-width="6" stroke-linejoin="round">
+              <use href="#frond" transform="rotate(-160)" /><use href="#frond" transform="rotate(-120)" /><use href="#frond" transform="rotate(-70)" /><use href="#frond" transform="rotate(-20)" /><use href="#frond" transform="rotate(20)" /><use href="#frond" transform="rotate(-200)" />
+              <circle cx="-6" cy="14" r="12" fill="#8A5A34" /><circle cx="14" cy="16" r="12" fill="#8A5A34" /></g></g></g>
+          <g transform="translate(1062 1130) scale(.7)"><g id="palm2">
+            <path d="M0 0 C-20 -80 20 -170 -10 -260" fill="none" stroke="#2B1D14" stroke-width="30" stroke-linecap="round" /><path d="M0 0 C-20 -80 20 -170 -10 -260" fill="none" stroke="#B98A52" stroke-width="18" stroke-linecap="round" />
+            <g transform="translate(-10 -260)" fill="#5E9C6A" stroke="#2B1D14" stroke-width="7" stroke-linejoin="round">
+              <use href="#frond" transform="rotate(-160)" /><use href="#frond" transform="rotate(-110)" /><use href="#frond" transform="rotate(-60)" /><use href="#frond" transform="rotate(-10)" /><use href="#frond" transform="rotate(30)" /></g></g></g>
+          <!-- soil strata under the ground line -->
+          <path d="M0 1228 H1080 V1340 Q900 1326 700 1346 T330 1336 T0 1344 Z" fill="url(#earth)" stroke="#2B1D14" stroke-width="6" stroke-linejoin="round" />
+          <path d="M0 1344 Q160 1326 330 1336 T700 1346 T1080 1340 V1500 Q850 1480 620 1506 T240 1494 T0 1510 Z" fill="#B58A52" stroke="#2B1D14" stroke-width="6" stroke-linejoin="round" />
+          <path d="M0 1344 Q160 1326 330 1336 T700 1346 T1080 1340 V1500 Q850 1480 620 1506 T240 1494 T0 1510 Z" fill="url(#dots2)" />
+          <path d="M0 1510 Q240 1494 620 1506 T1080 1500 V1920 H0Z" fill="url(#deep)" stroke="#2B1D14" stroke-width="6" />
+          <path d="M0 1510 Q240 1494 620 1506 T1080 1500 V1920 H0Z" fill="url(#dots2)" />
+          <g fill="#E9D9B5" stroke="#2B1D14" stroke-width="5">
+            <ellipse cx="120" cy="1290" rx="22" ry="14" /><ellipse cx="420" cy="1296" rx="16" ry="10" /><ellipse cx="760" cy="1284" rx="24" ry="14" /><ellipse cx="960" cy="1300" rx="14" ry="9" />
+            <ellipse cx="250" cy="1420" rx="26" ry="16" /><ellipse cx="560" cy="1440" rx="18" ry="11" /><ellipse cx="880" cy="1410" rx="28" ry="17" /><ellipse cx="90" cy="1600" rx="30" ry="18" fill="#9AA0A8" /><ellipse cx="700" cy="1650" rx="34" ry="20" fill="#9AA0A8" /><ellipse cx="420" cy="1740" rx="24" ry="14" fill="#9AA0A8" /><ellipse cx="950" cy="1790" rx="26" ry="15" fill="#9AA0A8" /></g>
+          <g fill="none" stroke="#2B1D14" stroke-width="5" stroke-linecap="round" opacity=".55"><path d="M180 1232 C190 1290 150 1330 170 1390" /><path d="M640 1232 C620 1280 660 1320 640 1380" /><path d="M900 1232 C910 1270 880 1300 900 1350" /></g>
+        </svg>
+      </div>
+
+      <!-- the tank: one cutaway that builds up through the whole video (drawn in a 860-wide box, scaled to fit x 120-780) -->
+      <div id="stage" class="layer clip" data-start="0" data-duration="42.8" data-track-index="1" data-track-kind="graphics" style="z-index:1">
+        <svg width="1080" height="1920" style="position:absolute;inset:0" data-layout-allow-overlap data-layout-allow-overflow>
+          <g transform="translate(-30 100)">
+            <rect x="-300" y="1060" width="1700" height="70" fill="url(#earth)" class="k" />
+            <g id="water"><path d="M-300 800 H407 L330 1060 H-300 Z" fill="url(#waterdots)" /><path id="waterline" d="M-300 800 H407" stroke="#2E7D7A" stroke-width="8" fill="none" stroke-linecap="round" /></g>
+            <g id="life">
+              <g transform="translate(120 900)"><g id="fish1"><ellipse rx="34" ry="16" fill="#F2C14E" class="ks" /><path d="M30 0 L56 -14 L56 14 Z" fill="#F2C14E" class="ks" /><circle cx="-18" cy="-4" r="4" fill="#2B1D14" /></g></g>
+              <g transform="translate(230 975)"><g id="fish2"><ellipse rx="28" ry="13" fill="#D6402B" class="ks" /><path d="M24 0 L46 -12 L46 12 Z" fill="#D6402B" class="ks" /><circle cx="-14" cy="-3" r="3.5" fill="#2B1D14" /></g></g>
+              <g transform="translate(60 840)"><g id="lily1"><ellipse rx="40" ry="11" fill="#5E9C6A" class="ks" /><circle cx="6" cy="-8" r="9" fill="#F4B6C2" stroke="#2B1D14" stroke-width="4" /></g></g>
+              <g transform="translate(280 836)"><g id="lily2"><ellipse rx="32" ry="9" fill="#5E9C6A" class="ks" /></g></g>
+              <g fill="none" stroke="#2B1D14" stroke-width="4" opacity=".5"><circle id="bu1" cx="170" cy="1010" r="7" /><circle id="bu2" cx="200" cy="1030" r="5" /><circle id="bu3" cx="90" cy="1020" r="6" /></g>
+              <path d="M-300 830 q40 -14 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0" fill="none" stroke="#FFF8E6" stroke-width="5" stroke-linecap="round" opacity=".7" />
+            </g>
+            <g id="bund" filter="url(#boil)"><path class="k" fill="url(#earth)" d="M330 1060 L430 700 H650 L790 1060 Z" /></g>
+            <rect x="800" y="1022" width="600" height="38" fill="url(#green)" class="ks" />
+            <!-- shaft (bisokotuwa), then the pipe through it -->
+            <g id="shaft" class="ph">
+              <rect x="470" y="690" width="100" height="16" fill="#B9A27E" class="ks" />
+              <rect x="478" y="704" width="84" height="324" fill="#B9A27E" class="k" />
+              <rect x="494" y="704" width="52" height="324" fill="#3B2A1D" />
+              <g stroke="#E9D9B5" stroke-width="3" opacity=".6"><path d="M478 744 h16 M546 744 h16 M478 790 h16 M546 790 h16 M478 836 h16 M546 836 h16 M478 882 h16 M546 882 h16 M478 928 h16 M546 928 h16 M478 974 h16 M546 974 h16" /></g>
+            </g>
+            <g id="pipe" class="ph"><rect x="330" y="992" width="460" height="36" fill="#9AA0A8" class="k" /><path class="kt" d="M390 992 v36 M470 992 v36 M570 992 v36 M650 992 v36 M730 992 v36" opacity=".6" /></g>
+            <!-- winch, rope and gate -->
+            <g id="winch" class="ph">
+              <path class="k" d="M470 690 V630 M570 690 V630 M462 630 H578" fill="none" />
+              <g id="rope-g"><path d="M520 630 V990" stroke="#EFE3C8" stroke-width="5" /><rect x="498" y="990" width="44" height="34" fill="#C98A4B" class="ks" /></g>
+            </g>
+            <!-- flow out of the pipe -->
+            <g id="flow" class="ph"><path d="M790 1010 C850 1006 900 1020 930 1050" fill="none" stroke="#2E7D7A" stroke-width="16" stroke-linecap="round" />
+              <g fill="#5FA9A4" stroke="#2B1D14" stroke-width="3"><circle cx="860" cy="1070" r="8" /><circle cx="900" cy="1080" r="7" /><circle cx="830" cy="1085" r="6" /></g></g>
+            <!-- the engineer on the bund -->
+            <g transform="translate(610 700) scale(1.2)"><g id="worker">
+              <rect x="-16" y="-62" width="32" height="62" rx="12" fill="#D6402B" class="ks" />
+              <circle cx="0" cy="-86" r="22" fill="#C98B5E" class="ks" />
+              <path d="M-26 -94 Q0 -128 26 -94 Z" fill="#E9D9B5" class="ks" /><circle cx="-8" cy="-86" r="3.2" fill="#2B1D14" /><circle cx="9" cy="-86" r="3.2" fill="#2B1D14" /><path d="M-8 -76 Q0 -68 9 -76" fill="none" stroke="#2B1D14" stroke-width="3" stroke-linecap="round" />
+              <path d="M-14 0 V30 M14 0 V30" stroke="#2B1D14" stroke-width="10" stroke-linecap="round" />
+              <path id="arm" d="M12 -50 L-42 -72" stroke="#2B1D14" stroke-width="18" stroke-linecap="round" /><path d="M12 -50 L-42 -72" stroke="#C98B5E" stroke-width="9" stroke-linecap="round" /></g></g>
+            <!-- crack + X on the bund -->
+            <g id="crack" class="ph"><path d="M452 770 l30 44 -26 30 44 56 -32 38 36 46" fill="none" stroke="#D6402B" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M600 800 l60 60 M660 800 l-60 60" stroke="#D6402B" stroke-width="14" stroke-linecap="round" /></g>
+            <!-- water out arrow -->
+            <g id="outarrow" class="ph"><path id="oa" d="M250 880 C380 740 640 700 800 880" fill="none" stroke="#E2A72E" stroke-width="16" stroke-linecap="round" stroke-dasharray="26 18" />
+              <path d="M772 852 L806 892 L754 898" fill="none" stroke="#E2A72E" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" /></g>
+            <!-- labels -->
+            <g transform="translate(130 870)"><g id="lb-water" class="ph"><rect width="150" height="64" rx="8" fill="#E9D9B5" class="ks" /><text x="75" y="46" text-anchor="middle" font-size="42" fill="#2B1D14">වැව</text></g></g>
+            <g transform="translate(700 760)"><g id="lb-bund" class="ph"><rect width="190" height="64" rx="8" fill="#E2A72E" class="ks" /><text x="95" y="46" text-anchor="middle" font-size="42" fill="#2B1D14">බැම්ම</text></g></g>
+            <g transform="translate(560 1050)"><g id="lb-sluice" class="ph"><rect width="250" height="64" rx="8" fill="#E2A72E" class="ks" /><text x="125" y="46" text-anchor="middle" font-size="42" fill="#2B1D14">සොරොව්ව</text></g></g>
+            <g transform="translate(660 520)"><g id="lb-valve" class="ph"><rect width="270" height="70" rx="8" fill="#E2A72E" class="ks" /><text x="135" y="50" text-anchor="middle" font-family="Inter" font-weight="900" font-size="42" fill="#2B1D14">VALVE PIT</text>
+              <path d="M20 70 L-110 168" stroke="#2B1D14" stroke-width="6" fill="none" stroke-linecap="round" /></g></g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- overlays above the tank: titles, big numbers, stamps (screen coordinates; y 390-740 is free above the tank) -->
+      <div id="over" class="layer clip" data-start="0" data-duration="42.8" data-track-index="2" data-track-kind="graphics" style="z-index:2">
+        <!-- A hook: visible from frame 0 -->
+        <div id="hook" class="layer">
+          <svg width="1080" height="1920" style="position:absolute;inset:0" data-layout-allow-overlap data-layout-allow-overflow>
+            <text x="120" y="470" font-size="54" fill="#2B1D14">අවුරුදු</text>
+            <text id="hook-num" x="120" y="655" class="num" font-size="190" fill="#E2A72E">2,000+</text>
+            <text x="120" y="655" class="num" font-size="190" fill="url(#numdots)" opacity=".85" style="mix-blend-mode:multiply">2,000+</text>
+          </svg>
+        </div>
+        <!-- B promise -->
+        <div id="promise" class="layer ph">
+          <svg width="1080" height="1920" style="position:absolute;inset:0" data-layout-allow-overlap data-layout-allow-overflow>
+            <text x="120" y="470" font-size="54" fill="#2B1D14">තත්පර</text>
+            <text x="120" y="655" class="num" font-size="190" fill="#E2A72E">30</text>
+            <text x="120" y="655" class="num" font-size="190" fill="url(#numdots)" opacity=".85" style="mix-blend-mode:multiply">30</text>
+            <circle cx="660" cy="560" r="100" fill="#F6EED9" class="k" />
+            <path d="M660 478 v18 M742 560 h-18 M660 642 v-18 M578 560 h18" stroke="#2B1D14" stroke-width="7" stroke-linecap="round" />
+            <path id="clk-hand" d="M660 560 V490" stroke="#D6402B" stroke-width="10" stroke-linecap="round" /><circle cx="660" cy="560" r="10" fill="#2B1D14" />
+          </svg>
+        </div>
+        <div id="t-tank" class="hl ph"><span>වැව + බැම්ම</span></div>
+        <div id="t-out" class="hl ph"><span>වතුර <span style="color:var(--red)">එළියට</span></span></div>
+        <div id="t-crack" class="hl ph" style="font-size:72px"><span>බැම්ම <span style="color:var(--red)">කැඩෙන්න බෑ</span></span></div>
+        <div id="t-pipe" class="hl ph"><span>ගල් බටය</span></div>
+        <!-- D loop: how? -->
+        <div id="how" class="layer ph">
+          <svg width="1080" height="1920" style="position:absolute;inset:0" data-layout-allow-overlap data-layout-allow-overflow>
+            <text id="how-q" x="460" y="760" text-anchor="middle" class="num" font-size="400" fill="#E2A72E">?</text>
+            <text x="460" y="760" text-anchor="middle" class="num" font-size="400" fill="url(#numdots)" opacity=".85" style="mix-blend-mode:multiply">?</text>
+          </svg>
+        </div>
+        <div id="t-how" class="hl ph" style="font-size:66px;top:392px"><span>පාලනය කළේ <span style="color:var(--red)">කොහොමද?</span></span></div>
+        <div id="t-shaft" class="hl ph" style="font-size:72px"><span>සිරස් <span style="color:var(--red)">ගල් වළ</span></span></div>
+        <!-- E stamp -->
+        <svg id="st-biso" class="layer ph" width="1080" height="1920" style="position:absolute;inset:0" data-layout-allow-overlap data-layout-allow-overflow>
+          <g transform="translate(450 570) rotate(-7)"><g id="st-biso-g" filter="url(#rough)" opacity="0.93"><rect x="-290" y="-80" width="580" height="160" rx="22" fill="#EFE3C8" fill-opacity=".7" stroke="#D6402B" stroke-width="12" />
+            <text y="26" text-anchor="middle" font-size="84" fill="#D6402B">බිසෝකොටුව</text></g></g>
+        </svg>
+        <!-- F 1909 Parker -->
+        <svg id="book" class="layer ph" width="1080" height="1920" style="position:absolute;inset:0" data-layout-allow-overlap data-layout-allow-overflow>
+          <g transform="translate(130 410)"><g id="book-g">
+            <path class="k" fill="#8A5A34" d="M0 20 L20 0 H300 V230 H20 L0 250 Z" /><path d="M0 20 L20 0 V230 L0 250 Z" fill="#6B4223" class="ks" />
+            <rect x="50" y="34" width="210" height="150" rx="6" fill="#E9D9B5" class="ks" />
+            <text x="155" y="84" text-anchor="middle" font-family="Inter" font-weight="900" font-size="34" fill="#2B1D14">ANCIENT</text>
+            <text x="155" y="124" text-anchor="middle" font-family="Inter" font-weight="900" font-size="34" fill="#2B1D14">CEYLON</text>
+            <text x="155" y="168" text-anchor="middle" font-family="Inter" font-weight="900" font-size="38" fill="#D6402B">1909</text></g></g>
+          <g transform="translate(130 668)"><g id="book-by" opacity="0"><rect x="0" y="0" width="260" height="56" rx="8" fill="#2B1D14" /><text x="130" y="40" text-anchor="middle" font-family="Inter" font-weight="900" font-size="34" fill="#E2A72E">H. PARKER</text></g></g>
+          <g transform="translate(480 400)"><g id="bub"><path class="k" fill="#F6EED9" d="M0 0 H330 Q356 0 356 26 V150 Q356 176 330 176 H100 L40 226 L50 176 H26 Q0 176 0 150 V26 Q0 0 0 0 Z" />
+            <text x="178" y="76" text-anchor="middle" font-size="40" fill="#2B1D14">ලෝකයේ පළවෙනි</text><text x="178" y="136" text-anchor="middle" font-family="Inter" font-weight="900" font-size="44" fill="#D6402B">valve pit!</text></g></g>
+        </svg>
+        <!-- G historians -->
+        <div id="t-hist" class="hl ph" style="font-size:72px"><span>ඉතිහාසඥයෝ <span style="color:var(--red)">අහනවා</span></span></div>
+        <svg id="hist" class="layer ph" width="1080" height="1920" style="position:absolute;inset:0" data-layout-allow-overlap data-layout-allow-overflow>
+          <g transform="translate(200 640)"><g id="h1"><circle r="44" fill="#C98B5E" class="ks" /><path d="M-48 -8 Q0 -78 48 -8 Z" fill="#2B1D14" /><path d="M-30 -66 h60" stroke="none" /><text x="0" y="-70" text-anchor="middle" class="num" font-size="100" fill="#E2A72E" stroke="#2B1D14" stroke-width="4">?</text></g></g>
+          <g transform="translate(330 655)"><g id="h2"><circle r="44" fill="#C98B5E" class="ks" /><path d="M-48 -8 Q0 -78 48 -8 Z" fill="#E9D9B5" class="ks" /><text x="0" y="-70" text-anchor="middle" class="num" font-size="100" fill="#E2A72E" stroke="#2B1D14" stroke-width="4">?</text></g></g>
+          <g transform="translate(460 640)"><g id="h3"><circle r="44" fill="#C98B5E" class="ks" /><path d="M-48 -8 Q0 -78 48 -8 Z" fill="#2B1D14" /><text x="0" y="-70" text-anchor="middle" class="num" font-size="100" fill="#E2A72E" stroke="#2B1D14" stroke-width="4">?</text></g></g>
+        </svg>
+        <svg id="st-deb" class="layer ph" width="1080" height="1920" style="position:absolute;inset:0" data-layout-allow-overlap data-layout-allow-overflow>
+          <g transform="translate(450 560) rotate(-7)"><g id="st-deb-g" filter="url(#rough)" opacity="0.93"><rect x="-270" y="-80" width="540" height="160" rx="22" fill="#EFE3C8" fill-opacity=".7" stroke="#D6402B" stroke-width="12" />
+            <text y="26" text-anchor="middle" font-size="84" fill="#D6402B">තර්කයක්</text></g></g>
+        </svg>
+        <!-- H ask -->
+        <div id="t-ask" class="hl ph" style="font-size:84px"><span>ඔබේ <span style="color:var(--red)">අදහස?</span></span></div>
+        <svg id="cbub" class="layer ph" width="1080" height="1920" style="position:absolute;inset:0" data-layout-allow-overlap data-layout-allow-overflow>
+          <g transform="translate(130 530)"><g id="cbub-g"><path class="k" fill="#F6EED9" d="M0 0 H560 Q590 0 590 30 V100 Q590 130 560 130 H110 L60 176 L70 130 H30 Q0 130 0 100 V30 Q0 0 0 0 Z" />
+            <text x="295" y="86" text-anchor="middle" font-size="54" fill="#2B1D14">Comment කරන්න</text></g></g>
+        </svg>
+      </div>
+
+      <div id="s-top" class="layer clip" data-start="0" data-duration="42.8" data-track-index="8" data-track-kind="captions" style="z-index:5">
+        <svg width="1080" height="1920" style="position:absolute;inset:0"><defs><radialGradient id="vg" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#2B1D14" stop-opacity="0" /><stop offset="1" stop-color="#2B1D14" stop-opacity=".38" /></radialGradient></defs><rect width="1080" height="1920" fill="url(#vg)" /></svg>
+        <svg id="wipe" width="1080" height="1920" style="position:absolute;inset:0"><g id="wp1" fill="#E2A72E"></g><g id="wp2" fill="#2E7D7A"></g><g id="wp3" fill="#2B1D14"></g><g id="wp4" fill="#D6402B"></g><g id="wp5" fill="#E2A72E"></g><g id="wp0" fill="#E2A72E"></g></svg>
+        <div id="chip1" class="chip" style="left:120px;background:var(--ink);color:var(--paper)">ගොනුව 04</div>
+        <div id="chip2" class="chip" style="left:384px;border:4px solid var(--ink);background:var(--paper);line-height:56px">ඉතිහාසය</div>
+        <div id="rec" class="chip" style="right:192px;background:var(--paper);font-family:Inter;font-weight:900;font-size:30px;letter-spacing:3px"><span id="recdot" style="color:var(--red)">●</span> CASE 04</div>
+        <div id="caps"></div>
+        <div id="flash"></div>
+      </div>
+
+      <audio id="vo" src="voice.wav" data-start="0" data-duration="41.27" data-track-index="9" data-volume="1"></audio>
+      <audio id="music" src="assets/music.mp3" data-start="0" data-duration="42.8" data-track-index="14" data-volume="1"></audio>
+      <audio id="fx-w0" src="assets/sfx/whoosh.mp3" data-start="0" data-duration="0.57" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="fx-p1" src="assets/sfx/pop.mp3" data-start="0.15" data-duration="0.5" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx-p2" src="assets/sfx/pop.mp3" data-start="2.0" data-duration="0.5" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="fx-w1" src="assets/sfx/whoosh-short.mp3" data-start="5.1" data-duration="0.57" data-track-index="10" data-volume="0.22"></audio>
+      <audio id="fx-pg1" src="assets/sfx/ping.mp3" data-start="5.55" data-duration="0.8" data-track-index="11" data-volume="0.25"></audio>
+      <audio id="fx-p3" src="assets/sfx/pop.mp3" data-start="8.5" data-duration="0.5" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="fx-p4" src="assets/sfx/pop.mp3" data-start="9.5" data-duration="0.5" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx-c1" src="assets/sfx/click-soft.mp3" data-start="12.3" data-duration="0.37" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="fx-p5" src="assets/sfx/pop.mp3" data-start="14.9" data-duration="0.5" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx-e1" src="assets/sfx/error.mp3" data-start="17.2" data-duration="0.6" data-track-index="12" data-volume="0.18"></audio>
+      <audio id="fx-c2" src="assets/sfx/click-soft.mp3" data-start="18.65" data-duration="0.37" data-track-index="11" data-volume="0.4"></audio>
+      <audio id="fx-p6" src="assets/sfx/pop.mp3" data-start="19.8" data-duration="0.5" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="fx-w2" src="assets/sfx/whoosh-short.mp3" data-start="21.7" data-duration="0.57" data-track-index="10" data-volume="0.22"></audio>
+      <audio id="fx-i1" src="assets/sfx/impact-bass-1.mp3" data-start="22.15" data-duration="1.2" data-track-index="13" data-volume="0.35"></audio>
+      <audio id="fx-c3" src="assets/sfx/click-soft.mp3" data-start="24.6" data-duration="0.37" data-track-index="11" data-volume="0.4"></audio>
+      <audio id="fx-i2" src="assets/sfx/impact-bass-2.mp3" data-start="25.75" data-duration="1.4" data-track-index="13" data-volume="0.4"></audio>
+      <audio id="fx-sp1" src="assets/sfx/sparkle.mp3" data-start="26.2" data-duration="1.2" data-track-index="12" data-volume="0.22"></audio>
+      <audio id="fx-w3" src="assets/sfx/whoosh.mp3" data-start="27.05" data-duration="0.57" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="fx-p7" src="assets/sfx/pop.mp3" data-start="27.5" data-duration="0.5" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx-p8" src="assets/sfx/pop.mp3" data-start="28.95" data-duration="0.5" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="fx-p9" src="assets/sfx/pop.mp3" data-start="31.4" data-duration="0.5" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx-pg2" src="assets/sfx/ping.mp3" data-start="32.5" data-duration="0.8" data-track-index="12" data-volume="0.25"></audio>
+      <audio id="fx-w4" src="assets/sfx/whoosh.mp3" data-start="34.35" data-duration="0.57" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="fx-p10" src="assets/sfx/pop.mp3" data-start="35.25" data-duration="0.5" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx-p11" src="assets/sfx/pop.mp3" data-start="35.6" data-duration="0.5" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="fx-p12" src="assets/sfx/pop.mp3" data-start="35.95" data-duration="0.5" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx-i3" src="assets/sfx/impact-bass-1.mp3" data-start="37.1" data-duration="1.2" data-track-index="13" data-volume="0.4"></audio>
+      <audio id="fx-w5" src="assets/sfx/whoosh-short.mp3" data-start="38.75" data-duration="0.57" data-track-index="10" data-volume="0.22"></audio>
+      <audio id="fx-c4" src="assets/sfx/click-soft.mp3" data-start="40.4" data-duration="0.37" data-track-index="11" data-volume="0.4"></audio>
+      <audio id="fx-w6" src="assets/sfx/whoosh-short.mp3" data-start="40.95" data-duration="0.57" data-track-index="10" data-volume="0.22"></audio>
+    </div>
+
+    <script>
+      const NS = "http://www.w3.org/2000/svg";
+      const W = window.WORDS;
+      const at = (word, n = 1) => { for (const w of W) if (w[0] === word && --n === 0) return w[1]; console.error("missing word " + word); return 0; };
+      for (let w = 0; w <= 5; w++) for (let i = 0; i < 9; i++) for (let j = 0; j < 16; j++) {
+        const c = document.createElementNS(NS, "circle"); c.setAttribute("cx", 60 + i * 120); c.setAttribute("cy", 60 + j * 120); c.setAttribute("r", 0); c.dataset.o = i + j; document.querySelector("#wp" + w).appendChild(c);
+      }
+      const tl = gsap.timeline({ paused: true });
+      const END = 42.8;
+      const popIn = (sel, t, d = 0.35) => tl.fromTo(sel, { scale: 0, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: d, ease: "back.out(2.2)" }, t);
+      const show = (sel, t, d = 0.25) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d, immediateRender: false }, t);
+      const hide = (sel, t, d = 0.2) => tl.to(sel, { opacity: 0, duration: d }, t);
+      const squash = (sel, t) => tl.fromTo(sel, { y: -60, scaleY: 1.3, scaleX: 0.85, opacity: 0, transformOrigin: "0% 100%" }, { y: 0, scaleY: 1, scaleX: 1, opacity: 1, duration: 0.4, ease: "back.out(2.5)" }, t);
+      const slam = (sel, t) => {
+        tl.fromTo(sel, { scale: 2.6, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 0.93, duration: 0.09, ease: "power2.in" }, t)
+          .to(sel, { scale: 1.04, duration: 0.08, yoyo: true, repeat: 1 }, t + 0.09);
+        tl.fromTo("#flash", { opacity: 0.4 }, { opacity: 0, duration: 0.3, immediateRender: false }, t + 0.09);
+      };
+      const shake = (sel, t) => [16, -12, 9, -5, 3, 0].forEach((x, i) => tl.to(sel, { x, y: -x * 0.6, duration: 0.04, ease: "none" }, t + i * 0.04));
+      const wipe = (w, t) => gsap.utils.toArray("#wp" + w + " circle").forEach(c => {
+        const o = +c.dataset.o * 0.014;
+        tl.fromTo(c, { attr: { r: 0 } }, { attr: { r: 88 }, duration: 0.22, ease: "power2.out", immediateRender: false }, t - 0.45 + o);
+        tl.fromTo(c, { attr: { r: 88 } }, { attr: { r: 0 }, duration: 0.22, ease: "power2.in", immediateRender: false }, t + 0.02 + o);
+      });
+      const bob = (sel, t, d, n, amt) => tl.fromTo(sel, { y: 0 }, { y: amt, duration: d, ease: "sine.inOut", yoyo: true, repeat: n, immediateRender: false }, t);
+
+      popIn("#chip1", 0.6, 0.3); popIn("#chip2", 0.7, 0.3); popIn("#rec", 0.8, 0.3);
+      tl.to("#recdot", { opacity: 0.15, duration: 0.01, yoyo: true, repeat: 140, repeatDelay: 0.55 }, 1.2);
+      const CAM = "45% 52%";
+      tl.fromTo("#stage", { scale: 1 }, { scale: 1.05, transformOrigin: CAM, duration: at("බැම්මේ"), ease: "none" }, 0);
+      tl.to("#stage", { scale: 1.2, transformOrigin: CAM, duration: 1.3, ease: "power2.inOut" }, at("බැම්මේ"));
+      tl.to("#stage", { scale: 1.26, transformOrigin: CAM, duration: 27.4 - at("බැම්මේ") - 1.3, ease: "none" }, at("බැම්මේ") + 1.3);
+      tl.set("#stage", { scale: 1.05, transformOrigin: CAM }, 27.5);
+      tl.to("#stage", { scale: 1.08, transformOrigin: CAM, duration: 41.2 - 27.5, ease: "none" }, 27.5);
+
+
+      // scene life (all on real time, loops while the video plays)
+      tl.to("#rays", { rotation: 40, transformOrigin: "50% 50%", duration: END, ease: "none" }, 0);
+      tl.fromTo("#cl1", { x: -80 }, { x: 120, duration: END, ease: "none" }, 0);
+      tl.fromTo("#cl2", { x: -40 }, { x: 140, duration: END, ease: "none" }, 0);
+      tl.fromTo("#cl3", { x: 60 }, { x: -120, duration: END, ease: "none" }, 0);
+      [["#b1", 0.35, 14], ["#b2", 0.42, 10], ["#b3", 0.3, 8]].forEach(([b, d, a]) => {
+        tl.fromTo(b, { scaleY: 1, y: 0 }, { scaleY: -0.5, y: a, duration: d, yoyo: true, repeat: Math.floor(END / d) - 1, ease: "sine.inOut", transformOrigin: "50% 100%" }, 0);
+        tl.fromTo(b, { x: 0 }, { x: -60, duration: END, ease: "none" }, 0);
+      });
+      tl.fromTo("#palm1", { rotation: -1.6, transformOrigin: "50% 100%" }, { rotation: 1.6, duration: 2.4, yoyo: true, repeat: 17, ease: "sine.inOut" }, 0);
+      tl.fromTo("#palm2", { rotation: 1.8, transformOrigin: "50% 100%" }, { rotation: -1.8, duration: 2.1, yoyo: true, repeat: 19, ease: "sine.inOut" }, 0);
+      tl.fromTo("#fish1", { x: 0 }, { x: 150, duration: 3.1, yoyo: true, repeat: 13, ease: "sine.inOut" }, 0);
+      tl.fromTo("#fish2", { x: 70 }, { x: -60, duration: 2.6, yoyo: true, repeat: 15, ease: "sine.inOut" }, 0);
+      tl.fromTo("#lily1", { y: 0 }, { y: 6, duration: 1.3, yoyo: true, repeat: 31, ease: "sine.inOut" }, 0);
+      tl.fromTo("#lily2", { y: 4 }, { y: -3, duration: 1.1, yoyo: true, repeat: 37, ease: "sine.inOut" }, 0);
+      ["#bu1", "#bu2", "#bu3"].forEach((b, i) => tl.fromTo(b, { y: 0, opacity: 0.7 }, { y: -150, opacity: 0, duration: 2.4, repeat: 17, ease: "none" }, i * 0.8));
+
+      // A · hook: visible from frame 0 (punch-in, no fade); the engineer waves, the water level pulses
+      tl.fromTo("#hook", { scale: 1.1, transformOrigin: "0% 60%" }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, 0);
+      bob("#worker", at("අපේ"), 0.2, 3, -14);
+      tl.fromTo("#waterline", { y: 0 }, { y: -10, duration: 0.5, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, at("වතුර", 1));
+      tl.fromTo("#hook-num", { scale: 1 }, { scale: 1.06, duration: 0.2, yoyo: true, repeat: 1, transformOrigin: "0% 100%", immediateRender: false }, at("කළේ"));
+
+      // B · promise: 30 seconds, a clock sweeps once
+      wipe(1, 5.53);
+      hide("#hook", 5.3, 0.2); show("#promise", 5.5, 0.1);
+      tl.fromTo("#clk-hand", { rotation: 0, svgOrigin: "660 560" }, { rotation: 360, svgOrigin: "660 560", duration: 2.9, ease: "none" }, 5.53);
+      popIn("#clk-hand", 5.53, 0.1);
+
+      // C · the tank and the bund; water must go out without breaking the bund
+      hide("#promise", at("වැවක්") - 0.15, 0.15);
+      show("#t-tank", at("වැවක්"), 0.2); popIn("#lb-water", at("වැවක්")); popIn("#lb-bund", at("බැම්මක්"));
+      tl.fromTo("#water", { scaleY: 1 }, { scaleY: 1.03, transformOrigin: "50% 100%", duration: 0.4, yoyo: true, repeat: 3, immediateRender: false }, at("වතුර", 2));
+      hide("#t-tank, #lb-water, #lb-bund", at("වතුර", 3) - 0.15, 0.15);
+      show("#t-out", at("වතුර", 3), 0.2); show("#outarrow", at("වතුර", 3) + 0.1, 0.1);
+      tl.fromTo("#oa", { strokeDashoffset: 500 }, { strokeDashoffset: 0, duration: 1.3, ease: "none" }, at("වතුර", 3) + 0.2);
+      hide("#t-out, #outarrow", at("ඒත්", 1) - 0.1, 0.15);
+      show("#t-crack", at("ඒත්", 1), 0.2); show("#crack", at("කඩන්නේ"), 0.1);
+      tl.fromTo("#crack path", { scale: 0.4, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, at("කඩන්නේ"));
+      shake("#over", at("කඩන්නේ") + 0.1);
+
+      // D · the sluice pipe, then the open question
+      hide("#crack, #t-crack", at("ඒකට") - 0.15, 0.15);
+      show("#t-pipe", at("ඒකට"), 0.2); show("#pipe", at("ඒකට"), 0.05);
+      tl.fromTo("#pipe", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 1.1, ease: "power2.out" }, at("ඒකට"));
+      popIn("#lb-sluice", at("සොරොව්ව", 1));
+      wipe(2, 22.11);
+      hide("#t-pipe", 21.8, 0.2); show("#how", 22.1, 0.1); show("#t-how", 22.1, 0.1);
+      tl.fromTo("#how-q", { scale: 2.4, opacity: 0, transformOrigin: "50% 60%" }, { scale: 1, opacity: 1, duration: 0.12, ease: "power2.in" }, 22.12);
+      shake("#over", 22.25);
+      tl.fromTo("#how-q", { rotation: 0 }, { rotation: 6, transformOrigin: "50% 80%", duration: 0.4, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, 22.4);
+
+      // E · the shaft: a vertical stone well down to the pipe
+      hide("#how, #t-how", at("බැම්මේ") - 0.1, 0.15);
+      show("#t-shaft", at("බැම්මේ"), 0.2); show("#shaft", at("බැම්මේ"), 0.05);
+      tl.fromTo("#shaft", { scaleY: 0, transformOrigin: "50% 0%" }, { scaleY: 1, duration: 1.3, ease: "power2.inOut" }, at("බැම්මේ"));
+      show("#winch", at("සිරස්"), 0.15);
+      tl.fromTo("#rope-g", { y: 0 }, { y: 0, duration: 0.01 }, 0);
+      hide("#lb-sluice", at("බැම්මේ") - 0.1, 0.15);
+      hide("#t-shaft", at("බිසෝකොටුව") - 0.1, 0.1);
+      show("#st-biso", at("බිසෝකොටුව"), 0.05); slam("#st-biso-g", at("බිසෝකොටුව")); shake("#over", at("බිසෝකොටුව") + 0.09);
+      tl.to("#rope-g", { y: -70, duration: 0.5, ease: "power2.out" }, at("බිසෝකොටුව") + 0.2);
+      show("#flow", at("බිසෝකොටුව") + 0.5, 0.2);
+      tl.fromTo("#flow path", { strokeDasharray: "16 20", strokeDashoffset: 0 }, { strokeDashoffset: -180, duration: 2, ease: "none" }, at("බිසෝකොටුව") + 0.5);
+      bob("#worker", at("බිසෝකොටුව") + 0.4, 0.25, 5, -10);
+
+      // F · 1909, Parker, "world's first valve pit"
+      wipe(3, 27.46);
+      hide("#st-biso", 27.2, 0.2);
+      show("#book", at("1909"), 0.1);
+      tl.fromTo("#book-g", { y: 400, rotation: -6, transformOrigin: "50% 50%" }, { y: 0, rotation: 0, duration: 0.5, ease: "back.out(1.6)" }, at("1909"));
+      tl.fromTo("#book-by", { opacity: 0, scale: 0, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.2)" }, at("Parker"));
+      tl.fromTo("#bub", { scale: 0, opacity: 0, transformOrigin: "0% 100%" }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2.2)" }, at("මේක"));
+      popIn("#lb-valve", at("valve"), 0.35);
+      tl.fromTo("#lb-valve", { y: 0 }, { y: -8, duration: 0.3, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, at("valve") + 0.4);
+
+      // G · today's historians ask whether that is true
+      wipe(4, 34.75);
+      hide("#book, #bub", 34.45, 0.2);
+      show("#t-hist", at("ඉතිහාසඥයෝ"), 0.2); show("#hist", at("ඉතිහාසඥයෝ"), 0.05);
+      ["#h1", "#h2", "#h3"].forEach((h, i) => tl.fromTo(h, { y: 80, opacity: 0, scale: 0.6, transformOrigin: "50% 100%" }, { y: 0, opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, at("ඉතිහාසඥයෝ") + 0.05 + i * 0.35));
+      hide("#hist, #t-hist", at("ඇත්තටම") - 0.1, 0.15);
+      show("#st-deb", at("ඇත්තටම"), 0.05); slam("#st-deb-g", at("ඇත්තටම")); shake("#over", at("ඇත්තටම") + 0.09);
+
+      // H · the one ask
+      hide("#st-deb, #lb-valve", at("ඔයා") - 0.15, 0.15);
+      show("#t-ask", at("ඔයා"), 0.2);
+      show("#cbub", at("Comment"), 0.05);
+      tl.fromTo("#cbub-g", { scale: 0, opacity: 0, transformOrigin: "10% 100%" }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2.2)" }, at("Comment"));
+      bob("#cbub-g", at("Comment") + 0.5, 0.4, 2, -8);
+
+      // I · loop: back to the first picture
+      wipe(5, 41.4);
+      hide("#t-ask, #cbub, #shaft, #pipe, #winch, #flow", 41.2, 0.2);
+      show("#hook", 41.3, 0.1);
+      tl.to("#stage", { scale: 1, transformOrigin: CAM, duration: 0.4, ease: "power2.inOut" }, 41.2);
+      tl.fromTo("#hook", { scale: 1.1, transformOrigin: "0% 60%" }, { scale: 1, duration: 0.4, ease: "back.out(2)", immediateRender: false }, 41.4);
+
+      // captions: short phrases at the voice's pauses, longest word in mustard
+      const FIX = { "2000කට": "2,000කට" };
+      const cues = []; let g = [];
+      W.forEach((w, i) => { g.push(w); const nx = W[i + 1];
+        if (!nx || g.length === 4 || nx[1] - w[2] > 0.2 || g.map(x => x[0]).join(" ").length + nx[0].length + 1 > 20) { cues.push(g); g = []; } });
+      const box = document.querySelector("#caps");
+      cues.forEach((c, i) => {
+        const key = c.reduce((a, b) => (b[0].length > a[0].length ? b : a));
+        const d = document.createElement("div"); d.className = "cap"; d.id = "cap" + i;
+        d.innerHTML = c.map(w => { const t = FIX[w[0]] || w[0]; return w === key && c.length > 1 ? `<b>${t}</b>` : t; }).join(" ");
+        box.appendChild(d);
+        const start = i === 0 ? 0.05 : c[0][1], end = i < cues.length - 1 ? cues[i + 1][0][1] : 41.2;
+        tl.fromTo(d, { opacity: 0, scale: 0.7, xPercent: -50 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2.4)" }, start);
+        tl.set(d, { opacity: 0 }, end);
+      });
+
+      tl.set({}, {}, END);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -6,7 +6,7 @@ New PC? Run `setup.ps1` once (see README.md).
 ## Channels (owner: DR TECH, Pita Kotte, Sri Lanka; audience speaks Sinhala)
 | Channel | What | Style to use |
 |---|---|---|
-| FB `drtechserviceslk` + TikTok `@drtechservices` + YouTube `@drtechlk` Shorts | Home/on-site IT repair, laptops, printers, Azure for SMEs. Goal: calls/WhatsApp leads | **Line-Art Cutaway** (`CHANNEL-STYLE.md`); end card with phone/WhatsApp |
+| FB `drtechserviceslk` + TikTok `@drtechservices` + YouTube `@drtechlk` Shorts | Home/on-site IT repair, laptops, printers, Azure for SMEs. Goal: calls/WhatsApp leads | **Cartoon drawn in code** (`vishwa-denuma/CARTOON-STYLE.md`, owner's pick Dec 2026; Line-Art Cutaway rejected); Sinhala voice; end card DR TECH · 076 084 6996 · WhatsApp. Ideas: `dr-tech/IDEAS.md` |
 | TikTok `@drtechai` | AI & digital-growth tips (best post: TikTok-ads tip, ~10× others) | **Dark Tech Keynote** or the dark Myth-or-Fact look |
 | FB `vishwalokayai` "විශ්ව ලෝකය AI Stories" | Sinhala horror / facts / strange stories | Horror: Liminal Found Footage or Woodcut; facts/explainers: **Grid-Paper Sinhala Explainer** (`GRID-EXPLAINER-STYLE.md`, main style) or Halftone Dossier; folk tales: Shadow Puppetry or Red Paper-cut. No copyrighted characters (Marvel etc.) |
 | same page, **Vishwa Denuma** series | "How things work" + local-angle knowledge, 30–40 s | **Cartoon style drawn in code** (`vishwa-denuma/CARTOON-STYLE.md`, mascot Denu); template `vishwa-denuma/01-ship-cartoon/`. Reference page: `vishwa-denuma/REFERENCE-onnaithin.md` |
@@ -47,8 +47,11 @@ Load the `hyperframes` skill first; it says how to run the CLI (`node <skills>/h
 - Laptop has no GPU: everything renders on CPU (~2–3 min per 40 s video). Draw styles in 2D (SVG/CSS); skip WebGL/3D.
 
 ## Sinhala videos (`water/` is the template)
-**Standard workflow (owner's choice, Dec 2026):** video built here; the owner makes the Sinhala voice by hand in
-Google AI Studio (we do NOT call any Gemini API, and keep no key here); we merge voice + video and make the captions.
+**Standard workflow (owner's choice, Dec 2026; changed 2026-12-09):** the Sinhala voice is now made here with the Gemini API:
+`python -I -X utf8 tools/gemini_tts.py script.txt voice.wav [--voice Charon]` (key + model in the git-ignored `.env`: `GEMINI_API_KEY`,
+`GEMINI_TTS_MODEL=gemini-3.1-flash-tts-preview`; it splits into parts of ≤ 6 lines and joins them). **The owner listens once** (Sinhala is a
+Preview language and Claude can't hear it); if a word is wrong, re-run with another voice or fix the line. Manual AI Studio (below) stays the fallback.
+Never print or commit the key; `.env.txt` is NOT ignored, so check the file is named exactly `.env`. We merge voice + video and make the captions.
 1. Write the script; owner approves it.
 2. Owner generates the voice in AI Studio in **parts of ≤ ~6 lines** (longer text gets cut off at ~48 s), same voice and
    style for every part, and sends the files **plus the exact text each one reads**. Check each file's length/end before using it.

@@ -7,6 +7,12 @@ Same genre as popular Sinhala explainer pages (flat cartoon, local hook), but ou
 - **Our marker colour is yellow `#FFC93C`**: the key word in captions and titles sits on a yellow marker band; the "force" or "path" in a diagram is a yellow arrow.
 - Mascot **Denu**: a friendly kid narrator (yellow shirt, dark hair). He points, waves and reacts; he is the series' face.
 
+## Characters and props: use the kit, don't redraw
+- People come from `characters/rig.js` (v2). Animals and objects come from `characters/props.js`. The guide is `characters/README.md`, and every option is shown in `characters-v2.mp4`.
+- Faces have eye whites, pupils, brows that move with the expression, a nose and ears. Every part has one flat shade on its right side and a soft ground shadow.
+- Dress people for the story: sarong and banian for village elders, saree for women, white school uniform for kids, shirt and tie for office workers, robe and crown for kings.
+- Keep everyone alive: `Rig.breathe` all scene long, a blink every 2–4 s, eyes turned toward whoever is speaking (`Rig.look`). Animals wag, flap or sway.
+
 ## Type
 - Archivo Black for titles and captions (Sinhala later: Noto Sans Sinhala Black).
 - Captions: centred, 2–3 words, 72–80 px black, key word on a yellow marker; bottom edge at y 1208, inside x 120–780.

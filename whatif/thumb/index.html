@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="si" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="assets/words.js"></script>
+    <!-- Vishwalokaya · ඉතිහාසය · WHAT IF: Europeans before Mahinda Thero (imagined). Style: Halftone Dossier (template ../hist1505) -->
+    <style>
+      @font-face { font-family: "SinhalaUI"; src: url("assets/fonts/NirmalaB.ttf"); font-weight: 700; font-display: block; }
+      :root { --paper: #EFE3C8; --ink: #2B1D14; --teal: #2E7D7A; --mus: #E2A72E; --red: #D6402B; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); }
+      body { font-family: "SinhalaUI", sans-serif; font-weight: 700; color: var(--ink); }
+      .layer { position: absolute; inset: 0; }
+      .ph { opacity: 0; }
+      svg text { font-family: "SinhalaUI", sans-serif; font-weight: 700; }
+      .k { stroke: var(--ink); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+      .ks { stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+      .kt { stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+      .num { font-family: "Inter"; font-weight: 900; letter-spacing: -4px; }
+      .chip { position: absolute; top: 296px; height: 64px; padding: 0 28px; border-radius: 32px; font-size: 34px; line-height: 64px; }
+      .hl { position: absolute; left: 120px; top: 452px; font-size: 120px; line-height: 1.15; color: var(--ink); text-shadow: 8px 8px 0 var(--teal); white-space: nowrap; }
+      .hl span { display: inline-block; }
+      .sub { position: absolute; left: 128px; top: 384px; font-size: 42px; color: var(--ink); white-space: nowrap; }
+      #caps { position: absolute; left: 0; top: 1140px; width: 1080px; height: 120px; }
+      .cap { position: absolute; left: 450px; top: 0; white-space: nowrap; opacity: 0;
+        background: var(--ink); color: var(--paper); font-size: 56px; line-height: 1; padding: 26px 40px 30px; border-radius: 60px; box-shadow: 10px 10px 0 var(--teal); }
+      .cap b { color: var(--mus); font-weight: 700; }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1080" data-height="1920">
+<svg width="0" height="0" style="position:absolute"><defs>
+        <filter id="boil" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="3" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" /></filter>
+        <filter id="rough" x="-5%" y="-10%" width="110%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" result="g" />
+          <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.45" result="m" />
+          <feComposite in="SourceGraphic" in2="m" operator="in" result="c" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="1" seed="9" result="d" />
+          <feDisplacementMap in="c" in2="d" scale="6" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="paperfx"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="2" /><feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.32  0 0 0 0 0.18  0 0 0 0.18 0" /></filter>
+        <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="4" /><feColorMatrix values="0 0 0 0 0.17  0 0 0 0 0.11  0 0 0 0 0.08  0 0 0 0.9 -0.55" /></filter>
+        <filter id="grey"><feColorMatrix type="saturate" values="0" /></filter>
+        <pattern id="numdots" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(15)"><circle cx="11" cy="11" r="6.5" fill="#B9781C" /></pattern>
+        <pattern id="inkdots" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="13" cy="13" r="5" fill="#4A3526" /></pattern>
+        <pattern id="earth" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="22" height="22" fill="#D9B98A" /><circle cx="11" cy="11" r="5" fill="#A9773F" /></pattern>
+        <pattern id="green" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="20" height="20" fill="#5E9C6A" /><circle cx="10" cy="10" r="4.5" fill="#3E7550" /></pattern>
+        <pattern id="waterdots" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><rect width="18" height="18" fill="#9FCFCB" /><circle cx="9" cy="9" r="3.5" fill="#5FA9A4" /></pattern>
+
+        <path id="lkpath" d="M128 14 C142 2 170 4 176 18 C182 32 168 42 160 52 C176 70 196 96 214 124 C244 170 270 220 284 276 C298 334 292 392 262 430 C232 466 180 478 136 466 C88 452 56 418 42 370 C28 318 36 262 52 210 C66 164 84 120 104 84 C112 70 120 56 116 42 C112 30 116 22 128 14 Z" />
+        <g id="lkart"><g filter="url(#boil)"><use href="#lkpath" fill="url(#green)" /><use href="#lkpath" fill="none" class="k" /></g></g>
+        <g id="ship"><path class="k" fill="#8A5A34" d="M-110 20 H110 L86 64 H-86 Z" /><path class="k" d="M-30 20 V-124 M44 20 V-104" fill="none" />
+          <path class="ks" fill="#F6EED9" d="M-30 -116 C14 -94 14 -42 -30 -20 Z" /><path class="ks" fill="#F6EED9" d="M44 -96 C80 -78 80 -36 44 -18 Z" />
+          <path d="M-22 -86 v28 M-34 -72 h24" stroke="#D6402B" stroke-width="7" /></g>
+        <!-- dagoba (base at 0,0) -->
+        <g id="stupa"><g filter="url(#boil)">
+          <rect x="-150" y="24" width="300" height="22" rx="4" fill="#E9D9B5" class="ks" /><rect x="-136" y="2" width="272" height="24" rx="4" fill="#F6EED9" class="ks" />
+          <path class="k" fill="#F6EED9" d="M-120 4 C-120 -112 120 -112 120 4 Z" />
+          <rect x="-26" y="-124" width="52" height="30" fill="#E9D9B5" class="ks" />
+          <path class="ks" fill="#E2A72E" d="M-16 -124 L0 -236 L16 -124 Z" /><path d="M-12 -150 h24 M-9 -175 h18 M-6 -200 h12" stroke="#2B1D14" stroke-width="3" /></g></g>
+        <g id="gear"><circle r="58" fill="none" stroke="#2B1D14" stroke-width="24" stroke-dasharray="14 11" /><circle r="48" fill="#9AA0A8" class="ks" /><circle r="16" fill="#EFE3C8" class="ks" /></g>
+        <g id="wewa"><g filter="url(#boil)"><ellipse cx="0" cy="0" rx="200" ry="56" fill="url(#waterdots)" class="k" /><path class="k" fill="#C98A4B" d="M-210 30 C-100 80 100 80 210 30 L220 52 C100 104 -100 104 -220 52 Z" /></g></g>
+      </defs></svg>
+<div id="bg" class="layer clip" data-start="0" data-duration="1" data-track-index="0" style="background:var(--paper)">
+<svg width="1080" height="1920" style="position:absolute;inset:0" data-layout-allow-overlap data-layout-allow-overflow>
+<rect width="1080" height="1920" filter="url(#paperfx)" /><rect width="1080" height="1920" filter="url(#grain)" opacity=".5" />
+<rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#2B1D14" stroke-width="60" opacity=".06" />
+<!-- big ? behind -->
+<text x="540" y="1360" text-anchor="middle" class="num" font-size="820" fill="#E2A72E" opacity=".9">?</text>
+<text x="540" y="1360" text-anchor="middle" class="num" font-size="820" fill="url(#numdots)" opacity=".8" style="mix-blend-mode:multiply">?</text>
+<!-- dagoba vs ship -->
+<g transform="translate(270 1180) scale(1.05)"><use href="#stupa" /></g>
+<g transform="translate(820 1150) scale(1.25)"><use href="#ship" /></g>
+<path d="M120 1250 H960" stroke="#2B1D14" stroke-width="10" stroke-linecap="round" /><path d="M120 1226 v48 M960 1226 v48" stroke="#2B1D14" stroke-width="10" />
+<text x="270" y="1320" text-anchor="middle" font-size="44" fill="#2B1D14">ක්‍රි.පූ. 247</text>
+<text x="820" y="1320" text-anchor="middle" font-size="44" fill="#2B1D14">ක්‍රි.ව. 1505</text>
+<path d="M780 980 C620 860 420 860 300 930" fill="none" stroke="#D6402B" stroke-width="12" stroke-dasharray="22 16" stroke-linecap="round" />
+<path d="M318 900 L292 936 L338 946" fill="none" stroke="#D6402B" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+<!-- stamp -->
+<g transform="translate(560 1480) rotate(-7)"><g filter="url(#rough)" opacity=".95">
+<rect x="-330" y="-96" width="660" height="192" rx="26" fill="#EFE3C8" fill-opacity=".75" stroke="#D6402B" stroke-width="14" />
+<text x="0" y="-4" text-anchor="middle" font-family="Inter" font-weight="900" font-size="104" letter-spacing="2" fill="#D6402B">WHAT IF?</text>
+<text x="0" y="66" text-anchor="middle" font-size="46" fill="#D6402B">වාසිද? පාඩුද?</text></g></g>
+</svg>
+<div class="chip" style="left:120px;background:var(--ink);color:var(--paper)">ගොනුව 03</div>
+<div class="chip" style="left:384px;border:4px solid var(--ink);background:var(--paper);line-height:56px">ඉතිහාසය</div>
+<div class="hl" style="top:420px;font-size:136px;line-height:1.12">සුද්දා <span style="color:#D6402B">මුලින්</span><br />ආවා නම්?</div>
+<div class="sub" style="top:790px;font-size:50px;background:var(--paper);padding:4px 18px;border-radius:12px;left:110px">මිහිඳු හිමියන්ට <span style="color:#D6402B">කලින්</span></div>
+</div>
+</div>
+<script>window.__timelines = window.__timelines || {}; window.__timelines["main"] = gsap.timeline({ paused: true }).set({}, {}, 1);</script>
+</body></html>

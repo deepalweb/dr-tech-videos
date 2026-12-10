@@ -1,0 +1,93 @@
+{
+ "statue1": {
+  "file": "Dutugemunu, Sri Lanka - panoramio.jpg",
+  "license": "CC BY 3.0",
+  "author": "Daibo Taku",
+  "page": "https://commons.wikimedia.org/wiki/File:Dutugemunu,_Sri_Lanka_-_panoramio.jpg",
+  "local": "photos/statue1.jpg"
+ },
+ "statue2": {
+  "file": "King Dutugemunu.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "Piyumielamahewa",
+  "page": "https://commons.wikimedia.org/wiki/File:King_Dutugemunu.jpg",
+  "local": "photos/statue2.jpg"
+ },
+ "queen": {
+  "file": "Queen Viharamahadevi.jpg",
+  "license": "CC BY-SA 2.0",
+  "author": "Mr Nazly Ahmed",
+  "page": "https://commons.wikimedia.org/wiki/File:Queen_Viharamahadevi.jpg",
+  "local": "photos/queen.jpg"
+ },
+ "tissa": {
+  "file": "Tissamaharama dagoba.jpg",
+  "license": "CC BY 3.0",
+  "author": "Krankman",
+  "page": "https://commons.wikimedia.org/wiki/File:Tissamaharama_dagoba.jpg",
+  "local": "photos/tissa.jpg"
+ },
+ "ola": {
+  "file": "Ola manuscript on medical subjects, Sri Lanka, 19th century - Royal Ontario Museum - DSC09637.JPG",
+  "license": "CC0",
+  "author": "Daderot",
+  "page": "https://commons.wikimedia.org/wiki/File:Ola_manuscript_on_medical_subjects,_Sri_Lanka,_19th_century_-_Royal_Ontario_Museum_-_DSC09637.JPG",
+  "local": "photos/ola.jpg"
+ },
+ "honey": {
+  "file": "Honeycomb (PSF).png",
+  "license": "Public domain",
+  "author": "Pearson Scott Foresman",
+  "page": "https://commons.wikimedia.org/wiki/File:Honeycomb_(PSF).png",
+  "local": "photos/honey.jpg"
+ },
+ "calf": {
+  "file": "Sri Lankan elephant (Elephas maximus maximus) calf 4 yrs.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Charles J. Sharp",
+  "page": "https://commons.wikimedia.org/wiki/File:Sri_Lankan_elephant_(Elephas_maximus_maximus)_calf_4_yrs.jpg",
+  "local": "photos/calf.jpg"
+ },
+ "rice": {
+  "file": "A bowl of rice.jpg",
+  "license": "CC0",
+  "author": "Douglas Perkins",
+  "page": "https://commons.wikimedia.org/wiki/File:A_bowl_of_rice.jpg",
+  "local": "photos/rice.jpg"
+ },
+ "river": {
+  "file": "Menik River in Yala National Park 2023-03-11-1.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Alexey Komarov",
+  "page": "https://commons.wikimedia.org/wiki/File:Menik_River_in_Yala_National_Park_2023-03-11-1.jpg",
+  "local": "photos/river.jpg"
+ },
+ "sea": {
+  "file": "Golden sand & Sea wave of Kirinda Sea Sri Lanka.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Buddhi R",
+  "page": "https://commons.wikimedia.org/wiki/File:Golden_sand_%26_Sea_wave_of_Kirinda_Sea_Sri_Lanka.jpg",
+  "local": "photos/sea.jpg"
+ },
+ "ruwan": {
+  "file": "Ruwanwelisaya Stupa Anuradhapura.jpg",
+  "license": "CC BY 4.0",
+  "author": "Philip Nalangan",
+  "page": "https://commons.wikimedia.org/wiki/File:Ruwanwelisaya_Stupa_Anuradhapura.jpg",
+  "local": "photos/ruwan.jpg"
+ },
+ "flag": {
+  "file": "Flag of King Dutugemunu.png",
+  "license": "CC0",
+  "author": "Wijaya Kumara",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_King_Dutugemunu.png",
+  "local": "photos/flag.jpg"
+ },
+ "oldsculpt": {
+  "file": "Sculpturen op het complex van de stoepa Ruwanwelisaya te Anuradhapura, voorstellende koning Dutugamunu en drie Boeddha's Statues of king Dutthagamini and three buddhas (titel op object), RP-F-2001-7-285-21.jpg",
+  "license": "CC0",
+  "author": "Rijksmuseum",
+  "page": "https://commons.wikimedia.org/wiki/File:Sculpturen_op_het_complex_van_de_stoepa_Ruwanwelisaya_te_Anuradhapura,_voorstellende_koning_Dutugamunu_en_drie_Boeddha%27s_Statues_of_king_Dutthagamini_and_three_buddhas_(titel_op_object),_RP-F-2001-7-285-21.jpg",
+  "local": "photos/oldsculpt.jpg"
+ }
+}

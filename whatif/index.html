@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="si" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="assets/words.js"></script>
+    <!-- Vishwalokaya · ඉතිහාසය · WHAT IF: Europeans before Mahinda Thero (imagined). Style: Halftone Dossier (template ../hist1505) -->
+    <style>
+      @font-face { font-family: "SinhalaUI"; src: url("assets/fonts/NirmalaB.ttf"); font-weight: 700; font-display: block; }
+      :root { --paper: #EFE3C8; --ink: #2B1D14; --teal: #2E7D7A; --mus: #E2A72E; --red: #D6402B; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); }
+      body { font-family: "SinhalaUI", sans-serif; font-weight: 700; color: var(--ink); }
+      .layer { position: absolute; inset: 0; }
+      .ph { opacity: 0; }
+      svg text { font-family: "SinhalaUI", sans-serif; font-weight: 700; }
+      .k { stroke: var(--ink); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+      .ks { stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+      .kt { stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+      .num { font-family: "Inter"; font-weight: 900; letter-spacing: -4px; }
+      .chip { position: absolute; top: 296px; height: 64px; padding: 0 28px; border-radius: 32px; font-size: 34px; line-height: 64px; }
+      .hl { position: absolute; left: 120px; top: 452px; font-size: 120px; line-height: 1.15; color: var(--ink); text-shadow: 8px 8px 0 var(--teal); white-space: nowrap; }
+      .hl span { display: inline-block; }
+      .sub { position: absolute; left: 128px; top: 384px; font-size: 42px; color: var(--ink); white-space: nowrap; }
+      #caps { position: absolute; left: 0; top: 1140px; width: 1080px; height: 120px; }
+      .cap { position: absolute; left: 450px; top: 0; white-space: nowrap; opacity: 0;
+        background: var(--ink); color: var(--paper); font-size: 56px; line-height: 1; padding: 26px 40px 30px; border-radius: 60px; box-shadow: 10px 10px 0 var(--teal); }
+      .cap b { color: var(--mus); font-weight: 700; }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="81" data-width="1080" data-height="1920">
+      <svg width="0" height="0" style="position:absolute"><defs>
+        <filter id="boil" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="3" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" /></filter>
+        <filter id="rough" x="-5%" y="-10%" width="110%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" result="g" />
+          <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.45" result="m" />
+          <feComposite in="SourceGraphic" in2="m" operator="in" result="c" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="1" seed="9" result="d" />
+          <feDisplacementMap in="c" in2="d" scale="6" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="paperfx"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="2" /><feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.32  0 0 0 0 0.18  0 0 0 0.18 0" /></filter>
+        <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="4" /><feColorMatrix values="0 0 0 0 0.17  0 0 0 0 0.11  0 0 0 0 0.08  0 0 0 0.9 -0.55" /></filter>
+        <filter id="grey"><feColorMatrix type="saturate" values="0" /></filter>
+        <pattern id="numdots" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(15)"><circle cx="11" cy="11" r="6.5" fill="#B9781C" /></pattern>
+        <pattern id="inkdots" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="13" cy="13" r="5" fill="#4A3526" /></pattern>
+        <pattern id="earth" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="22" height="22" fill="#D9B98A" /><circle cx="11" cy="11" r="5" fill="#A9773F" /></pattern>
+        <pattern id="green" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="20" height="20" fill="#5E9C6A" /><circle cx="10" cy="10" r="4.5" fill="#3E7550" /></pattern>
+        <pattern id="waterdots" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><rect width="18" height="18" fill="#9FCFCB" /><circle cx="9" cy="9" r="3.5" fill="#5FA9A4" /></pattern>
+
+        <path id="lkpath" d="M128 14 C142 2 170 4 176 18 C182 32 168 42 160 52 C176 70 196 96 214 124 C244 170 270 220 284 276 C298 334 292 392 262 430 C232 466 180 478 136 466 C88 452 56 418 42 370 C28 318 36 262 52 210 C66 164 84 120 104 84 C112 70 120 56 116 42 C112 30 116 22 128 14 Z" />
+        <g id="lkart"><g filter="url(#boil)"><use href="#lkpath" fill="url(#green)" /><use href="#lkpath" fill="none" class="k" /></g></g>
+        <g id="ship"><path class="k" fill="#8A5A34" d="M-110 20 H110 L86 64 H-86 Z" /><path class="k" d="M-30 20 V-124 M44 20 V-104" fill="none" />
+          <path class="ks" fill="#F6EED9" d="M-30 -116 C14 -94 14 -42 -30 -20 Z" /><path class="ks" fill="#F6EED9" d="M44 -96 C80 -78 80 -36 44 -18 Z" />
+          <path d="M-22 -86 v28 M-34 -72 h24" stroke="#D6402B" stroke-width="7" /></g>
+        <!-- dagoba (base at 0,0) -->
+        <g id="stupa"><g filter="url(#boil)">
+          <rect x="-150" y="24" width="300" height="22" rx="4" fill="#E9D9B5" class="ks" /><rect x="-136" y="2" width="272" height="24" rx="4" fill="#F6EED9" class="ks" />
+          <path class="k" fill="#F6EED9" d="M-120 4 C-120 -112 120 -112 120 4 Z" />
+          <rect x="-26" y="-124" width="52" height="30" fill="#E9D9B5" class="ks" />
+          <path class="ks" fill="#E2A72E" d="M-16 -124 L0 -236 L16 -124 Z" /><path d="M-12 -150 h24 M-9 -175 h18 M-6 -200 h12" stroke="#2B1D14" stroke-width="3" /></g></g>
+        <g id="gear"><circle r="58" fill="none" stroke="#2B1D14" stroke-width="24" stroke-dasharray="14 11" /><circle r="48" fill="#9AA0A8" class="ks" /><circle r="16" fill="#EFE3C8" class="ks" /></g>
+        <g id="wewa"><g filter="url(#boil)"><ellipse cx="0" cy="0" rx="200" ry="56" fill="url(#waterdots)" class="k" /><path class="k" fill="#C98A4B" d="M-210 30 C-100 80 100 80 210 30 L220 52 C100 104 -100 104 -220 52 Z" /></g></g>
+      </defs></svg>
+
+      <div id="bg" class="layer clip" data-start="0" data-duration="81" data-track-index="0" style="background:var(--paper)">
+        <svg width="1080" height="1920" style="position:absolute;inset:0"><rect width="1080" height="1920" filter="url(#paperfx)" /><rect width="1080" height="1920" filter="url(#grain)" opacity=".5" />
+          <line x1="540" y1="0" x2="540" y2="1920" stroke="#2B1D14" stroke-width="2" opacity=".06" />
+          <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#2B1D14" stroke-width="60" opacity=".06" /></svg>
+      </div>
+
+      <!-- A · HOOK: what if they had come first? -->
+      <div id="s-a" class="layer clip" data-start="0" data-duration="14.52" data-track-index="1" data-track-kind="graphics" style="z-index:1">
+        <div id="pa" class="layer">
+          <svg width="1080" height="1920" style="position:absolute;inset:0" data-layout-allow-overlap data-layout-allow-overflow>
+            <!-- timeline -->
+            <g id="a-line"><path d="M150 960 H900" stroke="#2B1D14" stroke-width="8" stroke-linecap="round" /><path d="M150 940 v40 M900 940 v40" stroke="#2B1D14" stroke-width="8" /></g>
+            <g transform="translate(250 900)"><g id="a-stupa"><g transform="scale(.6)"><use href="#stupa" /></g>
+              <text y="130" text-anchor="middle" font-size="34" fill="#2B1D14">ක්‍රි.පූ. 247</text></g></g>
+            <g transform="translate(800 900)"><g id="a-shipg"><g id="a-ship"><g transform="scale(.62)"><use href="#ship" /></g></g>
+              <text id="a-1505" y="130" text-anchor="middle" font-size="34" fill="#2B1D14">ක්‍රි.ව. 1505</text></g></g>
+            <g id="a-gap" class="ph"><path id="a-arc" d="M260 640 C420 520 660 520 800 640" fill="none" stroke="#D6402B" stroke-width="9" stroke-dasharray="18 14" stroke-linecap="round" />
+              <text x="530" y="520" text-anchor="middle" font-size="44" fill="#D6402B">අවුරුදු 1,700+</text></g>
+            <text id="a-q" x="540" y="700" text-anchor="middle" class="num ph" font-size="260" fill="#E2A72E">?</text>
+            <g transform="translate(540 610) rotate(-8)"><g id="a-wi" filter="url(#rough)" opacity="0">
+              <rect x="-260" y="-90" width="520" height="180" rx="24" fill="#EFE3C8" fill-opacity=".6" stroke="#D6402B" stroke-width="12" />
+              <text x="0" y="-8" text-anchor="middle" font-family="Inter" font-weight="900" font-size="92" letter-spacing="2" fill="#D6402B">WHAT IF?</text>
+              <text x="0" y="58" text-anchor="middle" font-size="40" fill="#D6402B">කල්පිතයක්</text></g></g>
+            <g transform="translate(540 1050)"><g id="a-vas" opacity="0"><rect x="-130" y="-40" width="260" height="80" rx="10" fill="#E2A72E" class="ks" /><text y="16" text-anchor="middle" font-size="44" fill="#2B1D14">වාසි?</text></g></g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- B · BENEFIT 1: economy and trade -->
+      <div id="s-b" class="layer clip" data-start="14.52" data-duration="16.31" data-track-index="2" data-track-kind="graphics" style="z-index:1">
+        <div id="pb" class="layer">
+          <div id="b-sub" class="sub">වාසිය <span style="color:var(--red)">01</span></div>
+          <div id="b-hl" class="hl"><span>වෙළඳාම</span></div>
+          <svg width="1080" height="1920" style="position:absolute;inset:0" data-layout-allow-overlap data-layout-allow-overflow>
+            <!-- b1 paddy fields -->
+            <g id="b1" class="ph">
+              <g filter="url(#boil)"><rect x="130" y="760" width="760" height="300" fill="#B9C97A" class="k" />
+                <path class="kt" d="M130 840 H890 M130 920 H890 M130 1000 H890 M380 760 V1060 M640 760 V1060" stroke="#6E7F3A" /></g>
+              <g id="b-tufts" stroke="#3E7550" stroke-width="6" stroke-linecap="round"><path d="M180 800 l-10 -24 M180 800 l0 -28 M180 800 l10 -24 M260 880 l-10 -24 M260 880 l0 -28 M260 880 l10 -24 M440 820 l-10 -24 M440 820 l0 -28 M440 820 l10 -24 M540 960 l-10 -24 M540 960 l0 -28 M540 960 l10 -24 M700 880 l-10 -24 M700 880 l0 -28 M700 880 l10 -24 M800 1020 l-10 -24 M800 1020 l0 -28 M800 1020 l10 -24 M330 1030 l-10 -24 M330 1030 l0 -28 M330 1030 l10 -24" /></g>
+              <g transform="translate(720 760)"><g filter="url(#boil)"><path class="k" fill="#C98A4B" d="M-80 -70 L0 -150 L80 -70 Z" /><rect x="-64" y="-70" width="128" height="70" fill="#E9D9B5" class="k" /><rect x="-16" y="-44" width="32" height="44" fill="#8A5A34" class="ks" /></g></g>
+              <g transform="translate(300 700) rotate(-5)"><g id="b-simple"><rect x="-150" y="-40" width="300" height="80" rx="8" fill="#E9D9B5" class="ks" /><text y="14" text-anchor="middle" font-size="40" fill="#2B1D14">සරල ආර්ථිකය</text></g></g>
+            </g>
+            <!-- b2 harbour city rising -->
+            <g id="b2" class="ph">
+              <rect x="110" y="900" width="860" height="200" fill="url(#waterdots)" opacity=".7" /><path class="k" d="M110 900 H970" />
+              <g id="b-sky" filter="url(#boil)">
+                <rect x="200" y="640" width="90" height="260" fill="#9AA0A8" class="ks" /><rect x="300" y="560" width="110" height="340" fill="#C9CED6" class="ks" />
+                <rect x="420" y="680" width="80" height="220" fill="#9AA0A8" class="ks" /><rect x="510" y="600" width="100" height="300" fill="#C9CED6" class="ks" />
+                <rect x="620" y="720" width="90" height="180" fill="#9AA0A8" class="ks" />
+                <path class="kt" d="M320 600 h70 M320 650 h70 M320 700 h70 M320 750 h70 M530 640 h60 M530 690 h60 M530 740 h60 M220 680 h50 M220 730 h50" stroke="#EFE3C8" /></g>
+              <g transform="translate(800 900)"><g id="b-crane"><path class="k" fill="none" d="M0 0 V-260 M-120 -240 H60 M-100 -240 V-160" /><rect x="-120" y="-160" width="44" height="34" fill="#D6402B" class="ks" /></g></g>
+              <g transform="translate(260 990) scale(.42)"><g id="b-s1"><use href="#ship" /></g></g>
+              <g transform="translate(560 1010) scale(.42)"><g id="b-s2"><use href="#ship" /></g></g>
+              <g transform="translate(830 990) scale(-.42 .42)"><g id="b-s3"><use href="#ship" /></g></g>
+              <g transform="translate(450 600) rotate(-4)"><g id="b-sg"><rect x="-150" y="-38" width="300" height="76" rx="8" fill="#E2A72E" class="ks" /><text y="14" text-anchor="middle" font-size="38" fill="#2B1D14">සිංගප්පූරුව වගේ?</text></g></g>
+              <g transform="translate(540 790) rotate(-8)"><g id="b-st" filter="url(#rough)" opacity="0"><rect x="-300" y="-66" width="600" height="132" rx="20" fill="#EFE3C8" fill-opacity=".7" stroke="#D6402B" stroke-width="11" />
+                <text y="22" text-anchor="middle" font-size="58" fill="#D6402B">වෙළඳ මධ්‍යස්ථානය</text></g></g>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- C · BENEFIT 2: technology and education -->
+      <div id="s-c" class="layer clip" data-start="30.83" data-duration="16.27" data-track-index="3" data-track-kind="graphics" style="z-index:1">
+        <div id="pc" class="layer">
+          <div id="c-sub" class="sub">වාසිය <span style="color:var(--red)">02</span></div>
+          <div id="c-hl" class="hl ph"><span>තාක්ෂණය</span></div>
+          <svg width="1080" height="1920" style="position:absolute;inset:0" data-layout-allow-overlap data-layout-allow-overflow>
+            <g id="c1">
+              <g transform="translate(130 650)"><g id="c-k1" opacity="0"><rect width="220" height="280" rx="10" fill="#F6EED9" class="k" />
+                <g filter="url(#boil)"><path class="k" fill="#9FCFCB" d="M90 50 H130 V110 L178 210 Q182 222 170 222 H50 Q38 222 42 210 L90 110 Z" /><path d="M60 180 H160" stroke="#2E7D7A" stroke-width="6" /></g>
+                <text x="110" y="266" text-anchor="middle" font-size="36" fill="#2B1D14">විද්‍යාව</text></g></g>
+              <g transform="translate(400 650)"><g id="c-k2" opacity="0"><rect width="220" height="280" rx="10" fill="#F6EED9" class="k" />
+                <g transform="translate(90 110)"><g id="c-g1"><use href="#gear" /></g></g><g transform="translate(150 180) scale(.6)"><g id="c-g2"><use href="#gear" /></g></g>
+                <text x="110" y="266" text-anchor="middle" font-size="36" fill="#2B1D14">තාක්ෂණය</text></g></g>
+              <g transform="translate(670 650)"><g id="c-k3" opacity="0"><rect width="220" height="280" rx="10" fill="#F6EED9" class="k" />
+                <g filter="url(#boil)"><path class="k" fill="#2F5D9E" d="M40 60 H170 V220 H40 Z" /><path class="ks" fill="#F6EED9" d="M170 70 H184 V226 H50 V220 H170 Z" /></g>
+                <text x="105" y="160" text-anchor="middle" font-family="Inter" font-weight="900" font-size="50" fill="#F6EED9">ABC</text>
+                <text x="110" y="266" text-anchor="middle" font-size="36" fill="#2B1D14">ඉංග්‍රීසි</text></g></g>
+            </g>
+            <g id="c2" class="ph">
+              <g filter="url(#boil)"><path class="k" fill="#C98A4B" d="M140 1060 V840 L230 790 V840 L320 790 V840 L410 790 V840 L500 790 V1060 Z" />
+                <rect x="420" y="680" width="44" height="130" fill="#8A5A34" class="ks" /><path class="kt" d="M170 900 h40 M250 900 h40 M330 900 h40 M410 900 h40" stroke="#F6EED9" /></g>
+              <g id="c-smoke" fill="#D9CDB5" class="ks"><circle cx="442" cy="650" r="24" /><circle cx="470" cy="610" r="30" /><circle cx="510" cy="566" r="36" /></g>
+              <!-- race: bars -->
+              <g id="c-bars">
+                <path class="k" d="M600 1060 H920" />
+                <rect id="c-b1" x="620" y="760" width="70" height="300" fill="#9AA0A8" class="ks" /><rect id="c-b2" x="720" y="700" width="70" height="360" fill="#9AA0A8" class="ks" />
+                <rect id="c-b3" x="820" y="720" width="70" height="340" fill="#E2A72E" class="ks" />
+                <text id="c-bl" x="855" y="664" text-anchor="middle" font-size="30" fill="#2B1D14" opacity="0">ලංකාව</text></g>
+              <g transform="translate(560 620) rotate(-7)"><g id="c-st" filter="url(#rough)" opacity="0"><rect x="-250" y="-62" width="500" height="124" rx="18" fill="#EFE3C8" fill-opacity=".7" stroke="#D6402B" stroke-width="10" />
+                <text y="20" text-anchor="middle" font-size="58" fill="#D6402B">ලොකු වාසියක්</text></g></g>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- D · BENEFIT 3: government and infrastructure -->
+      <div id="s-d" class="layer clip" data-start="47.1" data-duration="13.21" data-track-index="4" data-track-kind="graphics" style="z-index:1">
+        <div id="pd" class="layer">
+          <div id="d-sub" class="sub">වාසිය <span style="color:var(--red)">03</span></div>
+          <div id="d-hl" class="hl ph"><span>යටිතල</span></div>
+          <svg width="1080" height="1920" style="position:absolute;inset:0" data-layout-allow-overlap data-layout-allow-overflow>
+            <!-- d1 the old feudal chain breaks -->
+            <g id="d1" class="ph">
+              <text x="540" y="700" text-anchor="middle" font-size="40" fill="#2B1D14">වැඩවසම් ක්‍රමය</text>
+              <g id="d-chL" fill="none" stroke="#5A4636" stroke-width="18"><rect x="200" y="820" width="140" height="80" rx="40" /><rect x="310" y="820" width="140" height="80" rx="40" /></g>
+              <g id="d-chR" fill="none" stroke="#5A4636" stroke-width="18"><rect x="610" y="820" width="140" height="80" rx="40" /><rect x="720" y="820" width="140" height="80" rx="40" /></g>
+              <g id="d-chM" fill="none" stroke="#5A4636" stroke-width="18"><path d="M450 840 C480 820 520 820 540 836 M540 884 C520 900 480 900 450 880" /><path d="M560 836 C580 820 610 820 630 840 M630 880 C610 900 580 900 560 884" /></g>
+            </g>
+            <!-- d2 laws, railway, planned town -->
+            <g id="d2" class="ph">
+              <g transform="translate(250 760)"><g id="d-law"><g filter="url(#boil)"><rect x="-90" y="-110" width="180" height="220" rx="8" fill="#8A5A34" class="k" /><rect x="-70" y="-90" width="140" height="180" rx="4" fill="#A0582E" /></g>
+                <text y="-10" text-anchor="middle" font-size="40" fill="#F6EED9">නීතිය</text><path d="M-40 30 H40 M0 30 V70 M-40 30 l-16 30 h32 z M40 30 l-16 30 h32 z" stroke="#E2A72E" stroke-width="5" fill="none" /></g></g>
+              <g transform="translate(650 720)"><g id="d-town"><g filter="url(#boil)"><rect x="-170" y="-110" width="340" height="220" fill="#E9D9B5" class="k" />
+                <path class="kt" d="M-170 -36 H170 M-170 36 H170 M-56 -110 V110 M56 -110 V110" stroke="#5A4636" />
+                <rect x="-150" y="-94" width="76" height="44" fill="#C98A4B" /><rect x="-36" y="-20" width="76" height="44" fill="#9AA0A8" /><rect x="76" y="56" width="76" height="40" fill="#C98A4B" /><rect x="76" y="-94" width="76" height="44" fill="#5E9C6A" /></g>
+                <text y="160" text-anchor="middle" font-size="34" fill="#2B1D14">නගර සැලසුම්</text></g></g>
+              <path id="d-rail" d="M120 1010 H960" stroke="#2B1D14" stroke-width="8" />
+              <path id="d-sleep" d="M120 1010 H960" stroke="#5A4636" stroke-width="26" stroke-dasharray="8 30" />
+              <g transform="translate(200 990)"><g id="d-train"><g filter="url(#boil)"><rect x="-90" y="-70" width="140" height="70" rx="8" fill="#2F5D9E" class="k" /><rect x="40" y="-110" width="70" height="110" rx="6" fill="#2F5D9E" class="k" />
+                <rect x="-70" y="-110" width="26" height="40" fill="#2B1D14" /><circle cx="-56" cy="10" r="20" fill="#2B1D14" /><circle cx="0" cy="10" r="20" fill="#2B1D14" /><circle cx="75" cy="10" r="20" fill="#2B1D14" /></g>
+                <g id="d-puff" fill="#D9CDB5" class="ks"><circle cx="-60" cy="-136" r="16" /><circle cx="-84" cy="-166" r="22" /></g></g></g>
+              <g transform="translate(560 600) rotate(-6)"><g id="d-st" filter="url(#rough)" opacity="0"><rect x="-260" y="-62" width="520" height="124" rx="18" fill="#EFE3C8" fill-opacity=".7" stroke="#D6402B" stroke-width="10" />
+                <text y="20" text-anchor="middle" font-size="56" fill="#D6402B">ශක්තිමත් රටක්</text></g></g>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- E · THE TWIST: but our heritage (dark page) -->
+      <div id="s-e" class="layer clip" data-start="60.31" data-duration="11.49" data-track-index="5" data-track-kind="graphics" style="z-index:1;background:#2B1D14">
+        <div id="pe" class="layer">
+          <svg width="1080" height="1920" style="position:absolute;inset:0" data-layout-allow-overlap data-layout-allow-overflow>
+            <rect width="1080" height="1920" fill="url(#inkdots)" opacity=".5" />
+            <text id="e-bang" x="540" y="760" text-anchor="middle" class="num" font-size="420" fill="#E2A72E">!</text>
+            <g id="e-prog" class="ph" opacity=".9">
+              <g transform="translate(260 560) scale(.4)"><use href="#ship" /></g><g transform="translate(540 540) scale(.7)"><use href="#gear" /></g>
+              <g transform="translate(800 560)"><rect x="-60" y="-40" width="100" height="44" rx="6" fill="#2F5D9E" class="ks" /><rect x="30" y="-66" width="44" height="70" rx="4" fill="#2F5D9E" class="ks" /><circle cx="-34" cy="12" r="12" fill="#EFE3C8" /><circle cx="40" cy="12" r="12" fill="#EFE3C8" /></g>
+              <text x="540" y="660" text-anchor="middle" font-size="40" fill="#EFE3C8">දියුණුව ✓</text></g>
+            <g id="e-her" class="ph">
+              <g transform="translate(540 1000)"><use href="#wewa" /></g>
+              <g transform="translate(540 960) scale(.95)"><use href="#stupa" /></g>
+              <text id="e-anu" x="540" y="1100" text-anchor="middle" font-size="40" fill="#EFE3C8">අනුරාධපුර</text>
+            </g>
+            <g transform="translate(540 820) rotate(-7)"><g id="e-st" filter="url(#rough)" opacity="0"><rect x="-250" y="-70" width="500" height="140" rx="20" fill="#2B1D14" fill-opacity=".6" stroke="#D6402B" stroke-width="11" />
+              <text y="24" text-anchor="middle" font-size="68" fill="#D6402B">අපේ උරුමය?</text></g></g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- F · THE QUESTION: progress or heritage? comment -->
+      <div id="s-f" class="layer clip" data-start="71.8" data-duration="9.2" data-track-index="6" data-track-kind="graphics" style="z-index:1">
+        <div id="pf" class="layer">
+          <div id="f-hl" class="hl" style="font-size:84px"><span>ඔයා</span> <span>මොකද</span><br /><span>හිතන්නේ?</span></div>
+          <svg width="1080" height="1920" style="position:absolute;inset:0" data-layout-allow-overlap data-layout-allow-overflow>
+            <path class="k" fill="#8A5A34" d="M520 700 H560 V1010 H520 Z M450 1010 H630 V1040 H450 Z" />
+            <g id="f-beam">
+              <rect x="210" y="680" width="660" height="24" rx="10" fill="#8A5A34" class="k" /><circle cx="540" cy="692" r="16" fill="#E2A72E" class="ks" />
+              <path class="kt" d="M240 704 L180 860 M240 704 L300 860 M840 704 L780 860 M840 704 L900 860" />
+              <path class="k" fill="#C98A4B" d="M160 860 H320 C310 900 270 914 240 914 C210 914 170 900 160 860 Z" />
+              <path class="k" fill="#C98A4B" d="M760 860 H920 C910 900 870 914 840 914 C810 914 770 900 760 860 Z" />
+              <g transform="translate(240 816) scale(.45)"><use href="#gear" /></g>
+              <g transform="translate(840 858) scale(.3)"><use href="#stupa" /></g>
+              <text x="240" y="970" text-anchor="middle" font-size="38" fill="#2B1D14">දියුණුව</text><text x="840" y="970" text-anchor="middle" font-size="38" fill="#2B1D14">උරුමය</text>
+            </g>
+            <g transform="translate(560 560)"><g id="f-bub" opacity="0"><path class="k" fill="#F6EED9" d="M-250 -70 H250 Q280 -70 280 -40 V30 Q280 60 250 60 H-80 L-130 110 L-120 60 H-250 Q-280 60 -280 30 V-40 Q-280 -70 -250 -70 Z" />
+              <text y="12" text-anchor="middle" font-size="46" fill="#2B1D14">Comment එකක් 💬</text></g></g>
+          </svg>
+        </div>
+      </div>
+
+      <div id="s-top" class="layer clip" data-start="0" data-duration="81" data-track-index="8" data-track-kind="captions" style="z-index:5">
+        <svg id="wipe" width="1080" height="1920" style="position:absolute;inset:0"><g id="wp1" fill="#E2A72E"></g><g id="wp2" fill="#2E7D7A"></g><g id="wp3" fill="#E2A72E"></g><g id="wp4" fill="#D6402B"></g><g id="wp5" fill="#2B1D14"></g><g id="wp0" fill="#E2A72E"></g></svg>
+        <div id="chip1" class="chip" style="left:120px;background:var(--ink);color:var(--paper)">ගොනුව 03</div>
+        <div id="chip2" class="chip" style="left:384px;border:4px solid var(--ink);background:var(--paper);line-height:56px">ඉතිහාසය</div>
+        <div id="rec" class="chip" style="right:192px;background:var(--paper);font-family:Inter;font-weight:900;font-size:30px;letter-spacing:3px"><span id="recdot" style="color:var(--red)">●</span> WHAT IF?</div>
+        <div id="caps"></div>
+        <div id="flash"></div>
+      </div>
+
+      <audio id="vo" src="voice.wav" data-start="0" data-duration="78.54" data-track-index="9" data-volume="1"></audio>
+      <audio id="music" src="assets/music.mp3" data-start="0" data-duration="81" data-track-index="14" data-volume="1"></audio>
+      <audio id="fx-w0" src="assets/sfx/whoosh.mp3" data-start="0" data-duration="0.57" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="fx-p1" src="assets/sfx/pop.mp3" data-start="0.3" data-duration="0.5" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx-w1" src="assets/sfx/whoosh.mp3" data-start="2.3" data-duration="0.57" data-track-index="12" data-volume="0.25"></audio>
+      <audio id="fx-pg1" src="assets/sfx/ping.mp3" data-start="7.6" data-duration="0.8" data-track-index="11" data-volume="0.25"></audio>
+      <audio id="fx-i1" src="assets/sfx/impact-bass-1.mp3" data-start="9.5" data-duration="1.2" data-track-index="13" data-volume="0.4"></audio>
+      <audio id="fx-w2" src="assets/sfx/whoosh.mp3" data-start="11.1" data-duration="0.57" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="fx-p2" src="assets/sfx/pop.mp3" data-start="13.2" data-duration="0.5" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx-w3" src="assets/sfx/whoosh-short.mp3" data-start="14.17" data-duration="0.57" data-track-index="10" data-volume="0.22"></audio>
+      <audio id="fx-p3" src="assets/sfx/pop.mp3" data-start="15.0" data-duration="0.5" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx-p4" src="assets/sfx/pop.mp3" data-start="20.2" data-duration="0.5" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="fx-r1" src="assets/sfx/riser.mp3" data-start="21.5" data-duration="2.0" data-track-index="13" data-volume="0.2"></audio>
+      <audio id="fx-p5" src="assets/sfx/pop.mp3" data-start="24.7" data-duration="0.5" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx-i2" src="assets/sfx/impact-bass-2.mp3" data-start="28.4" data-duration="1.4" data-track-index="13" data-volume="0.4"></audio>
+      <audio id="fx-w4" src="assets/sfx/whoosh-short.mp3" data-start="30.48" data-duration="0.57" data-track-index="10" data-volume="0.22"></audio>
+      <audio id="fx-p6" src="assets/sfx/pop.mp3" data-start="31.8" data-duration="0.5" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx-p7" src="assets/sfx/pop.mp3" data-start="33.9" data-duration="0.5" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="fx-p8" src="assets/sfx/pop.mp3" data-start="34.8" data-duration="0.5" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx-p9" src="assets/sfx/pop.mp3" data-start="35.5" data-duration="0.5" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="fx-c1" src="assets/sfx/click-soft.mp3" data-start="40.4" data-duration="0.37" data-track-index="11" data-volume="0.4"></audio>
+      <audio id="fx-i3" src="assets/sfx/impact-bass-1.mp3" data-start="45.5" data-duration="1.2" data-track-index="13" data-volume="0.4"></audio>
+      <audio id="fx-w5" src="assets/sfx/whoosh-short.mp3" data-start="46.75" data-duration="0.57" data-track-index="10" data-volume="0.22"></audio>
+      <audio id="fx-p10" src="assets/sfx/pop.mp3" data-start="48.1" data-duration="0.5" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx-e1" src="assets/sfx/error.mp3" data-start="52.2" data-duration="0.6" data-track-index="12" data-volume="0.18"></audio>
+      <audio id="fx-p11" src="assets/sfx/pop.mp3" data-start="53.2" data-duration="0.5" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx-w6" src="assets/sfx/whoosh.mp3" data-start="53.9" data-duration="0.57" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="fx-p12" src="assets/sfx/pop.mp3" data-start="55.4" data-duration="0.5" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="fx-i4" src="assets/sfx/impact-bass-2.mp3" data-start="57.8" data-duration="1.4" data-track-index="13" data-volume="0.4"></audio>
+      <audio id="fx-w7" src="assets/sfx/whoosh-short.mp3" data-start="59.96" data-duration="0.57" data-track-index="10" data-volume="0.22"></audio>
+      <audio id="fx-i5" src="assets/sfx/impact-bass-1.mp3" data-start="60.4" data-duration="1.2" data-track-index="13" data-volume="0.45"></audio>
+      <audio id="fx-ch" src="assets/sfx/chime.mp3" data-start="63.5" data-duration="1.3" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx-i6" src="assets/sfx/impact-bass-2.mp3" data-start="69.9" data-duration="1.4" data-track-index="13" data-volume="0.45"></audio>
+      <audio id="fx-w8" src="assets/sfx/whoosh-short.mp3" data-start="71.45" data-duration="0.57" data-track-index="10" data-volume="0.22"></audio>
+      <audio id="fx-c2" src="assets/sfx/click-soft.mp3" data-start="74.2" data-duration="0.37" data-track-index="11" data-volume="0.4"></audio>
+      <audio id="fx-c3" src="assets/sfx/click-soft.mp3" data-start="75.8" data-duration="0.37" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="fx-p13" src="assets/sfx/pop.mp3" data-start="77.2" data-duration="0.5" data-track-index="11" data-volume="0.3"></audio>
+    </div>
+
+    <script>
+      const NS = "http://www.w3.org/2000/svg";
+      const W = window.WORDS;
+      const at = (word, n = 1) => { for (const w of W) if (w[0] === word && --n === 0) return w[1]; console.error("missing word " + word); return 0; };
+      for (let w = 0; w <= 5; w++) for (let i = 0; i < 9; i++) for (let j = 0; j < 16; j++) {
+        const c = document.createElementNS(NS, "circle"); c.setAttribute("cx", 60 + i * 120); c.setAttribute("cy", 60 + j * 120); c.setAttribute("r", 0); c.dataset.o = i + j; document.querySelector("#wp" + w).appendChild(c);
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const END = 81;
+      const up = (sel, t, d = 0.4, from = 140) => tl.fromTo(sel, { y: from, opacity: 0 }, { y: 0, opacity: 1, duration: d, ease: "back.out(1.8)" }, t);
+      const popIn = (sel, t, d = 0.35) => tl.fromTo(sel, { scale: 0, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: d, ease: "back.out(2.2)" }, t);
+      const squash = (sel, t) => tl.fromTo(sel, { y: -80, scaleY: 1.3, scaleX: 0.85, opacity: 0, transformOrigin: "0% 100%" }, { y: 0, scaleY: 1, scaleX: 1, opacity: 1, duration: 0.42, ease: "back.out(2.5)", stagger: 0.07 }, t);
+      const slam = (sel, t) => {
+        tl.fromTo(sel, { scale: 2.6, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 0.93, duration: 0.09, ease: "power2.in" }, t)
+          .to(sel, { scale: 1.04, duration: 0.08, yoyo: true, repeat: 1 }, t + 0.09);
+        tl.fromTo("#flash", { opacity: 0.45 }, { opacity: 0, duration: 0.3, immediateRender: false }, t + 0.09);
+      };
+      const shake = (sel, t) => [18, -14, 10, -6, 3, 0].forEach((x, i) => tl.to(sel, { x, y: -x * 0.6, duration: 0.04, ease: "none" }, t + i * 0.04));
+      const push = (sel, a, b, s = 1.05, o = "50% 55%") => tl.fromTo(sel, { scale: 1 }, { scale: s, transformOrigin: o, duration: b - a, ease: "none" }, a);
+      const show = (sel, t, d = 0.3) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d, immediateRender: false }, t);
+      const hide = (sel, t, d = 0.25) => tl.to(sel, { opacity: 0, duration: d }, t);
+      const wipe = (w, t) => gsap.utils.toArray("#wp" + w + " circle").forEach(c => {
+        const o = +c.dataset.o * 0.014;
+        tl.fromTo(c, { attr: { r: 0 } }, { attr: { r: 88 }, duration: 0.22, ease: "power2.out", immediateRender: false }, t - 0.45 + o);
+        tl.fromTo(c, { attr: { r: 88 } }, { attr: { r: 0 }, duration: 0.22, ease: "power2.in", immediateRender: false }, t + 0.02 + o);
+      });
+      const bob = (sel, t, d, n, amt) => tl.fromTo(sel, { y: 0 }, { y: amt, duration: d, ease: "sine.inOut", yoyo: true, repeat: n, immediateRender: false }, t);
+      const spin = (sel, t, d, deg) => tl.fromTo(sel, { rotation: 0, transformOrigin: "50% 50%" }, { rotation: deg, duration: d, ease: "none" }, t);
+
+      gsap.utils.toArray("#wp0 circle").forEach(c => tl.fromTo(c, { attr: { r: 88 } }, { attr: { r: 0 }, duration: 0.28, ease: "power2.in" }, +c.dataset.o * 0.016));
+      popIn("#chip1", 0.6, 0.3); popIn("#chip2", 0.7, 0.3); popIn("#rec", 0.8, 0.3);
+      tl.to("#recdot", { opacity: 0.15, duration: 0.01, yoyo: true, repeat: 129, repeatDelay: 0.55 }, 1.2);
+
+      // A · hook: the stupa (247 BC) and the ship (1505), then the ship jumps ahead in time
+      tl.fromTo("#a-line", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, 0.1);
+      up("#a-stupa", 0.3, 0.45, 300);
+      tl.fromTo("#a-shipg", { x: 500, opacity: 0 }, { x: 0, opacity: 1, duration: 0.8, ease: "power2.out" }, at("සුද්දා"));
+      bob("#a-ship", 3.2, 0.5, 15, -10);
+      show("#a-gap", at("අවුරුදු") - 0.1, 0.2);
+      tl.fromTo("#a-arc", { strokeDasharray: "18 14", strokeDashoffset: 700 }, { strokeDashoffset: 0, duration: 0.6, ease: "none" }, at("අවුරුදු"));
+      hide("#a-gap", at("ඒත්") - 0.15);
+      slam("#a-wi", at("ඒත්")); shake("#pa", at("ඒත්") + 0.09);
+      tl.to("#a-wi", { opacity: 0, duration: 0.25 }, at("එහෙම") - 0.1);
+      // the "what if": the ship sails back before the stupa
+      tl.to("#a-shipg", { x: -600, duration: 1.1, ease: "power2.inOut" }, at("එහෙම"));
+      tl.to("#a-stupa", { x: 420, duration: 1.1, ease: "power2.inOut" }, at("එහෙම"));
+      tl.to("#a-1505", { opacity: 0, duration: 0.2 }, at("එහෙම"));
+      show("#a-q", at("එහෙම") + 0.6, 0.3);
+      tl.fromTo("#a-vas", { scale: 0, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2.2)" }, at("වාසි"));
+      push("#pa", 0, 14.52, 1.05);
+
+      // B · trade
+      wipe(1, 14.52);
+      up("#b-sub", 14.6, 0.35, 40); squash("#b-hl span", at("වාසිය"));
+      show("#b1", at("අපේ") - 0.1); popIn("#b-simple", at("සරල"));
+      tl.fromTo("#b-tufts", { rotation: -2, transformOrigin: "50% 100%" }, { rotation: 2, duration: 0.8, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, 17.4);
+      hide("#b1, #b-hl", at("හැබැයි") - 0.2); show("#b2", at("හැබැයි") - 0.1);
+      tl.fromTo("#b-sky rect", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.6, ease: "back.out(1.4)", stagger: 0.25 }, at("වෙළඳ") );
+      tl.fromTo("#b-crane", { rotation: -6, transformOrigin: "0% 100%" }, { rotation: 4, duration: 1.2, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, 22);
+      [["#b-s1", -500], ["#b-s2", -700], ["#b-s3", 500]].forEach(([s, x], i) => tl.fromTo(s, { x }, { x: 0, duration: 1.4, ease: "power2.out" }, at("ලෝකයේ") - 0.6 + i * 0.3));
+      popIn("#b-sg", at("සිංගප්පූරුව"));
+      hide("#b-sg", at("මධ්‍යස්ථානයක්") - 0.2);
+      slam("#b-st", at("මධ්‍යස්ථානයක්")); shake("#pb", at("මධ්‍යස්ථානයක්") + 0.09);
+      push("#pb", 14.52, 30.83, 1.05);
+
+      // C · technology and education
+      wipe(2, 30.83);
+      up("#c-sub", 30.9, 0.35, 40);
+      show("#c-hl", at("තාක්ෂණය")); squash("#c-hl span", at("තාක්ෂණය"));
+      popIn("#c-k1", at("විද්‍යාව")); popIn("#c-k2", at("තාක්ෂණය", 2)); popIn("#c-k3", at("ඉංග්‍රීසි"));
+      spin("#c-g1", at("තාක්ෂණය", 2), 4, 360); spin("#c-g2", at("තාක්ෂණය", 2), 4, -560);
+      hide("#c1, #c-hl", at("ලංකාවේ") - 0.2); show("#c2", at("ලංකාවේ") - 0.1);
+      tl.fromTo("#c-smoke circle", { y: 20, opacity: 0 }, { y: -20, opacity: 1, duration: 0.8, stagger: 0.25, repeat: 3, ease: "sine.out" }, at("කාර්මික"));
+      tl.fromTo("#c-b1, #c-b2, #c-b3", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.8, ease: "power2.out", stagger: 0.15 }, at("ඒකෙන්"));
+      tl.fromTo("#c-b3", { scaleY: 1 }, { scaleY: 1.14, transformOrigin: "50% 100%", duration: 0.5, ease: "back.out(2)", immediateRender: false }, at("තරඟ"));
+      show("#c-bl", at("ඒකෙන්") + 0.7, 0.2); slam("#c-st", at("ලොකු")); shake("#pc", at("ලොකු") + 0.09);
+      push("#pc", 30.83, 47.1, 1.05);
+
+      // D · government and infrastructure
+      wipe(3, 47.1);
+      up("#d-sub", 47.2, 0.35, 40);
+      show("#d-hl", at("පාලන")); squash("#d-hl span", at("පාලන"));
+      hide("#d-hl", at("පරණ") - 0.2); show("#d1", at("පරණ") - 0.1);
+      tl.to("#d-chL", { x: -120, rotation: -8, transformOrigin: "50% 50%", duration: 0.4, ease: "power2.out" }, at("මිදිලා"));
+      tl.to("#d-chR", { x: 120, rotation: 8, transformOrigin: "50% 50%", duration: 0.4, ease: "power2.out" }, at("මිදිලා"));
+      tl.to("#d-chM", { y: 200, opacity: 0, rotation: 30, transformOrigin: "50% 50%", duration: 0.5, ease: "power2.in" }, at("මිදිලා"));
+      hide("#d1", at("නවීන", 2) - 0.2); show("#d2", at("නවීන", 2) - 0.1);
+      popIn("#d-law", at("නීති"));
+      tl.fromTo("#d-rail, #d-sleep", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.6, ease: "power2.out" }, at("දුම්රිය"));
+      tl.fromTo("#d-train", { x: -300 }, { x: 560, duration: 3.6, ease: "power1.inOut" }, at("දුම්රිය") + 0.2);
+      tl.fromTo("#d-puff circle", { scale: 0.5, opacity: 1, transformOrigin: "50% 50%" }, { scale: 1.4, opacity: 0, duration: 0.6, stagger: 0.15, repeat: 4 }, at("දුම්රිය") + 0.2);
+      popIn("#d-town", at("නගර"));
+      slam("#d-st", at("ශක්තිමත්")); shake("#pd", at("ශක්තිමත්") + 0.09);
+      push("#pd", 47.1, 60.31, 1.05);
+
+      // E · the twist (dark page)
+      wipe(5, 60.31);
+      tl.fromTo("#e-bang", { scale: 2.4, opacity: 0, transformOrigin: "50% 70%" }, { scale: 1, opacity: 1, duration: 0.12, ease: "power2.in" }, 60.4);
+      shake("#pe", 60.52);
+      hide("#e-bang", at("ඒ") - 0.15); show("#e-prog", at("ඒ"));
+      show("#e-her", at("මිහිඳු", 3) - 0.05, 0.4);
+      tl.fromTo("#e-her", { y: 60 }, { y: 0, duration: 0.5, ease: "back.out(1.6)", immediateRender: false }, at("මිහිඳු", 3) - 0.05);
+      tl.fromTo("#e-anu", { opacity: 0 }, { opacity: 1, duration: 0.25 }, at("අනුරාධපුර"));
+      // heritage fades and drops away: "would not be left today"
+      tl.to("#e-her", { opacity: 0.25, y: 40, duration: 0.9, ease: "power2.in" }, at("ඉතුරු"));
+      slam("#e-st", at("ඉතුරු") + 0.4); shake("#pe", at("ඉතුරු") + 0.49);
+      push("#pe", 60.31, 71.8, 1.05);
+
+      // F · the question
+      wipe(4, 71.8);
+      squash("#f-hl span", 71.85);
+      tl.fromTo("#f-beam", { rotation: 0, svgOrigin: "540 692" }, { rotation: -9, svgOrigin: "540 692", duration: 0.6, ease: "back.out(2)" }, at("හොඳයිද"));
+      tl.to("#f-beam", { rotation: 9, svgOrigin: "540 692", duration: 0.7, ease: "back.out(2)" }, at("උරුමය"));
+      tl.to("#f-beam", { rotation: 0, svgOrigin: "540 692", duration: 0.8, ease: "elastic.out(1, 0.4)" }, at("Comment"));
+      hide("#f-hl", at("Comment") - 0.2);
+      tl.fromTo("#f-bub", { scale: 0, opacity: 0, transformOrigin: "20% 100%" }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2.2)" }, at("Comment"));
+      bob("#f-bub", at("Comment") + 0.5, 0.5, 5, -10);
+      push("#pf", 71.8, END, 1.05);
+
+      // captions: short phrases at the voice's pauses, longest word in mustard
+      const FIX = { "1700කටත්": "1,700කටත්" };
+      const cues = []; let g = [];
+      W.forEach((w, i) => { g.push(w); const nx = W[i + 1];
+        if (!nx || g.length === 4 || nx[1] - w[2] > 0.2 || g.map(x => x[0]).join(" ").length + nx[0].length + 1 > 20) { cues.push(g); g = []; } });
+      const box = document.querySelector("#caps");
+      cues.forEach((c, i) => {
+        const key = c.reduce((a, b) => (b[0].length > a[0].length ? b : a));
+        const d = document.createElement("div"); d.className = "cap"; d.id = "cap" + i;
+        d.innerHTML = c.map(w => { const t = FIX[w[0]] || w[0]; return w === key && c.length > 1 ? `<b>${t}</b>` : t; }).join(" ");
+        box.appendChild(d);
+        const start = i === 0 ? 0.05 : c[0][1], end = i < cues.length - 1 ? cues[i + 1][0][1] : 79.4;
+        tl.fromTo(d, { opacity: 0, scale: 0.7, xPercent: -50 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2.4)" }, start);
+        tl.set(d, { opacity: 0 }, end);
+      });
+
+      tl.set({}, {}, END);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

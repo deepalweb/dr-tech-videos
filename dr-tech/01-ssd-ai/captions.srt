@@ -1,0 +1,70 @@
+1
+00:00:00,000 --> 00:00:01,000
+Laptop slow?
+
+2
+00:00:01,000 --> 00:00:02,400
+Don't buy a new one yet.
+
+3
+00:00:02,400 --> 00:00:03,500
+Watch this.
+
+4
+00:00:03,500 --> 00:00:05,800
+Many older laptops still use a hard disk
+
+5
+00:00:05,800 --> 00:00:08,000
+with a spinning platter inside.
+
+6
+00:00:08,000 --> 00:00:09,700
+That's why starting up
+
+7
+00:00:09,700 --> 00:00:11,500
+and opening apps takes forever.
+
+8
+00:00:11,500 --> 00:00:12,800
+Check it yourself.
+
+9
+00:00:12,800 --> 00:00:14,200
+Open Task Manager.
+
+10
+00:00:14,200 --> 00:00:16,200
+Is Disk stuck at 100%?
+
+11
+00:00:16,200 --> 00:00:18,400
+Then the hard disk is the problem.
+
+12
+00:00:18,400 --> 00:00:20,400
+The fix is an SSD.
+
+13
+00:00:20,400 --> 00:00:21,800
+No moving parts.
+
+14
+00:00:21,800 --> 00:00:24,600
+A boot that took minutes
+often drops to seconds.
+
+15
+00:00:24,600 --> 00:00:28,000
+Your Windows and your files
+stay exactly as they are.
+
+16
+00:00:28,000 --> 00:00:31,600
+DR Tech comes to your home
+and does the upgrade for you.
+
+17
+00:00:31,600 --> 00:00:34,500
+Call or WhatsApp us today.

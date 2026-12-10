@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="si" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    
+    <!-- Vishwalokaya · ඉතිහාසය · ගොනුව 07: Gamani's childhood. Style: paper collage (real photo cutouts, our own build). Photo credits: photos/credits.json. Facts: SCRIPT.md -->
+    <style>
+      @font-face { font-family: "SinhalaUI"; src: url("assets/fonts/NirmalaB.ttf"); font-weight: 700; font-display: block; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #B4C2CE; }
+      body { font-family: "SinhalaUI", sans-serif; font-weight: 700; color: #151515; }
+      .layer { position: absolute; inset: 0; }
+      .ph { opacity: 0; }
+      .sc { position: absolute; inset: 0; }
+      .print { position: absolute; background: #FBF8F0; padding: 14px 14px 20px; box-shadow: 8px 12px 18px rgba(20, 30, 40, .35); }
+      .print img { display: block; width: 100%; }
+      .tape { position: absolute; width: 150px; height: 42px; background: rgba(240, 226, 186, .78); box-shadow: 0 1px 2px rgba(0,0,0,.15); }
+      .cut { position: absolute; filter: drop-shadow(6px 0 0 #fff) drop-shadow(-6px 0 0 #fff) drop-shadow(0 6px 0 #fff) drop-shadow(0 -6px 0 #fff) drop-shadow(10px 14px 12px rgba(20,30,40,.4)); }
+      .cut img { display: block; width: 100%; }
+      .strip { position: absolute; filter: drop-shadow(6px 8px 6px rgba(20,30,40,.35)); }
+      .strip > div { background: #F4F1E8; padding: 18px 36px 26px; font-size: 58px; line-height: 1.18; white-space: nowrap; }
+      .strip b, .cap b { color: #D6402B; font-weight: 700; }
+      .tag { position: absolute; padding: 10px 28px 16px; background: #E2A72E; font-size: 44px; white-space: nowrap; box-shadow: 6px 8px 10px rgba(20,30,40,.3); }
+      .ransom { position: absolute; display: flex; flex-wrap: nowrap; gap: 6px; filter: drop-shadow(6px 8px 6px rgba(20,30,40,.35)); }
+      .lt { display: inline-block; padding: 6px 16px 14px; font-size: 104px; line-height: 1; }
+      .type { position: absolute; background: #1B1B1B; color: #F4F1E8; border: 5px solid #F4F1E8; outline: 3px solid #1B1B1B; padding: 26px 34px 30px; font-size: 46px; line-height: 1.35; box-shadow: 10px 14px 16px rgba(20,30,40,.4); }
+      .type .mono { font-family: Consolas, monospace; font-weight: 700; color: #E2A72E; font-size: 34px; letter-spacing: 2px; }
+      .type .ok { color: #7CC36B; } .type .no { color: #FF6B57; }
+      .circle { position: absolute; border-radius: 50%; background: #D6402B; }
+      .grid { position: absolute; background-color: #F4F1E8; background-image: linear-gradient(#9DB4C9 2px, transparent 2px), linear-gradient(90deg, #9DB4C9 2px, transparent 2px); background-size: 36px 36px; box-shadow: 6px 8px 10px rgba(20,30,40,.3); }
+      .dots { position: absolute; background-image: radial-gradient(#151515 30%, transparent 32%); background-size: 18px 18px; opacity: .18; }
+      #caps { position: absolute; left: 0; top: 1105px; width: 1080px; height: 120px; }
+      .cap { position: absolute; left: 540px; top: 0; white-space: nowrap; opacity: 0; background: #F4F1E8; color: #151515; font-size: 52px; line-height: 1; padding: 20px 34px 28px; }
+      .capw { position: absolute; left: 0; top: 0; filter: drop-shadow(6px 8px 6px rgba(20,30,40,.35)); }
+    
+      #root .x { position:absolute; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1080" data-height="1920">
+      <div class="layer clip" data-start="0" data-duration="1" data-track-index="0">
+        <img src="assets/paper.jpg" style="position:absolute;inset:0;width:1080px;height:1920px" />
+        <div class="layer" style="background:radial-gradient(ellipse at 50% 42%, rgba(0,0,0,0) 55%, rgba(20,30,40,.35) 100%)"></div>
+        <div class="tag" style="left:110px;top:300px;transform:rotate(-4deg);font-size:54px">ගොනුව 07 · ඉතිහාසය</div>
+        <div class="circle" style="left:150px;top:470px;width:780px;height:780px"></div>
+        <div class="dots" style="left:150px;top:470px;width:780px;height:780px;border-radius:50%"></div>
+        <div class="print" style="left:620px;top:420px;width:340px;transform:rotate(7deg)"><img src="assets/img/flag.jpg" /><div class="tape" style="left:95px;top:-18px;transform:rotate(-5deg)"></div></div>
+        <div class="cut" style="left:560px;top:690px;width:380px"><img src="assets/cut/calf.png" /></div>
+        <div id="bed" style="position:absolute;left:90px;top:760px;width:700px"></div>
+        <div id="tg" class="ransom" style="left:120px;top:1030px"></div>
+        <div class="strip" style="left:110px;top:1180px;transform:rotate(-2deg)"><div style="font-size:64px">කුමාරයා <b>හකුළගෙන</b><br />නිදාගත්තේ ඇයි?</div></div>
+      </div>
+    </div>
+    <script>
+      
+      // deterministic randomness (every render worker must draw the same collage)
+      let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+      // torn paper edges on strips and caption bars
+      const torn = el => { const pts = []; for (let i = 0; i <= 24; i++) pts.push(`${(i / 24 * 100).toFixed(1)}% ${(rnd() * 6).toFixed(1)}px`);
+        for (let i = 24; i >= 0; i--) pts.push(`${(i / 24 * 100).toFixed(1)}% calc(100% - ${(rnd() * 6).toFixed(1)}px)`); el.style.clipPath = `polygon(${pts.join(",")})`; };
+      document.querySelectorAll(".strip > div").forEach(torn);
+      // ransom-note letters: one scrap per grapheme
+      const SEG = new Intl.Segmenter("si", { granularity: "grapheme" });
+      const STY = [["#F4F1E8", "#151515"], ["#151515", "#F4F1E8"], ["#D6402B", "#fff"], ["#E2A72E", "#151515"], ["#fff", "#D6402B"], ["#9DB4C9", "#151515"]];
+      const ransom = (id, text, size = 104) => { const box = document.getElementById(id);
+        [...SEG.segment(text)].forEach(({ segment }) => { const s = document.createElement("span");
+          if (segment === " ") { s.style.width = (size * .3) + "px"; s.style.display = "inline-block"; box.appendChild(s); return; }
+          const [b, c] = STY[Math.floor(rnd() * STY.length)]; s.className = "lt"; s.textContent = segment;
+          Object.assign(s.style, { background: b, color: c, fontSize: size + "px", transform: `rotate(${(rnd() * 12 - 6).toFixed(1)}deg) translateY(${(rnd() * 14 - 7).toFixed(0)}px)` }); box.appendChild(s); }); };
+      ransom("tg", "ගැමුණු", 130);
+      
+      // the curled-up prince on his bed, cut from dark paper
+      const BED = `<svg viewBox="0 0 600 330" width="100%" style="overflow:visible;filter:drop-shadow(8px 12px 8px rgba(20,30,40,.4))">
+        <g stroke="#fff" stroke-width="10" stroke-linejoin="round" paint-order="stroke">
+          <rect x="30" y="226" width="540" height="40" rx="8" fill="#6B4426" /><rect x="40" y="262" width="28" height="60" fill="#6B4426" /><rect x="532" y="262" width="28" height="60" fill="#6B4426" />
+          <rect x="20" y="120" width="40" height="146" rx="10" fill="#6B4426" /><rect x="42" y="190" width="516" height="44" rx="14" fill="#F4F1E8" />
+          <ellipse cx="128" cy="180" rx="74" ry="26" fill="#fff" />
+          <path fill="#1E2A3A" d="M150 170 C150 120 210 110 245 125 C300 105 360 120 372 160 C380 186 360 196 330 192 C352 176 344 156 318 152 C300 150 290 168 296 190 L210 192 C180 192 150 190 150 170Z" />
+          <circle cx="160" cy="140" r="38" fill="#1E2A3A" /></g></svg>`;
+      document.getElementById("bed").innerHTML = BED;
+
+      const tl = gsap.timeline({ paused: true }); tl.set({}, {}, 1); window.__timelines = { main: tl };
+    </script>
+  </body>
+</html>

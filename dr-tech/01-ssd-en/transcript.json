@@ -1,0 +1,566 @@
+[
+  {
+    "id": "w0",
+    "text": "Laptop",
+    "start": 0,
+    "end": 0.64
+  },
+  {
+    "id": "w1",
+    "text": "slow,",
+    "start": 0.64,
+    "end": 1.2
+  },
+  {
+    "id": "w2",
+    "text": "don't",
+    "start": 1.2,
+    "end": 1.52
+  },
+  {
+    "id": "w3",
+    "text": "buy",
+    "start": 1.52,
+    "end": 1.76
+  },
+  {
+    "id": "w4",
+    "text": "a",
+    "start": 1.76,
+    "end": 1.84
+  },
+  {
+    "id": "w5",
+    "text": "new",
+    "start": 1.84,
+    "end": 2.08
+  },
+  {
+    "id": "w6",
+    "text": "one",
+    "start": 2.08,
+    "end": 2.24
+  },
+  {
+    "id": "w7",
+    "text": "yet.",
+    "start": 2.24,
+    "end": 2.72
+  },
+  {
+    "id": "w8",
+    "text": "Watch",
+    "start": 2.72,
+    "end": 3.2
+  },
+  {
+    "id": "w9",
+    "text": "this.",
+    "start": 3.2,
+    "end": 3.68
+  },
+  {
+    "id": "w10",
+    "text": "Many",
+    "start": 3.68,
+    "end": 4.08
+  },
+  {
+    "id": "w11",
+    "text": "older",
+    "start": 4.08,
+    "end": 4.48
+  },
+  {
+    "id": "w12",
+    "text": "laptops",
+    "start": 4.48,
+    "end": 5.2
+  },
+  {
+    "id": "w13",
+    "text": "still",
+    "start": 5.2,
+    "end": 5.36
+  },
+  {
+    "id": "w14",
+    "text": "use",
+    "start": 5.36,
+    "end": 5.6
+  },
+  {
+    "id": "w15",
+    "text": "a",
+    "start": 5.6,
+    "end": 5.68
+  },
+  {
+    "id": "w16",
+    "text": "hard",
+    "start": 5.68,
+    "end": 6
+  },
+  {
+    "id": "w17",
+    "text": "disk",
+    "start": 6,
+    "end": 6.24
+  },
+  {
+    "id": "w18",
+    "text": "with",
+    "start": 6.4,
+    "end": 6.56
+  },
+  {
+    "id": "w19",
+    "text": "a",
+    "start": 6.56,
+    "end": 6.64
+  },
+  {
+    "id": "w20",
+    "text": "spinning",
+    "start": 6.64,
+    "end": 7.12
+  },
+  {
+    "id": "w21",
+    "text": "platter",
+    "start": 7.12,
+    "end": 7.6
+  },
+  {
+    "id": "w22",
+    "text": "inside.",
+    "start": 7.6,
+    "end": 8.32
+  },
+  {
+    "id": "w23",
+    "text": "That's",
+    "start": 8.32,
+    "end": 8.64
+  },
+  {
+    "id": "w24",
+    "text": "why",
+    "start": 8.64,
+    "end": 8.96
+  },
+  {
+    "id": "w25",
+    "text": "starting",
+    "start": 8.96,
+    "end": 9.36
+  },
+  {
+    "id": "w26",
+    "text": "up",
+    "start": 9.36,
+    "end": 9.6
+  },
+  {
+    "id": "w27",
+    "text": "and",
+    "start": 9.6,
+    "end": 9.76
+  },
+  {
+    "id": "w28",
+    "text": "opening",
+    "start": 9.76,
+    "end": 10.16
+  },
+  {
+    "id": "w29",
+    "text": "apps",
+    "start": 10.16,
+    "end": 10.56
+  },
+  {
+    "id": "w30",
+    "text": "takes",
+    "start": 10.56,
+    "end": 10.88
+  },
+  {
+    "id": "w31",
+    "text": "forever.",
+    "start": 10.88,
+    "end": 11.52
+  },
+  {
+    "id": "w32",
+    "text": "Check",
+    "start": 11.52,
+    "end": 11.84
+  },
+  {
+    "id": "w33",
+    "text": "it",
+    "start": 11.84,
+    "end": 12
+  },
+  {
+    "id": "w34",
+    "text": "yourself.",
+    "start": 12,
+    "end": 12.8
+  },
+  {
+    "id": "w35",
+    "text": "Open",
+    "start": 12.8,
+    "end": 13.28
+  },
+  {
+    "id": "w36",
+    "text": "task",
+    "start": 13.28,
+    "end": 13.68
+  },
+  {
+    "id": "w37",
+    "text": "manager",
+    "start": 13.68,
+    "end": 14
+  },
+  {
+    "id": "w38",
+    "text": "is",
+    "start": 14.4,
+    "end": 14.64
+  },
+  {
+    "id": "w39",
+    "text": "disk",
+    "start": 14.64,
+    "end": 14.8
+  },
+  {
+    "id": "w40",
+    "text": "stuck",
+    "start": 15.04,
+    "end": 15.36
+  },
+  {
+    "id": "w41",
+    "text": "at",
+    "start": 15.36,
+    "end": 15.52
+  },
+  {
+    "id": "w42",
+    "text": "100%.",
+    "start": 15.52,
+    "end": 16.64
+  },
+  {
+    "id": "w43",
+    "text": "Then",
+    "start": 16.64,
+    "end": 16.88
+  },
+  {
+    "id": "w44",
+    "text": "the",
+    "start": 16.88,
+    "end": 17.04
+  },
+  {
+    "id": "w45",
+    "text": "hard",
+    "start": 17.04,
+    "end": 17.36
+  },
+  {
+    "id": "w46",
+    "text": "disk",
+    "start": 17.36,
+    "end": 17.6
+  },
+  {
+    "id": "w47",
+    "text": "is",
+    "start": 17.76,
+    "end": 18
+  },
+  {
+    "id": "w48",
+    "text": "the",
+    "start": 18,
+    "end": 18.16
+  },
+  {
+    "id": "w49",
+    "text": "problem.",
+    "start": 18.16,
+    "end": 18.56
+  },
+  {
+    "id": "w50",
+    "text": "The",
+    "start": 18.72,
+    "end": 18.88
+  },
+  {
+    "id": "w51",
+    "text": "fix",
+    "start": 18.88,
+    "end": 19.36
+  },
+  {
+    "id": "w52",
+    "text": "is",
+    "start": 19.36,
+    "end": 19.52
+  },
+  {
+    "id": "w53",
+    "text": "an",
+    "start": 19.52,
+    "end": 19.68
+  },
+  {
+    "id": "w54",
+    "text": "SSD,",
+    "start": 19.68,
+    "end": 20.64
+  },
+  {
+    "id": "w55",
+    "text": "no",
+    "start": 20.64,
+    "end": 20.96
+  },
+  {
+    "id": "w56",
+    "text": "moving",
+    "start": 20.96,
+    "end": 21.36
+  },
+  {
+    "id": "w57",
+    "text": "parts.",
+    "start": 21.36,
+    "end": 22
+  },
+  {
+    "id": "w58",
+    "text": "A",
+    "start": 22,
+    "end": 22.16
+  },
+  {
+    "id": "w59",
+    "text": "boot",
+    "start": 22.16,
+    "end": 22.56
+  },
+  {
+    "id": "w60",
+    "text": "that",
+    "start": 22.56,
+    "end": 22.72
+  },
+  {
+    "id": "w61",
+    "text": "took",
+    "start": 22.72,
+    "end": 22.96
+  },
+  {
+    "id": "w62",
+    "text": "minutes",
+    "start": 22.96,
+    "end": 23.36
+  },
+  {
+    "id": "w63",
+    "text": "often",
+    "start": 23.36,
+    "end": 23.68
+  },
+  {
+    "id": "w64",
+    "text": "drops",
+    "start": 23.68,
+    "end": 24.16
+  },
+  {
+    "id": "w65",
+    "text": "to",
+    "start": 24.16,
+    "end": 24.32
+  },
+  {
+    "id": "w66",
+    "text": "seconds.",
+    "start": 24.32,
+    "end": 24.96
+  },
+  {
+    "id": "w67",
+    "text": "Your",
+    "start": 24.96,
+    "end": 25.2
+  },
+  {
+    "id": "w68",
+    "text": "windows",
+    "start": 25.2,
+    "end": 25.76
+  },
+  {
+    "id": "w69",
+    "text": "and",
+    "start": 25.76,
+    "end": 25.92
+  },
+  {
+    "id": "w70",
+    "text": "your",
+    "start": 25.92,
+    "end": 26.08
+  },
+  {
+    "id": "w71",
+    "text": "files",
+    "start": 26.08,
+    "end": 26.56
+  },
+  {
+    "id": "w72",
+    "text": "stay",
+    "start": 26.56,
+    "end": 26.88
+  },
+  {
+    "id": "w73",
+    "text": "exactly",
+    "start": 26.88,
+    "end": 27.44
+  },
+  {
+    "id": "w74",
+    "text": "as",
+    "start": 27.44,
+    "end": 27.68
+  },
+  {
+    "id": "w75",
+    "text": "they",
+    "start": 27.68,
+    "end": 28
+  },
+  {
+    "id": "w76",
+    "text": "are.",
+    "start": 28,
+    "end": 28.4
+  },
+  {
+    "id": "w77",
+    "text": "DR",
+    "start": 28.4,
+    "end": 29.04
+  },
+  {
+    "id": "w78",
+    "text": "Tech",
+    "start": 29.04,
+    "end": 29.44
+  },
+  {
+    "id": "w79",
+    "text": "comes",
+    "start": 29.44,
+    "end": 29.68
+  },
+  {
+    "id": "w80",
+    "text": "to",
+    "start": 29.68,
+    "end": 29.76
+  },
+  {
+    "id": "w81",
+    "text": "your",
+    "start": 29.76,
+    "end": 29.92
+  },
+  {
+    "id": "w82",
+    "text": "home",
+    "start": 29.92,
+    "end": 30.16
+  },
+  {
+    "id": "w83",
+    "text": "and",
+    "start": 30.16,
+    "end": 30.32
+  },
+  {
+    "id": "w84",
+    "text": "does",
+    "start": 30.32,
+    "end": 30.56
+  },
+  {
+    "id": "w85",
+    "text": "the",
+    "start": 30.56,
+    "end": 30.72
+  },
+  {
+    "id": "w86",
+    "text": "upgrade",
+    "start": 30.72,
+    "end": 31.2
+  },
+  {
+    "id": "w87",
+    "text": "for",
+    "start": 31.2,
+    "end": 31.36
+  },
+  {
+    "id": "w88",
+    "text": "you.",
+    "start": 31.36,
+    "end": 31.84
+  },
+  {
+    "id": "w89",
+    "text": "Call",
+    "start": 31.84,
+    "end": 32.08
+  },
+  {
+    "id": "w90",
+    "text": "or",
+    "start": 32.16,
+    "end": 32.32
+  },
+  {
+    "id": "w91",
+    "text": "WhatsApp",
+    "start": 32.32,
+    "end": 32.8
+  },
+  {
+    "id": "w92",
+    "text": "us",
+    "start": 33.12,
+    "end": 33.28
+  },
+  {
+    "id": "w93",
+    "text": "today.",
+    "start": 33.28,
+    "end": 33.52
+  }
+]
