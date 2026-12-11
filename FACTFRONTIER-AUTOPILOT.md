@@ -1,0 +1,67 @@
+# FactFrontier autopilot (daily cloud task)
+
+The owner's decision on 2026-12-11: FactFrontier videos are made **and posted without asking** by a cloud scheduled task.
+This replaces the "get a yes before posting" rule **for FactFrontier only**. Every other page still needs the owner's yes.
+
+## Weekly plan (posts at about 11:30 PM Sri Lanka time = 1 PM New York)
+
+| Day | Series (same every week) | Format |
+|---|---|---|
+| Mon | **Where does it go?** (toilet water, rubbish, a flushed tissue, rain on a road…) | Short, 35–45 s |
+| Tue | **Your phone, explained** (GPS, touchscreen, Wi-Fi, battery, camera…) | Short |
+| Wed | **Kitchen science** (microwave, fridge, pressure cooker, why onions sting…) | Short |
+| Thu | **Your body** (sleep, hiccups, goosebumps, why we yawn…) | Short |
+| Fri | **Teaser for Saturday**: one striking fact from Saturday's topic, ends "Full video tomorrow" | Short |
+| Sat | **Deep dive**: Saturday's topic in full, 16:9 (1920×1080), **4–6 min** for now | YouTube video + FB video |
+| Sun | **Best bit**: the best fact from Saturday re-made as a vertical short, ends "Full video on our channel" | Short |
+
+Shorts go to YouTube Shorts, Instagram Reels and the FactFrontier Facebook Page.
+Saturday's deep dive goes to YouTube (normal video) and Facebook (`create_video_post`), not Instagram.
+Week 1 topics are fixed: Mon toilet water · Tue GPS · Wed microwave · Thu sleep · Fri+Sat+Sun "How tap water gets to your home".
+After that, pick the next topic in each series yourself; never repeat one in `factfrontier/LOG.md`.
+
+## Rules for every video
+- English voice, Kokoro `am_michael`, speed 1.12. Captions ≤ 3 words, spoken word in red.
+- Style by category (Science → Grid-Paper, History → Halftone Dossier, Tech → Line-Art Cutaway). Copy `octopus/` for shorts.
+- **Basic 2D only**: every beat must be one simple drawing (object, cutaway, arrows, labels). If a beat needs faces, crowds,
+  real footage or 3D, change it.
+- **Facts must be textbook-safe.** Only well-known, checkable facts. No shaky numbers, no "scientists say" claims you
+  can't name. If unsure, leave it out. A wrong fact under the owner's name is worse than a missed day.
+- Retention plan from `.claude/skills/improve-video/SKILL.md` (hook in 2 s, promise, two open loops, best point last,
+  one ask, loop ending). Last line: "Follow FactFrontier for more."
+- Shorts 35–45 s (hard limit 90 s for Reels).
+- Before rendering: `check` with no errors, then `snapshot` and look at every frame (overlaps, cut-off text, empty scenes).
+  If it still looks broken after two fixes, do not post: log the failure instead.
+
+## Steps for one day
+1. Read `factfrontier/LOG.md` and this file. Work out today's series and topic (Sri Lanka date).
+2. Write the script into `ff/NN-slug/script.txt` (NN = next number in the log).
+3. Voice, transcribe, build, check, snapshot, render, compress (`make-video` skill, English path).
+   Compress: `ffmpeg -i renders/x.mp4 -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -movflags +faststart -af loudnorm=I=-11:TP=-1:LRA=6 -c:a aac -b:a 192k ffNN-slug.mp4`
+4. Host: see "Hosting" below. Check the link returns 200 and the right size.
+5. Post with the Windsor.ai connector (`execute_action`), English caption + 3–5 hashtags, same text everywhere:
+   - Facebook `facebook_organic` account `899799816550720`: `create_reel` `{video_url, description}` (Saturday: `create_video_post`).
+   - Instagram `instagram` account `17841453096421218`: `create_video_post` `{video_url, caption, share_to_feed: true}`.
+   - YouTube `youtube` account `177557`: `upload_video` `{video_url, title (≤100, shorts end with #shorts), description, tags,
+     made_for_kids: false, privacy_status: "public", category_id: "27"}`.
+   If one platform fails, still post the others. Windsor's trial allows 1 YouTube upload a day for the whole team.
+6. Add a row to `factfrontier/LOG.md`: date, series, topic, file, FB/IG/YouTube ids or the error. Commit the project
+   folder (not `renders/`, never `.env` or fonts) and the log to `claude/factfrontier`, and push.
+7. End with a short report: what was posted where (ids), or what failed.
+
+## Cloud setup (tested 2026-12-11: render of a 41 s short took 1.5 min)
+```
+python3 -m venv ~/.hfvenv && ~/.hfvenv/bin/pip install -q kokoro-onnx soundfile
+export HYPERFRAMES_PYTHON=~/.hfvenv/bin/python
+HF="npx -y hyperframes@latest"      # $HF tts --text-file …, $HF check, $HF snapshot --at …, $HF render --output …
+git fetch origin claude/factfrontier && git checkout claude/factfrontier || git checkout -b claude/factfrontier
+```
+- Work on the branch `claude/factfrontier` (the log and all FactFrontier projects live there; cloud runs can't push to main).
+- **No Parakeet in the cloud** (huggingface.co is blocked). Word timings: `python3 tools/align_si.py script.txt voice.wav`
+  (no speech recognition; works for English, ~0.2 s off on average, sentence starts exact). Check the sentence starts it prints.
+- No Nirmala font needed for English; never add one.
+
+## Hosting
+Commit the compressed MP4 (`git add -f ffNN-slug.mp4`) to `claude/factfrontier`, push, and use
+`https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ffNN-slug.mp4`.
+Check it with `curl -sIL <url>`: 200 and content-length = file size. If the push is refused, stop: post nothing and report it.

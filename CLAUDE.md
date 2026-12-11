@@ -88,7 +88,7 @@ Never print or commit the key; `.env.txt` is NOT ignored, so check the file is n
   `deepalweb/dr-tech-videos` is **public** now, so never commit `.env`, keys or fonts): `bash .claude/skills/post-video/upload.sh video.mp4`
   prints the direct link. (Litterbox, the old host, gave 500s.)
 - Then run `execute_action` connector `facebook_organic`, action `create_reel` (3–90 s, 9:16), with `{video_url, description}`. For longer videos use `create_video_post` (can be scheduled).
-- **Always show the owner the page, video and caption and get a "yes" before posting.** Check the post afterwards at `facebook.com/reel/<video id>`.
+- **Always show the owner the page, video and caption and get a "yes" before posting.** Exception (owner, 2026-12-11): FactFrontier is made and posted daily by a cloud scheduled task without asking; its playbook is `FACTFRONTIER-AUTOPILOT.md`, its log `factfrontier/LOG.md` on branch `claude/factfrontier`. Check the post afterwards at `facebook.com/reel/<video id>`.
 - First post: Sigiriya (video3), 2026-12-06, reel 1875233243825178.
 - FactFrontier #1 (octopus, `ff01-octopus-hearts.mp4`), 2026-12-11: FB reel 29834123986227769, Instagram media 18094330310310722,
   YouTube `QteGUJbf9Rs`. Hosted on a release of the public repo `deepalweb/factfrontier-media` (Litterbox was down).
