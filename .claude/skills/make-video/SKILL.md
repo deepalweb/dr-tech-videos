@@ -26,6 +26,10 @@ Science diagrams or horror: it makes them look like a joke. No copyrighted chara
 
 ## 2. Script
 
+**Topic and lines must suit basic 2D animation** (owner's rule; see the topic rule in CLAUDE.md). Picture each beat as a simple
+SVG drawing (one object or diagram, a few moving parts, arrows, labels). If a beat needs real footage, realistic faces,
+crowds or complex 3D, rewrite that beat or pick another topic.
+
 About 100 words ≈ 30–45 s (Reels must be 3–90 s; longer becomes a normal video post).
 Write it on the 8-beat plan in `improve-video` (hook in 2 s, promise, value early, two open loops, best point last,
 one ask that loops back to the start), using the row for the video's type. Run the draft through the

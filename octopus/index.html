@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!-- FactFrontier #1: the octopus has 3 hearts. Grid-Paper explainer, English voice (Kokoro am_michael). -->
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #F8F8F8; }
+      body { font-family: "Inter", sans-serif; font-weight: 800; color: #111111; }
+      .paper { background-color: #F8F8F8; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M0 0.5H120M0.5 0V120' stroke='%23E6E6E6' stroke-width='2'/%3E%3C/svg%3E"); }
+      .layer, .in { position: absolute; inset: 0; }
+      .scene svg { position: absolute; left: 0; top: 0; }
+      svg text { font-family: "Inter", sans-serif; font-weight: 900; }
+      .k { stroke: #1A1A1A; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+      .kt { stroke: #1A1A1A; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+      .dr { stroke-dasharray: 1 1; }
+      #caps { position: absolute; left: 0; top: 1330px; width: 1080px; height: 160px; }
+      .cap { font-weight: 900; position: absolute; left: 0; top: 0; width: 1080px; text-align: center; font-size: 84px; line-height: 1.25; opacity: 0;
+        text-shadow: 0 0 6px #F8F8F8, 0 0 12px #F8F8F8, 0 0 18px #F8F8F8; white-space: nowrap; }
+      .cap .w { color: #111111; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="41.2" data-width="1080" data-height="1920">
+      <svg width="0" height="0" style="position:absolute"><defs>
+        <g id="armset" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-110 -50 C-190 -10 -250 60 -250 150 C-250 210 -200 230 -185 195" />
+          <path d="M-80 -25 C-140 60 -170 150 -140 230 C-125 270 -85 265 -95 235" />
+          <path d="M-45 -15 C-70 80 -80 180 -55 260 C-45 290 -15 285 -25 255" />
+          <path d="M-15 -10 C-15 90 -20 190 -5 270 C0 295 25 290 15 265" />
+          <path d="M110 -50 C190 -10 250 60 250 150 C250 210 200 230 185 195" />
+          <path d="M80 -25 C140 60 170 150 140 230 C125 270 85 265 95 235" />
+          <path d="M45 -15 C70 80 80 180 55 260 C45 290 15 285 25 255" />
+          <path d="M15 -10 C15 90 20 190 5 270 C0 295 -25 290 -15 265" />
+        </g>
+        <g id="mantle">
+          <path class="k" fill="#E8735A" d="M0 -310 C115 -310 160 -210 150 -120 C142 -40 95 0 0 0 C-95 0 -142 -40 -150 -120 C-160 -210 -115 -310 0 -310 Z" />
+          <circle cx="-70" cy="-240" r="14" fill="#F29A86" /><circle cx="78" cy="-215" r="11" fill="#F29A86" /><circle cx="-95" cy="-160" r="9" fill="#F29A86" /><circle cx="40" cy="-275" r="9" fill="#F29A86" />
+          <circle class="k" cx="-55" cy="-70" r="28" fill="#fff" /><circle class="k" cx="55" cy="-70" r="28" fill="#fff" />
+          <circle cx="-50" cy="-66" r="12" fill="#111" /><circle cx="60" cy="-66" r="12" fill="#111" />
+          <path class="kt" d="M-20 -30 q20 14 40 0" />
+        </g>
+        <g id="octo">
+          <use href="#armset" stroke="#1A1A1A" stroke-width="42" />
+          <use href="#armset" stroke="#E8735A" stroke-width="30" />
+          <use href="#mantle" />
+        </g>
+        <path id="heartP" d="M0 30 C-70 -15 -45 -70 0 -35 C45 -70 70 -15 0 30 Z" />
+        <g id="bub"><circle r="14" fill="#DDEFFA" stroke="#5AA9E6" stroke-width="4" /><circle cx="-4" cy="-5" r="4" fill="#fff" /></g>
+      </defs></svg>
+
+      <div id="bg" class="layer paper clip" data-start="0" data-duration="41.2" data-track-index="0"></div>
+
+      <!-- S1 HOOK: 3 hearts, one stops when it swims -->
+      <div id="s1" class="layer scene clip" data-start="0" data-duration="4.16" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in paper"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <g id="h-bubs"><g transform="translate(250 1050)"><use href="#bub" /></g><g transform="translate(840 980) scale(.8)"><use href="#bub" /></g><g transform="translate(300 760) scale(.6)"><use href="#bub" /></g></g>
+          <g transform="translate(540 900) scale(1.2)"><g id="h-bob">
+            <g id="h-arms"><use href="#armset" stroke="#1A1A1A" stroke-width="42" /><use href="#armset" stroke="#E8735A" stroke-width="30" /></g>
+            <use href="#mantle" />
+            <g id="h-hearts">
+              <g transform="translate(-62 -190) scale(.75)"><g class="hh"><use href="#heartP" class="k" fill="#E63B37" /></g></g>
+              <g transform="translate(62 -190) scale(.75)"><g class="hh"><use href="#heartP" class="k" fill="#E63B37" /></g></g>
+              <g transform="translate(0 -138) scale(.75)"><g class="hh" id="h-h3"><use id="h-h3f" href="#heartP" class="k" fill="#E63B37" /></g></g>
+            </g>
+            <path id="h-x" class="dr" pathLength="1" d="M-22 -160 L22 -116 M22 -160 L-22 -116" stroke="#111" stroke-width="9" stroke-linecap="round" fill="none" />
+          </g></g>
+          <g id="h-ban"><g transform="translate(540 370) rotate(-2)"><rect class="k" x="-320" y="-74" width="640" height="148" rx="28" fill="#E63B37" /><text x="0" y="38" text-anchor="middle" font-size="108" fill="#fff">3 HEARTS</text></g></g>
+          <g id="h-sub"><rect class="k" x="250" y="450" width="580" height="72" rx="36" fill="#111" /><text x="540" y="500" text-anchor="middle" font-size="40" fill="#F2C230">1 STOPS WHEN IT SWIMS</text></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S2 PROMISE: 3 facts, sound fake, true -->
+      <div id="s2" class="layer scene clip" data-start="4.16" data-duration="3.68" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in paper"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <g id="c1"><g transform="translate(300 700) rotate(-4)"><rect class="k" x="-100" y="-140" width="200" height="280" rx="24" fill="#FFE9A8" /><text y="50" text-anchor="middle" font-size="150" fill="#111">1</text></g></g>
+          <g id="c2"><g transform="translate(540 680)"><rect class="k" x="-100" y="-140" width="200" height="280" rx="24" fill="#C9E3F2" /><text y="50" text-anchor="middle" font-size="150" fill="#111">2</text></g></g>
+          <g id="c3"><g transform="translate(780 700) rotate(4)"><rect class="k" x="-100" y="-140" width="200" height="280" rx="24" fill="#F6C1B3" /><text y="50" text-anchor="middle" font-size="150" fill="#111">3</text></g></g>
+          <g id="fake"><g transform="translate(540 960) rotate(-6)"><rect x="-260" y="-60" width="520" height="120" rx="18" fill="none" stroke="#8E8E8A" stroke-width="10" /><text y="30" text-anchor="middle" font-size="76" fill="#8E8E8A">SOUNDS FAKE</text></g></g>
+          <path id="fake-x" class="dr" pathLength="1" d="M300 990 L780 935" stroke="#E63B37" stroke-width="14" stroke-linecap="round" fill="none" />
+          <g id="true"><g transform="translate(540 1130) rotate(3)"><rect class="k" x="-210" y="-66" width="420" height="132" rx="26" fill="#5CB85C" /><path d="M-150 0 l28 28 l52 -58" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round" /><text x="40" y="34" text-anchor="middle" font-size="92" fill="#fff">TRUE</text></g></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S3 FACT 1: blue blood, copper not iron, cold deep water -->
+      <div id="s3" class="layer scene clip" data-start="7.84" data-duration="7.12" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in paper"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <g id="f1-chip"><rect x="410" y="385" width="260" height="70" rx="35" fill="#111" /><text x="540" y="435" text-anchor="middle" font-size="40" fill="#F2C230">FACT 1</text></g>
+          <g id="d-us"><g transform="translate(320 720) scale(4.2)"><path class="k" style="stroke-width:1.4" d="M0 -26 C10 -10 18 0 18 8 C18 18 9 22 0 22 C-9 22 -18 18 -18 8 C-18 0 -10 -10 0 -26 Z" fill="#D63A3A" /></g><text x="320" y="880" text-anchor="middle" font-size="46" fill="#555">YOU</text></g>
+          <g id="d-oc"><g transform="translate(760 720) scale(4.2)"><path id="d-ocf" class="k" style="stroke-width:1.4" d="M0 -26 C10 -10 18 0 18 8 C18 18 9 22 0 22 C-9 22 -18 18 -18 8 C-18 0 -10 -10 0 -26 Z" fill="#D63A3A" /><path d="M-8 6 q0 8 7 10" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" /></g><text x="760" y="880" text-anchor="middle" font-size="46" fill="#555">OCTOPUS</text></g>
+          <g id="lab-blue"><g transform="translate(760 540) rotate(4)"><rect class="k" x="-150" y="-44" width="300" height="88" rx="20" fill="#2F7FD1" /><text y="22" text-anchor="middle" font-size="58" fill="#fff">BLUE!</text></g></g>
+          <g id="cu"><g transform="translate(380 1060)"><rect class="k" x="-110" y="-110" width="220" height="200" rx="18" fill="#F2A65A" /><text y="20" text-anchor="middle" font-size="110" fill="#111">Cu</text><text y="72" text-anchor="middle" font-size="36" fill="#111">COPPER</text></g></g>
+          <g id="fe"><g transform="translate(680 1060)"><rect class="k" x="-110" y="-110" width="220" height="200" rx="18" fill="#C7C7C2" /><text y="20" text-anchor="middle" font-size="110" fill="#111">Fe</text><text y="72" text-anchor="middle" font-size="36" fill="#111">IRON</text></g></g>
+          <path id="fe-x" class="dr" pathLength="1" d="M580 960 L780 1140 M780 960 L580 1140" stroke="#E63B37" stroke-width="16" stroke-linecap="round" fill="none" />
+          <g id="deep" style="opacity:0">
+            <rect x="0" y="360" width="1080" height="940" fill="#1F4E79" />
+            <rect x="0" y="360" width="1080" height="300" fill="#2F6FA8" />
+            <path d="M0 660 Q270 630 540 660 T1080 660" fill="#1F4E79" />
+            <g transform="translate(330 560)" stroke="#fff" stroke-width="10" stroke-linecap="round"><path d="M0 -70 V70 M-61 -35 L61 35 M-61 35 L61 -35" /><path d="M-16 -54 L0 -38 L16 -54 M-16 54 L0 38 L16 54" fill="none" /></g>
+            <text x="560" y="590" font-size="72" fill="#fff">COLD</text>
+            <path d="M840 700 V1160" stroke="#fff" stroke-width="8" stroke-dasharray="16 14" /><path d="M810 1130 L840 1170 L870 1130" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" />
+            <text x="560" y="1000" font-size="72" fill="#fff">DEEP</text>
+            <g transform="translate(330 1000) scale(.55)"><g id="deep-oc"><use href="#octo" /></g></g>
+          </g>
+        </g></svg></div>
+      </div>
+
+      <!-- S4 LOOP 1: why octopuses hate swimming -->
+      <div id="s4" class="layer scene clip" data-start="14.96" data-duration="3.52" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in paper"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <g id="sw-lines" stroke="#5AA9E6" stroke-width="10" stroke-linecap="round"><path d="M380 1120 v80 M470 1150 v90 M560 1130 v70" /></g>
+          <g transform="translate(470 840) rotate(18) scale(.95)"><g id="sw-oc"><use href="#octo" /></g></g>
+          <g id="sweat" fill="#5AA9E6" class="kt"><path d="M690 560 C700 580 706 592 706 600 C706 612 698 616 690 616 C682 616 674 612 674 600 C674 592 680 580 690 560 Z" /><path d="M740 620 C748 636 752 646 752 652 C752 662 746 666 740 666 C734 666 728 662 728 652 C728 646 732 636 740 620 Z" /></g>
+          <g id="q"><text x="800" y="560" text-anchor="middle" font-size="200" fill="#E63B37">?</text></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S5 FACT 2: two thirds of neurons in the arms -->
+      <div id="s5" class="layer scene clip" data-start="18.48" data-duration="5.92" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in paper"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <g id="f2-chip"><rect x="410" y="385" width="260" height="70" rx="35" fill="#111" /><text x="540" y="435" text-anchor="middle" font-size="40" fill="#F2C230">FACT 2</text></g>
+          <g id="pie"><g transform="translate(270 620)">
+            <circle class="k" r="110" fill="#EDEDEA" />
+            <path class="k" d="M0 0 L0 -110 A110 110 0 1 1 -95.26 55 Z" fill="#F2C230" />
+            <text y="190" text-anchor="middle" font-size="64" fill="#111">2/3</text>
+          </g></g>
+          <g transform="translate(660 830) scale(.85)">
+            <use href="#octo" />
+            <g id="nb" fill="#F2C230" stroke="#1A1A1A" stroke-width="3"><circle cx="-20" cy="-180" r="11" /><circle cx="25" cy="-200" r="11" /></g>
+            <g id="na" fill="#F2C230" stroke="#1A1A1A" stroke-width="3">
+              <circle cx="-200" cy="40" r="10" /><circle cx="-245" cy="140" r="10" /><circle cx="-150" cy="110" r="10" /><circle cx="-148" cy="215" r="10" />
+              <circle cx="-72" cy="120" r="10" /><circle cx="-60" cy="235" r="10" /><circle cx="-17" cy="110" r="10" /><circle cx="-8" cy="230" r="10" />
+              <circle cx="200" cy="40" r="10" /><circle cx="245" cy="140" r="10" /><circle cx="150" cy="110" r="10" /><circle cx="148" cy="215" r="10" />
+              <circle cx="72" cy="120" r="10" /><circle cx="60" cy="235" r="10" /><circle cx="17" cy="110" r="10" /><circle cx="8" cy="230" r="10" />
+            </g>
+            <circle id="arm-ring" class="dr" pathLength="1" cx="190" cy="205" r="72" fill="none" stroke="#E63B37" stroke-width="9" />
+          </g>
+          <g id="lab-neu"><text x="270" y="880" text-anchor="middle" font-size="44" fill="#555">NEURONS</text><text x="270" y="935" text-anchor="middle" font-size="44" fill="#555">IN THE ARMS</text></g>
+          <g id="t1"><rect class="k" x="190" y="1130" width="220" height="90" rx="45" fill="#C9E3F2" /><text x="300" y="1190" text-anchor="middle" font-size="44" fill="#111">TOUCH</text></g>
+          <g id="t2"><rect class="k" x="430" y="1130" width="220" height="90" rx="45" fill="#FFE9A8" /><text x="540" y="1190" text-anchor="middle" font-size="44" fill="#111">TASTE</text></g>
+          <g id="t3"><rect class="k" x="670" y="1130" width="220" height="90" rx="45" fill="#F6C1B3" /><text x="780" y="1190" text-anchor="middle" font-size="44" fill="#111">DECIDE</text></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S6 LOOP 2: where the hearts come in -->
+      <div id="s6" class="layer scene clip" data-start="24.4" data-duration="1.92" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in paper"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz" id="s6z">
+          <g transform="translate(540 960) scale(1.3)">
+            <use href="#octo" />
+            <g id="ghost" fill="#fff" stroke="#E63B37" stroke-width="5" stroke-dasharray="10 8">
+              <use href="#heartP" transform="translate(-62 -190) scale(.75)" /><use href="#heartP" transform="translate(62 -190) scale(.75)" /><use href="#heartP" transform="translate(0 -138) scale(.75)" />
+            </g>
+          </g>
+        </g></svg></div>
+      </div>
+
+      <!-- S7 FACT 3: cutaway: 2 gill hearts + 1 body heart that stops -->
+      <div id="s7" class="layer scene clip" data-start="26.32" data-duration="6.08" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in paper"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <g id="f3-chip"><rect x="410" y="385" width="260" height="70" rx="35" fill="#111" /><text x="540" y="435" text-anchor="middle" font-size="40" fill="#F2C230">FACT 3</text></g>
+          <ellipse class="k" cx="540" cy="830" rx="330" ry="350" fill="#FBE0D7" stroke-dasharray="18 12" />
+          <g id="gills">
+            <g transform="translate(320 690)"><ellipse class="k" rx="70" ry="115" fill="#F29A86" /><path class="kt" d="M-55 -60 H55 M-66 -20 H66 M-66 20 H66 M-55 60 H55" /></g>
+            <g transform="translate(760 690)"><ellipse class="k" rx="70" ry="115" fill="#F29A86" /><path class="kt" d="M-55 -60 H55 M-66 -20 H66 M-66 20 H66 M-55 60 H55" /></g>
+            <g style="paint-order:stroke" stroke="#F8F8F8" stroke-width="12" stroke-linejoin="round"><text x="320" y="555" text-anchor="middle" font-size="40" fill="#555">GILLS</text><text x="760" y="555" text-anchor="middle" font-size="40" fill="#555">GILLS</text></g>
+          </g>
+          <g id="flowG" fill="none" stroke="#2F7FD1" stroke-width="9" stroke-linecap="round" stroke-dasharray="14 14"><path d="M420 850 C400 820 380 800 360 790" /><path d="M660 850 C680 820 700 800 720 790" /></g>
+          <g transform="translate(430 880)"><g id="bh1" class="bh"><use href="#heartP" class="k" fill="#E63B37" /></g></g>
+          <g transform="translate(650 880)"><g id="bh2" class="bh"><use href="#heartP" class="k" fill="#E63B37" /></g></g>
+          <g id="flowB" fill="none" stroke="#2F7FD1" stroke-width="9" stroke-linecap="round" stroke-dasharray="14 14"><path d="M540 1060 V1150" /></g>
+          <g id="lab-body"><rect class="k" x="440" y="1150" width="200" height="74" rx="37" fill="#fff" /><text x="540" y="1202" text-anchor="middle" font-size="44" fill="#111">BODY</text></g>
+          <g transform="translate(540 1000) scale(1.4)"><g id="sh"><use id="shf" href="#heartP" class="k" fill="#E63B37" /></g></g>
+          <g id="ecg"><rect class="k" x="236" y="960" width="200" height="90" rx="14" fill="#fff" />
+            <path id="ecg-beat" d="M250 1005 H290 L305 975 L320 1035 L335 1005 H370 L385 975 L400 1035 L412 1005 H424" stroke="#5CB85C" stroke-width="6" fill="none" stroke-linejoin="round" />
+            <path id="ecg-flat" d="M250 1005 H424" stroke="#E63B37" stroke-width="6" fill="none" /></g>
+          <g id="stops"><g transform="translate(700 1060) rotate(-8)"><rect x="-120" y="-46" width="240" height="92" rx="16" fill="#fff" stroke="#E63B37" stroke-width="9" /><text y="26" text-anchor="middle" font-size="68" fill="#E63B37">STOPS</text></g></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S7b swims -> tired -> crawls -->
+      <div id="s7b" class="layer scene clip" data-start="32.4" data-duration="3.44" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in paper"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <path class="k" d="M-20 1140 Q270 1110 540 1140 T1100 1140 V1320 H-20 Z" fill="#E8D5A8" />
+          <g class="kt" fill="#9A9184"><circle cx="200" cy="1170" r="18" /><circle cx="820" cy="1180" r="22" /><circle cx="560" cy="1190" r="14" /></g>
+          <g id="bat"><g transform="translate(780 470)"><rect class="k" x="-90" y="-44" width="170" height="88" rx="14" fill="#fff" /><rect class="k" x="80" y="-16" width="16" height="32" fill="#1A1A1A" /><rect id="bat-fill" x="-80" y="-34" width="150" height="68" rx="6" fill="#5CB85C" /></g><text x="780" y="575" text-anchor="middle" font-size="40" fill="#555">TIRED</text></g>
+          <g transform="translate(420 700) scale(.7)"><g id="cr-oc"><use href="#octo" /></g></g>
+          <g id="lab-crawl"><rect class="k" x="380" y="1210" width="320" height="80" rx="40" fill="#111" /><text x="540" y="1266" text-anchor="middle" font-size="46" fill="#F2C230">CRAWLS</text></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S8 ASK, then back to the opening picture (loop) -->
+      <div id="s8" class="layer scene clip" data-start="35.84" data-duration="5.36" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in paper"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <g transform="translate(540 900) scale(1.2)"><g id="e-bob"><use href="#octo" />
+            <g transform="translate(-62 -190) scale(.75)"><use href="#heartP" class="k" fill="#E63B37" /></g><g transform="translate(62 -190) scale(.75)"><use href="#heartP" class="k" fill="#E63B37" /></g><g transform="translate(0 -138) scale(.75)"><use href="#heartP" class="k" fill="#E63B37" /></g>
+          </g></g>
+          <g id="ask"><path class="k" d="M170 300 H910 Q940 300 940 330 V470 Q940 500 910 500 H600 L540 560 L520 500 H170 Q140 500 140 470 V330 Q140 300 170 300 Z" fill="#fff" />
+            <text x="540" y="385" text-anchor="middle" font-size="58" fill="#111">WHICH ANIMAL NEXT?</text>
+            <text x="540" y="460" text-anchor="middle" font-size="44" fill="#E63B37">COMMENT BELOW</text></g>
+                    <g id="e-ban"><g transform="translate(540 370) rotate(-2)"><rect class="k" x="-320" y="-74" width="640" height="148" rx="28" fill="#E63B37" /><text x="0" y="38" text-anchor="middle" font-size="108" fill="#fff">3 HEARTS</text></g></g>
+        </g></svg></div>
+      </div>
+
+      <!-- progress: one segment per fact -->
+      <div id="prog" class="layer clip" data-start="4.16" data-duration="31.68" data-track-index="4" data-track-kind="graphics" style="z-index:20">
+        <svg width="1080" height="400" viewBox="0 0 1080 400" style="position:absolute;left:0;top:0">
+          <g fill="#DCDCD8"><rect x="190" y="300" width="220" height="22" rx="11" /><rect x="430" y="300" width="220" height="22" rx="11" /><rect x="670" y="300" width="220" height="22" rx="11" /></g>
+          <g fill="#E63B37"><rect id="pg1" x="190" y="300" width="220" height="22" rx="11" /><rect id="pg2" x="430" y="300" width="220" height="22" rx="11" /><rect id="pg3" x="670" y="300" width="220" height="22" rx="11" /></g>
+          <rect id="pg3ring" x="664" y="294" width="232" height="34" rx="17" fill="none" stroke="#F2C230" stroke-width="6" />
+        </svg>
+      </div>
+
+      <div id="caps" class="clip" data-start="0" data-duration="41.2" data-track-index="3" data-track-kind="captions" style="z-index:40"></div>
+      <audio id="vo" src="voice.wav" data-start="0" data-duration="40.0" data-track-index="2" data-volume="1"></audio>
+    </div>
+
+    <script src="assets/words.js"></script>
+    <script>
+      const END = 41.2;
+      // ---- sound effects: [file, time, volume]
+      const FX = [
+        ["impact-bass-1", 0.02, .25], ["pop", 1.2, .3], ["pop", 1.32, .3], ["pop", 1.44, .3], ["error", 2.3, .22], ["whoosh-short", 3.36, .3],
+        ["whoosh-short", 4.12, .3], ["pop", 4.64, .3], ["pop", 4.8, .3], ["pop", 4.96, .3], ["click-soft", 6.48, .5], ["chime", 7.2, .3],
+        ["whoosh-short", 7.8, .3], ["pop", 8.64, .3], ["sparkle", 9.2, .3], ["pop", 11.2, .3], ["pop", 12.0, .3], ["error", 12.3, .2], ["whoosh-short", 13.45, .3],
+        ["whoosh-short", 14.92, .3], ["ping", 15.6, .3], ["pop", 17.6, .25],
+        ["whoosh-short", 18.44, .3], ["pop", 18.88, .3], ["sparkle", 20.72, .3], ["click-soft", 22.24, .5], ["click-soft", 22.72, .5], ["click-soft", 23.28, .5],
+        ["whoosh-short", 24.36, .3], ["ping", 25.12, .3],
+        ["whoosh-short", 26.28, .3], ["pop", 27.2, .3], ["pop", 27.4, .3], ["pop", 29.44, .3], ["error", 31.2, .25],
+        ["whoosh-short", 32.36, .3], ["error", 33.52, .15], ["pop", 34.56, .3],
+        ["whoosh-short", 35.8, .3], ["pop", 36.0, .3], ["click-soft", 38.96, .5], ["pop", 39.9, .3]
+      ];
+      const root = document.getElementById("root");
+      FX.forEach(([f, t, v], i) => {
+        const a = document.createElement("audio");
+        a.id = "fx" + i; a.src = "assets/sfx/" + f + ".mp3";
+        a.setAttribute("data-start", t); a.setAttribute("data-duration", 1.2); a.setAttribute("data-track-index", 7 + (i % 2)); a.setAttribute("data-volume", v);
+        root.appendChild(a);
+      });
+
+      // ---- captions: up to 3 words, the spoken word turns red
+      const W = window.WORDS, cues = [];
+      let g = [];
+      W.forEach((w, i) => {
+        g.push(w);
+        const nx = W[i + 1], len = g.map(x => x[0]).join(" ").length;
+        if (!nx || /[.!?:]$/.test(w[0]) || g.length === 3 || nx[1] - w[2] > 0.45 || len + nx[0].length + 1 > 18) { cues.push(g); g = []; }
+      });
+      const capHost = document.getElementById("caps");
+      cues.forEach((c, i) => {
+        const el = document.createElement("div");
+        el.className = "cap"; el.id = "cap" + i;
+        el.innerHTML = c.map((w, j) => `<span class="w" id="cap${i}w${j}">${w[0]}</span>`).join(" ");
+        capHost.appendChild(el);
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const pop = (sel, t, d = 0.35) => tl.fromTo(sel, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: d, ease: "back.out(2)" }, t);
+      const draw = (sel, t, d = 0.4) => tl.fromTo(sel, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d, ease: "power2.out" }, t);
+      const show = (sel, t, d = 0.25) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d }, t);
+      const beat = (sel, t0, t1, s = 1.15) => { const n = Math.max(1, Math.floor((t1 - t0) / 0.3)); tl.fromTo(sel, { scale: 1, transformOrigin: "50% 50%" }, { scale: s, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: n - 1 + (n % 2) }, t0); };
+
+      // every scene: punch-in on entry, then a slow push-in while on screen
+      [["s1", 0, 4.16], ["s2", 4.16, 3.68], ["s3", 7.84, 7.12], ["s4", 14.96, 3.52], ["s5", 18.48, 5.92], ["s6", 24.4, 1.92], ["s7", 26.32, 6.08], ["s7b", 32.4, 3.44], ["s8", 35.84, 5.36]].forEach(([id, s, d]) => {
+        if (s > 0) tl.fromTo(`#${id} .in`, { scale: 1.06, transformOrigin: "50% 40%" }, { scale: 1, duration: 0.35, ease: "power2.out" }, s);
+        if (id !== "s6") tl.fromTo(`#${id} .pz`, { scale: 1 }, { scale: 1.04, svgOrigin: "540 800", duration: d, ease: "none" }, s);
+      });
+
+      // S1 HOOK (visible from frame 0)
+      tl.fromTo("#h-ban", { scale: 1.15, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, ease: "power2.out" }, 0);
+      tl.fromTo("#h-bob", { y: 0 }, { y: -10, duration: 0.8, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0);
+      tl.fromTo("#h-arms", { rotation: -2, svgOrigin: "0 0" }, { rotation: 2, duration: 0.7, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0);
+      tl.fromTo("#h-hearts .hh", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(2.5)", stagger: 0.12 }, 1.2);
+      tl.to("#h-hearts .hh", { scale: 1.15, duration: 0.2, yoyo: true, repeat: 1, stagger: 0.05 }, 1.7);
+      tl.to("#h-h3f", { fill: "#9A9A96", duration: 0.2 }, 2.24); draw("#h-x", 2.3, 0.25);
+      pop("#h-sub", 2.4, 0.3);
+      tl.to("#h-bob", { y: -45, scaleY: 1.06, duration: 0.7, ease: "power2.out" }, 3.36);
+      tl.fromTo("#h-bubs use", { y: 0 }, { y: -260, duration: 4, ease: "none" }, 0);
+
+      // S2 PROMISE
+      pop("#c1", 4.64); pop("#c2", 4.8); pop("#c3", 4.96);
+      tl.fromTo("#fake", { scale: 1.6, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.25, ease: "power3.in" }, 6.4);
+      draw("#fake-x", 7.0, 0.25);
+      tl.fromTo("#true", { scale: 1.6, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.25, ease: "power3.in" }, 7.15);
+
+      // progress
+      tl.fromTo("#pg1, #pg2, #pg3", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 0, duration: 0.01 }, 4.16);
+      tl.to("#pg1", { scaleX: 1, duration: 0.5, ease: "power2.out" }, 7.84);
+      tl.to("#pg2", { scaleX: 1, duration: 0.5, ease: "power2.out" }, 18.48);
+      tl.to("#pg3", { scaleX: 1, duration: 0.5, ease: "power2.out" }, 26.32);
+      tl.fromTo("#pg3ring", { opacity: 0 }, { opacity: 1, duration: 0.2, yoyo: true, repeat: 5 }, 15.2);
+
+      // S3 FACT 1
+      pop("#f1-chip", 7.9, 0.3);
+      pop("#d-us", 8.3); pop("#d-oc", 8.64);
+      tl.to("#d-ocf", { fill: "#2F7FD1", duration: 0.35 }, 9.2); pop("#lab-blue", 9.3, 0.3);
+      pop("#cu", 11.2); pop("#fe", 12.0); draw("#fe-x", 12.25, 0.3);
+      tl.fromTo("#deep", { y: 960, opacity: 1 }, { y: 0, opacity: 1, duration: 0.45, ease: "power2.inOut" }, 13.45);
+      tl.fromTo("#deep-oc", { y: 0 }, { y: -20, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 1 }, 13.9);
+
+      // S4 LOOP 1
+      tl.fromTo("#sw-oc", { y: 60, scaleY: 0.92 }, { y: -60, scaleY: 1.08, duration: 0.5, ease: "power2.out", yoyo: true, repeat: 5 }, 14.96);
+      tl.fromTo("#sw-lines", { opacity: 0 }, { opacity: 1, duration: 0.25, yoyo: true, repeat: 5 }, 15.0);
+      pop("#q", 15.6, 0.4); pop("#sweat", 17.6, 0.3);
+
+      // S5 FACT 2
+      pop("#f2-chip", 18.5, 0.3);
+      pop("#pie", 18.88, 0.4); show("#lab-neu", 19.5);
+      pop("#nb circle", 19.68, 0.25);
+      tl.fromTo("#na circle", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.25, ease: "back.out(3)", stagger: 0.04 }, 20.5);
+      draw("#arm-ring", 21.68, 0.4);
+      pop("#t1", 22.24, 0.3); pop("#t2", 22.72, 0.3); pop("#t3", 23.28, 0.3);
+
+      // S6 LOOP 2: push in on the body, the hearts show as outlines
+      tl.fromTo("#s6z", { scale: 1 }, { scale: 1.35, svgOrigin: "540 720", duration: 1.6, ease: "power2.inOut" }, 24.4);
+      tl.fromTo("#ghost use", { opacity: 0 }, { opacity: 1, duration: 0.2, stagger: 0.12 }, 25.1);
+      tl.to("#ghost", { strokeDashoffset: -54, duration: 1.0, ease: "none" }, 25.2);
+
+      // S7 FACT 3
+      pop("#f3-chip", 26.36, 0.3);
+      pop("#gills", 26.9, 0.35);
+      pop("#bh1", 27.2, 0.3); pop("#bh2", 27.4, 0.3);
+      beat("#bh1", 27.8, 32.2); beat("#bh2", 27.95, 32.2);
+      show("#flowG", 28.3); tl.fromTo("#flowG", { strokeDashoffset: 0 }, { strokeDashoffset: -28 * 8, duration: 4, ease: "none" }, 28.3);
+      pop("#sh", 29.44, 0.35); show("#ecg", 29.6); tl.set("#ecg-flat", { opacity: 0 }, 0);
+      beat("#sh", 29.8, 31.2, 1.12);
+      show("#flowB", 30.4); tl.fromTo("#flowB", { strokeDashoffset: 0 }, { strokeDashoffset: -28 * 4, duration: 2, ease: "none" }, 30.4);
+      pop("#lab-body", 30.56, 0.3);
+      tl.to("#shf", { fill: "#9A9A96", duration: 0.25 }, 31.2).to("#flowB", { opacity: 0, duration: 0.2 }, 31.2);
+      tl.set("#ecg-beat", { opacity: 0 }, 31.2).set("#ecg-flat", { opacity: 1 }, 31.2);
+      tl.fromTo("#stops", { scale: 1.6, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.25, ease: "power3.in" }, 31.3);
+
+      // S7b swim -> tired -> crawl
+      tl.fromTo("#cr-oc", { y: 0, scaleY: 1 }, { y: -40, scaleY: 1.06, duration: 0.4, ease: "sine.inOut", yoyo: true, repeat: 3 }, 32.4);
+      pop("#bat", 32.9, 0.3);
+      tl.to("#bat-fill", { scaleX: 0.15, fill: "#E63B37", transformOrigin: "0% 50%", duration: 0.9, ease: "power1.in" }, 33.4);
+      tl.to("#cr-oc", { y: 420, scaleY: 0.85, duration: 0.5, ease: "power2.in" }, 34.0);
+      tl.to("#cr-oc", { x: 260, duration: 1.3, ease: "none" }, 34.5);
+      tl.fromTo("#cr-oc", { rotation: -3, svgOrigin: "0 0" }, { rotation: 3, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 3, immediateRender: false }, 34.5);
+      pop("#lab-crawl", 34.56, 0.3);
+
+      // S8 ASK + loop back to the hook picture
+      tl.fromTo("#e-bob", { y: 0 }, { y: -10, duration: 0.8, ease: "sine.inOut", yoyo: true, repeat: 5 }, 35.84);
+      pop("#ask", 36.0, 0.4);
+      tl.to("#ask", { scale: 1.05, transformOrigin: "50% 50%", duration: 0.15, yoyo: true, repeat: 1 }, 38.96);
+      tl.set("#e-ban", { opacity: 0 }, 0);
+      tl.to("#ask", { opacity: 0, duration: 0.15 }, 39.85);
+      tl.fromTo("#e-ban", { opacity: 0, scale: 1.15, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, 39.9);
+
+      // ---- captions on the timeline
+      cues.forEach((c, i) => {
+        const start = i === 0 ? 0 : c[0][1];
+        const end = i < cues.length - 1 ? cues[i + 1][0][1] : 39.9;
+        tl.fromTo("#cap" + i, { opacity: 0, scale: 0.92, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, start);
+        tl.set("#cap" + i, { opacity: 0 }, end);
+        c.forEach((w, j) => {
+          const wEnd = j < c.length - 1 ? c[j + 1][1] : end;
+          tl.set(`#cap${i}w${j}`, { color: "#E63B37" }, Math.max(start, w[1])).set(`#cap${i}w${j}`, { color: "#111111" }, wEnd);
+        });
+      });
+
+      tl.set({}, {}, END);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

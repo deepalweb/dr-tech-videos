@@ -14,6 +14,22 @@ Use it in two places:
 - **On a finished video** (`videoN-*.mp4` + its project folder): measure, report, fix what doesn't need a new voice,
   and say clearly what does.
 
+## What the page's own numbers say (Facebook Reels, last 30 days, read 2026-12-10)
+Average watch time per reel was only 2–13 s, on about 200 plays each:
+- Best: "why did 3 empires fight for this island?" (12.8 s) and "what if the British came before Mahinda?" (10.9 s).
+  Both open with a big question about Sri Lanka itself, with stakes and something to argue about.
+- Worst: scam tips (2.1 s) and the English water video (2.4 s).
+
+Lessons, now hard rules for Vishwalokaya:
+- **Never speak a title.** No "ගොනුව 07: … බලමු" in the voice. That 5–6 s of ceremony is where people left.
+  Show the series name as a small chip on screen instead.
+- **Real value by 5 s.**
+- **40–45 s at most.** Videos 9–11 ran 71–75 s.
+- **Our Gemini voice is slow** (about 2.1 words/s after the speed-up). Write 85–95 words and use `atempo` 1.12–1.15.
+  Squeeze pauses to ≤ 0.3 s (`stop_silence=0.2`).
+- **Curiosity-gap hook.** Line 1 asks something whose answer is the last beat, so leaving early means never finding out.
+- **Visuals change every 2–3 s in the first 10 s**, then every 3–4 s.
+
 ## The rules
 
 | # | Rule | Pass when | Why |

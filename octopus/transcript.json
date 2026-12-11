@@ -1,0 +1,698 @@
+[
+  {
+    "id": "w0",
+    "text": "The",
+    "start": 0,
+    "end": 0.16
+  },
+  {
+    "id": "w1",
+    "text": "octopus",
+    "start": 0.16,
+    "end": 0.72
+  },
+  {
+    "id": "w2",
+    "text": "has",
+    "start": 0.8,
+    "end": 0.96
+  },
+  {
+    "id": "w3",
+    "text": "three",
+    "start": 0.96,
+    "end": 1.2
+  },
+  {
+    "id": "w4",
+    "text": "hearts",
+    "start": 1.2,
+    "end": 1.52
+  },
+  {
+    "id": "w5",
+    "text": "and",
+    "start": 1.6,
+    "end": 1.76
+  },
+  {
+    "id": "w6",
+    "text": "one",
+    "start": 1.76,
+    "end": 1.92
+  },
+  {
+    "id": "w7",
+    "text": "of",
+    "start": 1.92,
+    "end": 2
+  },
+  {
+    "id": "w8",
+    "text": "them",
+    "start": 2,
+    "end": 2.24
+  },
+  {
+    "id": "w9",
+    "text": "stops",
+    "start": 2.24,
+    "end": 2.64
+  },
+  {
+    "id": "w10",
+    "text": "every",
+    "start": 2.64,
+    "end": 2.96
+  },
+  {
+    "id": "w11",
+    "text": "time",
+    "start": 2.96,
+    "end": 3.2
+  },
+  {
+    "id": "w12",
+    "text": "it",
+    "start": 3.2,
+    "end": 3.36
+  },
+  {
+    "id": "w13",
+    "text": "swims.",
+    "start": 3.36,
+    "end": 4.16
+  },
+  {
+    "id": "w14",
+    "text": "Here",
+    "start": 4.16,
+    "end": 4.48
+  },
+  {
+    "id": "w15",
+    "text": "are",
+    "start": 4.48,
+    "end": 4.64
+  },
+  {
+    "id": "w16",
+    "text": "three",
+    "start": 4.64,
+    "end": 4.88
+  },
+  {
+    "id": "w17",
+    "text": "octopus",
+    "start": 4.88,
+    "end": 5.44
+  },
+  {
+    "id": "w18",
+    "text": "facts",
+    "start": 5.6,
+    "end": 6
+  },
+  {
+    "id": "w19",
+    "text": "that",
+    "start": 6,
+    "end": 6.16
+  },
+  {
+    "id": "w20",
+    "text": "sound",
+    "start": 6.16,
+    "end": 6.48
+  },
+  {
+    "id": "w21",
+    "text": "fake",
+    "start": 6.48,
+    "end": 6.8
+  },
+  {
+    "id": "w22",
+    "text": "but",
+    "start": 6.88,
+    "end": 7.04
+  },
+  {
+    "id": "w23",
+    "text": "are",
+    "start": 7.04,
+    "end": 7.2
+  },
+  {
+    "id": "w24",
+    "text": "true.",
+    "start": 7.2,
+    "end": 7.84
+  },
+  {
+    "id": "w25",
+    "text": "One,",
+    "start": 7.84,
+    "end": 8.4
+  },
+  {
+    "id": "w26",
+    "text": "its",
+    "start": 8.4,
+    "end": 8.48
+  },
+  {
+    "id": "w27",
+    "text": "blood",
+    "start": 8.64,
+    "end": 8.96
+  },
+  {
+    "id": "w28",
+    "text": "is",
+    "start": 8.96,
+    "end": 9.2
+  },
+  {
+    "id": "w29",
+    "text": "blue.",
+    "start": 9.2,
+    "end": 9.84
+  },
+  {
+    "id": "w30",
+    "text": "It",
+    "start": 9.84,
+    "end": 10
+  },
+  {
+    "id": "w31",
+    "text": "carries",
+    "start": 10,
+    "end": 10.4
+  },
+  {
+    "id": "w32",
+    "text": "oxygen",
+    "start": 10.4,
+    "end": 11.04
+  },
+  {
+    "id": "w33",
+    "text": "with",
+    "start": 11.04,
+    "end": 11.2
+  },
+  {
+    "id": "w34",
+    "text": "copper,",
+    "start": 11.2,
+    "end": 11.76
+  },
+  {
+    "id": "w35",
+    "text": "not",
+    "start": 11.76,
+    "end": 12
+  },
+  {
+    "id": "w36",
+    "text": "iron,",
+    "start": 12,
+    "end": 12.48
+  },
+  {
+    "id": "w37",
+    "text": "which",
+    "start": 12.56,
+    "end": 12.8
+  },
+  {
+    "id": "w38",
+    "text": "is",
+    "start": 12.8,
+    "end": 12.96
+  },
+  {
+    "id": "w39",
+    "text": "perfect",
+    "start": 12.96,
+    "end": 13.28
+  },
+  {
+    "id": "w40",
+    "text": "for",
+    "start": 13.28,
+    "end": 13.52
+  },
+  {
+    "id": "w41",
+    "text": "cold,",
+    "start": 13.52,
+    "end": 14
+  },
+  {
+    "id": "w42",
+    "text": "deep",
+    "start": 14,
+    "end": 14.4
+  },
+  {
+    "id": "w43",
+    "text": "water.",
+    "start": 14.4,
+    "end": 14.96
+  },
+  {
+    "id": "w44",
+    "text": "But",
+    "start": 14.96,
+    "end": 15.2
+  },
+  {
+    "id": "w45",
+    "text": "fact",
+    "start": 15.2,
+    "end": 15.6
+  },
+  {
+    "id": "w46",
+    "text": "three",
+    "start": 15.6,
+    "end": 16
+  },
+  {
+    "id": "w47",
+    "text": "explains",
+    "start": 16,
+    "end": 16.4
+  },
+  {
+    "id": "w48",
+    "text": "why",
+    "start": 16.4,
+    "end": 16.64
+  },
+  {
+    "id": "w49",
+    "text": "octopuses",
+    "start": 16.64,
+    "end": 17.6
+  },
+  {
+    "id": "w50",
+    "text": "hate",
+    "start": 17.6,
+    "end": 17.84
+  },
+  {
+    "id": "w51",
+    "text": "swimming.",
+    "start": 17.84,
+    "end": 18.48
+  },
+  {
+    "id": "w52",
+    "text": "Two",
+    "start": 18.48,
+    "end": 18.72
+  },
+  {
+    "id": "w53",
+    "text": "two-thirds",
+    "start": 18.88,
+    "end": 19.36
+  },
+  {
+    "id": "w54",
+    "text": "of",
+    "start": 19.44,
+    "end": 19.52
+  },
+  {
+    "id": "w55",
+    "text": "its",
+    "start": 19.52,
+    "end": 19.68
+  },
+  {
+    "id": "w56",
+    "text": "neurons",
+    "start": 19.68,
+    "end": 20.24
+  },
+  {
+    "id": "w57",
+    "text": "are",
+    "start": 20.24,
+    "end": 20.32
+  },
+  {
+    "id": "w58",
+    "text": "in",
+    "start": 20.32,
+    "end": 20.48
+  },
+  {
+    "id": "w59",
+    "text": "its",
+    "start": 20.48,
+    "end": 20.72
+  },
+  {
+    "id": "w60",
+    "text": "arms.",
+    "start": 20.72,
+    "end": 21.36
+  },
+  {
+    "id": "w61",
+    "text": "Each",
+    "start": 21.36,
+    "end": 21.68
+  },
+  {
+    "id": "w62",
+    "text": "arm",
+    "start": 21.68,
+    "end": 22
+  },
+  {
+    "id": "w63",
+    "text": "can",
+    "start": 22,
+    "end": 22.24
+  },
+  {
+    "id": "w64",
+    "text": "touch,",
+    "start": 22.24,
+    "end": 22.72
+  },
+  {
+    "id": "w65",
+    "text": "taste,",
+    "start": 22.72,
+    "end": 23.12
+  },
+  {
+    "id": "w66",
+    "text": "and",
+    "start": 23.12,
+    "end": 23.28
+  },
+  {
+    "id": "w67",
+    "text": "decide",
+    "start": 23.28,
+    "end": 23.68
+  },
+  {
+    "id": "w68",
+    "text": "on",
+    "start": 23.68,
+    "end": 23.84
+  },
+  {
+    "id": "w69",
+    "text": "its",
+    "start": 23.84,
+    "end": 24
+  },
+  {
+    "id": "w70",
+    "text": "own,",
+    "start": 24,
+    "end": 24.4
+  },
+  {
+    "id": "w71",
+    "text": "and",
+    "start": 24.4,
+    "end": 24.64
+  },
+  {
+    "id": "w72",
+    "text": "that's",
+    "start": 24.64,
+    "end": 24.88
+  },
+  {
+    "id": "w73",
+    "text": "where",
+    "start": 24.88,
+    "end": 25.04
+  },
+  {
+    "id": "w74",
+    "text": "the",
+    "start": 25.04,
+    "end": 25.12
+  },
+  {
+    "id": "w75",
+    "text": "hearts",
+    "start": 25.12,
+    "end": 25.6
+  },
+  {
+    "id": "w76",
+    "text": "come",
+    "start": 25.6,
+    "end": 25.84
+  },
+  {
+    "id": "w77",
+    "text": "in.",
+    "start": 25.84,
+    "end": 26.32
+  },
+  {
+    "id": "w78",
+    "text": "Three,",
+    "start": 26.32,
+    "end": 26.96
+  },
+  {
+    "id": "w79",
+    "text": "two",
+    "start": 26.96,
+    "end": 27.04
+  },
+  {
+    "id": "w80",
+    "text": "hearts",
+    "start": 27.2,
+    "end": 27.6
+  },
+  {
+    "id": "w81",
+    "text": "pump",
+    "start": 27.6,
+    "end": 27.92
+  },
+  {
+    "id": "w82",
+    "text": "blood",
+    "start": 27.92,
+    "end": 28.24
+  },
+  {
+    "id": "w83",
+    "text": "through",
+    "start": 28.24,
+    "end": 28.4
+  },
+  {
+    "id": "w84",
+    "text": "the",
+    "start": 28.4,
+    "end": 28.56
+  },
+  {
+    "id": "w85",
+    "text": "gills.",
+    "start": 28.56,
+    "end": 29.28
+  },
+  {
+    "id": "w86",
+    "text": "The",
+    "start": 29.28,
+    "end": 29.44
+  },
+  {
+    "id": "w87",
+    "text": "third",
+    "start": 29.44,
+    "end": 29.76
+  },
+  {
+    "id": "w88",
+    "text": "pumps",
+    "start": 29.76,
+    "end": 30.24
+  },
+  {
+    "id": "w89",
+    "text": "it",
+    "start": 30.24,
+    "end": 30.32
+  },
+  {
+    "id": "w90",
+    "text": "to",
+    "start": 30.32,
+    "end": 30.48
+  },
+  {
+    "id": "w91",
+    "text": "the",
+    "start": 30.48,
+    "end": 30.56
+  },
+  {
+    "id": "w92",
+    "text": "body",
+    "start": 30.56,
+    "end": 30.8
+  },
+  {
+    "id": "w93",
+    "text": "and",
+    "start": 30.88,
+    "end": 31.04
+  },
+  {
+    "id": "w94",
+    "text": "it",
+    "start": 31.04,
+    "end": 31.2
+  },
+  {
+    "id": "w95",
+    "text": "stops",
+    "start": 31.2,
+    "end": 31.52
+  },
+  {
+    "id": "w96",
+    "text": "while",
+    "start": 31.52,
+    "end": 31.68
+  },
+  {
+    "id": "w97",
+    "text": "the",
+    "start": 31.68,
+    "end": 31.84
+  },
+  {
+    "id": "w98",
+    "text": "octopus",
+    "start": 31.84,
+    "end": 32.32
+  },
+  {
+    "id": "w99",
+    "text": "swim,",
+    "start": 32.48,
+    "end": 33.12
+  },
+  {
+    "id": "w100",
+    "text": "so",
+    "start": 33.12,
+    "end": 33.28
+  },
+  {
+    "id": "w101",
+    "text": "it",
+    "start": 33.28,
+    "end": 33.52
+  },
+  {
+    "id": "w102",
+    "text": "tires",
+    "start": 33.52,
+    "end": 34.08
+  },
+  {
+    "id": "w103",
+    "text": "fast",
+    "start": 34.08,
+    "end": 34.4
+  },
+  {
+    "id": "w104",
+    "text": "and",
+    "start": 34.4,
+    "end": 34.56
+  },
+  {
+    "id": "w105",
+    "text": "crawls",
+    "start": 34.56,
+    "end": 35.12
+  },
+  {
+    "id": "w106",
+    "text": "instead.",
+    "start": 35.12,
+    "end": 35.84
+  },
+  {
+    "id": "w107",
+    "text": "Which",
+    "start": 35.84,
+    "end": 36.16
+  },
+  {
+    "id": "w108",
+    "text": "animals",
+    "start": 36.16,
+    "end": 36.56
+  },
+  {
+    "id": "w109",
+    "text": "should",
+    "start": 36.56,
+    "end": 36.8
+  },
+  {
+    "id": "w110",
+    "text": "fact",
+    "start": 36.8,
+    "end": 37.12
+  },
+  {
+    "id": "w111",
+    "text": "Frontier",
+    "start": 37.28,
+    "end": 37.84
+  },
+  {
+    "id": "w112",
+    "text": "explain",
+    "start": 37.92,
+    "end": 38.4
+  },
+  {
+    "id": "w113",
+    "text": "next.",
+    "start": 38.4,
+    "end": 38.96
+  },
+  {
+    "id": "w114",
+    "text": "Comment",
+    "start": 38.96,
+    "end": 39.36
+  },
+  {
+    "id": "w115",
+    "text": "below.",
+    "start": 39.36,
+    "end": 39.84
+  }
+]

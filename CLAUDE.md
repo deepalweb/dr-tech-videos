@@ -10,6 +10,7 @@ New PC? Run `setup.ps1` once (see README.md).
 | TikTok `@drtechai` | AI & digital-growth tips (best post: TikTok-ads tip, ~10× others) | **Dark Tech Keynote** or the dark Myth-or-Fact look |
 | FB `vishwalokayai` "විශ්ව ලෝකය AI Stories" | Sinhala horror / facts / strange stories | Horror: Liminal Found Footage or Woodcut; facts/explainers: **Grid-Paper Sinhala Explainer** (`GRID-EXPLAINER-STYLE.md`, main style) or Halftone Dossier; folk tales: Shadow Puppetry or Red Paper-cut. No copyrighted characters (Marvel etc.) |
 | same page, **Vishwa Denuma** series | "How things work" + local-angle knowledge, 30–40 s | **Cartoon style drawn in code** (`vishwa-denuma/CARTOON-STYLE.md`, mascot Denu); template `vishwa-denuma/01-ship-cartoon/`. Reference page: `vishwa-denuma/REFERENCE-onnaithin.md` |
+| FB + YouTube Shorts **FactFrontier** (new, Dec 2026) | English educational facts and explainers (science, history, tech) for a global audience | **English voice** (Kokoro `am_michael`, the `water-en/` pipeline, captions ≤ 3 words). Style by category, as below: Science → Grid-Paper, History → Halftone Dossier, Tech → Line-Art Cutaway. No Sinhala and no DR TECH end card. **Pick only topics that simple 2D animation can explain** (see the topic rule under Workflow). Windsor (all connected 2026-12-11): FB Page `899799816550720` (the renamed Travel Buddy Page; Windsor may still show the old name), Instagram `factfrontiervlog` `17841453096421218`, YouTube account `177557` (channel `UC6DSZPK3fJ8uogUdx1sx_Lw`) |
 **Educational explainers: style by category** (owner's choice, Dec 2026): History → Halftone Dossier (`sigiriya/`, "CASE nnn" series),
 Science → Grid-Paper (`water/`, `style-tests/sci`), Technology → Line-Art Cutaway (`style-tests/tech`).
 **Stickman look** (idea from kaomei/stickman-video-director, drawn in code here, no image API): Claude decides per video and uses it
@@ -22,7 +23,7 @@ Tips/how-to posts beat plain promos. Opuscar style guides: `opuscar-styles/` (in
 - `charge-cutaway/` — **template to copy for new DR TECH videos** (video 1 in Cutaway style).
 - `water/` — video 2 (Vishwalokaya, Grid-Paper Explainer, Sinhala): **template for Sinhala explainers**; plan in `water-script.md`.
 - `water-en/` — English cut of video 2 (Kokoro am_michael, one clip per line → `tools/align_en.py` maps script words + scene times onto the voice via `assets/timemap.js`). Captions up to 3 words for English.
-- `charge/` — video 1 in the dark Myth-or-Fact style. `sky/` — first test.
+- `charge/` — video 1 in the dark Myth-or-Fact style.
 - `STORYLINES.md`, `SCRIPT.md`, `charge-script.txt` — video 1's planning files (pattern for new videos).
 - `*.mp4` at the root — finished videos. Each project's `renders/` is git-ignored.
 
@@ -32,6 +33,10 @@ Owner-facing guide: `HOW-TO-MAKE-VIDEOS.md` (update it too when the owner's step
 
 ## Workflow for a new video (keep it cheap: fewer rounds)
 1. Idea → 3 storylines (only if asked) → script (~100 words ≈ 35–40 s) → user approves.
+   **Topic rule (all channels, owner's rule 2026-12-11):** we make basic 2D animation (SVG/CSS), so choose topics and write
+   every line so that a simple drawing can show it: one object or diagram, a few moving parts, arrows, labels, a cutaway.
+   Before writing, picture each beat as a simple drawing. If a beat needs real footage, realistic faces, crowds or a complex
+   3D scene, change the beat or drop the topic.
 2. Copy the template folder; put the script in a .txt.
 3. Voice (English, free): `npx hyperframes tts --text-file script.txt --voice am_michael --speed 1.12 --output voice.wav`
 4. Word timings: `npx hyperframes transcribe voice.wav --engine parakeet --language en` → `transcript.json`
@@ -78,12 +83,17 @@ Never print or commit the key; `.env.txt` is NOT ignored, so check the file is n
 - Use `python -I -X utf8` when printing Sinhala (the Windows console is cp1252).
 
 ## Posting to Facebook (Windsor.ai connector, set up Dec 2026)
-- Windsor.ai has these connected: FB Pages **විශ්ව ලෝකය AI Stories** (`1000661203131992`), **DR TECH** (`202083859663677`), Deal Finder; Instagram drtechservice; TikTok (TikTok posts stay private until TikTok approves Windsor's app).
-- Facebook pulls the video from a **public URL** (this repo is private). Upload the finished MP4 to Litterbox (72 h link; the first try can 504, so retry):
-  `curl -s -F reqtype=fileupload -F time=72h -F fileToUpload=@video.mp4 https://litterbox.catbox.moe/resources/internals/api.php`
+- Windsor.ai (verified 2026-12-11): **විශ්ව ලෝකය** posts go to FB Page `1000661203131992` + Instagram vishwalokaya.ai `17841414536628451` + YouTube `177270` (channel `UCKGSM5t1RcjBLr8U3oVWXyg`, the old DR TECH SRVICES channel renamed විශ්ව ලෝකය AI Stories). FactFrontier: see the channel table. DR TECH FB Page and Instagram drtechservice are unticked (reconnect before posting there); TikTok posts stay private until TikTok approves Windsor's app. Full table: `.claude/skills/post-video/SKILL.md`.
+- The platforms pull the video from a **public URL**: attach the MP4 to a release of this repo (owner's rule, 2026-12-11; the repo
+  `deepalweb/dr-tech-videos` is **public** now, so never commit `.env`, keys or fonts): `bash .claude/skills/post-video/upload.sh video.mp4`
+  prints the direct link. (Litterbox, the old host, gave 500s.)
 - Then run `execute_action` connector `facebook_organic`, action `create_reel` (3–90 s, 9:16), with `{video_url, description}`. For longer videos use `create_video_post` (can be scheduled).
 - **Always show the owner the page, video and caption and get a "yes" before posting.** Check the post afterwards at `facebook.com/reel/<video id>`.
 - First post: Sigiriya (video3), 2026-12-06, reel 1875233243825178.
+- FactFrontier #1 (octopus, `ff01-octopus-hearts.mp4`), 2026-12-11: FB reel 29834123986227769, Instagram media 18094330310310722,
+  YouTube `QteGUJbf9Rs`. Hosted on a release of the public repo `deepalweb/factfrontier-media` (Litterbox was down).
+- Video 13 (lion flag, `video13-lion-flag.mp4`), 2026-12-11: FB reel 1154789287473965, Instagram media 18436052365145281.
+  YouTube refused: Windsor's trial allows **1 YouTube upload a day per team** (resets midnight Pacific = 1:30 pm SL), shared with FactFrontier.
 
 ## Not solved yet
 - **Sinhala font**: Nirmala UI is a stand-in; an open heavy rounded Sinhala font would match the style better.

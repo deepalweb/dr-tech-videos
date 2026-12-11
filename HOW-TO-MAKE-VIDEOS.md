@@ -132,7 +132,7 @@ TikTok caption (shorter, with TikTok hashtags).
 
 ## Costs
 
-Everything is free: HyperFrames, the English voice, sound effects, Windsor.ai's current plan, Litterbox upload.
+Everything is free: HyperFrames, the English voice, sound effects, Windsor.ai's current plan, GitHub releases for the public video link.
 AI Studio (Sinhala voice) is free within Google's limits. Claude uses your Claude plan's usage; fewer change rounds = less usage.
 
 ## If something goes wrong
