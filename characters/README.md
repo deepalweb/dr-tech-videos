@@ -2,7 +2,7 @@
 
 `rig.js` draws jointed people and `props.js` draws animals and objects, all in SVG. No images, no AI image API, free, and they render on CPU.
 - v2 showcase (Dec 2026): `../characters-v2.mp4`, built from `showcase/index.html`. It is the best example of every option.
-- Old v1 test: `../characters-test.mp4`, built from `index.html`.
+- Old v1 test page: `index.html` (its clip was removed; render it again if needed).
 
 ## Use in a video
 1. Copy `rig.js` and `props.js` into the video's `assets/`. Load them after GSAP: `<script src="assets/rig.js"></script><script src="assets/props.js"></script>`.
