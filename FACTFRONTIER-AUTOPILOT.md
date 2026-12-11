@@ -34,7 +34,7 @@ After that, pick the next topic in each series yourself; never repeat one in `fa
   If it still looks broken after two fixes, do not post: log the failure instead.
 
 ## Steps for one day
-1. Read `factfrontier/LOG.md` and this file. Work out today's series and topic (Sri Lanka date).
+1. Read `factfrontier/LOG.md` and this file. If the log already has a row for today (Sri Lanka date), stop: today is done. Otherwise work out today's series and topic.
 2. Write the script into `ff/NN-slug/script.txt` (NN = next number in the log).
 3. Voice, transcribe, build, check, snapshot, render, compress (`make-video` skill, English path).
    Compress: `ffmpeg -i renders/x.mp4 -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -movflags +faststart -af loudnorm=I=-11:TP=-1:LRA=6 -c:a aac -b:a 192k ffNN-slug.mp4`
