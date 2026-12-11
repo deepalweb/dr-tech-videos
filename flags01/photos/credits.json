@@ -1,0 +1,65 @@
+{
+ "portugal": {
+  "file": "Flag of Portugal (1521).svg",
+  "license": "Public domain",
+  "author": "Guilherme Paula",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_(1521).svg",
+  "local": "photos/portugal.jpg"
+ },
+ "voc": {
+  "file": "Flag of the Dutch East India Company.svg",
+  "license": "Public domain",
+  "author": "Himasaram",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Dutch_East_India_Company.svg",
+  "local": "photos/voc.jpg"
+ },
+ "uk": {
+  "file": "Flag of the United Kingdom.svg",
+  "license": "Public domain",
+  "author": "Original: Acts of Union 1800 Vector:  Yaddah",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom_(3-5).svg",
+  "local": "photos/uk.jpg"
+ },
+ "ceyensign": {
+  "file": "Flag of the Governor of Ceylon (1875–1948).svg",
+  "license": "Public domain",
+  "author": "Volks Das Auto (original)",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Governor_of_Ceylon_(1875%E2%80%931948).svg",
+  "local": "photos/ceyensign.jpg"
+ },
+ "lion": {
+  "file": "Flag of Hath Korale.svg",
+  "license": "CC0",
+  "author": "Wijaya Kumara",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Hath_Korale.svg",
+  "local": "photos/lion.jpg"
+ },
+ "lionphoto": {
+  "file": "Photograph of the flag of the Kandyan Kingdom.jpg",
+  "license": "CC BY 4.0",
+  "author": "The Trustees of the British Museum",
+  "page": "https://commons.wikimedia.org/wiki/File:Photograph_of_the_flag_of_the_Kandyan_Kingdom.jpg",
+  "local": "photos/lionphoto.jpg"
+ },
+ "cey48": {
+  "file": "Flag of Ceylon (1948–1951).svg",
+  "license": "Public domain",
+  "author": "Zscout370",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Ceylon_(1948%E2%80%931951).svg",
+  "local": "photos/cey48.jpg"
+ },
+ "perera": {
+  "file": "E. W. Perera.jpg",
+  "license": "Public domain",
+  "author": "Government of Ceylon",
+  "page": "https://commons.wikimedia.org/wiki/File:E._W._Perera.jpg",
+  "local": "photos/perera.jpg"
+ },
+ "chelsea": {
+  "file": "Royal Hospital Chelsea south front.JPG",
+  "license": "CC BY-SA 3.0",
+  "author": "Camster2",
+  "page": "https://commons.wikimedia.org/wiki/File:Royal_Hospital_Chelsea_south_front.JPG",
+  "local": "photos/chelsea.jpg"
+ }
+}

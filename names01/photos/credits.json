@@ -1,0 +1,65 @@
+{
+ "tapmap": {
+  "file": "Map of Taprobana (1574).jpg",
+  "license": "Public domain",
+  "author": "Sebastian Münster",
+  "page": "https://commons.wikimedia.org/wiki/File:Map_of_Taprobana_(1574).jpg",
+  "local": "photos/tapmap.jpg"
+ },
+ "world": {
+  "file": "PtolemyWorldMap.jpg",
+  "license": "Public domain",
+  "author": "Credited to Francesco di Antonio del Chierico",
+  "page": "https://commons.wikimedia.org/wiki/File:PtolemyWorldMap.jpg",
+  "local": "photos/world.jpg"
+ },
+ "ceymap": {
+  "file": "Map of Ceylon made in 1702.jpg",
+  "license": "Public domain",
+  "author": "B.V. Lier.",
+  "page": "https://commons.wikimedia.org/wiki/File:Map_of_Ceylon_made_in_1702.jpg",
+  "local": "photos/ceymap.jpg"
+ },
+ "tea": {
+  "file": "Sri Lanka, Tea plantations, Nuwara Eliya, Picking tea leaves.jpg",
+  "license": "CC BY 4.0",
+  "author": "Vyacheslav Argenberg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sri_Lanka,_Tea_plantations,_Nuwara_Eliya,_Picking_tea_leaves.jpg",
+  "local": "photos/tea.jpg"
+ },
+ "label": {
+  "file": "Rood, papieren label VAN NELLE’S CEYLON THEE, peccothee, 100 gram, Belgisch, objectnr 84798.JPG",
+  "license": "CC BY-SA 3.0",
+  "author": "fabrikant: erven de wed. J. van Nelle",
+  "page": "https://commons.wikimedia.org/wiki/File:Rood,_papieren_label_VAN_NELLE%E2%80%99S_CEYLON_THEE,_peccothee,_100_gram,_Belgisch,_objectnr_84798.JPG",
+  "local": "photos/label.jpg"
+ },
+ "ship": {
+  "file": "Maqamat 5847, f.119v- maqama 39 Abu Zayd and al-Harith sailing.jpg",
+  "license": "Public domain",
+  "author": "13th century artist",
+  "page": "https://commons.wikimedia.org/wiki/File:Maqamat_5847,_f.119v-_maqama_39_Abu_Zayd_and_al-Harith_sailing.jpg",
+  "local": "photos/ship.jpg"
+ },
+ "book": {
+  "file": "Frontespizio - Peregrinaggio di tre giovani figliuoli del re di Serendippo.jpeg",
+  "license": "Public domain",
+  "author": "Cristoforo Armeno",
+  "page": "https://commons.wikimedia.org/wiki/File:Frontespizio_-_Peregrinaggio_di_tre_giovani_figliuoli_del_re_di_Serendippo.jpeg",
+  "local": "photos/book.jpg"
+ },
+ "walpole": {
+  "file": "Horace Walpole.jpg",
+  "license": "Public domain",
+  "author": "Joshua Reynolds",
+  "page": "https://commons.wikimedia.org/wiki/File:Horace_Walpole.jpg",
+  "local": "photos/walpole.jpg"
+ },
+ "beach": {
+  "file": "Kalpitiya Beach.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Raiyans",
+  "page": "https://commons.wikimedia.org/wiki/File:Kalpitiya_Beach.jpg",
+  "local": "photos/beach.jpg"
+ }
+}

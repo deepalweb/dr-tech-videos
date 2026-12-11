@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="si" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="assets/words.js"></script>
+    <!-- Vishwalokaya · ඉතිහාසය: our island's four old names and the English word serendipity. Style: paper collage (copy of ../gamunu). Photo credits: photos/credits.json -->
+    <style>
+      @font-face { font-family: "SinhalaUI"; src: url("assets/fonts/NirmalaB.ttf"); font-weight: 700; font-display: block; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #B4C2CE; }
+      body { font-family: "SinhalaUI", sans-serif; font-weight: 700; color: #151515; }
+      .layer { position: absolute; inset: 0; }
+      .ph { opacity: 0; }
+      .sc { position: absolute; inset: 0; }
+      .print { position: absolute; background: #FBF8F0; padding: 14px 14px 20px; box-shadow: 8px 12px 18px rgba(20, 30, 40, .35); }
+      .print img { display: block; width: 100%; }
+      .tape { position: absolute; width: 150px; height: 42px; background: rgba(240, 226, 186, .78); box-shadow: 0 1px 2px rgba(0,0,0,.15); }
+      .cut { position: absolute; filter: drop-shadow(6px 0 0 #fff) drop-shadow(-6px 0 0 #fff) drop-shadow(0 6px 0 #fff) drop-shadow(0 -6px 0 #fff) drop-shadow(10px 14px 12px rgba(20,30,40,.4)); }
+      .cut img { display: block; width: 100%; }
+      .strip { position: absolute; filter: drop-shadow(6px 8px 6px rgba(20,30,40,.35)); }
+      .strip > div { background: #F4F1E8; padding: 18px 36px 26px; font-size: 58px; line-height: 1.18; white-space: nowrap; }
+      .strip b, .cap b { color: #D6402B; font-weight: 700; }
+      .tag { position: absolute; padding: 10px 28px 16px; background: #E2A72E; font-size: 44px; white-space: nowrap; box-shadow: 6px 8px 10px rgba(20,30,40,.3); }
+      .ransom { position: absolute; display: flex; flex-wrap: nowrap; gap: 6px; filter: drop-shadow(6px 8px 6px rgba(20,30,40,.35)); }
+      .lt { display: inline-block; padding: 6px 16px 14px; font-size: 104px; line-height: 1; }
+      .type { position: absolute; background: #1B1B1B; color: #F4F1E8; border: 5px solid #F4F1E8; outline: 3px solid #1B1B1B; padding: 26px 34px 30px; font-size: 46px; line-height: 1.35; box-shadow: 10px 14px 16px rgba(20,30,40,.4); }
+      .type .mono { font-family: Consolas, monospace; font-weight: 700; color: #E2A72E; font-size: 34px; letter-spacing: 2px; }
+      .type .ok { color: #7CC36B; } .type .no { color: #FF6B57; }
+      .circle { position: absolute; border-radius: 50%; background: #D6402B; }
+      .grid { position: absolute; background-color: #F4F1E8; background-image: linear-gradient(#9DB4C9 2px, transparent 2px), linear-gradient(90deg, #9DB4C9 2px, transparent 2px); background-size: 36px 36px; box-shadow: 6px 8px 10px rgba(20,30,40,.3); }
+      .dots { position: absolute; background-image: radial-gradient(#151515 30%, transparent 32%); background-size: 18px 18px; opacity: .18; }
+      #caps { position: absolute; left: 0; top: 1105px; width: 1080px; height: 120px; }
+      .cap { position: absolute; left: 540px; top: 0; white-space: nowrap; opacity: 0; background: #F4F1E8; color: #151515; font-size: 52px; line-height: 1; padding: 20px 34px 28px; }
+      .capw { position: absolute; left: 0; top: 0; filter: drop-shadow(6px 8px 6px rgba(20,30,40,.35)); }
+      .card { width: 300px; height: 280px; display: flex; align-items: center; justify-content: center; }
+      .card span { font-size: 150px; color: #D6402B; line-height: 1; }
+      .ring { position: absolute; border: 9px solid #D6402B; border-radius: 50%; }
+      #dict { position: absolute; left: 205px; width: 670px; background: #FBF8F0; padding: 18px 26px 22px; box-shadow: 10px 14px 16px rgba(20,30,40,.4); border: 4px solid #151515; }
+      #dict .mono { font-family: Consolas, monospace; font-weight: 700; font-size: 26px; letter-spacing: 4px; color: #6B6B6B; }
+      #word { display: flex; gap: 6px; margin-top: 12px; }
+      .bx { width: 50px; height: 70px; border-bottom: 6px solid #151515; display: flex; align-items: flex-end; justify-content: center; }
+      .bx em { font-style: normal; font-family: Georgia, serif; font-weight: 700; font-size: 58px; line-height: 1; color: #D6402B; }
+      #mean { margin-top: 10px; font-size: 36px; }
+      #prog { position: absolute; left: 120px; top: 296px; width: 768px; height: 24px; display: flex; gap: 14px; }
+      #prog i { flex: 1; background: rgba(244,241,232,.7); border: 3px solid #151515; }
+      #prog b { display: block; height: 100%; background: #D6402B; transform-origin: 0 50%; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="43.6" data-width="1080" data-height="1920">
+      <div id="bg" class="layer clip" data-start="0" data-duration="43.6" data-track-index="0">
+        <img src="assets/paper.jpg" style="position:absolute;inset:0;width:1080px;height:1920px" />
+        <div class="layer" style="background:radial-gradient(ellipse at 50% 42%, rgba(0,0,0,0) 55%, rgba(20,30,40,.35) 100%)"></div>
+      </div>
+
+      <div id="board" class="layer clip" data-start="0" data-duration="43.6" data-track-index="1" data-layout-allow-overlap>
+        <!-- S1 hook: an old name of ours is an English word -->
+        <div id="s1" class="sc">
+          <div class="print" id="map0" style="left:540px;top:560px;width:330px;transform:rotate(6deg)"><img src="assets/img/tapmap.jpg" /><div class="tape" style="left:90px;top:-18px;transform:rotate(-4deg)"></div></div>
+          <div class="strip" id="h1" style="left:120px;top:350px;transform:rotate(-2deg)"><div style="font-size:60px">අපේ රටේ <b>පරණ නමක්</b></div></div>
+          <div class="strip" id="h2" style="left:190px;top:470px;transform:rotate(1.5deg)"><div style="font-size:52px">= ඉංග්‍රීසි <b>වචනයක්!</b></div></div>
+          <div id="hkq" class="ransom" style="left:740px;top:600px"></div>
+        </div>
+        <!-- S2 promise: four names -->
+        <div id="s2" class="sc ph">
+          <div class="grid card" id="g1" style="left:150px;top:370px;transform:rotate(-4deg)"><span>1</span></div>
+          <div class="grid card" id="g2" style="left:500px;top:360px;transform:rotate(3deg)"><span>2</span></div>
+          <div class="grid card" id="g3" style="left:160px;top:690px;transform:rotate(2deg)"><span>3</span></div>
+          <div class="grid card" id="g4" style="left:510px;top:680px;transform:rotate(-3deg)"><span>4</span></div>
+          <div class="strip" id="s2n" style="left:300px;top:600px;transform:rotate(-2deg)"><div style="font-size:62px">නම් <b>4ක්</b> · එකින් එක</div></div>
+        </div>
+        <!-- S3 name 1: Tambapanni -->
+        <div id="s3" class="sc ph">
+          <div id="r1" class="ransom" style="left:120px;top:350px"></div>
+          <div class="print" id="beach" style="left:120px;top:500px;width:560px;transform:rotate(-3deg)"><img src="assets/img/beach.jpg" /></div>
+          <div class="tag" id="t1" style="left:150px;top:860px;transform:rotate(-3deg);font-size:40px">විජය කුමාරයා</div>
+          <div class="print" id="ola" style="left:600px;top:470px;width:270px;transform:rotate(6deg)"><img src="assets/img/ola.jpg" /></div>
+          <div class="tag" id="t1b" style="left:640px;top:620px;transform:rotate(5deg);font-size:34px;background:#F4F1E8">මහාවංසය</div>
+          <div class="circle" id="hc" style="left:500px;top:690px;width:270px;height:270px"></div>
+          <div class="cut" id="hand" style="left:530px;top:670px;width:220px"><svg viewBox="0 0 200 250" width="100%"><path fill="#B5653A" d="M52 240 L48 150 L30 110 Q22 92 36 88 Q50 86 60 110 L66 120 L64 40 Q64 26 76 26 Q88 26 88 40 L90 100 L92 22 Q92 8 104 8 Q116 8 116 22 L116 100 L120 30 Q120 16 132 16 Q144 16 144 30 L142 108 L148 56 Q148 44 160 44 Q172 44 170 58 L162 160 Q158 210 140 240 Z" /><path d="M90 100 L90 130 M116 100 L116 130 M142 108 L140 134" stroke="#7E4024" stroke-width="5" fill="none" stroke-linecap="round" /></svg></div>
+          <div class="strip" id="s3w" style="left:380px;top:985px;transform:rotate(2deg)"><div style="font-size:50px"><b>තඹ</b> පාට අත්!</div></div>
+        </div>
+        <!-- S4 name 2: Taprobane -->
+        <div id="s4" class="sc ph">
+          <div id="r2" class="ransom" style="left:120px;top:350px"></div>
+          <div class="print" id="world" style="left:110px;top:500px;width:760px;transform:rotate(-2deg)"><img src="assets/img/world.jpg" /><div class="tape" style="left:300px;top:-18px;transform:rotate(3deg)"></div></div>
+          <div class="ring" id="ring2" style="left:500px;top:780px;width:260px;height:180px"></div>
+          <div class="print" id="map2" style="left:510px;top:480px;width:360px;transform:rotate(7deg)"><img src="assets/img/tapmap.jpg" /></div>
+          <div class="strip" id="s4w" style="left:180px;top:960px;transform:rotate(-2deg)"><div style="font-size:52px">ඇත්තට වඩා <b>ලොකුයි!</b></div></div>
+        </div>
+        <!-- L1 open loop -->
+        <div id="l1" class="sc ph">
+          <div class="strip" id="l1a" style="left:180px;top:380px;transform:rotate(-2deg)"><div style="font-size:60px">වචනය තාම <b>නෑ!</b></div></div>
+          <div id="l1q" class="ransom" style="left:740px;top:860px"></div>
+        </div>
+        <!-- S5 name 3: Ceylon -->
+        <div id="s5" class="sc ph">
+          <div id="r3" class="ransom" style="left:120px;top:350px"></div>
+          <div class="print" id="cey" style="left:120px;top:500px;width:600px;transform:rotate(-3deg)"><img src="assets/img/ceymap.jpg" /></div>
+          <div class="type" id="y72" style="left:330px;top:900px;font-size:44px;padding:16px 30px 20px"><span class="mono">1972</span> වෙනකම් · නිල නම</div>
+          <div class="print" id="tea" style="left:470px;top:460px;width:400px;transform:rotate(5deg)"><img src="assets/img/tea.jpg" /><div class="tape" style="left:120px;top:-18px;transform:rotate(-4deg)"></div></div>
+          <div class="print" id="label" style="left:150px;top:900px;width:560px;padding:8px;transform:rotate(-4deg)"><img src="assets/img/label.jpg" /></div>
+        </div>
+        <!-- L2 open loop: the fourth name -->
+        <div id="l2" class="sc ph">
+          <div id="r4" class="ransom" style="left:130px;top:350px"></div>
+          <div class="strip" id="l2a" style="left:380px;top:420px;transform:rotate(2deg)"><div style="font-size:58px">ඇත්තම <b>පුදුමය!</b></div></div>
+        </div>
+        <!-- S6 name 4: Serendib -->
+        <div id="s6" class="sc ph">
+          <div class="print" id="ship" style="left:150px;top:370px;width:440px;transform:rotate(-4deg)"><img src="assets/img/ship.jpg" /><div class="tape" style="left:140px;top:-18px;transform:rotate(3deg)"></div></div>
+          <div class="tag" id="t6" style="left:540px;top:430px;transform:rotate(5deg);font-size:40px">අරාබි වෙළෙන්දෝ</div>
+          <div id="r6" class="ransom" style="left:120px;top:930px"></div>
+        </div>
+        <!-- S7 best point: 1754, serendipity -->
+        <div id="s7" class="sc ph">
+          <div id="r7" class="ransom" style="left:120px;top:350px"></div>
+          <div class="print" id="walp" style="left:560px;top:360px;width:290px;transform:rotate(5deg)"><img src="assets/img/walpole.jpg" /></div>
+          <div class="tag" id="t7" style="left:500px;top:740px;transform:rotate(-3deg);font-size:36px">ඉංග්‍රීසි ලේඛකයෙක්</div>
+          <div class="print" id="book" style="left:140px;top:500px;width:340px;transform:rotate(-4deg)"><img src="assets/img/book.jpg" /></div>
+          <div class="ring" id="ring7" style="left:140px;top:510px;width:350px;height:130px"></div>
+          <div class="strip" id="s7k" style="left:400px;top:880px;transform:rotate(2deg)"><div style="font-size:46px">සෙරන්ඩිබ් <b>කුමාරවරු 3</b></div></div>
+          <div class="strip" id="s7m" style="left:230px;top:860px;transform:rotate(-2deg)"><div style="font-size:58px"><b>නොහිතපු</b> වාසනාවක්!</div></div>
+        </div>
+        <!-- S8 the ask -->
+        <div id="s8" class="sc ph">
+          <div class="strip" id="s8a" style="left:170px;top:350px;transform:rotate(-2deg)"><div style="font-size:60px">ඔයා කැමතිම <b>නම?</b></div></div>
+          <div class="tag" id="n1" style="left:140px;top:520px;transform:rotate(-4deg)">තම්බපණ්ණි</div>
+          <div class="tag" id="n2" style="left:500px;top:540px;transform:rotate(3deg);background:#F4F1E8">ටැප්‍රොබේන්</div>
+          <div class="tag" id="n3" style="left:170px;top:700px;transform:rotate(2deg);background:#F4F1E8">සිලෝන්</div>
+          <div class="tag" id="n4" style="left:500px;top:710px;transform:rotate(-3deg);background:#D6402B;color:#fff">සෙරන්ඩිබ්</div>
+        </div>
+        <!-- the dictionary card with the hidden word: shown at the hook, both loops and the reveal -->
+        <div id="dict" class="ph" style="top:700px">
+          <div class="mono">ENGLISH DICTIONARY</div>
+          <div id="word"></div>
+          <div id="mean" class="ph">n. නොහිතපු වාසනාව</div>
+        </div>
+        <!-- progress: four segments, one per name -->
+        <div id="prog" class="ph"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+        <div id="caps"></div>
+      </div>
+
+      <audio id="vo" src="voice.wav" data-start="0" data-duration="43.35" data-track-index="9" data-volume="1"></audio>
+      <audio id="music" src="assets/music.mp3" data-start="0" data-duration="43.6" data-track-index="14" data-volume="1"></audio>
+      <audio id="fx0" src="assets/sfx/impact-bass-1.mp3" data-start="0.00" data-duration="1.40" data-track-index="10" data-volume="0.22"></audio>
+      <audio id="fx1" src="assets/sfx/pop.mp3" data-start="1.14" data-duration="0.72" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx2" src="assets/sfx/whoosh-short.mp3" data-start="1.86" data-duration="0.57" data-track-index="10" data-volume="0.22"></audio>
+      <audio id="fx3" src="assets/sfx/pop.mp3" data-start="3.24" data-duration="0.72" data-track-index="10" data-volume="0.3"></audio>
+      <audio id="fx4" src="assets/sfx/whoosh.mp3" data-start="4.73" data-duration="0.57" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="fx5" src="assets/sfx/pop.mp3" data-start="4.85" data-duration="0.72" data-track-index="11" data-volume="0.28"></audio>
+      <audio id="fx6" src="assets/sfx/pop.mp3" data-start="5.20" data-duration="0.72" data-track-index="12" data-volume="0.28"></audio>
+      <audio id="fx7" src="assets/sfx/pop.mp3" data-start="5.55" data-duration="0.72" data-track-index="10" data-volume="0.28"></audio>
+      <audio id="fx8" src="assets/sfx/pop.mp3" data-start="5.90" data-duration="0.72" data-track-index="11" data-volume="0.28"></audio>
+      <audio id="fx9" src="assets/sfx/click-soft.mp3" data-start="6.29" data-duration="0.37" data-track-index="10" data-volume="0.4"></audio>
+      <audio id="fx10" src="assets/sfx/whoosh.mp3" data-start="7.95" data-duration="0.57" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="fx11" src="assets/sfx/click-soft.mp3" data-start="8.13" data-duration="0.37" data-track-index="11" data-volume="0.4"></audio>
+      <audio id="fx12" src="assets/sfx/whoosh-short.mp3" data-start="9.32" data-duration="0.57" data-track-index="10" data-volume="0.22"></audio>
+      <audio id="fx13" src="assets/sfx/whoosh-short.mp3" data-start="10.34" data-duration="0.57" data-track-index="10" data-volume="0.22"></audio>
+      <audio id="fx14" src="assets/sfx/pop.mp3" data-start="10.80" data-duration="0.72" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx15" src="assets/sfx/pop.mp3" data-start="11.74" data-duration="0.72" data-track-index="10" data-volume="0.3"></audio>
+      <audio id="fx16" src="assets/sfx/whoosh.mp3" data-start="12.82" data-duration="0.57" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="fx17" src="assets/sfx/click-soft.mp3" data-start="13.00" data-duration="0.37" data-track-index="11" data-volume="0.4"></audio>
+      <audio id="fx18" src="assets/sfx/whoosh-short.mp3" data-start="14.26" data-duration="0.57" data-track-index="10" data-volume="0.22"></audio>
+      <audio id="fx19" src="assets/sfx/impact-bass-2.mp3" data-start="15.44" data-duration="1.40" data-track-index="10" data-volume="0.2"></audio>
+      <audio id="fx20" src="assets/sfx/pop.mp3" data-start="16.19" data-duration="0.72" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx21" src="assets/sfx/whoosh.mp3" data-start="17.51" data-duration="0.57" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="fx22" src="assets/sfx/error.mp3" data-start="18.44" data-duration="1.40" data-track-index="10" data-volume="0.15"></audio>
+      <audio id="fx23" src="assets/sfx/whoosh.mp3" data-start="20.03" data-duration="0.57" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="fx24" src="assets/sfx/click-soft.mp3" data-start="20.64" data-duration="0.37" data-track-index="10" data-volume="0.4"></audio>
+      <audio id="fx25" src="assets/sfx/whoosh-short.mp3" data-start="21.31" data-duration="0.57" data-track-index="10" data-volume="0.22"></audio>
+      <audio id="fx26" src="assets/sfx/click-soft.mp3" data-start="22.20" data-duration="0.37" data-track-index="10" data-volume="0.35"></audio>
+      <audio id="fx27" src="assets/sfx/whoosh-short.mp3" data-start="23.99" data-duration="0.57" data-track-index="10" data-volume="0.22"></audio>
+      <audio id="fx28" src="assets/sfx/pop.mp3" data-start="24.70" data-duration="0.72" data-track-index="10" data-volume="0.3"></audio>
+      <audio id="fx29" src="assets/sfx/impact-bass-1.mp3" data-start="25.50" data-duration="1.40" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="fx30" src="assets/sfx/pop.mp3" data-start="26.17" data-duration="0.72" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx31" src="assets/sfx/ping.mp3" data-start="26.61" data-duration="1.32" data-track-index="12" data-volume="0.22"></audio>
+      <audio id="fx32" src="assets/sfx/whoosh.mp3" data-start="27.99" data-duration="0.57" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="fx33" src="assets/sfx/pop.mp3" data-start="28.31" data-duration="0.72" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx34" src="assets/sfx/click-soft.mp3" data-start="29.39" data-duration="0.37" data-track-index="10" data-volume="0.4"></audio>
+      <audio id="fx35" src="assets/sfx/whoosh.mp3" data-start="30.31" data-duration="0.57" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="fx36" src="assets/sfx/whoosh-short.mp3" data-start="30.80" data-duration="0.57" data-track-index="11" data-volume="0.22"></audio>
+      <audio id="fx37" src="assets/sfx/whoosh-short.mp3" data-start="31.68" data-duration="0.57" data-track-index="10" data-volume="0.22"></audio>
+      <audio id="fx38" src="assets/sfx/pop.mp3" data-start="32.45" data-duration="0.72" data-track-index="10" data-volume="0.3"></audio>
+      <audio id="fx39" src="assets/sfx/riser.mp3" data-start="34.37" data-duration="1.00" data-track-index="10" data-volume="0.16"></audio>
+      <audio id="fx40" src="assets/sfx/impact-bass-2.mp3" data-start="35.37" data-duration="1.40" data-track-index="11" data-volume="0.28"></audio>
+      <audio id="fx41" src="assets/sfx/sparkle.mp3" data-start="36.20" data-duration="1.40" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="fx42" src="assets/sfx/pop.mp3" data-start="36.74" data-duration="0.72" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="fx43" src="assets/sfx/whoosh.mp3" data-start="37.73" data-duration="0.57" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="fx44" src="assets/sfx/pop.mp3" data-start="37.95" data-duration="0.72" data-track-index="11" data-volume="0.28"></audio>
+      <audio id="fx45" src="assets/sfx/pop.mp3" data-start="38.20" data-duration="0.72" data-track-index="12" data-volume="0.28"></audio>
+      <audio id="fx46" src="assets/sfx/pop.mp3" data-start="38.45" data-duration="0.72" data-track-index="10" data-volume="0.28"></audio>
+      <audio id="fx47" src="assets/sfx/pop.mp3" data-start="38.70" data-duration="0.72" data-track-index="11" data-volume="0.28"></audio>
+      <audio id="fx48" src="assets/sfx/whoosh.mp3" data-start="40.62" data-duration="0.57" data-track-index="10" data-volume="0.25"></audio>
+    </div>
+
+    <script>
+      const W = window.WORDS, END = 43.6;
+      // deterministic randomness (every render worker must draw the same collage)
+      let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+      // torn paper edges on strips and caption bars
+      const torn = el => { const pts = []; for (let i = 0; i <= 24; i++) pts.push(`${(i / 24 * 100).toFixed(1)}% ${(rnd() * 6).toFixed(1)}px`);
+        for (let i = 24; i >= 0; i--) pts.push(`${(i / 24 * 100).toFixed(1)}% calc(100% - ${(rnd() * 6).toFixed(1)}px)`); el.style.clipPath = `polygon(${pts.join(",")})`; };
+      document.querySelectorAll(".strip > div").forEach(torn);
+      // ransom-note letters: one scrap per grapheme
+      const SEG = new Intl.Segmenter("si", { granularity: "grapheme" });
+      const STY = [["#F4F1E8", "#151515"], ["#151515", "#F4F1E8"], ["#D6402B", "#fff"], ["#E2A72E", "#151515"], ["#fff", "#D6402B"], ["#9DB4C9", "#151515"]];
+      const ransom = (id, text, size = 104) => { const box = document.getElementById(id);
+        [...SEG.segment(text)].forEach(({ segment }) => { const s = document.createElement("span");
+          if (segment === " ") { s.style.width = (size * .3) + "px"; s.style.display = "inline-block"; box.appendChild(s); return; }
+          const [b, c] = STY[Math.floor(rnd() * STY.length)]; s.className = "lt"; s.textContent = segment;
+          Object.assign(s.style, { background: b, color: c, fontSize: size + "px", transform: `rotate(${(rnd() * 12 - 6).toFixed(1)}deg) translateY(${(rnd() * 14 - 7).toFixed(0)}px)` }); box.appendChild(s); }); };
+      ransom("hkq", "?", 150); ransom("l1q", "?", 150); ransom("r1", "තම්බපණ්ණි", 84); ransom("r2", "ටැප්‍රොබේන්", 84);
+      ransom("r3", "සිලෝන්", 96); ransom("r4", "4", 190); ransom("r6", "සෙරන්ඩිබ්", 88); ransom("r7", "1754", 110);
+      const WORD = "SERENDIPITY", wd = document.getElementById("word");
+      [...WORD].forEach(c => { const b = document.createElement("span"); b.className = "bx"; b.innerHTML = `<em>${c}</em>`; wd.appendChild(b); });
+      const tl = gsap.timeline({ paused: true });
+      const slap = (sel, t, r = 0, d = 0.3) => tl.fromTo(sel, { scale: 1.4, opacity: 0 }, { scale: 1, opacity: 1, rotation: r || "+=0", duration: d, ease: "back.out(2.4)", immediateRender: false }, t);
+      const slide = (sel, t, dx = 0, dy = 0, d = 0.5) => tl.fromTo(sel, { x: dx, y: dy, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: d, ease: "power3.out", immediateRender: false }, t);
+      const show = (sel, t) => tl.set(sel, { opacity: 1 }, t);
+      const hide = (sel, t) => tl.set(sel, { opacity: 0 }, t);
+      const letters = (id, t, gap = 0.05) => document.getElementById(id).querySelectorAll(".lt").forEach((s, i) => tl.fromTo(s, { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(3)", immediateRender: false }, t + i * gap));
+      const pre = (sel) => gsap.set(sel, { opacity: 0 });
+      const SC = [["s1", 0, 4.73], ["s2", 4.73, 7.95], ["s3", 7.95, 12.82], ["s4", 12.82, 17.51], ["l1", 17.51, 20.03], ["s5", 20.03, 25.5], ["l2", 25.5, 27.99], ["s6", 27.99, 30.31], ["s7", 30.31, 37.73], ["s8", 37.73, 40.62]];
+      SC.forEach(([id, a, b], i) => {
+        if (i) { hide("#" + SC[i - 1][0], a); show("#" + id, a);
+          tl.fromTo("#" + id, { y: 60, rotation: 1.2 }, { y: 0, rotation: 0, duration: 0.35, ease: "power3.out", immediateRender: false }, a); }
+        tl.fromTo("#" + id, { scale: 1 }, { scale: 1.04, transformOrigin: "50% 45%", duration: b - a, ease: "none", immediateRender: false }, a);
+      });
+      // loop: the hook picture comes back while the voice starts the first line again
+      hide("#s8", 40.62); show("#s1", 40.62); tl.set("#h2, #hkq .lt", { opacity: 0 }, 40.62);
+      tl.fromTo("#s1", { y: 60 }, { y: 0, duration: 0.35, ease: "power3.out", immediateRender: false }, 40.62);
+
+      // dictionary card: in and out
+      const dictIn = (t, top) => { tl.set("#dict", { top }, t); slide("#dict", t, 0, 140, 0.45); };
+      dictIn(1.86, 760); hide("#dict", 4.73); dictIn(17.51, 560); hide("#dict", 20.03); dictIn(25.6, 640); hide("#dict", 27.99); dictIn(34.37, 520); hide("#dict", 37.73);
+      tl.to("#dict", { rotation: 3, duration: 0.08, yoyo: true, repeat: 5, ease: "sine.inOut" }, 19.06);
+      const ems = document.querySelectorAll("#word em"); pre("#word em");
+      show(ems[0], 26.61); tl.fromTo(ems[0], { scale: 2 }, { scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false }, 26.61);
+      ems.forEach((e, i) => { if (i) { show(e, 35.37 + i * 0.07); tl.fromTo(e, { scale: 2 }, { scale: 1, duration: 0.25, ease: "back.out(3)", immediateRender: false }, 35.37 + i * 0.07); } });
+      tl.to("#word", { scale: 1.08, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out" }, 36.2);
+      show("#mean", 36.74); slide("#mean", 36.74, 0, 30, 0.3);
+      // progress bar fills one segment per name
+      gsap.set("#prog b", { scaleX: 0 }); show("#prog", 7.95); hide("#prog", 37.73);
+      document.querySelectorAll("#prog b").forEach((b, i) => tl.fromTo(b, { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power2.out", immediateRender: false }, [7.95, 12.82, 20.03, 27.99][i]));
+
+      // S1 (map, h1 visible at frame 0)
+      pre("#h2, #hkq .lt"); tl.fromTo("#h1", { scale: 1.12 }, { scale: 1, duration: 0.35, ease: "back.out(2)" }, 0);
+      tl.fromTo("#map0", { rotation: 6 }, { rotation: 3, duration: 4.5, ease: "none" }, 0);
+      show("#h2", 1.14); slap("#h2", 1.14, 1.5); show("#hkq .lt", 3.24); letters("hkq", 3.24);
+      tl.to("#hkq", { rotation: 8, duration: 0.2, yoyo: true, repeat: 3, ease: "sine.inOut" }, 3.5);
+      // S2
+      pre("#g1, #g2, #g3, #g4, #s2n"); slap("#g1", 4.85, -4); slap("#g2", 5.2, 3); slap("#g3", 5.55, 2); slap("#g4", 5.9, -3); slap("#s2n", 6.29, -2);
+      tl.to("#g1, #g4", { x: 20, rotation: "+=6", duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, 6.99);
+      tl.to("#g2, #g3", { x: -20, rotation: "-=6", duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, 6.99);
+      // S3
+      pre("#r1 .lt, #beach, #t1, #ola, #t1b, #hc, #hand, #s3w"); letters("r1", 8.13, 0.06);
+      slide("#beach", 9.32, -700, 0); slap("#t1", 9.7, -3); slide("#ola", 10.34, 600, 0); slap("#t1b", 10.6, 5);
+      tl.fromTo("#hc", { scale: 0, opacity: 1 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.8)", immediateRender: false }, 10.72);
+      slide("#hand", 10.8, 0, 400, 0.5); tl.to("#hand", { rotation: 8, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut" }, 11.5); slap("#s3w", 11.74, 2);
+      // S4
+      pre("#r2 .lt, #world, #ring2, #map2, #s4w"); letters("r2", 13.0, 0.06); slide("#world", 14.26, 0, 600, 0.55);
+      slap("#ring2", 15.44); tl.to("#world", { scale: 1.06, duration: 0.6, ease: "power2.out" }, 15.44);
+      slap("#map2", 16.19, 7); slap("#s4w", 16.5, -2);
+      // L1
+      pre("#l1q .lt"); slap("#l1a", 17.55, -2); letters("l1q", 18.44); tl.to("#l1q", { rotation: -8, duration: 0.2, yoyo: true, repeat: 3, ease: "sine.inOut" }, 18.7);
+      // S5
+      pre("#r3 .lt, #cey, #y72, #tea, #label"); letters("r3", 20.64, 0.07); slide("#cey", 21.31, -700, 0);
+      slide("#y72", 22.2, 0, 120); slide("#tea", 23.99, 700, 0); hide("#y72", 24.65); slap("#label", 24.7, -4);
+      // L2
+      pre("#r4 .lt, #l2a"); letters("r4", 25.5); slap("#l2a", 26.17, 2);
+      // S6
+      pre("#t6, #r6 .lt"); slide("#ship", 27.99, -600, 0); slap("#t6", 28.31, 5); letters("r6", 29.39, 0.07);
+      tl.fromTo("#ship", { y: 0 }, { y: -10, duration: 0.6, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, 28.5);
+      // S7
+      pre("#r7 .lt, #walp, #t7, #book, #ring7, #s7k, #s7m"); letters("r7", 30.31, 0.08);
+      slide("#walp", 30.8, 600, 0); slap("#t7", 31.19, -3); slide("#book", 31.68, -600, 0); slap("#ring7", 32.45); slap("#s7k", 33.2, 2);
+      hide("#walp, #t7, #book, #ring7, #s7k, #r7", 34.37); slap("#s7m", 36.74, -2);
+      // S8
+      pre("#n1, #n2, #n3, #n4"); slap("#s8a", 37.75, -2); slap("#n1", 37.95, -4); slap("#n2", 38.2, 3); slap("#n3", 38.45, 2); slap("#n4", 38.7, -3);
+
+      // captions: torn newspaper strips, phrases at the voice's pauses, longest word in red
+      const cues = []; let g = [];
+      W.forEach((w, i) => { g.push(w); const nx = W[i + 1];
+        if (!nx || g.length === 4 || nx[1] - w[2] > 0.2 || g.map(x => x[0]).join(" ").length + nx[0].length + 1 > 18) { cues.push(g); g = []; } });
+      // a cue that would flash by (< 0.7 s) joins its neighbour when the pair still fits one strip
+      for (let i = 0; i < cues.length - 1; i++) { const dur = cues[i + 1][0][1] - cues[i][0][1];
+        const txt = cues[i].concat(cues[i + 1]).map(x => x[0]).join(" ");
+        if (dur < 0.7 && txt.length <= 24) { cues.splice(i, 2, cues[i].concat(cues[i + 1])); i--; } }
+      const box = document.querySelector("#caps");
+      cues.forEach((c, i) => {
+        const key = c.reduce((a, b) => (b[0].length > a[0].length ? b : a));
+        const wrap = document.createElement("div"); wrap.className = "capw";
+        const d = document.createElement("div"); d.className = "cap";
+        d.innerHTML = c.map(w => (w === key && c.length > 1 ? `<b>${w[0]}</b>` : w[0])).join(" ");
+        torn(d); wrap.appendChild(d); box.appendChild(wrap);
+        const start = i === 0 ? 0.05 : c[0][1], end = i < cues.length - 1 ? cues[i + 1][0][1] : 43.1;
+        tl.fromTo(d, { opacity: 0, scale: 0.8, xPercent: -50, rotation: (i % 2 ? 1.5 : -1.5) }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(2.4)" }, start);
+        tl.set(d, { opacity: 0 }, end);
+      });
+
+      tl.set({}, {}, END);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
