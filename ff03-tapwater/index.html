@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!-- FactFrontier #03: How tap water gets to your home (Saturday deep dive, 16:9). Style: Grid-Paper explainer. -->
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #F8F8F8; }
+      body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; font-weight: 800; color: #111; }
+      .paper { background-color: #F8F8F8; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M0 0.5H120M0.5 0V120' stroke='%23E6E6E6' stroke-width='2'/%3E%3C/svg%3E"); }
+      .layer { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      .layer svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      .k { stroke: #1A1A1A; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+      .kt { stroke: #1A1A1A; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+      .h { opacity: 0; }
+      .lab { font-family: "Inter", Arial, sans-serif; font-weight: 900; font-size: 44px; fill: #111; paint-order: stroke; stroke: #F8F8F8; stroke-width: 10px; stroke-linejoin: round; text-anchor: middle; }
+      .lab.r { fill: #E63B37; } .lab.s { font-size: 34px; } .lab.b { font-size: 64px; } .lab.w { fill: #fff; stroke: none; }
+      #fade { position: absolute; left: 0; top: 830px; width: 1920px; height: 250px;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 90px); mask-image: linear-gradient(to bottom, transparent 0, #000 90px); }
+      #caps { position: absolute; left: 0; top: 880px; width: 1920px; height: 130px; }
+      .cap { position: absolute; left: 0; top: 0; width: 1920px; text-align: center; font-weight: 900; font-size: 76px; line-height: 1.2; opacity: 0; white-space: nowrap; text-shadow: 0 0 6px #F8F8F8, 0 0 12px #F8F8F8; }
+      .cap .w { color: #111; }
+      #steps { position: absolute; left: 0; top: 26px; width: 1920px; height: 70px; display: flex; justify-content: center; gap: 18px; opacity: 0; }
+      #steps .st { min-width: 170px; height: 56px; border-radius: 28px; border: 4px solid #1A1A1A; background: #fff; font-size: 28px; line-height: 48px; text-align: center; color: #888; padding: 0 16px; }
+      #steps .st.on { background: #E63B37; color: #fff; }
+      #steps .st.done { background: #DDEFF7; color: #1A1A1A; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0.00" data-duration="255.42" data-width="1920" data-height="1080">
+      <svg width="0" height="0" style="position:absolute"><defs>
+        <g id="germ">
+          <path class="k" fill="#7CC36B" d="M-26 -8 C-30 -30 -6 -34 4 -26 C18 -36 34 -20 28 -4 C38 10 24 30 8 26 C-4 36 -28 28 -26 12 C-36 6 -34 -4 -26 -8 Z" />
+          <path class="kt" d="M-20 -26 l-8 -8 M22 -26 l8 -8 M30 14 l9 4 M-30 14 l-9 5" />
+          <circle cx="-8" cy="-4" r="7" fill="#fff" class="kt" /><circle cx="10" cy="-4" r="7" fill="#fff" class="kt" />
+          <circle cx="-7" cy="-3" r="3" fill="#111" /><circle cx="11" cy="-3" r="3" fill="#111" />
+          <path class="kt" d="M-6 10 q7 7 14 0" />
+        </g>
+        <g id="house">
+          <rect class="k" x="-60" y="-50" width="120" height="100" fill="#F5E6C8" />
+          <path class="k" d="M-76 -50 L0 -112 L76 -50 Z" fill="#D9604F" />
+          <rect class="k" x="-14" y="2" width="28" height="48" fill="#8B6A48" />
+          <rect class="k" x="-48" y="-30" width="26" height="26" fill="#CDE9F6" /><rect class="k" x="22" y="-30" width="26" height="26" fill="#CDE9F6" />
+        </g>
+        <g id="drop">
+          <path class="k" d="M0 -26 C10 -10 18 0 18 8 C18 18 9 22 0 22 C-9 22 -18 18 -18 8 C-18 0 -10 -10 0 -26 Z" fill="#5AA9E6" />
+          <path d="M-8 6 q0 8 7 10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" />
+        </g>
+        <g id="glass">
+          <path d="M-70 -110 L70 -110 L56 110 L-56 110 Z" fill="#fff" />
+        </g>
+        <pattern id="sand" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#E8D5A8" /><circle cx="8" cy="10" r="3" fill="#C9B27E" /><circle cx="28" cy="24" r="3" fill="#C9B27E" /><circle cx="16" cy="33" r="2" fill="#C9B27E" /></pattern>
+        <pattern id="soil" width="90" height="90" patternUnits="userSpaceOnUse"><rect width="90" height="90" fill="#C9A27E" /><ellipse cx="20" cy="25" rx="7" ry="5" fill="none" stroke="#8B6A48" stroke-width="3" /><ellipse cx="65" cy="62" rx="6" ry="4" fill="none" stroke="#8B6A48" stroke-width="3" /></pattern>
+      </defs></svg>
+
+      <div id="bg" class="layer paper clip" data-start="0.00" data-duration="255.42" data-track-index="0"></div>
+
+      <!-- S0 hook · 0–19.245 -->
+      <div id="s0" class="layer clip" data-start="0.000" data-duration="19.245" data-track-index="1" style="z-index:1"><svg viewBox="0 0 1920 1080">
+        <g id="riverA" class="h">
+          <path class="k" d="M60 560 C200 540 340 580 500 556 C640 536 760 576 860 560 L860 790 L60 790 Z" fill="#B8A07A" />
+          <path class="kt" d="M160 640 q40 -16 80 0 M460 700 q40 -16 80 0 M700 620 q40 -16 80 0 M300 750 q40 -16 80 0" stroke="#DCCBA8" />
+          <g id="mudA"><circle cx="250" cy="690" r="11" fill="#7D6340" /><circle cx="520" cy="640" r="13" fill="#7D6340" /><circle cx="740" cy="730" r="10" fill="#7D6340" /><circle cx="400" cy="740" r="9" fill="#7D6340" /></g>
+          <g id="leavesA"><path class="k" d="M220 560 C250 528 300 532 320 560 C290 580 250 582 220 560 Z" fill="#6DB24A" /><path class="k" d="M600 556 C630 524 676 530 692 556 C666 576 630 578 600 556 Z" fill="#8CC35A" /></g>
+          <g id="fishA"><g transform="translate(450 680)"><path class="k" d="M-44 0 C-22 -28 28 -28 44 0 C28 28 -22 28 -44 0 Z" fill="#F28C38" /><path class="k" d="M42 0 L72 -22 L72 22 Z" fill="#F28C38" /><circle cx="-20" cy="-6" r="5" fill="#111" /></g></g>
+        </g>
+        <g transform="translate(1480 470)"><g id="glassA">
+          <path class="k" d="M-70 -110 L70 -110 L56 110 L-56 110 Z" fill="#fff" />
+          <clipPath id="gclip"><path d="M-66 -106 L66 -106 L53 106 L-53 106 Z" /></clipPath>
+          <g clip-path="url(#gclip)"><rect id="gw0" x="-80" y="-120" width="160" height="240" fill="#8FC8EC" /></g>
+          <path class="k" d="M-70 -110 L70 -110 L56 110 L-56 110 Z" fill="none" />
+        </g></g>
+        <path id="rwpath" class="kt dr" pathLength="1" d="M880 520 C1100 380 1200 400 1380 440" style="stroke:#E63B37;stroke-width:6;stroke-dasharray:1 1;stroke-dashoffset:1" />
+        <text id="t-days" class="lab r h" x="1130" y="360">a few days ago</text>
+        <g id="road" class="h">
+          <path class="kt" d="M220 470 H1700" style="stroke-width:8;stroke:#7FB3D9" />
+        </g>
+        <g id="myst" class="h">
+          <circle class="k" cx="920" cy="400" r="150" fill="#fff" /><path class="k" d="M1026 506 L1200 680" style="stroke-width:30" />
+          <text class="lab r" x="920" y="470" style="font-size:210px;stroke-width:0">?</text>
+          <text class="lab b" x="960" y="780">A deadly mystery</text>
+        </g>
+      </svg></div>
+
+      <!-- S1 scarcity · 19.245–34.657 -->
+      <div id="s1" class="layer clip" data-start="19.245" data-duration="15.412" data-track-index="1" style="z-index:1"><svg viewBox="0 0 1920 1080">
+        <g id="grid1"></g>
+        <text id="t-97" class="lab b h" x="560" y="130" style="fill:#2A6FA8">97% salty ocean</text>
+        <text id="t-3" class="lab r b h" x="1360" y="190">only 3% is fresh</text>
+        <g id="bar1" class="h">
+          <rect class="k" x="1000" y="260" width="690" height="70" fill="#fff" />
+          <rect x="1002" y="262" width="476" height="66" fill="#E4F3FA" /><path class="kt" d="M1030 296 h40 M1120 280 l20 30 M1220 300 h50 M1330 282 l20 30 M1410 300 h40" />
+          <rect x="1478" y="262" width="206" height="66" fill="#C9A27E" />
+          <rect id="sliver" x="1684" y="262" width="4" height="66" fill="#E63B37" />
+        </g>
+        <text id="t-ice" class="lab s h" x="1240" y="400">frozen in ice</text>
+        <text id="t-gnd" class="lab s h" x="1580" y="400">underground</text>
+        <g id="sl" class="h"><path class="k" d="M1686 335 L1686 470" style="stroke:#E63B37" /><text class="lab r s" x="1560" y="520">easy to reach:</text><text class="lab r s" x="1560" y="564">a tiny share</text></g>
+      </svg></div>
+
+      <!-- S2 intake · 34.657–56.234 -->
+      <div id="s2" class="layer clip" data-start="34.657" data-duration="21.577" data-track-index="1" style="z-index:1"><svg viewBox="0 150 1920 1080">
+        <rect x="-20" y="740" width="1960" height="600" fill="url(#soil)" /><path class="k" d="M-20 740 H1940" fill="none" />
+        <g id="riv2"><path class="k" d="M-20 480 C100 466 200 492 300 480 L300 740 L-20 740 Z" fill="#B8A07A" />
+          <g id="mud2"><circle cx="90" cy="640" r="11" fill="#7D6340" /><circle cx="200" cy="580" r="12" fill="#7D6340" /><circle cx="150" cy="700" r="9" fill="#7D6340" /></g></g>
+        <!-- pipe -->
+        <path class="k" d="M340 650 H1180" fill="none" style="stroke-width:46" /><path d="M340 650 H1180" fill="none" stroke="#7FB3D9" stroke-width="34" />
+        <path id="flow2" d="M340 650 H1180" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 46" />
+        <path class="k" d="M1180 650 H1500" fill="none" style="stroke-width:46" /><path d="M1180 650 H1500" fill="none" stroke="#7FB3D9" stroke-width="34" />
+        <!-- screen -->
+        <g id="scr2" class="h"><rect class="k" x="296" y="560" width="30" height="180" fill="#D9D9D6" /><path class="kt" d="M296 590 h30 M296 620 h30 M296 650 h30 M296 680 h30 M296 710 h30" /></g>
+        <g id="deb"><g id="d-leaf" class="h"><path class="k" d="M170 520 C196 494 238 498 252 520 C226 538 194 540 170 520 Z" fill="#6DB24A" /></g>
+          <g id="d-bot" class="h"><rect class="k" x="230" y="590" width="26" height="62" rx="8" fill="#CDE9F6" transform="rotate(70 243 620)" /></g>
+          <g id="d-stick" class="h"><path class="k" d="M160 690 L270 672" style="stroke:#8B6A48;stroke-width:9" /></g></g>
+        <text id="t-scr" class="lab h" x="330" y="520">metal screen</text>
+        <!-- pump house -->
+        <g id="pump2" class="h"><rect class="k" x="680" y="470" width="260" height="180" fill="#F5E6C8" /><path class="k" d="M660 470 L810 392 L960 470 Z" fill="#D9604F" />
+          <circle class="k" cx="810" cy="560" r="52" fill="#fff" />
+          <g id="fan2"><path class="k" d="M810 560 m-40 0 h80 M810 520 v80" /></g>
+          <text class="lab s" x="810" y="372">pump</text></g>
+        <g id="arr2" class="h"><path class="k" d="M1000 640 v-90 m-24 24 l24 -24 l24 24" fill="none" style="stroke:#E63B37" /></g>
+        <!-- pond -->
+        <g id="pond" class="h"><path class="k" d="M1260 540 L1260 700 C1260 760 1320 770 1400 770 L1700 770 C1780 770 1800 740 1800 700 L1800 540 Z" fill="#A9936E" />
+          <g id="grit"><circle cx="1330" cy="590" r="9" fill="#7D6340" /><circle cx="1450" cy="600" r="11" fill="#7D6340" /><circle cx="1560" cy="584" r="8" fill="#7D6340" /><circle cx="1680" cy="596" r="10" fill="#7D6340" /><circle cx="1740" cy="600" r="8" fill="#7D6340" /></g>
+          <text class="lab" x="1530" y="480">quiet pond</text></g>
+      </svg></div>
+
+      <!-- S3 mix + rest · 56.234–96.267 -->
+      <div id="s3" class="layer clip" data-start="56.234" data-duration="40.033" data-track-index="1" style="z-index:1"><svg viewBox="0 0 1920 1080">
+        <rect id="water3" x="446" y="350" width="1028" height="424" fill="#A9936E" class="h" />
+        <path class="k" d="M430 300 V782 H1490 V300" fill="none" />
+        <g id="bits3"></g>
+        <g id="flocs3"></g>
+        <g id="sludge3" class="h"><path class="k" d="M446 730 C560 706 700 740 860 722 C1040 706 1220 742 1474 724 L1474 774 L446 774 Z" fill="#7D6340" /></g>
+        <g id="rep3" class="h"><path class="k" d="M690 610 h-70 m24 -22 l-24 22 l24 22 M690 610 h70 m-24 -22 l24 22 l-24 22" fill="none" style="stroke:#E63B37" /><path class="k" d="M1120 470 h-60 m20 -20 l-20 20 l20 20 M1120 470 h60 m-20 -20 l20 20 l-20 20" fill="none" style="stroke:#E63B37" /></g>
+        <text id="t-cloud" class="lab h" x="960" y="230">cloudy water</text>
+        <text id="t-push" class="lab r h" x="960" y="230">each bit pushes the others away</text>
+        <text id="t-weeks" class="lab s h" x="960" y="290">(they take weeks to sink)</text>
+        <g id="sack" class="h"><path class="k" d="M860 90 L1060 90 L1080 200 L840 200 Z" fill="#F5E6C8" /><text class="lab" x="960" y="168" style="stroke:none">ALUM</text></g>
+        <g id="powder" class="h"><circle cx="900" cy="230" r="7" fill="#fff" class="kt" /><circle cx="940" cy="250" r="7" fill="#fff" class="kt" /><circle cx="980" cy="226" r="7" fill="#fff" class="kt" /><circle cx="1020" cy="246" r="7" fill="#fff" class="kt" /><circle cx="960" cy="270" r="7" fill="#fff" class="kt" /></g>
+        <text id="t-cancel" class="lab r h" x="960" y="326">charge cancelled: bits can stick!</text>
+        <g id="pad3" class="h"><g id="padL"><path class="k" d="M760 240 V560" /><rect class="k" x="708" y="520" width="104" height="26" fill="#D9D9D6" /></g><g id="padR"><path class="k" d="M1160 240 V560" /><rect class="k" x="1108" y="520" width="104" height="26" fill="#D9D9D6" /></g></g>
+        <text id="t-floc" class="lab r h" x="960" y="230">floc: fluffy clumps</text>
+        <g id="clock3" class="h"><circle class="k" cx="1700" cy="330" r="84" fill="#fff" /><path id="hand3" class="k" d="M1700 330 V272" /><path class="k" d="M1700 330 L1736 346" /><text class="lab s" x="1700" y="470">a few hours</text></g>
+        <text id="t-sl" class="lab s h" x="1620" y="750">sludge</text>
+        <text id="t-clean" class="lab h" x="960" y="500" style="fill:#2A6FA8">cleaner water</text>
+      </svg></div>
+
+      <!-- S4 filter · 96.267–110.197 -->
+      <div id="s4" class="layer clip" data-start="96.267" data-duration="13.930" data-track-index="1" style="z-index:1"><svg viewBox="0 0 1920 1080">
+        <rect x="700" y="170" width="520" height="130" fill="#A9C9DD" />
+        <rect x="700" y="300" width="520" height="70" fill="#3A3A3A" /><g id="coal" fill="#111"><circle cx="740" cy="330" r="7" /><circle cx="820" cy="345" r="8" /><circle cx="910" cy="326" r="7" /><circle cx="1000" cy="346" r="8" /><circle cx="1090" cy="330" r="7" /><circle cx="1170" cy="346" r="8" /></g>
+        <rect x="700" y="370" width="520" height="150" fill="url(#sand)" />
+        <rect x="700" y="520" width="520" height="170" fill="#BDBDBA" /><g id="gravel" fill="#E6E6E2" stroke="#1A1A1A" stroke-width="3"><circle cx="750" cy="560" r="26" /><circle cx="820" cy="600" r="28" /><circle cx="900" cy="556" r="26" /><circle cx="980" cy="604" r="28" /><circle cx="1060" cy="560" r="26" /><circle cx="1140" cy="602" r="28" /><circle cx="780" cy="650" r="24" /><circle cx="880" cy="654" r="24" /><circle cx="1000" cy="656" r="24" /><circle cx="1100" cy="652" r="24" /><circle cx="1180" cy="560" r="22" /></g>
+        <path class="k" d="M700 150 V690 M1220 150 V690 M700 690 H1220" fill="none" />
+        <rect x="1220" y="660" width="500" height="30" fill="#7FB3D9" /><path class="k" d="M1220 660 H1720 M1220 690 H1720" fill="none" />
+        <text class="lab s h" id="l-coal" x="500" y="345">charcoal</text><text class="lab s h" id="l-sand" x="500" y="460">sand</text><text class="lab s h" id="l-grav" x="500" y="610">gravel</text>
+        <g id="drops4"></g>
+        <g id="specks4" class="h"><circle cx="760" cy="410" r="4" fill="#7D6340" /><circle cx="840" cy="440" r="4" fill="#7D6340" /><circle cx="930" cy="400" r="4" fill="#7D6340" /><circle cx="1010" cy="450" r="4" fill="#7D6340" /><circle cx="1100" cy="420" r="4" fill="#7D6340" /><circle cx="1170" cy="470" r="4" fill="#7D6340" /><circle cx="800" cy="490" r="4" fill="#7D6340" /><circle cx="990" cy="400" r="4" fill="#7D6340" /></g>
+        <text id="t-caught" class="lab r h" x="1480" y="440" style="text-anchor:start">tiny specks</text><text id="t-caught2" class="lab r h" x="1480" y="490" style="text-anchor:start">get caught!</text>
+        <g id="clear4" class="h"><g transform="translate(1620 560) scale(.9)"><path class="k" d="M-70 -110 L70 -110 L56 110 L-56 110 Z" fill="#E4F3FA" /></g><text class="lab" x="1620" y="400">clear water</text></g>
+      </svg></div>
+
+      <!-- S5 germs · 110.197–143.885 -->
+      <div id="s5" class="layer clip" data-start="110.197" data-duration="33.688" data-track-index="1" style="z-index:1"><svg viewBox="0 0 1920 1080">
+        <g id="gl5" class="h"><g transform="translate(700 460)"><path class="k" d="M-90 -140 L90 -140 L72 140 L-72 140 Z" fill="#E4F3FA" /></g>
+          <g transform="translate(700 470)"><g id="germ5"><use href="#germ" transform="scale(1.7)" /></g></g>
+          <text class="lab b r" x="1300" y="440">CLEAR</text><text class="lab b" x="1300" y="530">is not always</text><text class="lab b r" x="1300" y="620">SAFE</text></g>
+        <g id="lon" class="h">
+          <text class="lab b" x="960" y="250" style="font-size:130px">LONDON</text><text class="lab b r" x="960" y="390" style="font-size:130px">1854</text>
+          <g id="ger6" transform="translate(480 600)"><use href="#germ" transform="scale(2.2)" /></g>
+          <text class="lab" x="480" y="740">cholera</text>
+          <g id="tombs"></g>
+        </g>
+        <g id="map5" class="h"><rect class="k" x="160" y="140" width="820" height="640" fill="#F5E6C8" />
+          <g id="blocks" fill="#E3CFA6" stroke="#8B6A48" stroke-width="3"></g>
+          <g id="deaths"></g>
+          <g transform="translate(570 460)"><circle class="k" r="26" fill="#5AA9E6" /><text class="lab s" y="12" style="stroke:none">P</text></g>
+          <text class="lab" x="570" y="196">Dr John Snow's map</text></g>
+        <g id="pumpc" class="h"><g transform="translate(1420 560)">
+          <path class="k" d="M0 200 V-60" style="stroke-width:26" /><rect class="k" x="-60" y="190" width="120" height="30" fill="#7FB3D9" /><path class="k" d="M0 -60 H-70 V10" fill="none" />
+          <g id="handle"><path class="k" d="M0 -60 L160 -150" style="stroke:#8B6A48;stroke-width:16" /><circle class="k" cx="170" cy="-155" r="16" fill="#8B6A48" /></g></g>
+          <text id="t-nohandle" class="lab r" x="1420" y="190">pump handle removed</text></g>
+        <g id="sandg" class="h"><g id="grains"></g><g id="g7"><g transform="translate(960 220)"><use href="#germ" transform="scale(.8)" /></g></g>
+          <text class="lab" x="960" y="760">germs are too small for sand to stop them all</text></g>
+      </svg></div>
+
+      <!-- S6 chlorine · 143.885–179.105 -->
+      <div id="s6" class="layer clip" data-start="143.885" data-duration="35.220" data-track-index="1" style="z-index:1"><svg viewBox="0 0 1920 1080">
+        <rect id="w6" x="320" y="360" width="700" height="360" fill="#8FC8EC" /><path class="k" d="M300 330 V740 H1040 V330" fill="none" />
+        <path class="k" d="M1040 600 H1900" fill="none" style="stroke-width:46" /><path d="M1040 600 H1900" fill="none" stroke="#8FC8EC" stroke-width="34" />
+        <g id="germs6"><g id="a1" transform="translate(440 520)"><use href="#germ" /></g><g id="a2" transform="translate(620 620)"><use href="#germ" /></g><g id="a3" transform="translate(800 500)"><use href="#germ" /></g><g id="a4" transform="translate(900 640)"><use href="#germ" /></g><g id="a5" transform="translate(560 430)"><use href="#germ" /></g></g>
+        <g id="jug" class="h"><g transform="translate(660 190)"><g transform="rotate(-25)"><rect class="k" x="-60" y="-50" width="120" height="130" rx="18" fill="#F4E27A" /><rect class="k" x="-22" y="-78" width="44" height="30" fill="#D9D9D6" /><text class="lab" y="40" style="stroke:none">Cl</text></g></g></g>
+        <g id="cdrop" class="h"><g transform="translate(720 270)"><use href="#drop" /></g></g>
+        <text id="t-cl" class="lab h" x="780" y="190" style="text-anchor:start">a little chlorine</text>
+        <g id="dial" class="h"><circle class="k" cx="1300" cy="220" r="70" fill="#fff" /><path class="k" d="M1300 220 L1336 180" /><text class="lab s" x="1300" y="350">carefully measured</text></g>
+        <g id="gr6" class="h"><g transform="translate(0 80)"><path class="k" d="M1360 130 V420 H1800" fill="none" /><path id="gline" class="k dr" pathLength="1" d="M1380 170 C1500 190 1540 330 1780 390" fill="none" style="stroke:#E63B37;stroke-width:8;stroke-dasharray:1 1;stroke-dashoffset:1" />
+          <text class="lab s" x="1580" y="110">deadly water diseases ↓</text><text class="lab s r" x="1580" y="470">about 100 years ago: cities add chlorine</text></g></g>
+        <g id="cld" class="h"></g>
+        <g id="shield" class="h"><path class="k" d="M1500 480 C1560 480 1580 470 1580 470 C1580 530 1560 560 1500 580 C1440 560 1420 530 1420 470 C1420 470 1440 480 1500 480 Z" fill="#CDE9F6" transform="translate(0 -40)" /><text class="lab s" x="1500" y="420">keeps protecting</text></g>
+        <g id="pool" class="h"><rect class="k" x="1250" y="690" width="460" height="100" fill="#8FC8EC" /><path class="kt" d="M1290 730 q30 -16 60 0 t60 0 t60 0 t60 0 t60 0 t60 0" /><path class="k" d="M1730 680 V740 M1760 680 V740 M1730 700 H1760" fill="none" /><text class="lab s" x="1480" y="660">smells like a swimming pool</text></g>
+        <g id="uv" class="h"><rect class="k" x="380" y="160" width="300" height="34" rx="17" fill="#E9D8FF" /><path class="kt" d="M410 210 l-14 40 M470 210 v50 M530 210 l0 50 M590 210 v50 M650 210 l14 40" style="stroke:#9B6BE0;stroke-width:6" /><text class="lab s" x="530" y="130">UV light</text><text class="lab s" x="800" y="130" style="fill:#9B6BE0">or ozone (O₃)</text></g>
+        <text id="t-common" class="lab r h" x="1180" y="810" style="text-anchor:middle;font-size:40px">chlorine: still the most common</text>
+      </svg></div>
+
+      <!-- S7 tower · 179.105–197.86 -->
+      <div id="s7" class="layer clip" data-start="179.105" data-duration="18.755" data-track-index="1" style="z-index:1"><svg viewBox="0 70 1920 1080">
+        <rect x="-20" y="780" width="1960" height="120" fill="url(#soil)" /><rect x="-20" y="770" width="1960" height="14" fill="#8CC35A" /><path class="k" d="M-20 770 H1940" fill="none" />
+        <g id="tower" class="h"><path class="k" d="M830 350 L780 770 M1000 350 L1050 770 M830 540 H1000" fill="none" style="stroke-width:10" />
+          <rect class="k" x="740" y="200" width="340" height="150" rx="26" fill="#fff" /><rect id="tw" x="750" y="215" width="320" height="125" rx="18" fill="#8FC8EC" /><text class="lab s" x="1110" y="290" style="text-anchor:start">water tower</text></g>
+        <path class="k" d="M300 840 H1800" fill="none" style="stroke-width:44" /><path d="M300 840 H1800" fill="none" stroke="#7FB3D9" stroke-width="32" />
+        <path id="flow7" d="M300 840 H1800" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 46" />
+        <path class="k" d="M910 340 V840" fill="none" style="stroke-width:30" /><path d="M910 340 V840" fill="none" stroke="#7FB3D9" stroke-width="20" />
+        <g id="up7" class="h"><path class="k" d="M600 840 v-130 m-26 28 l26 -28 l26 28" fill="none" style="stroke:#E63B37" /><path class="k" d="M600 840 H300" fill="none" style="stroke-width:0" /><text class="lab s" x="600" y="680">pumped up</text></g>
+        <g id="ruler" class="h"><path class="k" d="M1230 770 V510 M1210 770 H1250 M1210 510 H1250" fill="none" /><text class="lab" x="1330" y="650" style="text-anchor:start">10 m</text></g>
+        <g id="gauge" class="h"><circle class="k" cx="1620" cy="330" r="100" fill="#fff" /><path id="needle" class="k" d="M1620 330 L1620 250" style="stroke:#E63B37" /><text class="lab s" x="1620" y="470">+1 atmosphere</text><text class="lab s" x="1620" y="510">of pressure</text></g>
+        <g id="home7" class="h"><g transform="translate(1560 690) scale(.9)"><use href="#house" /></g></g>
+        <g id="tap" class="h"><path class="k" d="M1440 830 V760 H1500" fill="none" style="stroke-width:16" /><path id="stream" class="k" d="M1500 764 V820" style="stroke:#5AA9E6;stroke-width:12" /></g>
+      </svg></div>
+
+      <!-- S8 pipes · 197.86–230.76 -->
+      <div id="s8" class="layer clip" data-start="197.860" data-duration="32.900" data-track-index="1" style="z-index:1"><svg viewBox="0 60 1920 1080">
+        <g id="street">
+          <rect x="-20" y="420" width="1960" height="520" fill="url(#soil)" /><rect x="-20" y="410" width="1960" height="14" fill="#8CC35A" /><path class="k" d="M-20 410 H1940" fill="none" />
+          <path class="k" d="M80 700 H1840" fill="none" style="stroke-width:76" /><path d="M80 700 H1840" fill="none" stroke="#7FB3D9" stroke-width="62" />
+          <path id="flow8" d="M80 700 H1840" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="14 46" />
+          <text id="t-main" class="lab h" x="300" y="620">main pipe</text>
+          <g id="dim8" class="h"><path class="k" d="M200 810 H1700 M200 790 V830 M1700 790 V830" fill="none" style="stroke:#E63B37" /><text class="lab r" x="950" y="870">kilometres</text></g>
+          <g id="br8" class="h"></g>
+          <g id="hs8" class="h">
+            <g transform="translate(330 372) scale(.62)"><use href="#house" /></g><g transform="translate(570 372) scale(.62)"><use href="#house" /></g>
+            <g transform="translate(830 372) scale(.62)"><use href="#house" /></g><g transform="translate(1070 372) scale(.62)"><use href="#house" /></g>
+            <g transform="translate(1330 372) scale(.62)"><use href="#house" /></g><g transform="translate(1570 372) scale(.62)"><use href="#house" /></g>
+          </g>
+          <text id="t-br" class="lab h" x="960" y="170">smaller and smaller pipes</text>
+        </g>
+        <g id="crack8" class="h"><rect x="-100" y="-100" width="2200" height="1500" fill="#F8F8F8" /><g transform="translate(-540 40)"><circle class="k" cx="1500" cy="330" r="190" fill="#F8F8F8" />
+          <path class="k" d="M1330 280 H1500 M1500 280 V260 M1500 400 V380 M1330 400 H1670" fill="none" style="stroke-width:14" />
+          <rect x="1332" y="286" width="336" height="108" fill="#8FC8EC" /><path class="k" d="M1505 262 l-12 20 l16 14 l-10 22" fill="none" style="stroke:#E63B37;stroke-width:6" />
+          <path class="k" d="M1420 340 H1460 m-14 -14 l14 14 l-14 14 M1560 340 H1600 m-14 -14 l14 14 l-14 14 M1500 330 V230 m-18 22 l18 -22 l18 22" fill="none" style="stroke:#E63B37" />
+          <g fill="#8B6A48"><circle cx="1440" cy="210" r="9" /><circle cx="1540" cy="206" r="8" /><circle cx="1590" cy="228" r="9" /></g>
+          <text class="lab s" x="1500" y="560">pressure pushes OUT:</text><text class="lab s r" x="1500" y="604">dirt can't sneak in</text></g></g>
+        <g id="lab8" class="h"><rect x="-100" y="-100" width="2200" height="1500" fill="#F8F8F8" /><g transform="translate(-370 -90)">
+          <g transform="translate(1100 440)"><path class="k" d="M-30 -120 L30 -120 L30 -60 L90 80 C100 110 80 130 50 130 L-50 130 C-80 130 -100 110 -90 80 L-30 -60 Z" fill="#fff" /><path d="M-60 70 H60 L84 100 H-84 Z" fill="#8FC8EC" /></g>
+          <g transform="translate(1340 480)"><circle class="k" r="60" fill="#DDF3D3" /><path class="k" d="M-26 4 L-6 26 L28 -20" fill="none" style="stroke:#3E9B3E;stroke-width:12" /></g>
+          <g transform="translate(1560 460)"><rect class="k" x="-70" y="-70" width="140" height="140" rx="12" fill="#fff" /><rect class="k" x="-70" y="-70" width="140" height="36" fill="#E63B37" /><text class="lab s" y="30" style="stroke:none">DAILY</text></g>
+          <text class="lab" x="1330" y="660">tested every day</text></g></g>
+        <g id="home8" class="h">
+          <rect x="-100" y="-100" width="2200" height="1500" fill="#F8F8F8" />
+          <g transform="translate(560 420)"><circle class="k" r="170" fill="#fff" /><circle r="130" fill="none" stroke="#DDD" stroke-width="6" /><g id="mdial"><path class="k" d="M0 0 L0 -108" style="stroke:#E63B37" /></g><rect class="k" x="-90" y="40" width="180" height="56" fill="#111" /><text class="lab w" y="82" style="font-size:40px;font-weight:700">0 0 4 3 7</text><text class="lab s" y="270">meter: counts every litre</text></g>
+          <path class="k" d="M760 420 H1060" fill="none" style="stroke-width:30" /><path d="M760 420 H1060" stroke="#7FB3D9" stroke-width="20" fill="none" />
+          <path class="k" d="M1060 420 H1180 V500 M1180 500 H1240" fill="none" style="stroke-width:20" />
+          <path id="str8" class="k" d="M1240 504 V630" style="stroke:#5AA9E6;stroke-width:14" />
+          <g transform="translate(1240 720) scale(.8)"><path class="k" d="M-70 -110 L70 -110 L56 110 L-56 110 Z" fill="#fff" /><clipPath id="g8c"><path d="M-66 -106 L66 -106 L53 106 L-53 106 Z" /></clipPath><g clip-path="url(#g8c)"><rect id="gw8" x="-80" y="-120" width="160" height="240" fill="#8FC8EC" /></g><path class="k" d="M-70 -110 L70 -110 L56 110 L-56 110 Z" fill="none" /></g>
+        </g>
+      </svg></div>
+
+      <!-- S9 loop · 230.76–248.226 -->
+      <div id="s9" class="layer clip" data-start="230.760" data-duration="17.466" data-track-index="1" style="z-index:1"><svg viewBox="0 0 1920 1080">
+        <g id="a9">
+          <g transform="translate(300 400)"><use href="#house" /></g>
+          <path class="k" d="M300 450 V640 H760" fill="none" style="stroke:#8B6A48;stroke-width:26" />
+          <path id="drain9" d="M300 450 V640 H760" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="12 40" />
+          <text class="lab s" x="520" y="700">down the drain</text>
+          <g id="plant9"><rect class="k" x="760" y="520" width="360" height="200" fill="#EDEDE8" /><circle class="k" cx="860" cy="620" r="60" fill="#8FC8EC" /><circle class="k" cx="1020" cy="620" r="60" fill="#8FC8EC" />
+            <text class="lab s" x="940" y="480">sewage treatment plant</text></g>
+          <path id="out9" class="k dr" pathLength="1" d="M1120 640 H1340" fill="none" style="stroke:#E63B37;stroke-dasharray:1 1;stroke-dashoffset:1" />
+        </g>
+        <g id="b9" class="h">
+          <path class="k" d="M1340 560 C1440 540 1540 580 1700 556 L1700 780 L1340 780 Z" fill="#B8A07A" /><text class="lab s" x="1520" y="520">river</text>
+          <g transform="translate(1860 460) scale(.5)"><use href="#house" /></g><text class="lab s" x="1680" y="360">next town pumps it in</text>
+          <path id="loop9" class="k dr" pathLength="1" d="M1700 700 C1800 900 400 960 300 520" fill="none" style="stroke:#E63B37;stroke-width:8;stroke-dasharray:1 1;stroke-dashoffset:1" />
+        </g>
+        <g id="c9" class="h"><rect x="0" y="0" width="1920" height="840" fill="#F8F8F8" />
+          <circle class="k" cx="960" cy="420" r="260" fill="#8FC8EC" /><path class="k" d="M780 300 C840 240 920 270 940 330 C900 380 820 420 780 360 Z M1020 420 C1100 380 1160 430 1130 500 C1080 560 1020 520 1020 420 Z M830 520 C880 490 920 540 900 590 C850 600 820 570 830 520 Z" fill="#8CC35A" />
+          <g id="ring9"><path class="k" d="M960 100 A320 320 0 0 1 1280 420" fill="none" style="stroke:#E63B37;stroke-width:12" /><path class="k" d="M1252 392 L1280 428 L1308 392" fill="none" style="stroke:#E63B37;stroke-width:12" /><path class="k" d="M960 740 A320 320 0 0 1 640 420" fill="none" style="stroke:#E63B37;stroke-width:12" /><path class="k" d="M612 448 L640 412 L668 448" fill="none" style="stroke:#E63B37;stroke-width:12" /></g>
+          <text class="lab b" x="960" y="810">recycled for billions of years</text></g>
+      </svg></div>
+
+      <!-- S10 end · 248.226–255.42 -->
+      <div id="s10" class="layer clip" data-start="248.226" data-duration="7.194" data-track-index="1" style="z-index:1"><svg viewBox="0 0 1920 1080">
+        <g id="list10"></g>
+        <g transform="translate(1380 400) scale(1.4)"><path class="k" d="M-70 -110 L70 -110 L56 110 L-56 110 Z" fill="#fff" /><clipPath id="g10c"><path d="M-66 -106 L66 -106 L53 106 L-53 106 Z" /></clipPath><g clip-path="url(#g10c)"><rect x="-80" y="-60" width="160" height="180" fill="#8FC8EC" /></g><path class="k" d="M-70 -110 L70 -110 L56 110 L-56 110 Z" fill="none" /></g>
+        <g id="btn10" class="h"><rect class="k" x="1130" y="650" width="500" height="110" rx="55" fill="#E63B37" /><text class="lab w" x="1380" y="722" style="font-size:48px">Follow FactFrontier</text></g>
+      </svg></div>
+
+      <div id="fade" class="paper clip" data-start="0.00" data-duration="255.42" data-track-index="6" style="z-index:30"></div>
+      <div id="steps" class="clip" data-start="0.00" data-duration="255.42" data-track-index="5" style="z-index:35"><div class="st">1 Intake</div><div class="st">2 Mix</div><div class="st">3 Rest</div><div class="st">4 Filter</div><div class="st">5 Disinfect</div><div class="st">6 Tower</div><div class="st">7 Pipes</div></div>
+      <div id="caps" class="clip" data-start="0.00" data-duration="255.42" data-track-index="3" data-track-kind="captions" style="z-index:40"></div>
+      <audio id="vo" src="voice.wav" data-start="0" data-duration="254.42" data-track-index="2" data-volume="1"></audio>
+    </div>
+
+    <script src="assets/words.js"></script>
+    <script>
+      const NS = "http://www.w3.org/2000/svg", END = 255.42, ST = window.STARTS, WD = window.WORDS;
+      const $ = id => document.getElementById(id);
+      const add = (host, tag, a) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); $(host).appendChild(e); return e; };
+      let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+      // time of the n-th word containing `w` inside script line L
+      const W = (L, w, n = 0) => { const hits = WD.filter(x => x[1] >= ST[L] - 1e-3 && x[1] < (ST[L + 1] ?? 1e9) && norm(x[0]).includes(norm(w))); return (hits[n] || hits[0] || [0, ST[L]])[1]; };
+      const L0 = L => ST[L];
+
+      // ---- generated drawings
+      for (let i = 0; i < 100; i++) add("grid1", "rect", { x: 260 + (i % 10) * 56, y: 200 + Math.floor(i / 10) * 56, width: 46, height: 46, rx: 8, fill: "#DCDCD8", class: "pq" });
+      for (let i = 0; i < 6; i++) add("tombs", "path", { class: "k h tomb", fill: "#E6E6E2", d: `M${760 + i * 140} 740 V640 a34 34 0 0 1 68 0 V740 Z M${794 + i * 140} 660 v50 m-14 -34 h28` });
+      // map blocks and deaths (clustered around the pump at 570,460)
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) add("blocks", "rect", { x: 190 + c * 160, y: 230 + r * 135, width: 130, height: 105, rx: 6 });
+      for (let i = 0; i < 34; i++) { const a = rnd() * 6.28, d = 20 + Math.pow(rnd(), 1.4) * 190; add("deaths", "circle", { cx: 570 + Math.cos(a) * d * 1.3, cy: 460 + Math.sin(a) * d * 0.8, r: 9, fill: "#E63B37", stroke: "#1A1A1A", "stroke-width": 2.5, class: "dd h" }); }
+      // sand grains with a gap
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 9; c++) { if (r === 1 && (c === 4)) continue; add("grains", "circle", { cx: 560 + c * 100 + (r % 2) * 50, cy: 340 + r * 100, r: 52, fill: "url(#sand)", stroke: "#1A1A1A", "stroke-width": 4 }); }
+      // falling drops in the filter
+      for (let i = 0; i < 6; i++) { const g = add("drops4", "g", { class: "dr4 h" }); g.innerHTML = '<use href="#drop" transform="translate(' + (760 + i * 80) + ' 210) scale(.7)"/>'; }
+      // chlorine "Cl" dots in the pipe
+      for (let i = 0; i < 8; i++) add("cld", "circle", { cx: 1100 + i * 90, cy: 600, r: 11, fill: "#F4E27A", stroke: "#1A1A1A", "stroke-width": 3, class: "cl" });
+      // mixing tank bits and floc
+      const CL = [[640, 560], [900, 640], [1160, 500], [1300, 660]];
+      const bits = [];
+      for (let i = 0; i < 16; i++) {
+        const g = add("bits3", "g", { class: "bit h" }); g.innerHTML = '<circle r="15" fill="#7D6340" stroke="#1A1A1A" stroke-width="3"/><path d="M-7 0h14" stroke="#fff" stroke-width="4" class="mn"/>';
+        const x = 510 + rnd() * 900, y = 410 + rnd() * 290; gsap.set(g, { x, y }); bits.push({ g, x, y, c: CL[i % 4], k: Math.floor(i / 4) });
+      }
+      CL.forEach((c, i) => add("flocs3", "ellipse", { cx: c[0], cy: c[1], rx: 88, ry: 62, fill: "#C9B38A", stroke: "#1A1A1A", "stroke-width": 4, class: "fl h", "data-i": i }));
+      // street branches: black outline + blue water
+      [[450, 330, 570], [950, 830, 1070], [1450, 1330, 1570]].forEach(([x, a, b]) => {
+        [["M" + x + " 700 V520", 40], ["M" + x + " 520 H" + a + " V430", 22], ["M" + x + " 520 H" + b + " V430", 22]].forEach(([d, w]) => {
+          add("br8", "path", { d, fill: "none", stroke: "#1A1A1A", "stroke-width": w + 10, "stroke-linecap": "round", "stroke-linejoin": "round" });
+        });
+        [["M" + x + " 700 V520", 40], ["M" + x + " 520 H" + a + " V430", 22], ["M" + x + " 520 H" + b + " V430", 22]].forEach(([d, w]) => {
+          add("br8", "path", { d, fill: "none", stroke: "#7FB3D9", "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round" });
+        });
+      });
+      // checklist at the end
+      ["Intake", "Mix", "Rest", "Filter", "Disinfect", "Tower", "Pipes"].forEach((n, i) => {
+        const g = add("list10", "g", { class: "li h" }); g.innerHTML = `<circle class="k" cx="300" cy="${190 + i * 92}" r="34" fill="#DDF3D3"/><path class="k" d="M285 ${192 + i * 92} l11 12 l22 -26" fill="none" style="stroke:#3E9B3E;stroke-width:8"/><text class="lab b" x="370" y="${210 + i * 92}" style="text-anchor:start;font-size:56px">${n}</text>`;
+      });
+
+      // ---- sound effects (deduped)
+      const root = $("root"), fxT = []; let fxN = 0;
+      const fx = (f, t, v = 0.3) => { if (fxT.some(x => Math.abs(x - t) < 0.25)) return; fxT.push(t); const a = document.createElement("audio"); a.id = "fx" + fxN; a.src = "assets/sfx/" + f + ".mp3"; a.setAttribute("data-start", +t.toFixed(3)); a.setAttribute("data-duration", 1.2); a.setAttribute("data-track-index", 7 + (fxN++ % 3)); a.setAttribute("data-volume", v); root.appendChild(a); };
+      const SC = [0, 19.245, 34.657, 56.234, 96.267, 110.197, 143.885, 179.105, 197.86, 230.76, 248.226];
+      SC.slice(1).forEach(t => fx("whoosh-short", t + 0.02, 0.28));
+
+      const tl = gsap.timeline({ paused: true });
+      const pop = (sel, t, d = 0.35, snd = true) => { tl.fromTo(sel, { scale: 0.4, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: d, ease: "back.out(2)" }, t); if (snd) fx("pop", t, 0.22); };
+      const show = (sel, t, d = 0.3) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d }, t);
+      const hide = (sel, t, d = 0.3) => tl.to(sel, { opacity: 0, duration: d }, t);
+      const draw = (sel, t, d = 0.8) => tl.fromTo(sel, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d, ease: "power1.inOut" }, t);
+      // slow push-in on every scene
+      SC.forEach((t, i) => { const e = (SC[i + 1] || END) - t; tl.fromTo("#s" + i + " svg", { scale: 1, transformOrigin: "50% 45%" }, { scale: 1.045, duration: e, ease: "none" }, t); });
+      // step chips
+      const stepAt = [34.657, 56.234, 84.852, 96.267, 143.885, 179.105, 197.86];
+      tl.to("#steps", { opacity: 1, duration: 0.3 }, 34.0).to("#steps", { opacity: 0, duration: 0.3 }, 230.7);
+      document.querySelectorAll("#steps .st").forEach((s, i) => {
+        tl.set(s, { className: "st on" }, stepAt[i]);
+        tl.set(s, { className: "st done" }, stepAt[i + 1] ?? 230.7);
+      });
+
+      // ===== S0 hook
+      tl.fromTo("#gw0", { y: 200 }, { y: 0, duration: 2.0, ease: "none" }, 0.1);
+      tl.to("#glassA", { x: 0, duration: 0.01 }, 0);
+      const t0 = W(0, "river"); pop("#riverA", t0 - 0.2, 0.5); draw("#rwpath", t0, 0.9); show("#t-days", W(0, "days") - 0.1);
+      pop("#mudA", W(0, "Mud"), 0.3); pop("#leavesA", W(0, "leaves"), 0.3); pop("#fishA", W(0, "fish"), 0.3);
+      tl.to("#fishA", { x: 40, duration: 0.9, ease: "sine.inOut", yoyo: true, repeat: 3 }, W(0, "fish"));
+      hide("#riverA, #rwpath, #t-days, #glassA", ST[1] - 0.05, 0.25);
+      show("#road", ST[1] + 0.1, 0.2);
+      const names = ["Intake", "Mix", "Rest", "Filter", "Disinfect", "Tower", "Pipes"];
+      const s0svg = document.querySelector("#s0 svg");
+      names.forEach((n, i) => {
+        const x = 220 + i * (1480 / 6), g = document.createElementNS(NS, "g"); g.id = "rs" + i; g.setAttribute("class", "h");
+        g.innerHTML = `<circle class="k" cx="${x}" cy="470" r="48" fill="#fff"/><text class="lab b" x="${x}" y="492" style="stroke:none;font-size:56px">${i + 1}</text><text class="lab s" x="${x}" y="580">${n}</text>`;
+        s0svg.appendChild(g); pop("#rs" + i, ST[1] + 3.0 + i * 0.5, 0.35);
+      });
+      const dr = document.createElementNS(NS, "g"); dr.id = "rdrop"; dr.setAttribute("class", "h"); dr.innerHTML = '<use href="#drop" transform="translate(0 0) scale(1.4)"/>'; s0svg.appendChild(dr);
+      gsap.set("#rdrop", { x: 220, y: 380 });
+      tl.fromTo("#rdrop", { opacity: 0 }, { opacity: 1, duration: 0.2 }, W(1, "drop") - 0.1);
+      tl.to("#rdrop", { x: 1700, duration: ST[2] - W(1, "drop") - 1.2, ease: "power1.inOut" }, W(1, "drop"));
+      hide("#road, #rs0, #rs1, #rs2, #rs3, #rs4, #rs5, #rs6, #rdrop", ST[2] - 0.05, 0.25);
+      pop("#myst", ST[2] + 0.1, 0.5);
+      tl.to("#myst", { rotation: 4, transformOrigin: "50% 50%", duration: 0.8, yoyo: true, repeat: 5, ease: "sine.inOut" }, ST[2] + 0.7);
+
+      // ===== S1 scarcity
+      const pq = document.querySelectorAll(".pq");
+      pq.forEach((q, i) => tl.to(q, { fill: i < 97 ? "#2A6FA8" : "#8FD0F0", duration: 0.15 }, W(3, "ninety") + i * 0.011));
+      show("#t-97", W(3, "ninety") + 0.3); fx("pop", W(3, "ninety") + 0.3, .22);
+      pop("#t-3", W(4, "small") - 0.1, 0.4);
+      tl.to(".pq:nth-child(n+98)", { scale: 1.25, transformOrigin: "50% 50%", duration: 0.3, yoyo: true, repeat: 3 }, W(4, "small"));
+      pop("#bar1", W(4, "fresh") + 0.2, 0.4); show("#t-ice", W(4, "frozen")); show("#t-gnd", W(4, "underground"));
+      pop("#sl", W(4, "tiny") - 0.2, 0.4); tl.to("#sliver", { scaleY: 1.4, transformOrigin: "50% 50%", duration: 0.3, yoyo: true, repeat: 5 }, W(4, "tiny"));
+
+      // ===== S2 intake
+      tl.fromTo("#flow2", { strokeDashoffset: 0 }, { strokeDashoffset: -600, duration: 21.5, ease: "none" }, 34.657);
+      pop("#pump2", W(5, "pumps") - 0.1, 0.45); tl.to("#fan2", { rotation: 360 * 20, transformOrigin: "50% 50%", duration: 21.5, ease: "none" }, W(5, "pumps"));
+      pop("#arr2", W(5, "pull"), 0.3); tl.to("#arr2", { y: -22, duration: 0.5, yoyo: true, repeat: 7, ease: "sine.inOut" }, W(5, "pull") + 0.3);
+      pop("#scr2", W(6, "metal") - 0.2, 0.4); show("#t-scr", W(6, "screens"));
+      ["#d-leaf", "#d-bot", "#d-stick"].forEach((s, i) => { tl.fromTo(s, { x: -260, opacity: 0 }, { x: 0, opacity: 1, duration: 0.9, ease: "power2.out" }, W(7, ["sticks", "leaves", "plastic"][i]) - 0.4); fx("click-soft", W(7, ["sticks", "leaves", "plastic"][i]) + 0.3, .3); });
+      pop("#pond", W(8, "pond") - 0.2, 0.45);
+      tl.to("#grit circle", { y: 130, duration: 1.4, ease: "power1.in", stagger: 0.2 }, W(8, "heaviest"));
+
+      // ===== S3 mix
+      const B = document.querySelectorAll("#bits3 .bit"), F = document.querySelectorAll("#flocs3 .fl");
+      show("#water3", 56.4, 0.5); show("#t-cloud", W(9, "cloudy"));
+      tl.to(B, { opacity: 1, duration: 0.3, stagger: 0.1 }, W(9, "tiny")); fx("pop", W(9, "tiny"), .22);
+      hide("#t-cloud", ST[10] - 0.1);
+      show("#t-push", ST[10] + 0.1); show("#rep3", W(10, "push") - 0.3); show("#t-weeks", W(10, "weeks") - 0.1);
+      bits.forEach((b, i) => tl.to(b.g, { x: b.x + (rnd() - .5) * 40, y: b.y + (rnd() - .5) * 40, duration: 0.5, yoyo: true, repeat: 7, ease: "sine.inOut" }, ST[10] + 0.4));
+      hide("#t-push, #rep3, #t-weeks", ST[11] - 0.1);
+      pop("#sack", ST[11] - 0.1, 0.4); show("#powder", W(11, "alum") + 0.1);
+      tl.fromTo("#powder circle", { y: 0 }, { y: 150, duration: 0.9, ease: "power1.in", stagger: 0.1 }, W(11, "alum") + 0.2);
+      hide("#powder", W(11, "cancels") - 0.4, 0.3);
+      tl.to(".mn", { opacity: 0, duration: 0.4 }, W(11, "cancels")); show("#t-cancel", W(11, "cancels"));
+      bits.forEach((b, i) => tl.to(b.g, { x: b.c[0] + [-34, 30, -20, 26][b.k], y: b.c[1] + [-20, -16, 24, 18][b.k], duration: 1.1, ease: "power2.inOut" }, W(11, "stick") - 0.2 + i * 0.03));
+      hide("#sack, #t-cancel", ST[12] - 0.1);
+      pop("#pad3", ST[12] - 0.1, 0.4);
+      tl.fromTo("#padL, #padR", { scaleX: 1, transformOrigin: "50% 50%" }, { scaleX: 0.15, duration: 0.7, yoyo: true, repeat: 40, ease: "sine.inOut" }, ST[12]);
+      tl.fromTo(F, { opacity: 0, scale: 0.3, transformOrigin: "50% 50%" }, { opacity: 0.95, scale: 1, duration: 0.5, stagger: 0.2, ease: "back.out(2)" }, W(12, "specks") + 0.2);
+      show("#t-floc", W(12, "floc") - 0.2);
+      // the bits sit on top of the floc blobs
+      tl.set("#bits3", { opacity: 1 }, 0);
+      hide("#pad3, #t-floc", ST[13] + 0.6);
+      pop("#clock3", ST[13] + 0.2, 0.4); tl.to("#hand3", { rotation: 720, svgOrigin: "1700 330", duration: ST[14] - ST[13] - 0.3, ease: "power1.inOut" }, ST[13] + 0.4);
+      // sink
+      [...F].forEach((f, i) => { const dy = 705 - CL[i][1]; tl.to(f, { y: dy, duration: 1.8, ease: "power2.in" }, W(14, "sink") + i * 0.15); });
+      bits.forEach(b => tl.to(b.g, { y: b.y + 0, duration: 0.01 }, 0));
+      bits.forEach(b => tl.to(b.g, { y: b.c[1] + [-20, -16, 24, 18][b.k] + (705 - b.c[1]), duration: 1.8, ease: "power2.in" }, W(14, "sink") + b.k * 0.0 + (CL.indexOf(b.c)) * 0.15));
+      tl.to("#water3", { fill: "#CFE3E8", duration: 2.5, ease: "power1.inOut" }, W(14, "sink") + 0.5);
+      show("#sludge3", W(14, "sludge") - 0.4, 0.5); show("#t-sl", W(14, "sludge")); show("#t-clean", W(14, "cleaner"));
+      fx("chime", W(14, "cleaner") + 0.3, .22);
+
+      // ===== S4 filter
+      show("#l-coal", W(15, "sand") - 1.5); show("#l-sand", W(15, "sand")); show("#l-grav", W(15, "gravel"));
+      tl.fromTo(".dr4", { opacity: 1, y: 0 }, { y: 480, duration: 1.7, ease: "power1.in", stagger: 0.25 }, W(15, "trickles"));
+      tl.to(".dr4", { opacity: 0, duration: 0.15 }, W(16, "layer"));
+      show("#specks4", W(16, "layer") + 0.5, 0.5); show("#t-caught", W(16, "specks")); show("#t-caught2", W(16, "caught"));
+      pop("#clear4", ST[16] + 6.4, 0.5);
+      tl.fromTo("#clear4 path", { opacity: 0 }, { opacity: 1, duration: 0.01 }, ST[16] + 6.4);
+
+      // ===== S5 germs / Snow
+      pop("#gl5", ST[17] + 0.1, 0.5); tl.to("#germ5", { y: -16, x: 14, duration: 0.7, yoyo: true, repeat: 20, ease: "sine.inOut" }, W(17, "germs") - 1);
+      hide("#gl5", ST[18] - 0.05, 0.25);
+      pop("#lon", ST[18] + 0.1, 0.4);
+      tl.to("#lon", { x: 0, duration: 0.01 }, 0);
+      tl.fromTo(".tomb", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.25, ease: "bounce.out" }, W(18, "hundreds"));
+      hide("#lon", ST[19] - 0.05, 0.25);
+      show("#map5", ST[19] + 0.05, 0.3);
+      tl.fromTo(".dd", { opacity: 0, scale: 0.2, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.2, stagger: 0.07 }, W(19, "marked"));
+      fx("click-soft", W(19, "marked") + .2, .3);
+      pop("#pumpc", W(20, "asked") + 0.1, 0.4);
+      tl.to("#handle", { rotation: 55, x: 220, y: 300, opacity: 0, svgOrigin: "1420 500", duration: 1.0, ease: "power2.in" }, W(20, "take"));
+      tl.to(".dd", { opacity: 0, duration: 0.3, stagger: 0.08 }, W(20, "faded"));
+      hide("#map5, #pumpc", ST[21] - 0.05, 0.25);
+      show("#sandg", ST[21] + 0.05, 0.3);
+      tl.fromTo("#g7", { x: 0, y: 0 }, { y: 0, duration: 0.01 }, 0);
+      tl.to("#g7", { y: 240, duration: 1.4, ease: "power1.inOut" }, W(21, "small") - 0.2).to("#g7", { y: 400, x: 0, duration: 1.2, ease: "power1.in" }, W(21, "small") + 1.2);
+
+      // ===== S6 chlorine
+      tl.fromTo("#germs6 > g use", { y: 0 }, { y: -14, duration: 0.8, yoyo: true, repeat: 40, ease: "sine.inOut", stagger: 0.17 }, 143.9);
+      pop("#jug", ST[22] + 3.2 - 1.5, 0.4); show("#t-cl", W(22, "chlorine") - 0.1);
+      const dropT = W(22, "chlorine") + 0.3;
+      tl.fromTo("#cdrop", { opacity: 0, y: 0 }, { opacity: 1, y: 0, duration: 0.1 }, dropT).to("#cdrop", { y: 120, duration: 0.5, ease: "power2.in" }, dropT).to("#cdrop", { opacity: 0, duration: 0.1 }, dropT + 0.5);
+      tl.to("#w6", { fill: "#A9DDF5", duration: 1.0 }, dropT + 0.5);
+      pop("#dial", W(22, "measured") - 0.2, 0.4);
+      hide("#jug, #t-cl, #dial", ST[23] - 0.1, 0.3);
+      ["#a1", "#a2", "#a3", "#a4", "#a5"].forEach((s, i) => tl.to(s + " use", { scale: 0, transformOrigin: "50% 50%", duration: 0.3, ease: "back.in(2)" }, W(23, "damages") + i * 0.35));
+      fx("sparkle", W(23, "damages") + 0.1, .22);
+      pop("#gr6", W(23, "cities") - 0.4, 0.4); draw("#gline", W(23, "cities"), 1.8);
+      hide("#gr6", ST[24] - 0.05, 0.3);
+      show("#cld", ST[24] + 0.1); tl.fromTo("#cld circle", { x: 0 }, { x: 90, duration: 0.9, ease: "none", repeat: 14 }, ST[24] + 0.1);
+      pop("#shield", W(24, "protecting") - 0.4, 0.4); pop("#pool", W(24, "swimming") - 0.6, 0.4);
+      hide("#shield, #pool", ST[25] - 0.05, 0.3);
+      pop("#uv", W(25, "ultraviolet") - 0.3, 0.4);
+      show("#t-common", W(25, "chlorine"));
+
+      // ===== S7 tower
+      tl.fromTo("#flow7", { strokeDashoffset: 0 }, { strokeDashoffset: -600, duration: 18.7, ease: "none" }, 179.105);
+      pop("#tower", ST[26] + 0.2, 0.5); pop("#up7", W(26, "pumped") - 0.2, 0.4);
+      tl.fromTo("#tw", { scaleY: 0.1, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 1.6, ease: "power1.out" }, W(26, "pumped"));
+      pop("#ruler", W(27, "ten") - 0.3, 0.4); pop("#gauge", W(27, "atmosphere") - 0.6, 0.4);
+      tl.fromTo("#needle", { rotation: -90, svgOrigin: "1620 330" }, { rotation: 0, svgOrigin: "1620 330", duration: 1.2, ease: "power2.out" }, W(27, "atmosphere") - 0.4);
+      hide("#ruler, #gauge, #up7", ST[28] - 0.1);
+      pop("#home7", ST[28] + 0.1, 0.4); pop("#tap", W(28, "tap") - 0.1, 0.4);
+      tl.fromTo("#stream", { scaleY: 0, transformOrigin: "50% 0%" }, { scaleY: 1, duration: 0.3 }, W(28, "pushes") - 0.2);
+
+      // ===== S8 pipes
+      tl.fromTo("#flow8", { strokeDashoffset: 0 }, { strokeDashoffset: -600, duration: 32.8, ease: "none" }, 197.86);
+      show("#t-main", W(29, "mains") - 0.1); show("#dim8", W(29, "kilometres") - 0.5);
+      hide("#dim8, #t-main", ST[30] - 0.1);
+      show("#br8", ST[30] + 0.1, 0.4); show("#hs8", ST[30] + 1.4, 0.4); show("#t-br", W(30, "smaller") + 0.1);
+      tl.fromTo("#hs8 g", { y: 20 }, { y: 0, duration: 0.3, stagger: 0.12 }, ST[30] + 1.4);
+      hide("#t-br", ST[31] - 0.1); pop("#crack8", ST[31] + 0.2, 0.5);
+      hide("#crack8", ST[32] - 0.1, 0.3); pop("#lab8", ST[32] + 0.1, 0.5);
+      show("#home8", ST[33] - 0.05, 0.3);
+      tl.fromTo("#mdial", { rotation: 0, svgOrigin: "560 420" }, { rotation: 1080, svgOrigin: "560 420", duration: 6, ease: "none" }, ST[33]);
+      tl.fromTo("#str8", { scaleY: 0, transformOrigin: "50% 0%" }, { scaleY: 1, duration: 0.3 }, W(33, "tap") - 0.3);
+      tl.fromTo("#gw8", { y: 220 }, { y: 20, duration: 2.5, ease: "none" }, W(33, "tap"));
+      fx("chime", W(33, "safe") , .25);
+
+      // ===== S9 loop
+      tl.fromTo("#drain9", { strokeDashoffset: 0 }, { strokeDashoffset: -300, duration: 8, ease: "none" }, ST[34]);
+      draw("#out9", W(34, "treatment") + 1.2, 0.6);
+      hide("#a9", ST[35] - 0.1, 0.3);
+      show("#b9", ST[35] - 0.1, 0.3);
+      tl.set("#out9", { opacity: 0 }, ST[35]);
+      draw("#loop9", W(35, "again") - 3.0, 2.8);
+      hide("#b9", ST[36] - 0.05, 0.25); pop("#c9", ST[36] + 0.1, 0.5);
+      tl.to("#ring9", { rotation: 360, transformOrigin: "960px 420px", svgOrigin: "960 420", duration: 8, ease: "none" }, ST[36]);
+
+      // ===== S10 end
+      tl.fromTo("#list10 .li", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.28 }, W(37, "seven") - 0.5);
+      pop("#btn10", W(37, "Follow") - 0.1, 0.5);
+      tl.to("#btn10", { scale: 1.06, transformOrigin: "50% 50%", duration: 0.5, yoyo: true, repeat: 5, ease: "sine.inOut" }, W(37, "Follow") + 0.6);
+
+      // ---- captions: the spoken word turns red
+      const cues = []; let g = [];
+      WD.forEach((w, i) => {
+        g.push(w);
+        const nx = WD[i + 1], len = g.map(x => x[0]).join(" ").length;
+        if (!nx || /[.!?:]$/.test(w[0]) || g.length === 3 || nx[1] - w[2] > 0.45 || len + nx[0].length + 1 > 20) { cues.push(g); g = []; }
+      });
+      const capHost = $("caps");
+      cues.forEach((c, i) => {
+        const el = document.createElement("div"); el.className = "cap"; el.id = "cap" + i;
+        el.innerHTML = c.map((w, j) => `<span class="w" id="cap${i}w${j}">${w[0]}</span>`).join(" "); capHost.appendChild(el);
+      });
+      cues.forEach((c, i) => {
+        const start = i === 0 ? 0 : c[0][1], end = i < cues.length - 1 ? cues[i + 1][0][1] : END;
+        tl.fromTo("#cap" + i, { opacity: 0, scale: 0.92, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, start);
+        tl.set("#cap" + i, { opacity: 0 }, end);
+        c.forEach((w, j) => { const wEnd = j < c.length - 1 ? c[j + 1][1] : end; tl.set(`#cap${i}w${j}`, { color: "#E63B37" }, Math.max(start, w[1])).set(`#cap${i}w${j}`, { color: "#111111" }, wEnd); });
+      });
+      tl.set({}, {}, END);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
