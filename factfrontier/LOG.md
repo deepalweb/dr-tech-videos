@@ -3,5 +3,5 @@
 | # | Date (SL) | Series | Topic | File | FB reel | IG media | YouTube |
 |---|---|---|---|---|---|---|---|
 | 01 | 2026-12-11 | (launch) | The octopus has 3 hearts | ff01-octopus-hearts.mp4 | 29834123986227769 | 18094330310310722 | QteGUJbf9Rs |
-| 02 | 2026-12-11 | Fri teaser | How river water becomes tap water (5 steps) | ff02-water-journey.mp4 | posted 23:30 by a one-time task | | |
+| 02 | 2026-12-11 | Fri teaser | How river water becomes tap water (5 steps) | ff02-water-journey.mp4 | 2101842390524212 | 18156568342574729 | VYWc-7k2128 |
 | 03 | 2026-12-12 | Sat deep dive | How tap water gets to your home (7 steps, 4:15, 16:9) | ff03-tapwater.mp4 | video 1187349457063454 (post 899799816550720_122155802445149475) | n/a (Saturday: no Instagram) | EVbEYO-Lr_E |

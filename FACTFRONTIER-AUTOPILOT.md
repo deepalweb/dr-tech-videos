@@ -30,11 +30,16 @@ After that, pick the next topic in each series yourself; never repeat one in `fa
 - Retention plan from `.claude/skills/improve-video/SKILL.md` (hook in 2 s, promise, two open loops, best point last,
   one ask, loop ending). Last line: "Follow FactFrontier for more."
 - Shorts 35–45 s (hard limit 90 s for Reels).
+- **Layout (lessons from #03):** no empty scenes: from frame 1, every scene has its main drawing on screen within 0.5 s of its
+  start. The main drawing fills the frame (about 70 % of the safe area's width); no small objects on a blank page. Nothing
+  touches or sits behind the step bar or progress bar: keep labels at least 40 px below it. Snapshot the start and the
+  middle of every scene, plus one frame per second for the first 10 s.
 - Before rendering: `check` with no errors, then `snapshot` and look at every frame (overlaps, cut-off text, empty scenes).
   If it still looks broken after two fixes, do not post: log the failure instead.
 
 ## Steps for one day
 1. Read `factfrontier/LOG.md` and this file. If the log already has a row for today (Sri Lanka date), stop: today is done. Otherwise work out today's series and topic.
+   **If `factfrontier/briefs/YYYY-MM-DD.md` exists for today, follow it**: its topic, script and style win over your own choice.
 2. Write the script into `ff/NN-slug/script.txt` (NN = next number in the log).
 3. Voice, transcribe, build, check, snapshot, render, compress (`make-video` skill, English path).
    Compress: `ffmpeg -i renders/x.mp4 -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -movflags +faststart -af loudnorm=I=-11:TP=-1:LRA=6 -c:a aac -b:a 192k ffNN-slug.mp4`
