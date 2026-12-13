@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="assets/words.js"></script>
+    <!-- FactFrontier #4 (Sunday best bit): the 1854 London water pump. Style: Halftone Dossier, English voice (Kokoro am_michael). -->
+    <style>
+      :root { --paper: #EFE3C8; --ink: #2B1D14; --teal: #2E7D7A; --mus: #E2A72E; --red: #D6402B; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); }
+      body { font-family: "Inter", sans-serif; font-weight: 800; color: var(--ink); }
+      .layer { position: absolute; inset: 0; }
+      .scene svg { position: absolute; left: 0; top: 0; }
+      svg text { font-family: "Inter", sans-serif; font-weight: 900; }
+      .k { stroke: var(--ink); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+      .kt { stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+      .dr { stroke-dasharray: 1 1; }
+      .chip { position: absolute; top: 296px; height: 60px; padding: 0 26px; border-radius: 30px; font-size: 30px; line-height: 60px; letter-spacing: 2px; font-weight: 900; }
+      #caps { position: absolute; left: 0; top: 1330px; width: 1080px; height: 160px; }
+      .cap { font-weight: 900; position: absolute; left: 0; top: 0; width: 1080px; text-align: center; font-size: 84px; line-height: 1.25; opacity: 0; white-space: nowrap;
+        text-shadow: 0 0 6px #EFE3C8, 0 0 12px #EFE3C8, 0 0 18px #EFE3C8, 0 0 24px #EFE3C8; }
+      .cap .w { color: var(--ink); }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="38.6" data-width="1080" data-height="1920">
+      <svg width="0" height="0" style="position:absolute"><defs>
+        <filter id="paperfx"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="2" /><feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.32  0 0 0 0 0.18  0 0 0 0.18 0" /></filter>
+        <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="4" /><feColorMatrix values="0 0 0 0 0.17  0 0 0 0 0.11  0 0 0 0 0.08  0 0 0 0.9 -0.55" /></filter>
+        <pattern id="inkdots" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="12" cy="12" r="4" fill="#4A3526" /></pattern>
+        <pattern id="tealdots" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="20" height="20" fill="#2E7D7A" /><circle cx="10" cy="10" r="4.5" fill="#1F5C59" /></pattern>
+        <pattern id="earth" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="22" height="22" fill="#D9B98A" /><circle cx="11" cy="11" r="5" fill="#A9773F" /></pattern>
+        <pattern id="waterdots" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><rect width="18" height="18" fill="#5FA9A4" /><circle cx="9" cy="9" r="4" fill="#2E7D7A" /></pattern>
+        <pattern id="sludge" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><rect width="16" height="16" fill="#8A6A2E" /><circle cx="8" cy="8" r="3.5" fill="#5A431B" /></pattern>
+        <pattern id="brick" width="40" height="22" patternUnits="userSpaceOnUse"><rect width="40" height="22" fill="#C0654A" /><path d="M0 0.5H40M0 11H40M20 0V11M0 11V22" stroke="#8E3F2B" stroke-width="2.5" fill="none" /></pattern>
+        <path id="cloudP" d="M-170 40 C-230 40 -240 -30 -180 -45 C-190 -110 -100 -130 -60 -90 C-30 -150 70 -150 90 -80 C150 -100 210 -60 190 -10 C240 -5 240 55 180 60 Z" />
+      </defs></svg>
+
+      <div id="bg" class="layer clip" data-start="0" data-duration="38.6" data-track-index="0" style="background:var(--paper)">
+        <svg width="1080" height="1920" style="position:absolute;inset:0"><rect width="1080" height="1920" filter="url(#paperfx)" /><rect width="1080" height="1920" filter="url(#grain)" opacity=".5" /></svg>
+      </div>
+
+      <!-- S1 HOOK -->
+      <div id="s1" class="layer scene clip" data-start="0" data-duration="3.3" data-track-index="1" data-track-kind="graphics" style="z-index:2"><svg width="1080" height="1920" viewBox="0 0 1080 1920"><g class="pz"><g id="p1stage"></g></g></svg></div>
+
+      <!-- S2 LONDON 1854, BAD AIR -->
+      <div id="s2" class="layer scene clip" data-start="3.3" data-duration="5.62" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920"><g class="pz">
+          <g id="town">
+            <!-- ground -->
+            <path class="k" d="M0 1210 H1080 V1330 H0 Z" fill="url(#earth)" />
+            <!-- houses -->
+            <g id="hs1"><path class="k" fill="url(#brick)" d="M30 1210 V820 L160 740 L290 820 V1210 Z" /><rect class="k" x="115" y="1090" width="90" height="120" fill="#2B1D14" /><rect class="k" x="62" y="880" width="56" height="70" fill="#F4D98A" /><rect class="k" x="202" y="880" width="56" height="70" fill="#F4D98A" /></g>
+            <g id="hs2"><path class="k" fill="url(#brick)" d="M320 1210 V700 L470 610 L620 700 V1210 Z" /><rect class="k" x="425" y="1080" width="90" height="130" fill="#2B1D14" /><rect class="k" x="360" y="770" width="64" height="80" fill="#F4D98A" /><rect class="k" x="516" y="770" width="64" height="80" fill="#F4D98A" /><rect class="k" x="360" y="930" width="64" height="80" fill="#F4D98A" /><rect class="k" x="516" y="930" width="64" height="80" fill="#F4D98A" /></g>
+            <g id="hs3"><path class="k" fill="url(#brick)" d="M650 1210 V840 L790 760 L930 840 V1210 Z" /><rect class="k" x="720" y="1090" width="90" height="120" fill="#2B1D14" /><rect class="k" x="680" y="890" width="56" height="70" fill="#F4D98A" /><rect class="k" x="844" y="890" width="56" height="70" fill="#F4D98A" /></g>
+            <path class="k" d="M950 1210 V900 L1010 870 L1080 900 V1210 Z" fill="url(#brick)" />
+          </g>
+          <!-- cholera marks on doors -->
+          <g id="doorx" stroke="#D6402B" stroke-width="14" stroke-linecap="round">
+            <path id="dx1" d="M135 1110 L185 1180 M185 1110 L135 1180" /><path id="dx2" d="M445 1100 L495 1180 M495 1100 L445 1180" /><path id="dx3" d="M740 1110 L790 1180 M790 1110 L740 1180" />
+          </g>
+          <!-- the grey cloud -->
+          <g id="cloud1" style="opacity:0"><g transform="translate(380 620) scale(1.4)"><use href="#cloudP" class="k" fill="#B8B3A6" /><path class="kt" d="M-120 10 q20 -20 40 0 M0 20 q20 -20 40 0 M100 5 q20 -20 40 0" /></g></g>
+          <g id="cloud2" style="opacity:0"><g transform="translate(760 700) scale(1.0)"><use href="#cloudP" class="k" fill="#A7A296" /></g></g>
+          <g id="s2date"><rect class="k" x="120" y="1250" width="420" height="64" rx="32" fill="#2B1D14" /><text x="330" y="1295" text-anchor="middle" font-size="34" fill="#EFE3C8">LONDON · 1854</text></g>
+          <g id="stamp"><g transform="translate(560 530) rotate(-7)"><rect x="-290" y="-70" width="580" height="140" rx="18" fill="#EFE3C8" stroke="#D6402B" stroke-width="12" /><text y="38" text-anchor="middle" font-size="104" fill="#D6402B">BAD AIR?</text></g></g>
+        </g></svg>
+      </div>
+
+      <!-- S3 THE MAP (8.92 - 17.15) -->
+      <div id="s3" class="layer scene clip" data-start="8.92" data-duration="8.23" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920"><g class="pz" id="s3z">
+          <g id="mapcard"><g transform="translate(0 30)">
+            <rect class="k" x="90" y="470" width="900" height="790" rx="10" fill="#F6ECD3" />
+            <!-- blocks -->
+            <g fill="url(#earth)" opacity=".55" id="blocks">
+              <rect x="120" y="500" width="150" height="140" /><rect x="340" y="500" width="260" height="140" /><rect x="680" y="500" width="280" height="140" />
+              <rect x="120" y="710" width="150" height="190" /><rect x="340" y="710" width="260" height="190" /><rect x="680" y="710" width="280" height="190" />
+              <rect x="120" y="970" width="150" height="260" /><rect x="340" y="970" width="260" height="260" /><rect x="680" y="970" width="280" height="260" />
+            </g>
+            <g id="streets" fill="none" stroke="#2B1D14" stroke-width="12" stroke-linecap="round">
+              <path class="dr" pathLength="1" id="st1" d="M100 675 H980" /><path class="dr" pathLength="1" id="st2" d="M100 935 H980" />
+              <path class="dr" pathLength="1" id="st3" d="M305 480 V1250" /><path class="dr" pathLength="1" id="st4" d="M640 480 V1250" />
+              <path class="dr" pathLength="1" id="st5" d="M100 1250 L305 935 M980 480 L640 675" stroke-width="8" />
+            </g>
+            <g id="marks" fill="#2B1D14"></g>
+            <!-- the pump -->
+            <g id="pumpdot"><circle class="k" cx="640" cy="935" r="30" fill="#2E7D7A" /><circle cx="640" cy="935" r="10" fill="#EFE3C8" /></g>
+            <circle id="pumpring" class="dr" pathLength="1" cx="640" cy="935" r="150" fill="none" stroke="#D6402B" stroke-width="14" transform="rotate(-90 640 935)" />
+            <g id="pumplab"><rect class="k" x="690" y="1030" width="250" height="64" rx="32" fill="#D6402B" /><text x="815" y="1075" text-anchor="middle" font-size="36" fill="#EFE3C8">THE PUMP</text></g>
+          </g></g>
+          <g id="docchip"><g transform="translate(540 452) rotate(-2)"><rect class="k" x="-300" y="-46" width="600" height="92" rx="46" fill="#2B1D14" /><text y="22" text-anchor="middle" font-size="52" fill="#E2A72E">DR JOHN SNOW</text></g></g>
+          <g id="penc"><g transform="translate(260 760) rotate(35)"><rect class="k" x="-14" y="-110" width="28" height="170" fill="#E2A72E" /><path class="k" d="M-14 60 L0 100 L14 60 Z" fill="#EFE3C8" /><rect class="k" x="-14" y="-130" width="28" height="30" fill="#D6402B" /></g></g>
+        </g></svg>
+      </div>
+
+      <!-- S4 BREWERY (17.15 - 21.40) -->
+      <div id="s4" class="layer scene clip" data-start="17.15" data-duration="4.25" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920"><g class="pz">
+          <path class="k" d="M0 1180 H1080 V1330 H0 Z" fill="url(#earth)" />
+          <g id="brew">
+            <path class="k" fill="url(#brick)" d="M110 1180 V740 H760 V1180 Z" />
+            <path class="k" fill="#B9553D" d="M90 740 L435 610 L780 740 Z" />
+            <rect class="k" x="780" y="500" width="110" height="680" fill="url(#brick)" />
+            <rect class="k" x="765" y="480" width="140" height="40" fill="#2B1D14" />
+            <g id="smoke" fill="#B8B3A6" class="kt"><circle cx="835" cy="420" r="32" /><circle cx="870" cy="350" r="42" /></g>
+            <rect class="k" x="190" y="800" width="470" height="90" rx="12" fill="#2B1D14" /><text x="425" y="868" text-anchor="middle" font-size="70" fill="#E2A72E">BREWERY</text>
+            <g id="lights" class="k" fill="#6E5B3A"><rect x="170" y="940" width="90" height="110" /><rect x="320" y="940" width="90" height="110" /><rect x="470" y="940" width="90" height="110" /><rect x="610" y="940" width="90" height="110" /></g>
+            <rect class="k" x="380" y="1090" width="110" height="90" fill="#2B1D14" />
+          </g>
+          <g id="barrels"><g transform="translate(920 1130)"><rect class="k" x="-60" y="-80" width="120" height="150" rx="40" fill="#C98A4B" /><path class="kt" d="M-58 -35 H58 M-58 25 H58" /></g></g>
+          <g id="zero"><g transform="translate(540 480) rotate(-4)"><rect class="k" x="-330" y="-90" width="660" height="180" rx="26" fill="#EFE3C8" stroke="#2E7D7A" stroke-width="12" /><text x="-170" y="52" text-anchor="middle" font-size="150" fill="#2E7D7A">0</text><text x="60" y="-4" text-anchor="middle" font-size="62" fill="#2B1D14">CHOLERA</text><text x="60" y="56" text-anchor="middle" font-size="62" fill="#2B1D14">CASES</text></g></g>
+        </g></svg>
+      </div>
+
+      <!-- S5 BEER or OWN WELL (21.40 - 25.15) -->
+      <div id="s5" class="layer scene clip" data-start="21.4" data-duration="3.75" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920"><g class="pz">
+          <g id="whyq"><text x="540" y="600" text-anchor="middle" font-size="260" fill="#D6402B">WHY?</text></g>
+          <g id="mug"><g transform="translate(290 1000)">
+            <path class="k" d="M-40 -230 C-70 -270 -20 -310 20 -290 C40 -330 110 -320 110 -270 C150 -270 150 -220 110 -210 Z" fill="#FFFDF5" />
+            <path class="k" d="M-130 -220 H130 L110 140 Q108 170 78 170 H-78 Q-108 170 -110 140 Z" fill="#E2A72E" />
+            <path class="kt" d="M-80 -150 V100 M-30 -150 V100 M20 -150 V100 M70 -150 V100" opacity=".45" />
+            <path class="k" d="M130 -150 H185 Q225 -150 225 -100 V-20 Q225 30 185 30 H122" fill="none" />
+            <text y="205" text-anchor="middle" font-size="46" fill="#2B1D14">BEER</text>
+          </g></g>
+          <g id="orlab"><text x="540" y="1010" text-anchor="middle" font-size="64" fill="#D6402B">OR</text></g>
+          <g id="well"><g transform="translate(780 1000)">
+            <path class="k" d="M-150 -160 L0 -270 L150 -160 Z" fill="#C0654A" />
+            <rect class="k" x="-120" y="-165" width="16" height="190" fill="#8A5A2B" /><rect class="k" x="104" y="-165" width="16" height="190" fill="#8A5A2B" />
+            <path class="k" d="M-4 -160 V-40" stroke-width="5" />
+            <rect class="k" x="-22" y="-44" width="44" height="40" rx="6" fill="#8A5A2B" />
+            <path class="k" d="M-140 20 H140 V150 H-140 Z" fill="#B9B2A0" /><path class="kt" d="M-140 85 H140 M-70 20 V85 M0 85 V150 M70 20 V85" />
+            <ellipse cx="0" cy="20" rx="140" ry="22" class="k" fill="#5FA9A4" />
+            <text y="205" text-anchor="middle" font-size="46" fill="#2B1D14">OWN WELL</text>
+          </g></g>
+        </g></svg>
+      </div>
+
+      <!-- S6 HANDLE COMES OFF (25.15 - 28.88) -->
+      <div id="s6" class="layer scene clip" data-start="25.15" data-duration="3.73" data-track-index="1" data-track-kind="graphics" style="z-index:2"><svg width="1080" height="1920" viewBox="0 0 1080 1920"><g class="pz"><g id="p6stage"></g></g></svg></div>
+
+      <!-- S7 CUTAWAY (28.88 - 33.22) -->
+      <div id="s7" class="layer scene clip" data-start="28.88" data-duration="4.34" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920"><g class="pz">
+          <g transform="translate(0 140)"><g id="surf">
+            <path class="k" d="M0 560 H1080" />
+            <g transform="translate(540 560)">
+              <rect class="k" x="-90" y="-210" width="90" height="210" fill="url(#tealdots)" /><path class="k" d="M-90 -210 Q-45 -270 0 -210 Z" fill="#2E7D7A" /><path class="k" d="M0 -150 H70 V-120" fill="none" stroke-width="16" />
+            </g>
+          </g>
+          <rect id="soil" class="k" x="0" y="560" width="1080" height="600" fill="url(#earth)" />
+          <path id="wshaft" class="k" d="M470 560 V1000 H610 V560 Z" fill="#E9DDBF" />
+          <rect id="wwater" x="474" y="880" width="132" height="116" fill="url(#waterdots)" />
+          <path id="wline" class="kt" d="M474 880 q16 -10 33 0 t33 0 t33 0 t33 0" />
+          <g id="wlab"><rect class="k" x="400" y="1030" width="280" height="72" rx="36" fill="#EFE3C8" /><text x="540" y="1080" text-anchor="middle" font-size="46" fill="#2B1D14">THE WELL</text></g>
+          <g id="wq"><text x="760" y="860" text-anchor="middle" font-size="200" fill="#D6402B">?</text></g>
+          <g id="cess"><rect class="k" x="750" y="800" width="270" height="250" rx="10" fill="#F6ECD3" /><rect x="758" y="850" width="254" height="192" fill="url(#sludge)" /><path class="kt" d="M758 850 q20 -12 40 0 t40 0 t40 0 t40 0 t40 0 t40 0" /></g>
+          <g id="cesslab"><rect class="k" x="730" y="1070" width="310" height="72" rx="36" fill="#8A6A2E" /><text x="885" y="1120" text-anchor="middle" font-size="44" fill="#EFE3C8">CESSPIT</text></g>
+          <path id="leak" class="dr" pathLength="1" d="M752 940 C720 940 690 935 614 930" fill="none" stroke="#6B4F1F" stroke-width="22" stroke-linecap="round" />
+          <g id="drips" fill="#6B4F1F"><circle cx="690" cy="965" r="9" /><circle cx="650" cy="990" r="8" /><circle cx="630" cy="1015" r="7" /></g>
+          <g id="dist"><path d="M614 780 H746 M614 765 V795 M746 765 V795" stroke="#D6402B" stroke-width="9" fill="none" stroke-linecap="round" /><g transform="translate(680 700)"><rect class="k" x="-130" y="-48" width="260" height="96" rx="20" fill="#D6402B" /><text y="24" text-anchor="middle" font-size="64" fill="#EFE3C8">3 FEET</text></g></g>
+        </g></g></svg>
+      </div>
+
+      <!-- S8 LOOP: pump again + ask (33.22 - end) -->
+      <div id="s8" class="layer scene clip" data-start="33.22" data-duration="5.38" data-track-index="1" data-track-kind="graphics" style="z-index:2"><svg width="1080" height="1920" viewBox="0 0 1080 1920"><g class="pz"><g id="p8stage"></g></g></svg></div>
+
+      <!-- HUD -->
+      <div id="hud" class="layer clip" data-start="0" data-duration="38.6" data-track-index="5" data-track-kind="graphics" style="z-index:20">
+        <div class="chip" style="left:120px;background:var(--ink);color:var(--paper)">CASE 1854</div>
+        <div class="chip" style="left:372px;border:4px solid var(--ink);background:var(--paper);line-height:52px">HISTORY</div>
+        <svg width="1080" height="1920" style="position:absolute;left:0;top:0"><rect x="120" y="384" width="840" height="14" rx="7" fill="#D9C9A5" /><rect id="prog" x="120" y="384" width="840" height="14" rx="7" fill="#D6402B" /></svg>
+      </div>
+      <div id="caps" class="clip" data-start="0" data-duration="38.6" data-track-index="3" data-track-kind="captions" style="z-index:40"></div>
+      <div id="flash" class="layer clip" data-start="0" data-duration="38.6" data-track-index="6" style="z-index:30"></div>
+      <audio id="vo" src="voice.wav" data-start="0" data-duration="38.2" data-track-index="2" data-volume="1"></audio>
+    </div>
+
+    <script>
+      const END = 38.6;
+      // ---- reusable pump drawing (prefix keeps ids unique). Origin = base centre on the ground.
+      function pumpSVG(p) {
+        return `<g id="${p}pump">
+          <path class="k" d="M-140 0 H140 V-70 H-140 Z" fill="#B9B2A0" /><path class="kt" d="M-140 -35 H140 M-70 0 V-35 M0 -70 V-35 M70 0 V-35" />
+          <rect class="k" x="-62" y="-440" width="124" height="372" fill="url(#tealdots)" />
+          <rect class="k" x="-78" y="-92" width="156" height="34" fill="#2E7D7A" />
+          <path class="k" d="M-78 -440 Q0 -540 78 -440 Z" fill="#2E7D7A" />
+          <circle class="k" cx="0" cy="-520" r="14" fill="#E2A72E" />
+          <path class="k" d="M62 -290 H190 Q230 -290 230 -250 V-205 H196 V-250 H62 Z" fill="#2E7D7A" />
+          <path class="k" d="M162 -62 H258 L248 -140 H172 Z" fill="#E2A72E" /><path class="kt" d="M172 -105 H248" />
+          <g id="${p}hand"><g id="${p}handrot">
+            <path class="k" d="M-20 -385 L-330 -545" fill="none" stroke-width="22" />
+            <path class="k" d="M-20 -385 L-330 -545" fill="none" stroke="#E2A72E" stroke-width="10" />
+            <circle class="k" cx="-340" cy="-552" r="26" fill="#D6402B" />
+            <circle class="k" cx="-20" cy="-385" r="22" fill="#2B1D14" />
+          </g></g>
+        </g>`;
+      }
+      document.getElementById("p1stage").innerHTML = `
+        <g id="p1-ground"><path class="k" d="M0 1260 H1080 V1330 H0 Z" fill="url(#earth)" /></g>
+        <g id="p1-num"><g transform="translate(540 645)"><text id="p1-t" text-anchor="middle" font-size="290" fill="#D6402B" stroke="#2B1D14" stroke-width="10" paint-order="stroke" style="letter-spacing:-8px">600+</text></g></g>
+        <g transform="translate(540 1260) scale(1.1)">${pumpSVG("a")}</g>`;
+      document.getElementById("p6stage").innerHTML = `
+        <g><path class="k" d="M0 1260 H1080 V1330 H0 Z" fill="url(#earth)" /></g>
+        <g id="evid"><g transform="translate(270 960) rotate(-6)"><rect class="k" x="-160" y="-110" width="320" height="220" rx="8" fill="#F6ECD3" /><path d="M-120 -40 H120 M-120 20 H120 M-40 -90 V80 M60 -90 V80" stroke="#2B1D14" stroke-width="6" fill="none" /><g fill="#2B1D14"><circle cx="40" cy="-8" r="9" /><circle cx="28" cy="2" r="9" /><circle cx="52" cy="-2" r="9" /><circle cx="40" cy="14" r="9" /></g><circle cx="42" cy="0" r="40" fill="none" stroke="#D6402B" stroke-width="8" /><text y="150" text-anchor="middle" font-size="44" fill="#2B1D14">EVIDENCE</text></g></g>
+        <g transform="translate(600 1260) scale(1.1)">${pumpSVG("b")}</g>
+        <g id="hoff"><g transform="translate(590 480) rotate(3)"><rect class="k" x="-250" y="-62" width="500" height="124" rx="22" fill="#D6402B" /><text y="34" text-anchor="middle" font-size="80" fill="#EFE3C8">HANDLE OFF</text></g></g>`;
+      document.getElementById("p8stage").innerHTML = `
+        <g><path class="k" d="M0 1260 H1080 V1330 H0 Z" fill="url(#earth)" /></g>
+        <g id="p8-num"><g transform="translate(540 645)"><text text-anchor="middle" font-size="290" fill="#D6402B" stroke="#2B1D14" stroke-width="10" paint-order="stroke" style="letter-spacing:-8px">600+</text></g></g>
+        <g transform="translate(540 1260) scale(1.1)">${pumpSVG("c")}</g>
+        <g id="ask"><g transform="translate(540 1100)"><path class="k" d="M-380 -80 H380 Q410 -80 410 -50 V50 Q410 80 380 80 H-380 Q-410 80 -410 50 V-50 Q-410 -80 -380 -80 Z" fill="#2B1D14" /><text y="-4" text-anchor="middle" font-size="48" fill="#EFE3C8">FULL STORY ON OUR CHANNEL</text><text y="52" text-anchor="middle" font-size="40" fill="#E2A72E">FOLLOW FACTFRONTIER</text></g></g>`;
+
+      // ---- map marks (seeded, deterministic)
+      let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      const marksHost = document.getElementById("marks");
+      const mk = (x, y) => { const g = document.createElementNS("http://www.w3.org/2000/svg", "rect"); g.setAttribute("x", x - 11); g.setAttribute("y", y - 11); g.setAttribute("width", 22); g.setAttribute("height", 22); g.setAttribute("rx", 3); g.setAttribute("class", "mk"); marksHost.appendChild(g); return g; };
+      const farMarks = [[160,560],[230,610],[420,555],[520,590],[860,545],[930,600],[170,800],[250,860],[430,780],[500,860],[870,780],[240,1090],[420,1120],[880,1120],[960,1000]].map(([x,y]) => mk(x, y));
+      const nearMarks = []; for (let i = 0; i < 38; i++) { const a = rnd() * 6.283, r = 40 + Math.pow(rnd(), 1.4) * 120; nearMarks.push(mk(640 + Math.cos(a) * r, 935 + Math.sin(a) * r * 0.9)); }
+
+      // ---- sound effects: [file, time, volume]
+      const FX = [
+        ["impact-bass-1", 0.02, .3], ["pop", 1.7, .25], ["whoosh-short", 3.25, .3], ["pop", 3.5, .25], ["error", 7.85, .2],
+        ["whoosh-short", 8.88, .3], ["click-soft", 9.9, .4], ["pop", 11.9, .25], ["click-soft", 13.1, .3], ["click-soft", 13.7, .3], ["pop", 15.0, .2],
+        ["chime", 16.5, .3], ["whoosh-short", 17.1, .3], ["pop", 18.0, .25], ["sparkle", 19.6, .3], ["chime", 20.4, .25],
+        ["whoosh-short", 21.38, .3], ["pop", 21.7, .3], ["pop", 22.6, .3], ["whoosh-short", 25.12, .3], ["click-soft", 26.4, .4], ["impact-bass-2", 27.9, .3],
+        ["whoosh-short", 28.84, .3], ["pop", 29.9, .25], ["pop", 30.5, .3], ["error", 31.6, .2], ["pop", 32.0, .3],
+        ["whoosh-short", 33.2, .3], ["pop", 33.9, .3], ["click-soft", 36.2, .4], ["pop", 36.9, .3]
+      ];
+      const root = document.getElementById("root");
+      FX.forEach(([f, t, v], i) => {
+        const a = document.createElement("audio");
+        a.id = "fx" + i; a.src = "assets/sfx/" + f + ".mp3";
+        a.setAttribute("data-start", t); a.setAttribute("data-duration", 1.2); a.setAttribute("data-track-index", 7 + (i % 2)); a.setAttribute("data-volume", v);
+        root.appendChild(a);
+      });
+
+      // ---- captions: up to 3 words, the spoken word turns red
+      const FIXW = { dont: "don't", brewerys: "brewery's", eighteen: "1854", fifty: "", four: "" };
+      const W = [];
+      window.WORDS.forEach(w => { const k = w[0].replace(/[.,?!]/g, ""); if (k === "eighteen") W.push(["1854", w[1], window.WORDS[window.WORDS.findIndex(x => x[0] === "four")][2]]); else if (k === "fifty" || k === "four") return; else W.push([FIXW[w[0]] || w[0], w[1], w[2]]); });
+      const cues = []; let g = [];
+      W.forEach((w, i) => {
+        g.push(w);
+        const nx = W[i + 1], len = g.map(x => x[0]).join(" ").length;
+        if (!nx || /[.!?:,]$/.test(w[0]) || g.length === 3 || nx[0] === "Why" || nx[1] - w[2] > 0.3 || len + nx[0].length + 1 > 18) { cues.push(g); g = []; }
+      });
+      const capHost = document.getElementById("caps");
+      cues.forEach((c, i) => {
+        const el = document.createElement("div");
+        el.className = "cap"; el.id = "cap" + i;
+        el.innerHTML = c.map((w, j) => `<span class="w" id="cap${i}w${j}">${w[0]}</span>`).join(" ");
+        capHost.appendChild(el);
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const pop = (sel, t, d = 0.35) => tl.fromTo(sel, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: d, ease: "back.out(2)" }, t);
+      const draw = (sel, t, d = 0.4) => tl.fromTo(sel, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d, ease: "power2.out" }, t);
+      const show = (sel, t, d = 0.25) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d }, t);
+      const slam = (sel, t, from = 1.6) => tl.fromTo(sel, { scale: from, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.25, ease: "power3.in" }, t);
+
+      // progress line + scene push-ins
+      tl.fromTo("#prog", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 38, ease: "none" }, 0);
+      [["s1", 0, 3.3], ["s2", 3.3, 5.62], ["s3", 8.92, 8.23], ["s4", 17.15, 4.25], ["s5", 21.4, 3.75], ["s6", 25.15, 3.73], ["s7", 28.88, 4.34], ["s8", 33.22, 5.38]].forEach(([id, s, d]) => {
+        if (s > 0) { tl.fromTo(`#${id} svg`, { scale: 1.06, transformOrigin: "50% 40%" }, { scale: 1, duration: 0.35, ease: "power2.out" }, s); tl.fromTo("#flash", { opacity: 0.35 }, { opacity: 0, duration: 0.25, immediateRender: false }, s + 0.02); }
+        if (id !== "s3") tl.fromTo(`#${id} .pz`, { scale: 1 }, { scale: 1.04, svgOrigin: "540 800", duration: d, ease: "none" }, s);
+      });
+
+      // S1 HOOK: pump + 600+ from frame 0
+      tl.fromTo("#p1-num", { scale: 1.18, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, ease: "power2.out" }, 0);
+      tl.fromTo("#ahandrot", { rotation: 0, svgOrigin: "-20 -385" }, { rotation: -14, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 5 }, 0.2);
+      tl.fromTo("#p1-t", { opacity: 1 }, { opacity: 1, duration: .1 }, 0);
+      tl.fromTo("#p1-num", { y: 0 }, { y: -10, duration: 0.55, ease: "sine.inOut", yoyo: true, repeat: 5, immediateRender: false }, 0.4);
+
+      // S2 TOWN: houses already there; cloud rolls in, crosses on doors, stamp
+      tl.fromTo("#town", { y: 0 }, { y: 0, duration: .1 }, 3.3);
+      show("#cloud1", 3.5, 0.4); tl.fromTo("#cloud1", { x: -120 }, { x: 60, duration: 5, ease: "none" }, 3.5);
+      show("#cloud2", 4.4, 0.4); tl.fromTo("#cloud2", { x: 100 }, { x: -60, duration: 4.4, ease: "none" }, 4.4);
+      pop("#s2date", 3.5, 0.3);
+      ["#dx1", "#dx2", "#dx3"].forEach((s, i) => draw(s, 5.9 + i * 0.35, 0.3));
+      tl.fromTo("#stamp", { scale: 1.8, opacity: 0, transformOrigin: "50% 50%", rotation: -3 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.25, ease: "power3.in" }, 7.9);
+      tl.fromTo("#stamp", { y: 0 }, { y: -4, duration: .1 }, 8.2);
+
+      // S3 MAP
+      tl.fromTo("#mapcard", { scale: 0.92, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.4, ease: "power2.out" }, 8.95);
+      pop("#docchip", 9.35, 0.3);
+      ["#st1", "#st2", "#st3", "#st4", "#st5"].forEach((s, i) => draw(s, 10.0 + i * 0.12, 0.8));
+      tl.fromTo("#blocks", { opacity: 0 }, { opacity: .55, duration: 0.5 }, 10.6);
+      tl.fromTo("#penc", { x: -40, y: 80, opacity: 0 }, { x: 40, y: -40, opacity: 1, duration: 1.2, ease: "power1.inOut" }, 10.0);
+      tl.to("#penc", { opacity: 0, duration: 0.3 }, 11.4);
+      pop("#pumpdot", 11.9, 0.35); tl.to("#docchip", { opacity: 0, duration: 0.25 }, 14.4);
+      farMarks.forEach((m, i) => tl.fromTo(m, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.2, ease: "back.out(3)" }, 13.1 + i * 0.1));
+      nearMarks.forEach((m, i) => tl.fromTo(m, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.2, ease: "back.out(3)" }, 14.95 + i * 0.045));
+      tl.fromTo("#s3z", { scale: 1 }, { scale: 1.12, svgOrigin: "640 935", duration: 2.6, ease: "power2.inOut" }, 14.6);
+      draw("#pumpring", 16.1, 0.6);
+      pop("#pumplab", 16.55, 0.3);
+
+      // S4 BREWERY
+      tl.fromTo("#brew", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 17.2);
+      pop("#barrels", 17.7, 0.3);
+      tl.fromTo("#smoke", { y: 0 }, { y: -60, duration: 3, ease: "none" }, 17.2);
+      tl.to("#lights rect", { fill: "#F4D98A", duration: 0.2, stagger: 0.25 }, 18.5);
+      tl.fromTo("#zero", { scale: 1.8, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.3, ease: "power3.in" }, 19.65);
+
+      // S5 BEER OR WELL
+      tl.fromTo("#whyq", { scale: 1.5, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.25, ease: "power3.in" }, 21.44);
+      tl.to("#whyq", { opacity: 0, duration: 0.2 }, 22.3);
+      pop("#mug", 21.7, 0.4); show("#orlab", 22.95, 0.2); pop("#well", 23.3, 0.4);
+      tl.fromTo("#mug", { rotation: 0 }, { rotation: -2, duration: .5, yoyo: true, repeat: 3, ease: "sine.inOut", transformOrigin: "50% 100%" }, 22.2);
+
+      // S6 HANDLE OFF
+      tl.fromTo("#evid", { x: -500, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 25.2);
+      tl.fromTo("#bhandrot", { rotation: 0, svgOrigin: "-20 -385" }, { rotation: 10, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 1 }, 26.2);
+      tl.fromTo("#bhand", { x: 0, y: 0, rotation: 0, svgOrigin: "-20 -385" }, { x: -240, y: -340, rotation: -40, opacity: 0, duration: 1.0, ease: "power2.in" }, 27.6);
+      tl.fromTo("#hoff", { scale: 1.8, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.3, ease: "power3.in" }, 28.0);
+
+      // S7 CUTAWAY
+      tl.fromTo("#soil", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 28.9);
+      show("#wshaft", 29.0, 0.3); show("#wwater", 29.2, 0.3); show("#wline", 29.2, 0.3);
+      tl.fromTo("#wline", { x: 0 }, { x: 22, duration: 0.8, ease: "sine.inOut", yoyo: true, repeat: 5 }, 29.4);
+      pop("#wlab", 29.5, 0.3); pop("#wq", 29.85, 0.4);
+      tl.to("#wq", { opacity: 0, duration: 0.2 }, 30.35);
+      tl.fromTo("#cess", { x: 260, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 30.4);
+      pop("#cesslab", 30.9, 0.3);
+      draw("#leak", 31.55, 0.8);
+      tl.fromTo("#drips circle", { opacity: 0, y: -10 }, { opacity: 1, y: 8, duration: 0.3, stagger: 0.2 }, 32.2);
+      tl.fromTo("#dist", { scale: 0, opacity: 0, transformOrigin: "50% 100%" }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2)" }, 31.5);
+
+      // S8 LOOP + ASK
+      tl.fromTo("#p8-num", { scale: 0, transformOrigin: "50% 50%", opacity: 0 }, { scale: 1, opacity: 1, duration: 0.01 }, 33.22);
+      tl.fromTo("#p8-num", { scale: 1.3, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 33.25);
+      tl.fromTo("#ask", { scale: 0.7, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)" }, 33.5);
+            tl.fromTo("#chandrot", { rotation: 0, svgOrigin: "-20 -385" }, { rotation: -14, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 7 }, 34.0);
+      tl.to("#ask", { opacity: 0, scale: 0.9, transformOrigin: "50% 50%", duration: 0.2 }, 35.9);
+
+      // captions
+      cues.forEach((c, i) => {
+        const start = i === 0 ? 0 : c[0][1];
+        const end = i < cues.length - 1 ? cues[i + 1][0][1] : 38.1;
+        tl.fromTo("#cap" + i, { opacity: 0, scale: 0.92, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, start);
+        tl.set("#cap" + i, { opacity: 0 }, end);
+        c.forEach((w, j) => {
+          const wEnd = j < c.length - 1 ? c[j + 1][1] : end;
+          tl.set(`#cap${i}w${j}`, { color: "#D6402B" }, Math.max(start, w[1])).set(`#cap${i}w${j}`, { color: "#2B1D14" }, wEnd);
+        });
+      });
+
+      tl.set({}, {}, END);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
