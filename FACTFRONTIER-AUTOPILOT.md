@@ -18,7 +18,18 @@ This replaces the "get a yes before posting" rule **for FactFrontier only**. Eve
 Shorts go to YouTube Shorts, Instagram Reels and the FactFrontier Facebook Page.
 Saturday's deep dive goes to YouTube (normal video) and Facebook (`create_video_post`), not Instagram.
 Week 1 topics are fixed: Mon toilet water · Tue GPS · Wed microwave · Thu sleep · Fri+Sat+Sun "How tap water gets to your home".
-After that, pick the next topic in each series yourself; never repeat one in `factfrontier/LOG.md`.
+Week 2 topics (owner approved 2026-12-14), facts checked:
+| Date | Topic | Facts to use (and limits) |
+|---|---|---|
+| Mon 14 Dec | Where does the toilet waste on a plane go? | Vacuum toilet: a valve opens, lower pressure on the tank side pulls everything down fast; in flight the cabin-to-outside pressure difference does the work, on the ground a vacuum pump. Waste goes to a sealed tank at the back; planes do not dump it in flight; after landing a service truck ("honey truck") sucks it out. Do not mention "blue ice". |
+| Tue 15 Dec | Why your touchscreen ignores gloves | Capacitive screen: a grid of electrodes holds a tiny electric field; a bare fingertip conducts and changes it at that spot; an ordinary glove does not conduct, so nothing changes. Touchscreen gloves have conductive thread in the fingertips. |
+| Wed 16 Dec | Why popcorn pops | Each kernel holds a little water inside a hard, sealed shell. Heat turns it to steam, pressure builds, the shell bursts and the soft starch puffs into foam that sets. No exact temperatures or pressures. |
+| Thu 17 Dec | Why we hiccup | The diaphragm (breathing muscle under the lungs) twitches suddenly, air rushes in, and the vocal cords snap shut, making the "hic". Say the exact cause is often unknown; no cures promised. |
+| Fri 18 Dec | Teaser: "Your house key has a secret code cut into it" | Ends "Full video tomorrow". |
+| Sat 19 Dec | Deep dive: how a lock and key really work (16:9, 4-6 min) | Pin tumbler: pairs of pins of different lengths, springs push them down, the right key lifts every gap to the shear line, the plug turns. Linus Yale Jr. made the modern flat-key pin tumbler lock in the 1860s (no single year). A wooden pin lock was found in the ruins of Sargon II's palace at Khorsabad (about 2,700 years old). Do not say 4,000 or 6,000 years. |
+| Sun 20 Dec | Best bit: the ancient wooden lock from Khorsabad | Same facts as Saturday. Ends "Full video on our channel". |
+After week 2, pick the next topic in each series yourself; never repeat one in `factfrontier/LOG.md`.
+Shorts: 35-45 s. YouTube data (2026-12-14): the 41 s octopus kept 58 % of viewers, the 71 s water short 33 %.
 
 ## Rules for every video
 - English voice, Kokoro `am_michael`, speed 1.12. Captions ≤ 3 words, spoken word in red.
