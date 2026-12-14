@@ -17,7 +17,7 @@ This replaces the "get a yes before posting" rule **for FactFrontier only**. Eve
 
 Shorts go to YouTube Shorts, Instagram Reels and the FactFrontier Facebook Page.
 Saturday's deep dive goes to YouTube (normal video) and Facebook (`create_video_post`), not Instagram.
-Week 1 topics are fixed: Mon toilet water · Tue GPS · Wed microwave · Thu sleep · Fri+Sat+Sun "How tap water gets to your home".
+Week 1 (11-13 Dec) is done: octopus, water teaser, tap-water deep dive, water pump. Its other planned topics were dropped.
 Week 2 topics (owner approved 2026-12-14), facts checked:
 | Date | Topic | Facts to use (and limits) |
 |---|---|---|
