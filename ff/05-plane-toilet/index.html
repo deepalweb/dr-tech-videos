@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!-- FactFrontier #5: where does a plane toilet go? Line-art cutaway on grid paper, English voice (Kokoro am_michael). -->
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #F8F8F8; }
+      body { font-family: "Inter", sans-serif; font-weight: 800; color: #111111; }
+      .paper { background-color: #F8F8F8; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M0 0.5H120M0.5 0V120' stroke='%23E6E6E6' stroke-width='2'/%3E%3C/svg%3E"); }
+      .layer, .in { position: absolute; inset: 0; }
+      .scene svg { position: absolute; left: 0; top: 0; }
+      svg text { font-family: "Inter", sans-serif; font-weight: 900; }
+      .k { stroke: #1A1A1A; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+      .kt { stroke: #1A1A1A; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+      .dr { stroke-dasharray: 1 1; }
+      #caps { position: absolute; left: 0; top: 1330px; width: 1080px; height: 160px; }
+      .cap { font-weight: 900; position: absolute; left: 0; top: 0; width: 1080px; text-align: center; font-size: 84px; line-height: 1.25; opacity: 0;
+        text-shadow: 0 0 6px #F8F8F8, 0 0 12px #F8F8F8, 0 0 18px #F8F8F8; white-space: nowrap; }
+      .cap .w { color: #111111; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="40.4" data-width="1080" data-height="1920">
+      <svg width="0" height="0" style="position:absolute"><defs>
+        <g id="plane">
+          <path class="k" fill="#C9E3F2" d="M-260 -60 L-430 -200 H-340 L-120 -85 Z" />
+          <path class="k" fill="#B7B7B2" d="M-40 30 L-210 170 H-130 L120 30 Z" />
+          <path class="k" fill="#fff" d="M-390 -40 Q-390 -85 -340 -85 H230 Q420 -85 450 -5 Q420 70 230 70 H-340 Q-390 70 -390 30 Z" />
+          <path d="M-380 25 H425" stroke="#E63B37" stroke-width="10" stroke-linecap="round" fill="none" />
+          <g fill="#C9E3F2" class="kt"><circle cx="-150" cy="-30" r="14" /><circle cx="-90" cy="-30" r="14" /><circle cx="-30" cy="-30" r="14" /><circle cx="30" cy="-30" r="14" /><circle cx="90" cy="-30" r="14" /><circle cx="150" cy="-30" r="14" /><path d="M300 -50 Q350 -55 380 -30 H300 Z" /></g>
+        </g>
+        <g id="tank"><path class="k" fill="#C7C7C2" d="M70 -210 H190 V0 H70 Z" /></g>
+        <g id="bowl">
+          <path class="k" fill="#fff" d="M-150 0 H110 V40 C110 130 40 150 -20 150 C-90 150 -150 110 -150 40 Z" />
+          <path fill="#A9D3F0" d="M-112 82 C-95 128 -55 140 -20 140 C20 140 60 128 78 82 C40 96 -60 96 -112 82 Z" />
+          <rect class="k" x="-170" y="-26" width="290" height="26" rx="13" fill="#E8E8E4" />
+        </g>
+        <g id="gear"><circle r="34" fill="#fff" class="k" /><path class="kt" d="M-34 0 H34 M0 -34 V34 M-24 -24 L24 24 M-24 24 L24 -24" /><circle r="9" fill="#1A1A1A" /></g>
+        <g id="cloud"><path class="k" fill="#fff" d="M-90 20 C-130 20 -130 -30 -85 -30 C-80 -75 -10 -80 10 -40 C50 -60 100 -30 85 5 C120 10 115 40 80 40 H-70 C-85 40 -90 30 -90 20 Z" /></g>
+      </defs></svg>
+
+      <div id="bg" class="layer paper clip" data-start="0" data-duration="40.4" data-track-index="0"></div>
+
+      <!-- S1 HOOK -->
+      <div id="s1" class="layer scene clip" data-start="0" data-duration="4.06" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in paper"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <g id="h-clouds"><g transform="translate(180 640) scale(.9)"><use href="#cloud" /></g><g transform="translate(900 1100) scale(1.1)"><use href="#cloud" /></g></g>
+          <g transform="translate(540 860) scale(0.95)"><g id="h-bob"><use href="#plane" /></g></g>
+          <path id="h-arrow" class="dr" pathLength="1" d="M330 960 V1120" stroke="#8E8E8A" stroke-width="16" stroke-linecap="round" stroke-dasharray="1 1" fill="none" />
+          <path id="h-arrowhead" d="M290 1090 L330 1150 L370 1090 Z" fill="#8E8E8A" />
+          <path id="h-x" class="dr" pathLength="1" d="M265 1010 L395 1140 M395 1010 L265 1140" stroke="#E63B37" stroke-width="22" stroke-linecap="round" fill="none" />
+          <g id="h-ban"><g transform="translate(540 370) rotate(-2)"><rect class="k" x="-370" y="-74" width="740" height="148" rx="28" fill="#E63B37" /><text x="0" y="28" text-anchor="middle" font-size="64" fill="#fff">WHERE DOES IT GO?</text></g></g>
+          <g id="h-sub"><rect class="k" x="270" y="450" width="540" height="72" rx="36" fill="#111" /><text x="540" y="500" text-anchor="middle" font-size="40" fill="#F2C230">PLANE TOILET</text></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S2 PROMISE -->
+      <div id="s2" class="layer scene clip" data-start="4.06" data-duration="3.62" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in paper"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <g id="c1"><g transform="translate(300 700) rotate(-4)"><rect class="k" x="-100" y="-140" width="200" height="280" rx="24" fill="#FFE9A8" /><text y="50" text-anchor="middle" font-size="150" fill="#111">1</text></g></g>
+          <g id="c2"><g transform="translate(540 680)"><rect class="k" x="-100" y="-140" width="200" height="280" rx="24" fill="#C9E3F2" /><text y="50" text-anchor="middle" font-size="150" fill="#111">2</text></g></g>
+          <g id="c3"><g transform="translate(780 700) rotate(4)"><rect class="k" x="-100" y="-140" width="200" height="280" rx="24" fill="#F6C1B3" /><text y="50" text-anchor="middle" font-size="150" fill="#111">3</text></g></g>
+          <g id="l1"><text x="300" y="930" text-anchor="middle" font-size="46" fill="#555">FLUSH</text></g>
+          <g id="l2"><text x="540" y="930" text-anchor="middle" font-size="46" fill="#555">SUCTION</text></g>
+          <g id="l3"><text x="780" y="930" text-anchor="middle" font-size="46" fill="#555">???</text></g>
+          <g id="sur"><g transform="translate(540 1090) rotate(-3)"><rect class="k" x="-330" y="-66" width="660" height="132" rx="26" fill="#F2C230" /><text y="32" text-anchor="middle" font-size="54" fill="#111">LAST ONE SURPRISES</text></g></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S3 STEP 1: press flush, valve opens -->
+      <div id="s3" class="layer scene clip" data-start="7.68" data-duration="5.56" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in paper"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <g id="f1-chip"><rect x="410" y="385" width="260" height="70" rx="35" fill="#111" /><text x="540" y="435" text-anchor="middle" font-size="40" fill="#F2C230">STEP 1</text></g>
+          <g id="toil"><g transform="translate(560 850) scale(1.8)"><use href="#tank" /><use href="#bowl" /></g></g>
+          <g id="btn"><circle class="k" cx="794" cy="505" r="38" fill="#E63B37" /></g>
+          <g id="press"><rect class="k" x="700" y="395" width="170" height="62" rx="31" fill="#111" /><text x="785" y="438" text-anchor="middle" font-size="36" fill="#F2C230">PRESS</text></g>
+          <rect class="k" x="530" y="1118" width="20" height="95" fill="#E8E8E4" /><rect class="k" x="530" y="1118" width="20" height="95" fill="#E8E8E4" />
+          <path d="M470 1120 V1230 M610 1120 V1230" class="k" fill="none" />
+          <g id="valve"><rect class="k" x="470" y="1116" width="140" height="16" rx="8" fill="#111" /></g>
+          <g id="lab-valve"><rect class="k" x="660" y="1070" width="220" height="74" rx="37" fill="#F2C230" /><text x="770" y="1122" text-anchor="middle" font-size="46" fill="#111">VALVE</text></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S4 LOOP 1: the real force is invisible -->
+      <div id="s4" class="layer scene clip" data-start="13.24" data-duration="1.04" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in paper"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz" id="s4z">
+          <g transform="translate(560 850) scale(1.8)" opacity=".35"><use href="#bowl" /></g>
+          <g id="inv" fill="none" stroke="#2F7FD1" stroke-width="12" stroke-linecap="round" stroke-dasharray="6 22"><path d="M540 1010 V1230 M470 1010 V1230 M610 1010 V1230" /></g>
+          <g id="q"><text x="540" y="780" text-anchor="middle" font-size="340" fill="#E63B37">?</text></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S5 STEP 2: low pressure pipe pulls -->
+      <div id="s5" class="layer scene clip" data-start="14.28" data-duration="6.44" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in paper"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <g id="f2-chip"><rect x="410" y="385" width="260" height="70" rx="35" fill="#111" /><text x="540" y="435" text-anchor="middle" font-size="40" fill="#F2C230">STEP 2</text></g>
+          <g transform="translate(560 720) scale(1.5)"><use href="#bowl" /></g>
+          <rect x="487" y="948" width="86" height="300" fill="#fff" /><path d="M487 940 V1250 M573 940 V1250" class="k" fill="none" />
+          <g id="v2" transform="translate(530 945)"><rect class="k" x="-43" y="-8" width="86" height="14" rx="7" fill="#111" transform="rotate(-80 -43 0)" /></g>
+          <g id="dots-hi" fill="#5AA9E6"></g>
+          <g id="dots-lo" fill="#5AA9E6"></g>
+          <g id="waste"><circle class="kt" cx="500" cy="868" r="20" fill="#9A6A3C" /><circle class="kt" cx="545" cy="890" r="16" fill="#9A6A3C" /><circle class="kt" cx="525" cy="838" r="14" fill="#9A6A3C" /></g>
+          <g id="lab-hi"><rect class="k" x="30" y="560" width="250" height="120" rx="24" fill="#C9E3F2" /><text x="155" y="610" text-anchor="middle" font-size="40" fill="#111">CABIN</text><text x="155" y="660" text-anchor="middle" font-size="46" fill="#E63B37">HIGH</text></g>
+          <g id="lab-lo"><rect class="k" x="690" y="1010" width="260" height="120" rx="24" fill="#FFE9A8" /><text x="820" y="1060" text-anchor="middle" font-size="40" fill="#111">PIPE</text><text x="820" y="1110" text-anchor="middle" font-size="46" fill="#E63B37">LOW</text></g>
+          <path id="lo-arrow" class="dr" pathLength="1" d="M690 1060 H590" stroke="#E63B37" stroke-width="8" stroke-linecap="round" fill="none" />
+          <g id="rush"><path d="M660 780 V1000" stroke="#2F7FD1" stroke-width="22" stroke-linecap="round" fill="none" /><path d="M620 980 L660 1040 L700 980 Z" fill="#2F7FD1" stroke="#2F7FD1" stroke-width="6" stroke-linejoin="round" /></g>
+          <g id="lab-rush"><rect class="k" x="610" y="580" width="320" height="70" rx="35" fill="#2F7FD1" /><text x="770" y="628" text-anchor="middle" font-size="36" fill="#fff">AIR RUSHES IN</text></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S6 IN FLIGHT: thin air outside -->
+      <div id="s6" class="layer scene clip" data-start="20.72" data-duration="2.46" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in paper"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <g id="f6-chip"><rect x="310" y="385" width="460" height="70" rx="35" fill="#111" /><text x="540" y="435" text-anchor="middle" font-size="40" fill="#F2C230">IN FLIGHT</text></g>
+          <g id="dots-out" fill="#5AA9E6"></g>
+          <g transform="translate(540 830) scale(1.1)"><g id="p6"><use href="#plane" />
+            <g id="dots-cab" fill="#5AA9E6"></g>
+            <rect class="k" x="-345" y="-42" width="130" height="78" rx="10" fill="#F2C230" />
+            <path class="k" d="M-280 36 V120" fill="none" />
+          </g></g>
+          <path id="vent" d="M300 940 V1030" stroke="#2F7FD1" stroke-width="16" stroke-linecap="round" stroke-dasharray="6 16" fill="none" />
+          <g id="lab-out"><rect class="k" x="540" y="560" width="400" height="76" rx="38" fill="#fff" /><text x="740" y="612" text-anchor="middle" font-size="40" fill="#111">THIN AIR OUTSIDE</text></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S7 ON THE GROUND: vacuum pump -->
+      <div id="s7" class="layer scene clip" data-start="23.18" data-duration="2.24" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in paper"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <g id="f7-chip"><rect x="310" y="385" width="460" height="70" rx="35" fill="#111" /><text x="540" y="435" text-anchor="middle" font-size="40" fill="#F2C230">ON THE GROUND</text></g>
+          <path d="M-20 1060 H1100" class="k" fill="none" /><rect x="-20" y="1062" width="1120" height="240" fill="#E8D5A8" />
+          <g transform="translate(560 830) scale(1.0)"><use href="#plane" /><rect class="k" x="-345" y="-42" width="130" height="78" rx="10" fill="#F2C230" /></g>
+          <g id="pump"><rect class="k" x="150" y="920" width="230" height="140" rx="18" fill="#C9E3F2" /><g transform="translate(265 985) scale(1.1)"><g id="gear-spin"><use href="#gear" /></g></g></g>
+          <path id="pump-pipe" d="M265 920 C265 880 255 870 255 830" class="k" fill="none" stroke-width="12" />
+          <g id="lab-pump"><rect class="k" x="520" y="1110" width="420" height="80" rx="40" fill="#111" /><text x="730" y="1166" text-anchor="middle" font-size="46" fill="#F2C230">VACUUM PUMP</text></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S8 LOOP 2: where does it end up -->
+      <div id="s8" class="layer scene clip" data-start="25.42" data-duration="2.06" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in paper"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz" id="s8z">
+          <g transform="translate(540 860) scale(1.1)"><use href="#plane" /></g>
+          <rect id="ghost" x="220" y="805" width="150" height="86" rx="12" fill="#fff" stroke="#E63B37" stroke-width="7" stroke-dasharray="14 10" />
+          <g id="q8"><text x="295" y="740" text-anchor="middle" font-size="300" fill="#E63B37">?</text></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S9 STEP 3: sealed tank, no dumping -->
+      <div id="s9" class="layer scene clip" data-start="27.48" data-duration="4.08" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in paper"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <g id="f9-chip"><rect x="410" y="385" width="260" height="70" rx="35" fill="#111" /><text x="540" y="435" text-anchor="middle" font-size="40" fill="#F2C230">STEP 3</text></g>
+          <g transform="translate(540 860) scale(1.1)"><use href="#plane" /></g>
+          <g id="tank9"><rect class="k" x="220" y="805" width="150" height="86" rx="12" fill="#F2C230" /><g class="kt" stroke-width="3"><path d="M235 835 H355 M235 858 H355" /></g></g>
+          <g id="lab-tank"><rect class="k" x="130" y="560" width="340" height="76" rx="38" fill="#111" /><text x="300" y="612" text-anchor="middle" font-size="40" fill="#F2C230">SEALED TANK</text></g>
+          <path id="ptr" d="M295 640 V790" class="dr" pathLength="1" stroke="#111" stroke-width="8" stroke-linecap="round" fill="none" />
+          <path id="dump" d="M620 960 V1130" stroke="#8E8E8A" stroke-width="16" stroke-linecap="round" stroke-dasharray="26 18" fill="none" /><path id="dumph" d="M580 1110 L620 1170 L660 1110 Z" fill="#8E8E8A" />
+          <path id="dump-x" class="dr" pathLength="1" d="M550 1020 L690 1160 M690 1020 L550 1160" stroke="#E63B37" stroke-width="22" stroke-linecap="round" fill="none" />
+          <g id="lab-nd"><rect class="k" x="660" y="1040" width="300" height="76" rx="38" fill="#E63B37" /><text x="810" y="1092" text-anchor="middle" font-size="40" fill="#fff">NO DUMPING</text></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S10 service truck sucks it out -->
+      <div id="s10" class="layer scene clip" data-start="31.56" data-duration="3.2" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in paper"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <path d="M-20 1060 H1100" class="k" fill="none" /><rect x="-20" y="1062" width="1120" height="240" fill="#E8D5A8" />
+          <g id="plane10"><g transform="translate(620 800)"><use href="#plane" /><rect class="k" x="-345" y="-42" width="130" height="78" rx="10" fill="#F2C230" /></g></g>
+          <g id="truck"><g transform="translate(230 1040)">
+            <rect class="k" x="-170" y="-170" width="230" height="150" rx="26" fill="#F2C230" />
+            <path class="k" fill="#C9E3F2" d="M60 -120 H110 L150 -70 V-20 H60 Z" /><rect class="k" x="60" y="-20" width="90" height="0" />
+            <circle class="k" cx="-90" cy="-2" r="34" fill="#444" /><circle class="k" cx="100" cy="-2" r="34" fill="#444" />
+            <text x="-55" y="-80" text-anchor="middle" font-size="48" fill="#111">TANK</text>
+          </g></g>
+          <path id="hose" d="M170 870 C170 800 310 880 340 800" class="k" fill="none" stroke-width="14" />
+          <path id="hose-flow" d="M340 800 C310 880 170 800 170 870" fill="none" stroke="#2F7FD1" stroke-width="8" stroke-linecap="round" stroke-dasharray="4 20" />
+          <g id="lab-truck"><rect class="k" x="150" y="1130" width="400" height="76" rx="38" fill="#111" /><text x="350" y="1182" text-anchor="middle" font-size="40" fill="#F2C230">SERVICE TRUCK</text></g>
+          <g id="lab-suck"><rect class="k" x="600" y="1130" width="340" height="76" rx="38" fill="#2F7FD1" /><text x="770" y="1182" text-anchor="middle" font-size="40" fill="#fff">SUCKS IT OUT</text></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S11 ASK, then back to the opening picture (loop) -->
+      <div id="s11" class="layer scene clip" data-start="34.76" data-duration="5.64" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in paper"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <g id="e-clouds"><g transform="translate(180 640) scale(.9)"><use href="#cloud" /></g><g transform="translate(900 1100) scale(1.1)"><use href="#cloud" /></g></g>
+          <g transform="translate(540 900) scale(0.95)"><g id="e-bob"><use href="#plane" /></g></g>
+          <g id="ask"><path class="k" d="M170 300 H910 Q940 300 940 330 V470 Q940 500 910 500 H600 L540 560 L520 500 H170 Q140 500 140 470 V330 Q140 300 170 300 Z" fill="#fff" />
+            <text x="540" y="385" text-anchor="middle" font-size="54" fill="#111">WHICH TOILET NEXT?</text>
+            <text x="540" y="460" text-anchor="middle" font-size="44" fill="#E63B37">COMMENT BELOW</text></g>
+          <g id="e-ban"><g transform="translate(540 370) rotate(-2)"><rect class="k" x="-370" y="-74" width="740" height="148" rx="28" fill="#E63B37" /><text x="0" y="28" text-anchor="middle" font-size="64" fill="#fff">WHERE DOES IT GO?</text></g></g>
+        </g></svg></div>
+      </div>
+
+      <!-- progress: one segment per step -->
+      <div id="prog" class="layer clip" data-start="4.06" data-duration="30.7" data-track-index="4" data-track-kind="graphics" style="z-index:20">
+        <svg width="1080" height="400" viewBox="0 0 1080 400" style="position:absolute;left:0;top:0">
+          <g fill="#DCDCD8"><rect x="190" y="300" width="220" height="22" rx="11" /><rect x="430" y="300" width="220" height="22" rx="11" /><rect x="670" y="300" width="220" height="22" rx="11" /></g>
+          <g fill="#E63B37"><rect id="pg1" x="190" y="300" width="220" height="22" rx="11" /><rect id="pg2" x="430" y="300" width="220" height="22" rx="11" /><rect id="pg3" x="670" y="300" width="220" height="22" rx="11" /></g>
+          <rect id="pg3ring" x="664" y="294" width="232" height="34" rx="17" fill="none" stroke="#F2C230" stroke-width="6" />
+        </svg>
+      </div>
+
+      <div id="caps" class="clip" data-start="0" data-duration="40.4" data-track-index="3" data-track-kind="captions" style="z-index:40"></div>
+      <audio id="vo" src="voice.wav" data-start="0" data-duration="40.0" data-track-index="2" data-volume="1"></audio>
+    </div>
+
+    <script src="assets/words.js"></script>
+    <script>
+      const END = 40.4;
+      // ---- sound effects: [file, time, volume]
+      const FX = [
+        ["impact-bass-1", 0.02, .25], ["error", 2.7, .22], ["whoosh-short", 3.98, .3],
+        ["pop", 4.5, .3], ["pop", 4.66, .3], ["pop", 4.82, .3], ["chime", 6.9, .3],
+        ["whoosh-short", 7.62, .3], ["pop", 8.0, .3], ["click-soft", 9.5, .5], ["pop", 11.3, .3], ["click-soft", 11.25, .5],
+        ["whoosh-short", 13.2, .3], ["ping", 13.5, .3],
+        ["whoosh-short", 14.22, .3], ["pop", 15.8, .3], ["pop", 16.7, .3], ["whoosh-short", 17.4, .3], ["whoosh-short", 19.7, .25],
+        ["whoosh-short", 20.66, .3], ["pop", 21.9, .3],
+        ["whoosh-short", 23.12, .3], ["click-soft", 24.0, .5], ["click-soft", 24.4, .5],
+        ["whoosh-short", 25.36, .3], ["ping", 25.9, .3],
+        ["whoosh-short", 27.42, .3], ["pop", 27.6, .3], ["error", 30.0, .25],
+        ["whoosh-short", 31.5, .3], ["pop", 32.5, .3], ["pop", 33.2, .3],
+        ["whoosh-short", 34.7, .3], ["pop", 34.95, .3], ["click-soft", 37.9, .5], ["pop", 38.35, .3]
+      ];
+      const root = document.getElementById("root");
+      FX.forEach(([f, t, v], i) => {
+        const a = document.createElement("audio");
+        a.id = "fx" + i; a.src = "assets/sfx/" + f + ".mp3";
+        a.setAttribute("data-start", t); a.setAttribute("data-duration", 1.2); a.setAttribute("data-track-index", 7 + (i % 2)); a.setAttribute("data-volume", v);
+        root.appendChild(a);
+      });
+
+      // ---- air dots (deterministic), "dense" = high pressure, "sparse" = low
+      let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      const NS = "http://www.w3.org/2000/svg";
+      function dots(id, n, x0, x1, y0, y1, r) {
+        const g = document.getElementById(id);
+        for (let i = 0; i < n; i++) {
+          const c = document.createElementNS(NS, "circle");
+          c.setAttribute("cx", (x0 + rnd() * (x1 - x0)).toFixed(0)); c.setAttribute("cy", (y0 + rnd() * (y1 - y0)).toFixed(0)); c.setAttribute("r", r);
+          g.appendChild(c);
+        }
+      }
+      dots("dots-hi", 26, 330, 700, 740, 900, 7);       // many in the bowl
+      dots("dots-lo", 3, 505, 555, 990, 1200, 7);       // few in the pipe
+      dots("dots-cab", 70, -320, 380, -70, 50, 5);       // cabin, dense (inside plane local coords)
+      dots("dots-out", 7, 60, 1020, 520, 1180, 6);       // thin air outside
+
+      // ---- captions: up to 3 words, the spoken word turns red
+      const W = window.WORDS, cues = [];
+      let g = [];
+      W.forEach((w, i) => {
+        g.push(w);
+        const nx = W[i + 1], len = g.map(x => x[0]).join(" ").length;
+        if (!nx || /[.!?:]$/.test(w[0]) || g.length === 3 || nx[1] - w[2] > 0.45 || len + nx[0].length + 1 > 18) { cues.push(g); g = []; }
+      });
+      const capHost = document.getElementById("caps");
+      cues.forEach((c, i) => {
+        const el = document.createElement("div");
+        el.className = "cap"; el.id = "cap" + i;
+        el.innerHTML = c.map((w, j) => `<span class="w" id="cap${i}w${j}">${w[0]}</span>`).join(" ");
+        capHost.appendChild(el);
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const pop = (sel, t, d = 0.35) => tl.fromTo(sel, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: d, ease: "back.out(2)" }, t);
+      const draw = (sel, t, d = 0.4) => tl.fromTo(sel, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d, ease: "power2.out" }, t);
+      const show = (sel, t, d = 0.25) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d }, t);
+
+      // every scene: punch-in on entry, then a slow push-in while on screen
+      [["s1", 0, 4.06], ["s2", 4.06, 3.62], ["s3", 7.68, 5.56], ["s4", 13.24, 1.04], ["s5", 14.28, 6.44], ["s6", 20.72, 2.46], ["s7", 23.18, 2.24], ["s8", 25.42, 2.06], ["s9", 27.48, 4.08], ["s10", 31.56, 3.2], ["s11", 34.76, 5.64]].forEach(([id, s, d]) => {
+        if (s > 0) tl.fromTo(`#${id} .in`, { scale: 1.06, transformOrigin: "50% 40%" }, { scale: 1, duration: 0.35, ease: "power2.out" }, s);
+        tl.fromTo(`#${id} .pz`, { scale: 1 }, { scale: 1.04, svgOrigin: "540 800", duration: d, ease: "none" }, s);
+      });
+
+      // S1 HOOK (visible from frame 0)
+      tl.fromTo("#h-ban", { scale: 1.15, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, ease: "power2.out" }, 0);
+      tl.fromTo("#h-bob", { y: 0 }, { y: -12, duration: 0.8, ease: "sine.inOut", yoyo: true, repeat: 4 }, 0);
+      tl.fromTo("#h-clouds g", { x: 60 }, { x: -120, duration: 4.06, ease: "none" }, 0);
+      tl.set("#h-arrow, #h-arrowhead, #h-x", { opacity: 0 }, 0);
+      tl.fromTo("#h-arrow", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out", immediateRender: false }, 1.0);
+      tl.fromTo("#h-arrowhead", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.2);
+      tl.set("#h-x", { opacity: 1 }, 2.5); draw("#h-x", 2.5, 0.3);
+      pop("#h-sub", 0.4, 0.35);
+
+      // S2 PROMISE
+      pop("#c1", 4.5); pop("#c2", 4.66); pop("#c3", 4.82);
+      show("#l1", 5.0); show("#l2", 5.4); show("#l3", 5.8);
+      tl.fromTo("#sur", { scale: 1.6, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.25, ease: "power3.in" }, 6.35);
+
+      // progress
+      tl.fromTo("#pg1, #pg2, #pg3", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 0, duration: 0.01 }, 4.06);
+      tl.to("#pg1", { scaleX: 1, duration: 0.5, ease: "power2.out" }, 7.68);
+      tl.to("#pg2", { scaleX: 1, duration: 0.5, ease: "power2.out" }, 14.28);
+      tl.to("#pg3", { scaleX: 1, duration: 0.5, ease: "power2.out" }, 25.42);
+      tl.fromTo("#pg3ring", { opacity: 0 }, { opacity: 1, duration: 0.2, yoyo: true, repeat: 5 }, 7.0);
+
+      // S3 STEP 1
+      pop("#f1-chip", 7.74, 0.3);
+      tl.fromTo("#toil", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 7.74);
+      pop("#press", 8.9, 0.3);
+      tl.to("#btn", { scale: 0.7, transformOrigin: "794px 505px", duration: 0.12, yoyo: true, repeat: 1 }, 9.5);
+      tl.to("#btn circle", { fill: "#F2C230", duration: 0.1 }, 9.55); tl.to("#btn circle", { fill: "#E63B37", duration: 0.2 }, 10.2);
+      tl.to("#valve", { rotation: 80, svgOrigin: "470 1124", duration: 0.35, ease: "power2.out" }, 11.2);
+      pop("#lab-valve", 11.4, 0.3);
+
+      // S4 LOOP 1
+      tl.fromTo("#inv", { strokeDashoffset: 0 }, { strokeDashoffset: -140, duration: 1.04, ease: "none" }, 13.24);
+      pop("#q", 13.3, 0.4);
+
+      // S5 STEP 2
+      pop("#f2-chip", 14.34, 0.3);
+      show("#waste", 14.4); show("#dots-hi", 14.4);
+      tl.fromTo("#dots-hi circle", { x: 0, y: 0 }, { x: (i) => ((i * 7) % 11) - 5 > 0 ? ((i * 7) % 11) * 2.2 : ((i * 7) % 11) * -2.2, y: (i) => ((i * 5) % 9 - 4) * 2.5, duration: 0.35, ease: "sine.inOut", yoyo: true, repeat: 15 }, 14.4);
+      show("#dots-lo", 15.7); pop("#lab-lo", 15.85, 0.3); draw("#lo-arrow", 16.05, 0.3);
+      pop("#lab-hi", 16.6, 0.3);
+      tl.fromTo("#rush", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 17.4); pop("#lab-rush", 17.45, 0.3);
+      tl.fromTo("#dots-lo circle", { y: -40 }, { y: 180, duration: 0.7, ease: "none", repeat: 7 }, 17.4);
+      tl.fromTo("#waste", { y: 0 }, { y: 360, duration: 1.6, ease: "power2.in" }, 18.5);
+      tl.fromTo("#rush", { scale: 1, transformOrigin: "660px 900px" }, { scale: 1.08, duration: 0.25, yoyo: true, repeat: 5 }, 18.5);
+
+      // S6 IN FLIGHT
+      pop("#f6-chip", 20.78, 0.3);
+      tl.fromTo("#p6", { y: 0 }, { y: -10, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 3 }, 20.72);
+      show("#dots-out", 21.4, 0.3); pop("#lab-out", 21.5, 0.3);
+      tl.fromTo("#vent", { strokeDashoffset: 0, opacity: 0 }, { strokeDashoffset: -88, opacity: 1, duration: 1.25, ease: "none" }, 21.9);
+
+      // S7 GROUND PUMP
+      pop("#f7-chip", 23.24, 0.3);
+      tl.fromTo("#pump", { scale: 0, transformOrigin: "265px 990px" }, { scale: 1, duration: 0.35, ease: "back.out(2)" }, 23.9);
+      tl.to("#gear-spin", { rotation: 720, svgOrigin: "0 0", duration: 1.2, ease: "none" }, 24.0);
+      pop("#lab-pump", 24.0, 0.3);
+
+      // S8 LOOP 2
+      pop("#q8", 25.5, 0.4);
+      tl.fromTo("#ghost", { opacity: 0.3 }, { opacity: 1, duration: 0.25, yoyo: true, repeat: 5 }, 25.5);
+
+      // S9 STEP 3
+      pop("#f9-chip", 27.54, 0.3);
+      tl.fromTo("#tank9", { scale: 0, transformOrigin: "295px 848px" }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, 27.7);
+      pop("#lab-tank", 27.9, 0.3); draw("#ptr", 28.2, 0.3);
+      tl.set("#dump, #dumph, #dump-x", { opacity: 0 }, 0);
+      tl.fromTo("#dump, #dumph", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 29.6);
+      tl.set("#dump-x", { opacity: 1 }, 30.0); draw("#dump-x", 30.0, 0.3);
+      pop("#lab-nd", 30.4, 0.3);
+
+      // S10 TRUCK
+      tl.fromTo("#truck", { x: -420 }, { x: 0, duration: 0.6, ease: "power2.out" }, 31.6);
+      tl.fromTo("#hose", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 32.2);
+      tl.fromTo("#hose-flow", { opacity: 0, strokeDashoffset: 0 }, { opacity: 1, strokeDashoffset: -96, duration: 1.5, ease: "none" }, 33.2);
+      pop("#lab-truck", 32.4, 0.3); pop("#lab-suck", 33.2, 0.3);
+      tl.fromTo("#truck", { y: 0 }, { y: -4, duration: 0.15, yoyo: true, repeat: 9 }, 33.2);
+
+      // S11 ASK + loop back to the hook picture
+      tl.fromTo("#e-bob", { y: 0 }, { y: -12, duration: 0.8, ease: "sine.inOut", yoyo: true, repeat: 5 }, 34.76);
+      tl.fromTo("#e-clouds g", { x: 60 }, { x: -120, duration: 5.64, ease: "none" }, 34.76);
+      pop("#ask", 34.95, 0.4);
+      tl.to("#ask", { scale: 1.05, transformOrigin: "50% 50%", duration: 0.15, yoyo: true, repeat: 1 }, 37.9);
+      tl.set("#e-ban", { opacity: 0 }, 0);
+      tl.to("#ask", { opacity: 0, duration: 0.15 }, 38.25);
+      tl.fromTo("#e-ban", { opacity: 0, scale: 1.15, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, 38.3);
+
+      // ---- captions on the timeline
+      cues.forEach((c, i) => {
+        const start = i === 0 ? 0 : c[0][1];
+        const end = i < cues.length - 1 ? cues[i + 1][0][1] : 40.0;
+        tl.fromTo("#cap" + i, { opacity: 0, scale: 0.92, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, start);
+        tl.set("#cap" + i, { opacity: 0 }, end);
+        c.forEach((w, j) => {
+          const wEnd = j < c.length - 1 ? c[j + 1][1] : end;
+          tl.set(`#cap${i}w${j}`, { color: "#E63B37" }, Math.max(start, w[1])).set(`#cap${i}w${j}`, { color: "#111111" }, wEnd);
+        });
+      });
+
+      tl.set({}, {}, END);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
