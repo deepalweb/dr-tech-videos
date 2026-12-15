@@ -7,3 +7,4 @@
 | 03 | 2026-12-12 | Sat deep dive | How tap water gets to your home (7 steps, 4:15, 16:9) | ff03-tapwater.mp4 (repackaged 2026-12-15: title "How Cities Clean River Water in 7 Steps" + thumbnail) | video 1187349457063454 (post 899799816550720_122155802445149475) | n/a (Saturday: no Instagram) | EVbEYO-Lr_E |
 | 04 | 2026-12-13 | Sun best bit | The 1854 London water pump (John Snow), brief approved by owner | ff04-pump.mp4 | 1538093498224896 (post 899799816550720_122155915983149475) | 18120906383107656 | YElhkQUBcdc |
 | 05 | 2026-12-14 | Mon Where does it go? | Where does the toilet waste on a plane go? | ff05-plane-toilet.mp4 | 1196529746181186 (post 899799816550720_122156064963149475) | 18084747554380285 | h5QMNECbVKI |
+| 06 | 2026-12-15 | (test, owner asked to post) | Why is the sea salty if rivers are fresh? (official template, spoken A/B quiz, answer A) | ff-test-sea-salty-v5.mp4 (sea/) | 1479032817010894 | 18112245761394041 | Uof5t6_JzcQ |
