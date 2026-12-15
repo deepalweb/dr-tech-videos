@@ -40,8 +40,44 @@ Week 3 topics (owner approved 2026-12-15, from viral research: hidden danger or 
 | Sun 27 Dec | Best bit: the grease-fire steam burst | Never Do This to a Kitchen Fire | Same facts as Wednesday. Ends "Full video on our channel". |
 Titles: prefer the question form (27 of the top outliers in the 2026-12-15 research used it).
 
-After week 3, pick the next topic in each series yourself; never repeat one in `factfrontier/LOG.md`.
+After week 3, take the next unused topic from the **Idea bank** below; when it runs out, pick topics yourself with the same hook types. Never repeat one in `factfrontier/LOG.md`.
 Shorts: 35-45 s. YouTube data (2026-12-14): the 41 s octopus kept 58 % of viewers, the 71 s water short 33 %.
+
+## Script formula (from the top viral science Shorts, 2026-12-15)
+Studied: SciShow (neutron stars, 4.4x), MinuteEarth (rabies, 4.2x), Life Noggin (space dark, 5x; amoeba, 4.5x), Veritasium
+(escalator, 5.8x), Branch Education (GPU, 5.6x), Kurzgesagt (kitchen, 5.1x). Copy the **structure**, never their words or topics.
+1. **Hook, first sentence, 0-3 s.** Use one of these four types:
+   - Impossible number + you: "One teaspoon of this weighs a billion tons, and it might be in your jewelry."
+   - Contradiction question: "Why is X if Y?" ("Why is space dark if the sun is so bright?")
+   - Reversal: "X isn't trying to A. It's trying to B."
+   - Start mid-action: "As the crowd stepped on, the motor began to speed up..."
+   No intro, no "Did you know", no channel name. The hook is also the on-screen title card for 2 s.
+2. **Name it + stakes, 3-8 s.** What the thing is and why it matters to the viewer.
+3. **Body: 3-4 steps chained with "but", "so", "which means".** Each step has one concrete number or one picture change.
+   Never two facts in one sentence.
+4. **Re-hook at about 60 %**: a short turn line: "But it didn't." / "So what gives?" / "And here's the strange part."
+5. **Payoff last, tied back to the hook's word** (neutron stars → "the gold in your ring"). The last spoken line is the
+   payoff, short, so the video loops into the hook.
+6. **The ask goes on screen, not in the voice:** in the last 2 s show "Follow FactFrontier" and a comment question
+   ("Did you know this? Yes / No"). Put the same question as the first line of the description.
+Length 35-45 s, about 95-115 words. Sentences under 15 words. Run the draft through `improve-video`'s script check.
+
+## Idea bank (use after week 3, in this order; skip any already in LOG.md)
+Each was picked for one of the four hook types and checked against textbook facts. Keep to the facts given.
+| Series | Title idea | Hook type | Facts to use |
+|---|---|---|---|
+| Where does it go? | Why Is the Sea Salty if Rivers Are Fresh? | Contradiction | Rivers carry tiny amounts of dissolved minerals from rocks to the sea; the sun evaporates water but salt stays behind; over very long times it builds up to about 3.5 % salt. |
+| Your phone / Tech | Your Fridge Doesn't Make Cold. It Moves Heat. | Reversal | Refrigerant evaporates in pipes inside, taking heat in; the compressor squeezes it; coils at the back release that heat, which is why the back feels warm. |
+| Kitchen science | Your Microwave Doesn't Cook From the Inside | Reversal | Microwaves heat the outer few centimetres; the middle heats by conduction, which is why food needs stirring or standing time. |
+| Your body | Why Doesn't Your Stomach Digest Itself? | Contradiction | Stomach acid is strong; a thick mucus layer and bicarbonate protect the lining; lining cells are replaced every few days. |
+| Your body | Your Body Makes 2 Million Blood Cells Every Second | Impossible number | About 2 million red blood cells a second, made in bone marrow; each lives about 120 days. Say "about". |
+| Science | Lightning Is 5 Times Hotter Than the Sun's Surface | Impossible number | Lightning channel about 30,000 °C; Sun's surface about 5,500 °C; the sudden heat makes air expand fast = thunder. |
+| Your body | Mosquitoes Don't Bite You for Food | Reversal | Only females bite; they need protein from blood to make eggs; both males and females feed on plant sugar/nectar. |
+| Kitchen science | Never Mix These Two Cleaners | Hidden danger | Bleach + vinegar (or other acids) releases chlorine gas, which harms the lungs. No dose numbers. |
+| Your body | Why Do We Get Fevers if Heat Hurts Us? | Contradiction | The brain raises the body's set point; scientists think the extra heat slows some germs and speeds up immune cells. Say "scientists think". |
+| History (Halftone) | Why Plane Windows Are Round | Start mid-action | 1954: de Havilland Comet jets broke up in flight; investigators found metal fatigue cracks starting at a corner of a square opening; rounded corners spread stress. |
+| History (Halftone) | The Bridge That Twisted Itself Apart in 1940 | Start mid-action | Tacoma Narrows Bridge, Washington, 7 Nov 1940; steady wind of about 64 km/h made the deck twist more and more until it fell; no person died. Don't say "resonance". |
+| Your body | Why You Blink 15 Times a Minute | Impossible number | About 15-20 blinks a minute; each spreads tears to keep the eye wet and clean. |
 
 ## Rules for every video
 - English voice, Kokoro `am_michael`, speed 1.12. Captions ≤ 3 words, spoken word in red.
@@ -53,7 +89,7 @@ Shorts: 35-45 s. YouTube data (2026-12-14): the 41 s octopus kept 58 % of viewer
 - **Facts must be textbook-safe.** Only well-known, checkable facts. No shaky numbers, no "scientists say" claims you
   can't name. If unsure, leave it out. A wrong fact under the owner's name is worse than a missed day.
 - Retention plan from `.claude/skills/improve-video/SKILL.md` (hook in 2 s, promise, two open loops, best point last,
-  one ask, loop ending). Last line: "Follow FactFrontier for more."
+  one ask, loop ending), written on the **Script formula** above. The ask is on screen, not spoken.
 - Shorts 35–45 s (hard limit 90 s for Reels).
 - **Layout (lessons from #03):** no empty scenes: from frame 1, every scene has its main drawing on screen within 0.5 s of its
   start. The main drawing fills the frame (about 70 % of the safe area's width); no small objects on a blank page. Nothing
