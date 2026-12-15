@@ -46,6 +46,8 @@ Shorts: 35-45 s. YouTube data (2026-12-14): the 41 s octopus kept 58 % of viewer
 ## Rules for every video
 - English voice, Kokoro `am_michael`, speed 1.12. Captions ≤ 3 words, spoken word in red.
 - Style by category (Science → Grid-Paper, History → Halftone Dossier, Tech → Line-Art Cutaway). Copy `octopus/` for shorts.
+  Before drawing, read the full guide for that style: Science `GRID-EXPLAINER-STYLE.md`, History `opuscar-styles/halftone-dossier/STYLE.md`,
+  Tech `opuscar-styles/hardcore-info/STYLE.md` + `CHANNEL-STYLE.md` (2D, vertical). Keep its palette, type and motion; topics stay ours.
 - **Basic 2D only**: every beat must be one simple drawing (object, cutaway, arrows, labels). If a beat needs faces, crowds,
   real footage or 3D, change it.
 - **Facts must be textbook-safe.** Only well-known, checkable facts. No shaky numbers, no "scientists say" claims you
