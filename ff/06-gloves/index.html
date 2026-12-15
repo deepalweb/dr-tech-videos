@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!-- FactFrontier 06: why touchscreens ignore gloves. sea/ template look. -->
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #F8F8F8; }
+      body { font-family: "Inter", sans-serif; font-weight: 800; color: #111111; }
+      .paper { background-color: #F8F8F8; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M0 0.5H120M0.5 0V120' stroke='%23E6E6E6' stroke-width='2'/%3E%3C/svg%3E"); }
+      .warm { background-color: #FFF4D9; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M0 0.5H120M0.5 0V120' stroke='%23F1E3BD' stroke-width='2'/%3E%3C/svg%3E"); }
+      .sky { background-color: #CFEAF7; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M0 0.5H120M0.5 0V120' stroke='%23FFFFFF' stroke-opacity='.45' stroke-width='2'/%3E%3C/svg%3E"), linear-gradient(#B9E1F6 0%, #E4F4FC 62%, #F8F8F8 70%); }
+      .scene svg { filter: url(#wob); }
+      .layer, .in { position: absolute; inset: 0; }
+      .scene svg { position: absolute; left: 0; top: 0; }
+      svg text { font-family: "Inter", sans-serif; font-weight: 900; }
+      .k { stroke: #22252C; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+      .kt { stroke: #22252C; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+      .dr { stroke-dasharray: 1 1; }
+      .halo { paint-order: stroke; stroke: #F8F8F8; stroke-width: 12; stroke-linejoin: round; }
+      #caps { position: absolute; left: 0; top: 1330px; width: 1080px; height: 160px; }
+      .cap { font-weight: 900; position: absolute; left: 0; top: 0; width: 1080px; text-align: center; font-size: 84px; line-height: 1.25; opacity: 0;
+        text-shadow: 0 0 6px #F8F8F8, 0 0 12px #F8F8F8, 0 0 18px #F8F8F8; white-space: nowrap; }
+      .cap .w { color: #111111; }
+    </style>
+  </head>
+  <body>
+        <div id="root" data-composition-id="main" data-start="0" data-duration="39.8" data-width="1080" data-height="1920">
+      <svg width="0" height="0" style="position:absolute"><defs>
+        <filter id="wob" x="-1%" y="-1%" width="102%" height="102%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G" /></filter>
+        <g id="ban"><rect class="k" x="-350" y="-74" width="700" height="148" rx="28" fill="#E63B37" /><text x="0" y="30" text-anchor="middle" font-size="76" fill="#fff">GLOVE = NO TAP?</text></g>
+        <g id="phoneF">
+          <rect class="k" x="-190" y="-350" width="380" height="700" rx="54" fill="#2B2F3A" />
+          <rect x="-166" y="-326" width="332" height="652" rx="36" fill="#EAF6FF" />
+          <rect x="-40" y="-318" width="80" height="16" rx="8" fill="#2B2F3A" />
+        </g>
+      </defs></svg>
+
+      <div id="bg" class="layer paper clip" data-start="0" data-duration="39.8" data-track-index="0"></div>
+
+      <!-- S1 HOOK: finger works, glove does not -->
+      <div id="s1" class="layer scene clip" data-start="0" data-duration="2.44" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in sky"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <ellipse cx="540" cy="1250" rx="330" ry="22" fill="#22252C" opacity=".12" />
+          <g transform="translate(540 870) scale(.95)"><use href="#phoneF" /></g>
+          <g transform="translate(540 870)"><text y="60" text-anchor="middle" font-size="120" fill="#B8C7D3">TAP</text></g>
+          <g transform="translate(215 1010) scale(1.5)"><g id="heroS1" class="hero" data-mood="smile"></g></g>
+          <g id="okb"><g transform="translate(300 780)"><circle class="k" r="52" fill="#4CB86A" /><path d="M-24 2 L-6 22 L26 -18" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round" /></g></g>
+          <g id="mt1"><g transform="translate(870 960) scale(1.5)"><g class="mitt" data-sad="1"></g></g></g>
+          <g id="nob"><g transform="translate(800 770)"><circle class="k" r="52" fill="#E63B37" /><path d="M-22 -22 L22 22 M22 -22 L-22 22" stroke="#fff" stroke-width="14" stroke-linecap="round" /></g></g>
+          <g transform="translate(540 400) rotate(-2)"><g id="h-ban"><use href="#ban" /></g></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S2 grid of tiny wires under the glass -->
+      <div id="s2" class="layer scene clip" data-start="2.44" data-duration="2.91" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in warm"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <g class="slabhost" data-id="b2"></g>
+          <g id="l2a"><g transform="translate(540 410) rotate(-2)"><rect class="k" x="-300" y="-46" width="600" height="92" rx="46" fill="#111" /><text y="20" text-anchor="middle" font-size="52" fill="#F2C230">UNDER THE GLASS</text></g></g>
+          <g id="l2g"><g transform="translate(250 770) rotate(-3)"><rect class="k" x="-110" y="-38" width="220" height="76" rx="38" fill="#fff" /><text y="18" text-anchor="middle" font-size="46" fill="#2F7FD1">GLASS</text></g></g>
+          <g id="l2w"><g transform="translate(540 1150) rotate(2)"><rect class="k" x="-300" y="-46" width="600" height="92" rx="46" fill="#F2C230" /><text y="20" text-anchor="middle" font-size="52" fill="#111">GRID OF TINY WIRES</text></g></g>
+          <g transform="translate(180 600) scale(1.1)"><g id="heroS2" class="hero" data-mood="smile" data-wave="1"></g></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S3 weak electric field above the screen -->
+      <div id="s3" class="layer scene clip" data-start="5.35" data-duration="3.39" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in warm"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <g class="slabhost" data-id="b3" data-arcs="1"></g>
+          <g id="l3a"><g transform="translate(540 410) rotate(-2)"><rect class="k" x="-330" y="-46" width="660" height="92" rx="46" fill="#7B5CF0" /><text y="20" text-anchor="middle" font-size="52" fill="#fff">ELECTRIC FIELD</text></g></g>
+          <g id="l3b"><g transform="translate(540 1150) rotate(2)"><rect class="k" x="-270" y="-46" width="540" height="92" rx="46" fill="#fff" /><text y="20" text-anchor="middle" font-size="52" fill="#7B5CF0">WEAK, JUST ABOVE</text></g></g>
+          <g transform="translate(900 600) scale(1.1)"><g id="heroS3" class="hero" data-mood="wow"></g></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S4 finger conducts, field changes -->
+      <div id="s4" class="layer scene clip" data-start="8.74" data-duration="4.74" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in warm"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <g class="slabhost" data-id="b4" data-arcs="1"></g>
+          <g id="fing4"><g transform="translate(540 730) scale(1.6)"><g id="heroS4" class="hero" data-mood="smile"></g></g></g>
+          <g id="zap4"><path d="M470 760 L500 800 L480 800 L515 850 M610 760 L580 800 L600 800 L565 850" stroke="#F2C230" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round" /></g>
+          <g id="l4a"><g transform="translate(540 410) rotate(-2)"><rect class="k" x="-340" y="-46" width="680" height="92" rx="46" fill="#4CB86A" /><text y="20" text-anchor="middle" font-size="52" fill="#fff">FINGER CONDUCTS</text></g></g>
+          <g id="l4b"><g transform="translate(540 410) rotate(2)"><rect class="k" x="-330" y="-46" width="660" height="92" rx="46" fill="#E63B37" /><text y="20" text-anchor="middle" font-size="52" fill="#fff">FIELD CHANGES</text></g></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S5 phone spots the changed spot = tap -->
+      <div id="s5" class="layer scene clip" data-start="13.48" data-duration="2.92" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in sky"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <ellipse cx="540" cy="1215" rx="300" ry="20" fill="#22252C" opacity=".12" />
+          <g id="ph5"><g transform="translate(540 820) scale(1.05)">
+            <use href="#phoneF" />
+            <g stroke="#C9DCEB" stroke-width="3"><path d="M-83 -326 V326 M0 -326 V326 M83 -326 V326 M-166 -233 H166 M-166 -140 H166 M-166 -47 H166 M-166 46 H166 M-166 139 H166 M-166 232 H166" /></g>
+            <rect id="cell5" x="0" y="46" width="83" height="93" fill="#E63B37" opacity="0" />
+            <circle id="ring5" cx="41" cy="92" r="40" fill="none" stroke="#E63B37" stroke-width="8" opacity="0" />
+          </g></g>
+          <g transform="translate(583 850) scale(1.1)"><g id="heroS5" class="hero" data-mood="smile"></g></g>
+          <g id="l5a"><g transform="translate(540 400) rotate(-2)"><rect class="k" x="-300" y="-46" width="600" height="92" rx="46" fill="#111" /><text y="20" text-anchor="middle" font-size="52" fill="#F2C230">THE SPOT CHANGED</text></g></g>
+          <g id="l5b"><g transform="translate(880 1000) rotate(6) scale(.62)"><rect class="k" x="-190" y="-50" width="380" height="100" rx="50" fill="#E63B37" /><text y="22" text-anchor="middle" font-size="62" fill="#fff">TAP!</text></g></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S6 glove does not conduct -->
+      <div id="s6" class="layer scene clip" data-start="16.4" data-duration="5.14" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in warm"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <g class="slabhost" data-id="b6" data-arcs="1"></g>
+          <g id="mt6"><g transform="translate(540 700) scale(1.6)"><g class="mitt" data-sad="1"></g></g></g>
+          <g id="l6a"><g transform="translate(540 410) rotate(-2)"><rect class="k" x="-340" y="-46" width="680" height="92" rx="46" fill="#9AA3B5" /><text y="20" text-anchor="middle" font-size="52" fill="#fff">WOOL DOESN'T CONDUCT</text></g></g>
+          <g id="l6b"><g transform="translate(540 410) rotate(2)"><rect class="k" x="-330" y="-46" width="660" height="92" rx="46" fill="#fff" /><text y="20" text-anchor="middle" font-size="52" fill="#7B5CF0">SAME FIELD</text></g></g>
+          <g id="l6c"><g transform="translate(540 1170) rotate(-2)"><rect class="k" x="-330" y="-50" width="660" height="100" rx="50" fill="#E63B37" /><text y="22" text-anchor="middle" font-size="58" fill="#fff">NOTHING HAPPENS</text></g></g>
+          <g id="bang"><g transform="translate(540 600)"><circle class="k" r="150" fill="#F2C230" style="stroke-width:8" /><text y="85" text-anchor="middle" font-size="240" fill="#111">!</text></g></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S7 conductive thread lets the signal through -->
+      <div id="s7" class="layer scene clip" data-start="21.54" data-duration="5.32" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in warm"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <g class="slabhost" data-id="b7" data-arcs="1"></g>
+          <g id="mt7"><g transform="translate(540 700) scale(1.6)"><g class="mitt" data-thread="1"></g></g></g>
+          <g id="zap7"><path d="M470 770 L500 810 L480 810 L515 855 M610 770 L580 810 L600 810 L565 855" stroke="#F2C230" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round" /></g>
+          <g id="l7a"><g transform="translate(540 410) rotate(-2)"><rect class="k" x="-370" y="-46" width="740" height="92" rx="46" fill="#F2C230" /><text y="20" text-anchor="middle" font-size="52" fill="#111">CONDUCTIVE THREAD</text></g></g>
+          <g id="l7b"><g transform="translate(540 1170) rotate(2)"><rect class="k" x="-340" y="-50" width="680" height="100" rx="50" fill="#4CB86A" /><text y="22" text-anchor="middle" font-size="56" fill="#fff">SIGNAL GETS THROUGH</text></g></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S8 PAYOFF: it senses conductors, not pressure -->
+      <div id="s8" class="layer scene clip" data-start="26.86" data-duration="4.46" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in warm"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <g class="slabhost" data-id="b8" data-arcs="1" data-hit="1"></g>
+          <g transform="translate(540 730) scale(1.6)"><g id="heroS8" class="hero" data-mood="smile"></g></g>
+          <g id="l8a"><g transform="translate(540 410) rotate(-2)"><rect class="k" x="-300" y="-46" width="600" height="92" rx="46" fill="#fff" /><text x="-20" y="20" text-anchor="middle" font-size="52" fill="#111">NOT A PRESS</text>
+            <g id="x8" transform="translate(250 0)"><circle class="k" r="36" fill="#E63B37" /><path d="M-14 -14 L14 14 M14 -14 L-14 14" stroke="#fff" stroke-width="10" stroke-linecap="round" /></g></g></g>
+          <g id="l8b"><g transform="translate(540 410) rotate(2)"><rect class="k" x="-410" y="-50" width="820" height="100" rx="50" fill="#111" /><text y="20" text-anchor="middle" font-size="54" fill="#F2C230">IT SENSES CONDUCTORS</text></g></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S9 QUIZ, then the hook banner returns (loop) -->
+      <div id="s9" class="layer scene clip" data-start="31.32" data-duration="8.48" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in sky"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <ellipse cx="540" cy="1245" rx="330" ry="22" fill="#22252C" opacity=".12" />
+          <g transform="translate(300 1165) scale(1.4)"><g id="heroS9" class="hero" data-mood="smile" data-wave="1"></g></g>
+          <g transform="translate(790 1150) scale(1.2)"><g class="mitt"></g></g>
+          <g id="ask"><path class="k" d="M150 400 H930 Q960 400 960 430 V870 Q960 900 930 900 H600 L540 955 L520 900 H150 Q120 900 120 870 V430 Q120 400 150 400 Z" fill="#fff" />
+            <text x="540" y="480" text-anchor="middle" font-size="52" fill="#111">WHAT MAKES TOUCHSCREEN</text>
+            <text x="540" y="545" text-anchor="middle" font-size="52" fill="#111">GLOVES WORK?</text>
+            <g id="optA"><rect class="k" x="170" y="590" width="740" height="104" rx="52" fill="#3D8BD9" /><circle class="k" cx="232" cy="642" r="40" fill="#fff" /><text x="232" y="662" text-anchor="middle" font-size="54" fill="#111">A</text><text x="570" y="660" text-anchor="middle" font-size="44" fill="#fff">CONDUCTIVE THREAD</text></g>
+            <g id="optB"><rect class="k" x="170" y="715" width="740" height="104" rx="52" fill="#F28C28" /><circle class="k" cx="232" cy="767" r="40" fill="#fff" /><text x="232" y="787" text-anchor="middle" font-size="54" fill="#111">B</text><text x="570" y="785" text-anchor="middle" font-size="44" fill="#fff">EXTRA WARM WOOL</text></g>
+            <text id="cab" style="opacity:0" x="540" y="872" text-anchor="middle" font-size="42" fill="#E63B37">COMMENT A OR B</text>
+          </g>
+          <g id="follow"><rect class="k" x="220" y="985" width="640" height="90" rx="45" fill="#111" /><text x="540" y="1046" text-anchor="middle" font-size="50" fill="#F2C230">FOLLOW FACTFRONTIER</text></g>
+          <g transform="translate(540 380) rotate(-2)"><g id="e-ban"><use href="#ban" /></g></g>
+        </g></svg></div>
+      </div>
+
+      <div id="prog" class="layer clip" data-start="2.44" data-duration="24.42" data-track-index="4" data-track-kind="graphics" style="z-index:20">
+        <svg width="1080" height="400" viewBox="0 0 1080 400" style="position:absolute;left:0;top:0">
+          <g fill="#DCDCD8"><rect x="150" y="300" width="180" height="22" rx="11" /><rect x="350" y="300" width="180" height="22" rx="11" /><rect x="550" y="300" width="180" height="22" rx="11" /><rect x="750" y="300" width="180" height="22" rx="11" /></g>
+          <g fill="#E63B37"><rect id="pg1" x="150" y="300" width="180" height="22" rx="11" /><rect id="pg2" x="350" y="300" width="180" height="22" rx="11" /><rect id="pg3" x="550" y="300" width="180" height="22" rx="11" /><rect id="pg4" x="750" y="300" width="180" height="22" rx="11" /></g>
+        </svg>
+      </div>
+
+      <div id="caps" class="clip" data-start="0" data-duration="39.8" data-track-index="3" data-track-kind="captions" style="z-index:40"></div>
+      <audio id="vo" src="voice.wav" data-start="0" data-duration="38.5" data-track-index="2" data-volume="1"></audio>
+    </div>
+
+    <script src="assets/words.js"></script>
+    <script>
+      const END = 39.8;
+      const FX = [
+        ["impact-bass-1", 0.02, .25], ["whoosh-short", 0.05, .25], ["pop", 0.7, .3], ["pop", 1.33, .3], ["error", 1.7, .15],
+        ["whoosh-short", 2.4, .3], ["pop", 2.6, .3], ["pop", 3.06, .3], ["pop", 4.3, .3], ["click-soft", 3.9, .4],
+        ["whoosh-short", 5.3, .3], ["sparkle", 6.3, .3], ["pop", 7.0, .3],
+        ["whoosh-short", 8.7, .3], ["pop", 9.8, .3], ["sparkle", 10.7, .35], ["pop", 12.7, .3],
+        ["whoosh-short", 13.44, .3], ["pop", 14.18, .3], ["ping", 14.4, .3], ["pop", 15.2, .3],
+        ["whoosh-short", 16.36, .3], ["impact-bass-1", 16.45, .2], ["pop", 17.7, .3], ["pop", 18.8, .3], ["error", 20.3, .2],
+        ["whoosh-short", 21.5, .3], ["pop", 22.8, .3], ["sparkle", 25.2, .35], ["chime", 25.9, .3],
+        ["whoosh-short", 26.82, .3], ["pop", 27.0, .3], ["pop", 29.1, .3], ["chime", 30.4, .25],
+        ["whoosh-short", 31.28, .3], ["pop", 31.5, .3], ["pop", 34.96, .3], ["pop", 36.73, .3], ["click-soft", 37.6, .5], ["pop", 38.6, .3]
+      ];
+      const root = document.getElementById("root");
+      FX.forEach(([f, t, v], i) => {
+        const a = document.createElement("audio");
+        a.id = "fx" + i; a.src = "assets/sfx/" + f + ".mp3";
+        a.setAttribute("data-start", t); a.setAttribute("data-duration", 1.2); a.setAttribute("data-track-index", 7 + (i % 2)); a.setAttribute("data-volume", v);
+        root.appendChild(a);
+      });
+
+      // ---- phone side cutaway: glass, wire grid, body, optional field arcs
+      const WX = [-340, -204, -68, 68, 204, 340];
+      document.querySelectorAll(".slabhost").forEach(h => {
+        const id = h.dataset.id;
+        let arcs = "";
+        if (h.dataset.arcs) {
+          for (let i = 0; i < 5; i++) {
+            const a = WX[i], b = WX[i + 1], m = (a + b) / 2;
+            arcs += `<path class="arc ${id}-arc" id="${id}-a${i}" d="M${a} -60 Q${m} -200 ${b} -60" stroke="#7B5CF0" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="16 14" />`;
+          }
+        }
+        h.innerHTML = `<ellipse cx="540" cy="1085" rx="440" ry="22" fill="#22252C" opacity=".12" />
+          <g transform="translate(540 880)">
+            <rect class="k" x="-400" y="70" width="800" height="120" rx="24" fill="#4B5262" />
+            <rect class="k" x="-400" y="0" width="800" height="70" fill="#FFF1C4" />
+            <g id="${id}-wires">${WX.map((x, i) => `<g class="${id}-w"><circle class="k" cx="${x}" cy="35" r="17" fill="#F2C230" /></g>`).join("")}</g>
+            <rect class="k" x="-400" y="-40" width="800" height="40" fill="#DDEFFA" />
+            <path d="M-360 -26 L-300 -26" stroke="#fff" stroke-width="6" stroke-linecap="round" />
+            <g transform="translate(0 0)">${arcs}</g>
+          </g>`;
+      });
+
+      // ---- mitten (tip down); sad face; optional conductive thread patch
+      document.querySelectorAll(".mitt").forEach(m => {
+        const sad = m.dataset.sad, thr = m.dataset.thread;
+        m.innerHTML = `<g class="mb">
+          <path class="k" fill="#9AA3B5" d="M-60 -70 L-60 30 C-60 100 60 100 60 30 L60 -70 Z" />
+          <path class="k" fill="#9AA3B5" d="M-60 -5 C-105 -5 -110 -52 -74 -62" />
+          <rect class="k" x="-68" y="-112" width="136" height="48" rx="12" fill="#E63B37" />
+          <path d="M-40 -108 V-68 M-12 -108 V-68 M16 -108 V-68 M44 -108 V-68" stroke="#fff" stroke-width="5" opacity=".7" />
+          <path d="M-40 -40 q8 -8 16 0 q8 8 16 0 M10 -35 q8 -8 16 0 q8 8 16 0" stroke="#7B8499" stroke-width="5" fill="none" stroke-linecap="round" />
+          <g class="he"><ellipse cx="-22" cy="8" rx="8" ry="11" fill="#22252C" /><ellipse cx="22" cy="8" rx="8" ry="11" fill="#22252C" /><circle cx="-19" cy="4" r="3" fill="#fff" /><circle cx="25" cy="4" r="3" fill="#fff" /></g>
+          ${sad ? '<path d="M-14 42 q14 -14 28 0" stroke="#22252C" stroke-width="5" fill="none" stroke-linecap="round" />' : '<path d="M-14 34 q14 14 28 0" stroke="#22252C" stroke-width="5" fill="#E8453C" stroke-linecap="round" />'}
+          ${thr ? '<g class="thr"><circle cx="0" cy="68" r="22" fill="#FFE08A" stroke="#22252C" stroke-width="4" /><path d="M-14 72 l7 -16 l7 16 l7 -16 l7 16 l7 -16" stroke="#E8A21A" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" /></g>' : ''}
+        </g>`;
+      });
+
+      // ---- the hero: a fingertip with a face
+      document.querySelectorAll(".hero").forEach(h => {
+        const wow = h.dataset.mood === "wow";
+        h.innerHTML = `<g class="hb">
+          <path d="M-46 14 q-26 4 -30 22" stroke="#22252C" stroke-width="7" fill="none" stroke-linecap="round" />
+          <g class="harm"><path d="M46 10 q26 -6 32 -32" stroke="#22252C" stroke-width="7" fill="none" stroke-linecap="round" /></g>
+          <rect x="-52" y="-52" width="104" height="118" rx="46" fill="#F6C9A0" />
+          <rect x="-34" y="-46" width="68" height="34" rx="16" fill="#FBE0C8" />
+          <rect x="-52" y="-52" width="104" height="118" rx="46" fill="none" stroke="#22252C" stroke-width="6" />
+          <g class="he"><ellipse cx="-18" cy="-2" rx="9" ry="12" fill="#22252C" /><ellipse cx="18" cy="-2" rx="9" ry="12" fill="#22252C" />
+            <circle cx="-15" cy="-6" r="3.5" fill="#fff" /><circle cx="21" cy="-6" r="3.5" fill="#fff" /></g>
+          <circle cx="-34" cy="22" r="8" fill="#F59A9A" opacity=".8" /><circle cx="34" cy="22" r="8" fill="#F59A9A" opacity=".8" />
+          ${wow ? '<ellipse cx="0" cy="32" rx="9" ry="11" fill="#22252C" />' : '<path d="M-13 24 q13 15 26 0" stroke="#22252C" stroke-width="5" fill="#E8453C" stroke-linecap="round" />'}
+        </g>`;
+      });
+
+      // ---- captions: up to 3 words, the spoken word turns red
+      const W = window.WORDS, cues = [];
+      let g = [];
+      W.forEach((w, i) => {
+        g.push(w);
+        const nx = W[i + 1], len = g.map(x => x[0]).join(" ").length;
+        if (!nx || /[.!?:,]$/.test(w[0]) || (nx[0][0] >= "A" && nx[0][0] <= "Z" && nx[0] !== "A" && nx[0] !== "B") || g.length === 3 || nx[1] - w[2] > 0.45 || len + nx[0].length + 1 > 18) { cues.push(g); g = []; }
+      });
+      const capHost = document.getElementById("caps");
+      cues.forEach((c, i) => {
+        const el = document.createElement("div");
+        el.className = "cap"; el.id = "cap" + i;
+        el.innerHTML = c.map((w, j) => `<span class="w" id="cap${i}w${j}">${w[0]}</span>`).join(" ");
+        capHost.appendChild(el);
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const pop = (sel, t, d = 0.35) => tl.fromTo(sel, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: d, ease: "back.out(2)" }, t);
+      const draw = (sel, t, d = 0.4) => tl.fromTo(sel, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d, ease: "power2.out" }, t);
+      const show = (sel, t, d = 0.25) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d }, t);
+      const hide = (sel, t, d = 0.15) => tl.to(sel, { opacity: 0, duration: d }, t);
+
+      [["s1", 0, 2.44], ["s2", 2.44, 2.91], ["s3", 5.35, 3.39], ["s4", 8.74, 4.74], ["s5", 13.48, 2.92], ["s6", 16.4, 5.14], ["s7", 21.54, 5.32], ["s8", 26.86, 4.46], ["s9", 31.32, 8.48]].forEach(([id, s, d]) => {
+        if (s > 0) tl.fromTo(`#${id} .in`, { x: 180, scale: 1.05, transformOrigin: "50% 40%" }, { x: 0, scale: 1, duration: 0.3, ease: "power3.out" }, s);
+        tl.fromTo(`#${id} .pz`, { scale: 1 }, { scale: 1.04, svgOrigin: "540 800", duration: d, ease: "none" }, s);
+      });
+
+      // ambient: hero breathes + blinks + waves; field arcs flow everywhere
+      tl.fromTo(".hb", { scaleY: 1, scaleX: 1, transformOrigin: "50% 100%" }, { scaleY: 1.05, scaleX: 0.97, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: Math.ceil(END / 0.6) }, 0);
+      for (let b = 1.1; b < END; b += 2.6) tl.fromTo(".he", { scaleY: 1, transformOrigin: "50% 50%" }, { scaleY: 0.1, duration: 0.07, yoyo: true, repeat: 1, immediateRender: false }, b);
+      tl.fromTo("[data-wave] .harm", { rotation: -10, svgOrigin: "46 10" }, { rotation: 22, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: Math.ceil(END / 0.3) }, 0);
+      tl.fromTo(".arc", { strokeDashoffset: 0 }, { strokeDashoffset: -30 * 24, duration: 24, ease: "none" }, 0);
+
+      // S1 HOOK
+      tl.fromTo("#h-ban", { scale: 1.15, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, ease: "power2.out" }, 0);
+      tl.fromTo("#heroS1", { y: 140, scale: 0.6, transformOrigin: "50% 50%" }, { y: 0, scale: 1, duration: 0.45, ease: "back.out(2.2)" }, 0.05);
+      pop("#okb", 0.7, 0.3);
+      pop("#mt1", 1.33, 0.35); pop("#nob", 1.7, 0.3);
+      tl.to("#mt1", { rotation: 6, transformOrigin: "50% 50%", duration: 0.2, yoyo: true, repeat: 3 }, 1.9);
+
+      // S2 wires under the glass
+      pop("#l2a", 2.5, 0.3);
+      tl.fromTo("#b2-wires g", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(2)", stagger: 0.12 }, 3.83);
+      pop("#l2g", 3.06, 0.3); pop("#l2w", 4.29, 0.35);
+      pop("#heroS2", 2.6, 0.4);
+
+      // S3 field
+      tl.fromTo("#b3-wires g", { scale: 1 }, { scale: 1.25, transformOrigin: "50% 50%", duration: 0.3, yoyo: true, repeat: 5, stagger: 0.08, ease: "sine.inOut" }, 5.5);
+      tl.fromTo(".b3-arc", { opacity: 0, scale: 0.4, transformOrigin: "50% 100%" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)", stagger: 0.15 }, 6.1);
+      pop("#l3a", 6.25, 0.3); pop("#l3b", 7.0, 0.35); pop("#heroS3", 7.8, 0.4);
+
+      // progress
+      tl.fromTo("#pg1, #pg2, #pg3, #pg4", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 0, duration: 0.01 }, 2.44);
+      tl.to("#pg1", { scaleX: 1, duration: 0.5, ease: "power2.out" }, 2.5);
+      tl.to("#pg2", { scaleX: 1, duration: 0.5, ease: "power2.out" }, 5.4);
+      tl.to("#pg3", { scaleX: 1, duration: 0.5, ease: "power2.out" }, 8.8);
+      tl.to("#pg4", { scaleX: 1, duration: 0.5, ease: "power2.out" }, 16.45);
+
+      // S4 finger lands, conducts, field changes
+      tl.fromTo("#fing4", { y: -330 }, { y: 0, duration: 0.9, ease: "power2.in" }, 8.9);
+      tl.fromTo("#heroS4", { scaleY: 1, transformOrigin: "50% 100%" }, { scaleY: 0.92, duration: 0.12, yoyo: true, repeat: 1 }, 9.8);
+      pop("#l4a", 9.8, 0.3);
+      tl.set("#zap4", { opacity: 0 }, 0);
+      tl.fromTo("#zap4", { opacity: 0 }, { opacity: 1, duration: 0.1, yoyo: true, repeat: 5 }, 10.7);
+      hide("#l4a", 12.5);
+      pop("#l4b", 12.7, 0.3);
+      tl.to(".b4-arc:nth-child(n+2):nth-child(-n+4)", { stroke: "#E63B37", scaleY: 0.35, transformOrigin: "50% 100%", duration: 0.5, ease: "power2.out" }, 12.6);
+
+      // S5 spot = tap
+      pop("#ph5", 13.5, 0.4);
+      tl.fromTo("#cell5", { opacity: 0 }, { opacity: 0.85, duration: 0.25 }, 14.18);
+      tl.fromTo("#ring5", { opacity: 1, scale: 0.3, transformOrigin: "50% 50%" }, { opacity: 0, scale: 2.2, duration: 0.7, ease: "power2.out", repeat: 2 }, 14.36);
+      pop("#l5a", 14.1, 0.3);
+      pop("#heroS5", 14.0, 0.4);
+      tl.to("#heroS5", { y: -50, duration: 0.2, ease: "power2.out", yoyo: true, repeat: 1 }, 15.24);
+      pop("#l5b", 15.24, 0.35);
+
+      // S6 glove: no conduct, nothing happens
+      tl.set("#bang", { opacity: 1 }, 0);
+      tl.fromTo("#bang", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 16.42);
+      tl.to("#bang", { rotation: 10, transformOrigin: "50% 50%", duration: 0.12, yoyo: true, repeat: 3 }, 16.75);
+      tl.to("#bang", { scale: 0, duration: 0.2, ease: "power2.in" }, 17.2);
+      tl.fromTo("#mt6", { y: -330 }, { y: 0, duration: 0.8, ease: "power2.in" }, 16.5);
+      pop("#l6a", 17.6, 0.3);
+      hide("#l6a", 18.5); pop("#l6b", 18.75, 0.3);
+      pop("#l6c", 20.2, 0.35);
+      tl.to("#mt6", { x: 14, duration: 0.08, yoyo: true, repeat: 5 }, 20.5);
+
+      // S7 conductive thread
+      tl.fromTo("#mt7", { y: -330 }, { y: 0, duration: 0.8, ease: "power2.in" }, 21.65);
+      pop("#l7a", 22.7, 0.35);
+      tl.fromTo("#mt7 .thr", { scale: 1, transformOrigin: "50% 50%" }, { scale: 1.3, duration: 0.25, yoyo: true, repeat: 5, ease: "sine.inOut" }, 23.3);
+      pop("#l7b", 25.0, 0.35);
+      tl.set("#zap7", { opacity: 0 }, 0);
+      tl.fromTo("#zap7", { opacity: 0 }, { opacity: 1, duration: 0.1, yoyo: true, repeat: 7 }, 25.6);
+      tl.to(".b7-arc:nth-child(n+2):nth-child(-n+4)", { stroke: "#E63B37", scaleY: 0.35, transformOrigin: "50% 100%", duration: 0.5, ease: "power2.out" }, 25.8);
+
+      // S8 payoff
+      tl.fromTo("#heroS8", { y: -250, transformOrigin: "50% 100%" }, { y: 0, duration: 0.5, ease: "bounce.out" }, 26.95);
+      tl.set(".b8-arc:nth-child(n+2):nth-child(-n+4)", { stroke: "#E63B37", scaleY: 0.35, transformOrigin: "50% 100%" }, 0);
+      pop("#l8a", 27.0, 0.3); pop("#x8", 27.9, 0.3);
+      hide("#l8a", 28.95);
+      pop("#l8b", 29.1, 0.35);
+      tl.to("#heroS8", { y: -60, duration: 0.25, ease: "power2.out", yoyo: true, repeat: 1 }, 30.43);
+
+      // S9 quiz + loop back to the hook banner
+      pop("#ask", 31.5, 0.35); pop("#follow", 31.4, 0.3);
+      pop("#optA", 34.96, 0.3); pop("#optB", 36.73, 0.3);
+      show("#cab", 37.6, 0.15); tl.fromTo("#cab", { scale: 1, transformOrigin: "50% 50%" }, { scale: 1.1, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 5 }, 37.7);
+      tl.set("#e-ban", { opacity: 0 }, 0);
+      tl.to("#ask, #follow", { opacity: 0, duration: 0.12 }, 38.6);
+      tl.fromTo("#e-ban", { opacity: 0, scale: 1.15, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.15, ease: "power2.out", immediateRender: false }, 38.6);
+
+      // ---- captions on the timeline
+      const VEND = 38.5;
+      cues.forEach((c, i) => {
+        const start = i === 0 ? 0 : c[0][1];
+        const end = i < cues.length - 1 ? cues[i + 1][0][1] : VEND;
+        tl.fromTo("#cap" + i, { opacity: 0, scale: 0.92, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, start);
+        tl.set("#cap" + i, { opacity: 0 }, end);
+        c.forEach((w, j) => {
+          const wEnd = j < c.length - 1 ? c[j + 1][1] : end;
+          tl.set(`#cap${i}w${j}`, { color: "#E63B37" }, Math.max(start, w[1])).set(`#cap${i}w${j}`, { color: "#111111" }, wEnd);
+        });
+      });
+      tl.set({}, {}, END);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

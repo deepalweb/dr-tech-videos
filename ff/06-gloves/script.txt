@@ -1,0 +1,11 @@
+Why does your touchscreen ignore gloves?
+Under the glass sits a grid of tiny wires.
+They hold a weak electric field just above the screen.
+Your finger conducts electricity, so it disturbs that field.
+The phone spots the spot that changed. That's your tap.
+But a woolly glove does not conduct.
+So the field stays the same, and nothing happens.
+Touchscreen gloves have conductive thread in the fingertips.
+That lets your finger's signal through.
+So your screen doesn't feel a press. It senses that your finger conducts.
+Quick quiz! What makes touchscreen gloves work? Comment A, for conductive thread. Or B, for extra warm wool.
