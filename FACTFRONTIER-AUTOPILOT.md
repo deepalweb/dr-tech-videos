@@ -16,7 +16,9 @@ This replaces the "get a yes before posting" rule **for FactFrontier only**. Eve
 | Sun | **Best bit**: the best fact from Saturday re-made as a vertical short, ends "Full video on our channel" | Short |
 
 Shorts go to YouTube Shorts, Instagram Reels and the FactFrontier Facebook Page.
-Saturday's deep dive goes to YouTube (normal video) and Facebook (`create_video_post`), not Instagram.
+**Saturday's deep dive is posted by the owner by hand (owner's rule 2026-12-15):** make it, commit the MP4 and a
+`ffNN-slug.txt` with the title, description, tags and thumbnail file name, but do NOT write post-queue.json that day.
+Log it as "made, owner posts manually".
 Week 1 (11-13 Dec) is done: octopus, water teaser, tap-water deep dive, water pump. Its other planned topics were dropped.
 Week 2 topics (owner approved 2026-12-14), facts checked:
 | Date | Topic | Facts to use (and limits) |
@@ -140,11 +142,22 @@ Each was picked for one of the four hook types and checked against textbook fact
    ```
    {"id": "ffNN-slug", "video_url": "<the raw.githubusercontent.com link>",
     "caption": "<FB + IG text: quiz question first line, then 1-2 lines, then 3-5 hashtags>",
+    "quiz_answer": "A",
     "youtube": {"title": "<title rules above, ≤100, ends with #shorts>", "description": "<description rules above>",
                 "tags": ["5-10 plain search terms"]}}
    ```
    Commit and push it with the MP4. Each platform posts each video_url once. Never queue a video that failed its check.
    You can't see the result; the owner reads it in social-stats `data/posting/log.jsonl`.
+5b. **Reply to comments (owner's rule 2026-12-15: reply to as many FactFrontier comments as you can, no approval).**
+   The private repo `deepalweb/social-stats` is checked out next to this one (if not: `git clone` it read-only). Read
+   `data/comments/factfrontier/pending.json` (Facebook + Instagram, page "FACTFRONTIER") and
+   `data/comments/english/pending.json` (YouTube, page "ENGLISH"). Overwrite `factfrontier/replies.json` here with
+   `[{"page", "platform", "comment_id", "message"}]`, one per comment, copying page/platform/comment_id exactly.
+   - Skip comments that are only a quiz letter (A/B/C/D): the quiz bot answers those. Skip spam, links, abuse, sales.
+   - Message: English, 1-2 short sentences, friendly, in the channel voice; answer a question only with a checked fact,
+     else thank them and say you'll look into it. An emoji is fine. Never promise anything, never ask for personal info.
+   - Never touch social-stats itself: social-stats picks up replies.json every 2 hours and sends only to comments that
+     are still unanswered.
 6. Add a row to `factfrontier/LOG.md`: date, series, topic, file, "queued". Commit the project
    folder (not `renders/`, never `.env` or fonts) and the log to `claude/factfrontier`, and push.
 7. End with a short report: what was posted where (ids), or what failed.
