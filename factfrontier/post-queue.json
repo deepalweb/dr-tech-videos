@@ -1,1 +1,19 @@
-{"id": "", "video_url": "", "caption": ""}
+{
+ "id": "ff-sea-salty",
+ "video_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff-test-sea-salty-v5.mp4",
+ "caption": "Where does most sea salt come from? Comment A or B 👇\nRivers look fresh, but they carry tiny bits of salt from rocks. The sun lifts the water away and leaves the salt behind.\n#science #ocean #watercycle #facts #FactFrontier",
+ "youtube": {
+  "title": "Why Is the Sea Salty if Rivers Are Fresh? #shorts",
+  "description": "Why is the sea salty? Rain wears down rocks, rivers carry the salt to the sea, and evaporation leaves it behind.\nWhere does most sea salt come from? Comment A or B.\n\n#science #ocean #facts",
+  "tags": [
+   "why is the sea salty",
+   "why is the ocean salty",
+   "sea salt",
+   "ocean salt",
+   "evaporation",
+   "water cycle",
+   "science facts",
+   "science for kids"
+  ]
+ }
+}
