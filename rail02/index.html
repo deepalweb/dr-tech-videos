@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="si" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="assets/words.js"></script>
+    <script src="assets/rig.js"></script>
+    <script src="assets/props.js"></script>
+    <!-- Vishwalokaya · video 22: Kadugannawa part 2, the Lion Mouth tunnel. Style: Vishwa Denuma cartoon. Built by build.py -->
+    <style>
+      @font-face { font-family: "SinhalaUI"; src: url("assets/fonts/NirmalaB.ttf"); font-weight: 700; font-display: block; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #CFEAF7; }
+      body { font-family: "SinhalaUI", sans-serif; font-weight: 700; color: #22252C; }
+      .layer { position: absolute; inset: 0; }
+      .ph { opacity: 0; }
+      svg text { font-family: "SinhalaUI", sans-serif; font-weight: 700; }
+      .num { font-family: "Arial Black", "SinhalaUI", sans-serif; font-weight: 900; }
+      .k { stroke: #22252C; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+      .ks { stroke: #22252C; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+      #prog { position: absolute; left: 120px; top: 296px; width: 768px; height: 24px; display: flex; gap: 14px; }
+      #prog i { flex: 1; background: #FFFDF7; border: 4px solid #22252C; border-radius: 12px; overflow: hidden; }
+      #prog b { display: block; height: 100%; background: #FFC93C; transform-origin: 0 50%; }
+      #caps { position: absolute; left: 0; top: 1105px; width: 1080px; height: 120px; }
+      .cap { position: absolute; left: 540px; top: 0; white-space: nowrap; opacity: 0; background: #FFFDF7; color: #22252C; font-size: 56px; line-height: 1;
+        padding: 20px 34px 28px; border: 6px solid #22252C; border-radius: 26px; box-shadow: 0 8px 0 #22252C; }
+      .cap b { background: #FFC93C; border-radius: 10px; padding: 0 10px; font-weight: 700; }
+      .pill { position: absolute; left: 120px; top: 360px; font-size: 64px; line-height: 1; padding: 18px 34px 26px; background: #FFFDF7; border: 6px solid #22252C; border-radius: 40px; box-shadow: 0 8px 0 #22252C; white-space: nowrap; }
+      .pill b { background: #FFC93C; border-radius: 10px; padding: 0 10px; }
+      .ab { position: absolute; top: 520px; width: 300px; height: 180px; border: 6px solid #22252C; border-radius: 34px; box-shadow: 0 10px 0 #22252C;
+        display: flex; align-items: center; justify-content: center; gap: 22px; font-size: 64px; color: #fff; }
+      .ab b { font-family: "Arial Black", sans-serif; font-size: 100px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="40.3" data-width="1080" data-height="1920">
+      <div id="world" class="layer clip" data-start="0" data-duration="40.3" data-track-index="0" data-track-kind="graphics"><svg width="1080" height="1920" style="position:absolute;inset:0" data-layout-allow-overlap data-layout-allow-overflow>
+        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3F5"/><stop offset="1" stop-color="#EAF6FC"/></linearGradient></defs>
+        <rect width="1080" height="1920" fill="url(#sky)"/><g id="clouds"></g>
+        <g id="cam">
+<g id="s1"><path class="k" fill="#B9DDB0" d="M-60 1000 L200 640 L470 1000Z"/>
+  <rect class="k" x="-40" y="1000" width="1160" height="110" fill="#6DBA5E"/>
+  <g id="rk1"><path class="k" fill="#8C7A56" d="M520 1000 C540 760 660 560 830 540 C990 530 1100 640 1140 700 V1000Z"/>
+    <path d="M700 640 Q800 610 900 650 M640 760 Q760 730 880 770 M980 700 Q1040 720 1100 760" fill="none" stroke="#6E5E40" stroke-width="8" stroke-linecap="round"/>
+    <path class="k" fill="#6E5E40" d="M600 870 Q700 760 820 860 L830 820 Q700 700 590 830Z"/>
+    <path class="k" fill="#22252C" d="M620 1000 V920 Q700 830 790 920 V1000Z"/>
+    <g transform="translate(705 935)"><g id="gl1" class="ph"><circle r="110" fill="#FFC93C" opacity=".35"/></g></g></g>
+  <path d="M-40 990 H700" stroke="#6B4A2E" stroke-width="12"/>
+  <g id="tr1"><g id="tr1r"><g transform="scale(.5)"><rect class="k" x="-220" y="-130" width="200" height="100" rx="12" fill="#3D8BD9"/><rect x="-200" y="-112" width="40" height="38" rx="6" fill="#FFFDF7" class="ks"/><rect x="-146" y="-112" width="40" height="38" rx="6" fill="#FFFDF7" class="ks"/><rect x="-92" y="-112" width="40" height="38" rx="6" fill="#FFFDF7" class="ks"/><rect x="-220" y="-62" width="200" height="12" fill="#FFC93C"/><rect class="k" x="-10" y="-160" width="80" height="130" rx="8" fill="#B5323A"/><rect x="6" y="-142" width="48" height="40" rx="6" fill="#FFFDF7" class="ks"/><rect class="k" x="64" y="-112" width="150" height="82" rx="30" fill="#E8453C"/><rect x="64" y="-62" width="150" height="12" fill="#FFC93C"/><rect class="k" x="160" y="-160" width="30" height="52" fill="#22252C"/><path class="k" fill="#22252C" d="M150 -164 H200 V-150 H150Z"/><path class="k" fill="#9AA0A8" d="M214 -30 L244 -30 L214 -70Z"/><circle cx="-180" cy="-18" r="20" fill="#22252C" class="ks"/><circle cx="-180" cy="-18" r="7" fill="#FFC93C"/><circle cx="-60" cy="-18" r="20" fill="#22252C" class="ks"/><circle cx="-60" cy="-18" r="7" fill="#FFC93C"/><circle cx="30" cy="-18" r="22" fill="#22252C" class="ks"/><circle cx="30" cy="-18" r="7" fill="#FFC93C"/><circle cx="110" cy="-18" r="26" fill="#22252C" class="ks"/><circle cx="110" cy="-18" r="7" fill="#FFC93C"/><circle cx="180" cy="-18" r="22" fill="#22252C" class="ks"/><circle cx="180" cy="-18" r="7" fill="#FFC93C"/><g transform="translate(175 -175)"><circle id="as0" r="22" fill="#FFFDF7" class="ks" opacity="0"/></g><g transform="translate(175 -175)"><circle id="as1" r="22" fill="#FFFDF7" class="ks" opacity="0"/></g><g transform="translate(175 -175)"><circle id="as2" r="22" fill="#FFFDF7" class="ks" opacity="0"/></g></g></g></g>
+  <g transform="translate(705 740)"><g id="q1" class="ph"><circle r="80" fill="#E8453C" class="k"/><text y="38.4" text-anchor="middle" class="num" font-size="112.0" fill="#FFFDF7">?</text></g></g><g transform="translate(705 700)"><g id="q1b" class="ph"><circle r="90" fill="#E8453C" class="k"/><text y="43.199999999999996" text-anchor="middle" class="num" font-size="125.99999999999999" fill="#FFFDF7">?</text></g></g>
+  <g id="bd1" class="ph"><path d="M130 600 V770 M450 600 V770" stroke="#22252C" stroke-width="12"/><rect class="k" x="100" y="600" width="380" height="120" rx="10" fill="#FFC93C"/><text x="290.0" y="666" text-anchor="middle" font-size="58">කඩුගන්නාව</text><text x="290.0" y="704" text-anchor="middle" font-size="30" class="num">KADUGANNAWA</text></g>
+  <g transform="translate(480 560)"><g id="gk1" class="ph"><rect width="420" height="96" rx="20" fill="#E8453C" class="k"/><text x="210.0" y="66.24" text-anchor="middle" font-size="54" fill="#FFFDF7">ගල් කන්දක්!</text></g></g><g transform="translate(120 470)"><g id="en1" class="ph"><rect width="270" height="92" rx="20" fill="#22252C" class="k"/><text x="135.0" y="63.48" text-anchor="middle" font-size="52" fill="#FFC93C">අන්තිමට!</text></g></g></g>
+<g id="s2" class="ph"><rect class="k" x="40" y="430" width="1000" height="560" rx="40" fill="#CFE8C0"/>
+  <ellipse class="k" cx="540" cy="710" rx="400" ry="230" fill="#8C7A56"/>
+  <circle cx="330" cy="600" r="30" fill="#6E5E40" opacity=".6"/><circle cx="700" cy="590" r="40" fill="#6E5E40" opacity=".6"/><circle cx="450" cy="830" r="26" fill="#6E5E40" opacity=".6"/><circle cx="780" cy="820" r="34" fill="#6E5E40" opacity=".6"/><circle cx="600" cy="640" r="18" fill="#6E5E40" opacity=".6"/><circle cx="260" cy="770" r="22" fill="#6E5E40" opacity=".6"/>
+  <path id="gd2" d="M150 760 C330 760 380 620 540 700 C700 780 750 680 930 680" fill="none" stroke="#FFFDF7" stroke-width="10" stroke-dasharray="4 14" stroke-linecap="round" pathLength="1"/>
+  <path id="tnL" d="M150 760 C330 760 380 620 540 700" fill="none" stroke="#22252C" stroke-width="34" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+  <path id="tnR" d="M930 680 C750 680 700 780 540 700" fill="none" stroke="#22252C" stroke-width="34" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+  <path id="hl2" d="M150 760 C330 760 380 620 540 700 C700 780 750 680 930 680" fill="none" stroke="#FFC93C" stroke-width="14" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+  <rect id="dk2" class="ph" x="40" y="430" width="1000" height="560" rx="40" fill="#1E2A4A" opacity=".55"/>
+  <g id="lmL" class="ph"><circle cx="400" cy="690" r="46" fill="#FFC93C" opacity=".5"/></g><g id="lmR" class="ph"><circle cx="690" cy="740" r="46" fill="#FFC93C" opacity=".5"/></g>
+  <g transform="translate(120 760) scale(1 1)"><g id="wkL" class="ph"><circle class="k" cx="0" cy="-120" r="26" fill="#F2C9A0"/><path class="k" d="M-28 -136 Q0 -170 28 -136Z" fill="#FFC93C"/><rect class="k" x="-22" y="-92" width="44" height="62" rx="12" fill="#3D8BD9"/><path d="M-12 -30 V0 M12 -30 V0" stroke="#22252C" stroke-width="12" stroke-linecap="round"/><g transform="translate(18 -76)"><g id="pkL"><path d="M0 0 L50 -50" stroke="#6B4A2E" stroke-width="10" stroke-linecap="round"/><path class="k" d="M28 -78 Q60 -60 74 -22 Q56 -52 28 -78Z" fill="#9AA0A8"/></g></g></g></g><g transform="translate(960 680) scale(-1 1)"><g id="wkR" class="ph"><circle class="k" cx="0" cy="-120" r="26" fill="#F2C9A0"/><path class="k" d="M-28 -136 Q0 -170 28 -136Z" fill="#FFC93C"/><rect class="k" x="-22" y="-92" width="44" height="62" rx="12" fill="#3D8BD9"/><path d="M-12 -30 V0 M12 -30 V0" stroke="#22252C" stroke-width="12" stroke-linecap="round"/><g transform="translate(18 -76)"><g id="pkR"><path d="M0 0 L50 -50" stroke="#6B4A2E" stroke-width="10" stroke-linecap="round"/><path class="k" d="M28 -78 Q60 -60 74 -22 Q56 -52 28 -78Z" fill="#9AA0A8"/></g></g></g></g>
+  <g id="arL" class="ph"><path class="k" fill="#E8453C" d="M170 860 H270 V830 L330 880 L270 930 V900 H170Z"/></g>
+  <g id="arR" class="ph"><path class="k" fill="#E8453C" d="M910 580 H810 V550 L750 600 L810 650 V620 H910Z"/></g>
+  <g transform="translate(70 900)"><g id="cmL" class="ph"><rect width="200" height="80" rx="20" fill="#FFFDF7" class="k"/><text x="100.0" y="55.199999999999996" text-anchor="middle" font-size="44" fill="#22252C">කොළඹ</text></g></g><g transform="translate(820 450)"><g id="cmR" class="ph"><rect width="180" height="80" rx="20" fill="#FFFDF7" class="k"/><text x="90.0" y="55.199999999999996" text-anchor="middle" font-size="44" fill="#22252C">නුවර</text></g></g>
+  <g transform="translate(380 450)"><g id="bn2" class="ph"><rect width="230" height="92" rx="20" fill="#E8453C" class="k"/><text x="115.0" y="63.48" text-anchor="middle" font-size="52" fill="#FFFDF7">වංගු 2</text></g></g>
+  <g transform="translate(540 600)"><g id="q2" class="ph"><circle r="80" fill="#E8453C" class="k"/><text y="38.4" text-anchor="middle" class="num" font-size="112.0" fill="#FFFDF7">?</text></g></g><g transform="translate(400 450)"><g id="yy0" class="ph"><rect width="250" height="110" rx="20" fill="#22252C" class="k"/><text x="125.0" y="75.89999999999999" text-anchor="middle" font-size="72" fill="#FFC93C">1863</text></g></g><g transform="translate(400 450)"><g id="yy1" class="ph"><rect width="250" height="110" rx="20" fill="#22252C" class="k"/><text x="125.0" y="75.89999999999999" text-anchor="middle" font-size="72" fill="#FFC93C">1864</text></g></g><g transform="translate(400 450)"><g id="yy2" class="ph"><rect width="250" height="110" rx="20" fill="#22252C" class="k"/><text x="125.0" y="75.89999999999999" text-anchor="middle" font-size="72" fill="#FFC93C">1865</text></g></g><g transform="translate(400 450)"><g id="yy3" class="ph"><rect width="250" height="110" rx="20" fill="#22252C" class="k"/><text x="125.0" y="75.89999999999999" text-anchor="middle" font-size="72" fill="#FFC93C">1866</text></g></g>
+  <g transform="translate(540 700)"><g id="sp2" class="ph"><path class="k" fill="#FFC93C" d="M0 -90 L22 -22 L90 0 L22 22 L0 90 L-22 22 L-90 0 L-22 -22Z"/></g></g>
+  <g transform="translate(120 450)"><g id="yr2" class="ph"><rect width="260" height="110" rx="20" fill="#22252C" class="k"/><text x="130.0" y="75.89999999999999" text-anchor="middle" font-size="72" fill="#FFC93C">1863</text></g></g><g transform="translate(390 440)"><g id="ok2" class="ph"><rect width="300" height="104" rx="20" fill="#2E8B4E" class="k"/><text x="150.0" y="71.75999999999999" text-anchor="middle" font-size="64" fill="#FFFDF7">1866 ✓</text></g></g>
+  <g transform="translate(380 860)"><g id="m2" class="ph"><rect width="320" height="96" rx="20" fill="#2E8B4E" class="k"/><text x="160.0" y="66.24" text-anchor="middle" font-size="56" fill="#FFFDF7">මීටර් 334</text></g></g>
+  <g transform="translate(200 520) scale(.75)"><g id="md2" class="ph"><circle r="78" fill="#FFC93C" class="k"/><circle r="56" fill="none" stroke="#22252C" stroke-width="6"/><text y="24" text-anchor="middle" class="num" font-size="70">2</text>
+    <path class="k" fill="#E8453C" d="M-50 64 L-74 150 L-40 130 L-20 160 L0 72Z"/><path class="k" fill="#E8453C" d="M50 64 L74 150 L40 130 L20 160 L0 72Z"/></g></g>
+  <g transform="translate(380 440)"><g id="lg2" class="ph"><rect width="520" height="90" rx="20" fill="#E8453C" class="k"/><text x="260.0" y="62.099999999999994" text-anchor="middle" font-size="48" fill="#FFFDF7">ලංකාවේ දෙවෙනි දිගම!</text></g></g></g>
+<g id="s3" class="ph"><g id="mn3" class="ph"><path class="k" fill="#E89B3C" d="M155 821 L220 747 L161 669 L249 626 L224 531 L323 525 L336 427 L429 460 L479 375 L553 440 L631 381 L674 469 L769 444 L775 543 L873 556 L840 649 L925 699 L860 773 L919 851Z"/></g>
+  <path class="k" fill="#8C7A56" d="M200 1100 V800 C200 560 360 450 540 450 C720 450 880 560 880 800 V1100Z"/>
+  <path d="M280 640 Q330 600 380 640 M700 600 Q760 580 800 630" fill="none" stroke="#6E5E40" stroke-width="8" stroke-linecap="round"/>
+  <path class="k" fill="#6E5E40" d="M330 880 Q540 640 750 880 L760 830 Q540 580 320 830Z"/>
+  <path class="k" fill="#22252C" d="M360 1100 V930 Q540 700 720 930 V1100Z"/>
+  <g id="fg3" class="ph"><path class="k" fill="#FFFDF7" d="M430 850 L460 930 L490 830Z M590 830 L620 930 L650 850Z"/></g>
+  <g id="ey3" class="ph"><circle class="k" cx="440" cy="610" r="34" fill="#FFFDF7"/><circle cx="446" cy="614" r="15" fill="#22252C"/>
+    <circle class="k" cx="640" cy="610" r="34" fill="#FFFDF7"/><circle cx="634" cy="614" r="15" fill="#22252C"/>
+    <g id="lids3"><rect x="400" y="572" width="80" height="78" fill="#8C7A56"/><rect x="600" y="572" width="80" height="78" fill="#8C7A56"/></g></g>
+  <g id="ns3" class="ph"><path class="k" fill="#6B4A2E" d="M505 680 H575 L540 725Z"/></g>
+  <path d="M-40 1090 H700" stroke="#6B4A2E" stroke-width="12"/>
+  <g id="tr3"><g transform="scale(.62)"><rect class="k" x="-220" y="-130" width="200" height="100" rx="12" fill="#3D8BD9"/><rect x="-200" y="-112" width="40" height="38" rx="6" fill="#FFFDF7" class="ks"/><rect x="-146" y="-112" width="40" height="38" rx="6" fill="#FFFDF7" class="ks"/><rect x="-92" y="-112" width="40" height="38" rx="6" fill="#FFFDF7" class="ks"/><rect x="-220" y="-62" width="200" height="12" fill="#FFC93C"/><rect class="k" x="-10" y="-160" width="80" height="130" rx="8" fill="#B5323A"/><rect x="6" y="-142" width="48" height="40" rx="6" fill="#FFFDF7" class="ks"/><rect class="k" x="64" y="-112" width="150" height="82" rx="30" fill="#E8453C"/><rect x="64" y="-62" width="150" height="12" fill="#FFC93C"/><rect class="k" x="160" y="-160" width="30" height="52" fill="#22252C"/><path class="k" fill="#22252C" d="M150 -164 H200 V-150 H150Z"/><path class="k" fill="#9AA0A8" d="M214 -30 L244 -30 L214 -70Z"/><circle cx="-180" cy="-18" r="20" fill="#22252C" class="ks"/><circle cx="-180" cy="-18" r="7" fill="#FFC93C"/><circle cx="-60" cy="-18" r="20" fill="#22252C" class="ks"/><circle cx="-60" cy="-18" r="7" fill="#FFC93C"/><circle cx="30" cy="-18" r="22" fill="#22252C" class="ks"/><circle cx="30" cy="-18" r="7" fill="#FFC93C"/><circle cx="110" cy="-18" r="26" fill="#22252C" class="ks"/><circle cx="110" cy="-18" r="7" fill="#FFC93C"/><circle cx="180" cy="-18" r="22" fill="#22252C" class="ks"/><circle cx="180" cy="-18" r="7" fill="#FFC93C"/><g transform="translate(175 -175)"><circle id="bs0" r="22" fill="#FFFDF7" class="ks" opacity="0"/></g><g transform="translate(175 -175)"><circle id="bs1" r="22" fill="#FFFDF7" class="ks" opacity="0"/></g><g transform="translate(175 -175)"><circle id="bs2" r="22" fill="#FFFDF7" class="ks" opacity="0"/></g></g></g>
+  <g transform="translate(860 450)"><g id="q3" class="ph"><circle r="80" fill="#E8453C" class="k"/><text y="38.4" text-anchor="middle" class="num" font-size="112.0" fill="#FFFDF7">?</text></g></g>
+  <g id="ar3" class="ph"><path class="k" fill="#E8453C" d="M880 600 L800 690 L830 690 L830 760 L870 760 L870 690 L900 690Z" transform="rotate(-50 850 680)"/></g>
+  <g transform="translate(100 330)"><g id="kd3" class="ph"><rect width="500" height="84" rx="20" fill="#FFFDF7" class="k"/><text x="250.0" y="57.959999999999994" text-anchor="middle" font-size="42" fill="#22252C">කඩුගන්නාව පැත්ත</text></g></g>
+  <g transform="translate(80 330)"><g id="mg3" class="ph"><rect width="460" height="92" rx="20" fill="#22252C" class="k"/><text x="230.0" y="63.48" text-anchor="middle" font-size="46" fill="#FFC93C">මොරගල්ල උමඟ</text></g></g><g transform="translate(570 326)"><g id="sk3" class="ph"><rect width="320" height="100" rx="20" fill="#E8453C" class="k"/><text x="160.0" y="69.0" text-anchor="middle" font-size="60" fill="#FFFDF7">සිංහ කට!</text></g></g></g>
+</g>
+        <rect x="-5" y="1086" width="1090" height="214" fill="#B9DDB0" class="k"/><rect x="-5" y="1290" width="1090" height="640" fill="#6DBA5E" class="k"/><g id="tea"><path d="M10 1350 q20 -26 40 0 q20 -26 40 0 q20 -26 40 0" fill="none" stroke="#3E8E4A" stroke-width="10" stroke-linecap="round"/><path d="M210 1350 q20 -26 40 0 q20 -26 40 0 q20 -26 40 0" fill="none" stroke="#3E8E4A" stroke-width="10" stroke-linecap="round"/><path d="M410 1350 q20 -26 40 0 q20 -26 40 0 q20 -26 40 0" fill="none" stroke="#3E8E4A" stroke-width="10" stroke-linecap="round"/><path d="M610 1350 q20 -26 40 0 q20 -26 40 0 q20 -26 40 0" fill="none" stroke="#3E8E4A" stroke-width="10" stroke-linecap="round"/><path d="M810 1350 q20 -26 40 0 q20 -26 40 0 q20 -26 40 0" fill="none" stroke="#3E8E4A" stroke-width="10" stroke-linecap="round"/><path d="M1010 1350 q20 -26 40 0 q20 -26 40 0 q20 -26 40 0" fill="none" stroke="#3E8E4A" stroke-width="10" stroke-linecap="round"/><path d="M1210 1350 q20 -26 40 0 q20 -26 40 0 q20 -26 40 0" fill="none" stroke="#3E8E4A" stroke-width="10" stroke-linecap="round"/><path d="M1410 1350 q20 -26 40 0 q20 -26 40 0 q20 -26 40 0" fill="none" stroke="#3E8E4A" stroke-width="10" stroke-linecap="round"/><path d="M110 1470 q20 -26 40 0 q20 -26 40 0 q20 -26 40 0" fill="none" stroke="#3E8E4A" stroke-width="10" stroke-linecap="round"/><path d="M310 1470 q20 -26 40 0 q20 -26 40 0 q20 -26 40 0" fill="none" stroke="#3E8E4A" stroke-width="10" stroke-linecap="round"/><path d="M510 1470 q20 -26 40 0 q20 -26 40 0 q20 -26 40 0" fill="none" stroke="#3E8E4A" stroke-width="10" stroke-linecap="round"/><path d="M710 1470 q20 -26 40 0 q20 -26 40 0 q20 -26 40 0" fill="none" stroke="#3E8E4A" stroke-width="10" stroke-linecap="round"/><path d="M910 1470 q20 -26 40 0 q20 -26 40 0 q20 -26 40 0" fill="none" stroke="#3E8E4A" stroke-width="10" stroke-linecap="round"/><path d="M1110 1470 q20 -26 40 0 q20 -26 40 0 q20 -26 40 0" fill="none" stroke="#3E8E4A" stroke-width="10" stroke-linecap="round"/><path d="M1310 1470 q20 -26 40 0 q20 -26 40 0 q20 -26 40 0" fill="none" stroke="#3E8E4A" stroke-width="10" stroke-linecap="round"/><path d="M10 1590 q20 -26 40 0 q20 -26 40 0 q20 -26 40 0" fill="none" stroke="#3E8E4A" stroke-width="10" stroke-linecap="round"/><path d="M210 1590 q20 -26 40 0 q20 -26 40 0 q20 -26 40 0" fill="none" stroke="#3E8E4A" stroke-width="10" stroke-linecap="round"/><path d="M410 1590 q20 -26 40 0 q20 -26 40 0 q20 -26 40 0" fill="none" stroke="#3E8E4A" stroke-width="10" stroke-linecap="round"/><path d="M610 1590 q20 -26 40 0 q20 -26 40 0 q20 -26 40 0" fill="none" stroke="#3E8E4A" stroke-width="10" stroke-linecap="round"/><path d="M810 1590 q20 -26 40 0 q20 -26 40 0 q20 -26 40 0" fill="none" stroke="#3E8E4A" stroke-width="10" stroke-linecap="round"/><path d="M1010 1590 q20 -26 40 0 q20 -26 40 0 q20 -26 40 0" fill="none" stroke="#3E8E4A" stroke-width="10" stroke-linecap="round"/><path d="M1210 1590 q20 -26 40 0 q20 -26 40 0 q20 -26 40 0" fill="none" stroke="#3E8E4A" stroke-width="10" stroke-linecap="round"/><path d="M1410 1590 q20 -26 40 0 q20 -26 40 0 q20 -26 40 0" fill="none" stroke="#3E8E4A" stroke-width="10" stroke-linecap="round"/><path d="M110 1710 q20 -26 40 0 q20 -26 40 0 q20 -26 40 0" fill="none" stroke="#3E8E4A" stroke-width="10" stroke-linecap="round"/><path d="M310 1710 q20 -26 40 0 q20 -26 40 0 q20 -26 40 0" fill="none" stroke="#3E8E4A" stroke-width="10" stroke-linecap="round"/><path d="M510 1710 q20 -26 40 0 q20 -26 40 0 q20 -26 40 0" fill="none" stroke="#3E8E4A" stroke-width="10" stroke-linecap="round"/><path d="M710 1710 q20 -26 40 0 q20 -26 40 0 q20 -26 40 0" fill="none" stroke="#3E8E4A" stroke-width="10" stroke-linecap="round"/><path d="M910 1710 q20 -26 40 0 q20 -26 40 0 q20 -26 40 0" fill="none" stroke="#3E8E4A" stroke-width="10" stroke-linecap="round"/><path d="M1110 1710 q20 -26 40 0 q20 -26 40 0 q20 -26 40 0" fill="none" stroke="#3E8E4A" stroke-width="10" stroke-linecap="round"/><path d="M1310 1710 q20 -26 40 0 q20 -26 40 0 q20 -26 40 0" fill="none" stroke="#3E8E4A" stroke-width="10" stroke-linecap="round"/><path d="M10 1830 q20 -26 40 0 q20 -26 40 0 q20 -26 40 0" fill="none" stroke="#3E8E4A" stroke-width="10" stroke-linecap="round"/><path d="M210 1830 q20 -26 40 0 q20 -26 40 0 q20 -26 40 0" fill="none" stroke="#3E8E4A" stroke-width="10" stroke-linecap="round"/><path d="M410 1830 q20 -26 40 0 q20 -26 40 0 q20 -26 40 0" fill="none" stroke="#3E8E4A" stroke-width="10" stroke-linecap="round"/><path d="M610 1830 q20 -26 40 0 q20 -26 40 0 q20 -26 40 0" fill="none" stroke="#3E8E4A" stroke-width="10" stroke-linecap="round"/><path d="M810 1830 q20 -26 40 0 q20 -26 40 0 q20 -26 40 0" fill="none" stroke="#3E8E4A" stroke-width="10" stroke-linecap="round"/><path d="M1010 1830 q20 -26 40 0 q20 -26 40 0 q20 -26 40 0" fill="none" stroke="#3E8E4A" stroke-width="10" stroke-linecap="round"/><path d="M1210 1830 q20 -26 40 0 q20 -26 40 0 q20 -26 40 0" fill="none" stroke="#3E8E4A" stroke-width="10" stroke-linecap="round"/><path d="M1410 1830 q20 -26 40 0 q20 -26 40 0 q20 -26 40 0" fill="none" stroke="#3E8E4A" stroke-width="10" stroke-linecap="round"/></g><g id="pines"><g transform="translate(90 1640) scale(0.9)"><rect x="-10" y="-40" width="20" height="40" fill="#6B4A2E" class="ks"/><path class="k" fill="#2F6B3A" d="M-70 -40 L0 -130 L70 -40Z M-56 -100 L0 -180 L56 -100Z M-40 -150 L0 -220 L40 -150Z"/></g><g transform="translate(360 1900) scale(1.1)"><rect x="-10" y="-40" width="20" height="40" fill="#6B4A2E" class="ks"/><path class="k" fill="#2F6B3A" d="M-70 -40 L0 -130 L70 -40Z M-56 -100 L0 -180 L56 -100Z M-40 -150 L0 -220 L40 -150Z"/></g><g transform="translate(630 1640) scale(0.9)"><rect x="-10" y="-40" width="20" height="40" fill="#6B4A2E" class="ks"/><path class="k" fill="#2F6B3A" d="M-70 -40 L0 -130 L70 -40Z M-56 -100 L0 -180 L56 -100Z M-40 -150 L0 -220 L40 -150Z"/></g><g transform="translate(900 1900) scale(1.1)"><rect x="-10" y="-40" width="20" height="40" fill="#6B4A2E" class="ks"/><path class="k" fill="#2F6B3A" d="M-70 -40 L0 -130 L70 -40Z M-56 -100 L0 -180 L56 -100Z M-40 -150 L0 -220 L40 -150Z"/></g><g transform="translate(1170 1640) scale(0.9)"><rect x="-10" y="-40" width="20" height="40" fill="#6B4A2E" class="ks"/><path class="k" fill="#2F6B3A" d="M-70 -40 L0 -130 L70 -40Z M-56 -100 L0 -180 L56 -100Z M-40 -150 L0 -220 L40 -150Z"/></g><g transform="translate(1440 1900) scale(1.1)"><rect x="-10" y="-40" width="20" height="40" fill="#6B4A2E" class="ks"/><path class="k" fill="#2F6B3A" d="M-70 -40 L0 -130 L70 -40Z M-56 -100 L0 -180 L56 -100Z M-40 -150 L0 -220 L40 -150Z"/></g></g>
+      </svg></div>
+      <div id="over" class="layer clip" data-start="0" data-duration="40.3" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div id="p1" class="pill" style="font-size:62px">කඩුගන්නාව · <b>Part 2</b></div><div id="p11" class="pill ph" style="font-size:56px">සිංහ කට <b>ගිහින්ද?</b></div>
+        <div id="abA" class="ab ph" style="left:60px;top:480px;background:#2E8B4E"><b>A</b>ඔව්</div><div id="abB" class="ab ph" style="left:690px;top:480px;background:#E8453C"><b>B</b>නෑ</div>
+        <div id="prog"><i><b></b></i><i><b></b></i><i><b></b></i></div><div id="caps"></div></div>
+      <audio id="vo" src="voice.wav" data-start="0" data-duration="40.23" data-track-index="9" data-volume="1"></audio>
+      <audio id="music" src="assets/music.mp3" data-start="0" data-duration="40.3" data-track-index="8" data-volume="1"></audio>
+      <audio id="fx0" src="assets/sfx/whoosh.mp3" data-start="0.0" data-duration="1.0" data-track-index="10" data-volume="0.3"></audio>
+      <audio id="fx1" src="assets/sfx/pop.mp3" data-start="0.5" data-duration="0.5" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx2" src="assets/sfx/whoosh-short.mp3" data-start="1.0" data-duration="0.57" data-track-index="12" data-volume="0.22"></audio>
+      <audio id="fx3" src="assets/sfx/impact-bass-2.mp3" data-start="2.69" data-duration="1.0" data-track-index="13" data-volume="0.25"></audio>
+      <audio id="fx4" src="assets/sfx/pop.mp3" data-start="3.29" data-duration="0.5" data-track-index="10" data-volume="0.3"></audio>
+      <audio id="fx5" src="assets/sfx/impact-bass-1.mp3" data-start="4.79" data-duration="1.2" data-track-index="11" data-volume="0.32"></audio>
+      <audio id="fx6" src="assets/sfx/riser.mp3" data-start="6.66" data-duration="1.5" data-track-index="12" data-volume="0.18"></audio>
+      <audio id="fx7" src="assets/sfx/pop.mp3" data-start="7.16" data-duration="0.5" data-track-index="13" data-volume="0.3"></audio>
+      <audio id="fx8" src="assets/sfx/whoosh.mp3" data-start="8.82" data-duration="1.0" data-track-index="10" data-volume="0.3"></audio>
+      <audio id="fx9" src="assets/sfx/impact-bass-1.mp3" data-start="9.22" data-duration="1.2" data-track-index="11" data-volume="0.32"></audio>
+      <audio id="fx10" src="assets/sfx/pop.mp3" data-start="9.62" data-duration="0.5" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="fx11" src="assets/sfx/pop.mp3" data-start="9.92" data-duration="0.5" data-track-index="13" data-volume="0.3"></audio>
+      <audio id="fx12" src="assets/sfx/click-soft.mp3" data-start="12.4" data-duration="0.37" data-track-index="10" data-volume="0.4"></audio>
+      <audio id="fx13" src="assets/sfx/pop.mp3" data-start="12.7" data-duration="0.5" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx14" src="assets/sfx/whoosh-short.mp3" data-start="13.32" data-duration="0.57" data-track-index="12" data-volume="0.22"></audio>
+      <audio id="fx15" src="assets/sfx/pop.mp3" data-start="14.12" data-duration="0.5" data-track-index="13" data-volume="0.3"></audio>
+      <audio id="fx16" src="assets/sfx/riser.mp3" data-start="15.38" data-duration="1.5" data-track-index="10" data-volume="0.18"></audio>
+      <audio id="fx17" src="assets/sfx/pop.mp3" data-start="15.78" data-duration="0.5" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx18" src="assets/sfx/click-soft.mp3" data-start="18.2" data-duration="0.37" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="fx19" src="assets/sfx/click-soft.mp3" data-start="18.65" data-duration="0.37" data-track-index="13" data-volume="0.4"></audio>
+      <audio id="fx20" src="assets/sfx/click-soft.mp3" data-start="19.1" data-duration="0.37" data-track-index="10" data-volume="0.4"></audio>
+      <audio id="fx21" src="assets/sfx/click-soft.mp3" data-start="19.55" data-duration="0.37" data-track-index="11" data-volume="0.4"></audio>
+      <audio id="fx22" src="assets/sfx/sparkle.mp3" data-start="20.21" data-duration="1.2" data-track-index="12" data-volume="0.22"></audio>
+      <audio id="fx23" src="assets/sfx/impact-bass-2.mp3" data-start="20.61" data-duration="1.0" data-track-index="13" data-volume="0.25"></audio>
+      <audio id="fx24" src="assets/sfx/whoosh-short.mp3" data-start="22.77" data-duration="0.57" data-track-index="10" data-volume="0.22"></audio>
+      <audio id="fx25" src="assets/sfx/pop.mp3" data-start="23.27" data-duration="0.5" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx26" src="assets/sfx/chime.mp3" data-start="24.46" data-duration="1.2" data-track-index="12" data-volume="0.22"></audio>
+      <audio id="fx27" src="assets/sfx/pop.mp3" data-start="24.96" data-duration="0.5" data-track-index="13" data-volume="0.3"></audio>
+      <audio id="fx28" src="assets/sfx/whoosh.mp3" data-start="26.57" data-duration="1.0" data-track-index="10" data-volume="0.3"></audio>
+      <audio id="fx29" src="assets/sfx/pop.mp3" data-start="26.97" data-duration="0.5" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx30" src="assets/sfx/pop.mp3" data-start="28.29" data-duration="0.5" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="fx31" src="assets/sfx/pop.mp3" data-start="28.59" data-duration="0.5" data-track-index="13" data-volume="0.3"></audio>
+      <audio id="fx32" src="assets/sfx/riser.mp3" data-start="30.37" data-duration="1.5" data-track-index="10" data-volume="0.18"></audio>
+      <audio id="fx33" src="assets/sfx/impact-bass-1.mp3" data-start="30.92" data-duration="1.2" data-track-index="11" data-volume="0.32"></audio>
+      <audio id="fx34" src="assets/sfx/pop.mp3" data-start="32.35" data-duration="0.5" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="fx35" src="assets/sfx/impact-bass-2.mp3" data-start="33.15" data-duration="1.0" data-track-index="13" data-volume="0.25"></audio>
+      <audio id="fx36" src="assets/sfx/whoosh.mp3" data-start="35.6" data-duration="1.0" data-track-index="10" data-volume="0.3"></audio>
+      <audio id="fx37" src="assets/sfx/pop.mp3" data-start="38.13" data-duration="0.5" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx38" src="assets/sfx/pop.mp3" data-start="39.21" data-duration="0.5" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="fx39" src="assets/sfx/whoosh.mp3" data-start="39.8" data-duration="1.0" data-track-index="13" data-volume="0.3"></audio>
+    </div>
+    <script>
+      const W = window.WORDS, END = 40.3;
+      const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
+      const STARTS = [2.79, 6.66, 8.92, 12.40, 13.32, 15.38, 18.20, 19.91, 22.77, 24.46, 26.67, 28.19, 30.37, 32.35, 35.50, 38.13, 39.21];
+      const S = [0].concat(STARTS);  // S[i] = start of phrase i (one voice clip per phrase, exact)
+      const opens = w => STARTS.some(t => Math.abs(t - w[1]) < 0.06);
+      const mk = (p, id) => { const g = document.createElementNS("http://www.w3.org/2000/svg", "g"); if (id) g.id = id; $(p).appendChild(g); return g; };
+      [[860, 420, .7], [560, 360, .5], [140, 330, .6]].forEach(([x, y, s], i) => Props.make(mk("#clouds", "cl" + i), "cloud", { x, y, s }));
+
+      const TL = gsap.timeline({ paused: true }), tl = TL;
+      const popIn = (sel, t, d = .35) => tl.fromTo(sel, { scale: 0, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: d, ease: "back.out(2.2)", immediateRender: false }, t);
+      const show = (sel, t, d = .2) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d, immediateRender: false }, t);
+      const hide = (sel, t, d = .15) => tl.to(sel, { opacity: 0, duration: d }, t);
+      const stamp = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 1.9, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: .22, ease: "power3.in", immediateRender: false }, t);
+      const shake = t => [14, -11, 8, -5, 3, 0].forEach((x, i) => tl.to("#cam", { x, y: -x * .5, duration: .04, ease: "none" }, t + i * .04));
+      const pulse = (sel, t, n = 3, s = 1.1) => tl.fromTo(sel, { scale: 1 }, { scale: s, transformOrigin: "50% 50%", duration: .22, yoyo: true, repeat: n, immediateRender: false }, t);
+      const swap = (a, b, t) => { tl.to(a, { x: -260, opacity: 0, duration: .22, ease: "power2.in" }, t - .12);
+        tl.fromTo(b, { x: 260, opacity: 0 }, { x: 0, opacity: 1, duration: .3, ease: "back.out(1.4)", immediateRender: false }, t + .06); };
+      const cuts = [0, S[3], S[7], S[11], END - .45, END];
+      cuts.slice(0, -1).forEach((a, i) => TL.fromTo("#cam", { scale: 1 }, { scale: 1.04, svgOrigin: "540 760", duration: cuts[i + 1] - a, ease: "none", immediateRender: false }, a));
+      gsap.set("#prog", { opacity: 0 });
+      ["a", "b"].forEach(p => [0, 1, 2].forEach(i => tl.fromTo(`#${p}s${i}`, { x: 0, y: 0, scale: .6, opacity: .9, transformOrigin: "50% 50%" },
+        { x: -40, y: -110, scale: 1.9, opacity: 0, duration: .9, ease: "power1.out", repeat: Math.ceil(END / .9), immediateRender: false }, i * .3)));
+
+      // 1 hook: a train races toward a dark mouth in the rock
+      gsap.set("#tr1", { x: -60, y: 1000 }); gsap.set("#lids3", { scaleY: 0 });
+      tl.fromTo("#tr1", { x: -60 }, { x: 330, duration: S[1] + .3, ease: "power1.out", immediateRender: false }, 0);
+      popIn("#q1", .5); pulse("#q1", .9, 3);
+      // ...the last obstacle on the Kadugannawa climb: a huge rock hill
+      pulse("#rk1", S[1] - .1, 1, 1.04); shake(S[1] + .3);
+      hide("#q1", S[1] - .1, .1); popIn("#bd1", S[1] + .5);
+      tl.fromTo("#tr1", { x: 330 }, { x: 318, duration: .1, yoyo: true, repeat: 7, ease: "sine.inOut", immediateRender: false }, S[1] + .6);
+      // extra beats in the first seconds: punch in on the dark mouth, then out with a stamped tag
+      tl.fromTo("#s1", { scale: 1 }, { scale: 1.18, svgOrigin: "705 930", duration: .5, ease: "power2.out", immediateRender: false }, 1.0);
+      tl.to("#s1", { scale: 1, svgOrigin: "705 930", duration: .4, ease: "power2.inOut" }, S[1] - .3);
+      stamp("#gk1", S[1] + 2.0); shake(S[1] + 2.2); hide("#gk1", S[2] - .1);
+      hide("#p1", S[2] - .2, .2);
+      // the secret of the lion's mouth comes at the end
+      show("#gl1", S[2], .3); pulse("#gl1", S[2] + .2, 5, 1.18); popIn("#q1b", S[2] + .1); popIn("#en1", S[2] + .5);
+      tl.fromTo("#q1b", { rotation: 0 }, { rotation: 360, svgOrigin: "0 0", duration: .6, ease: "power2.inOut", immediateRender: false }, S[3] - .8);
+
+      // 2 1863: they dig from both ends (map seen from above)
+      swap("#s1", "#s2", S[3]); stamp("#yr2", S[3] + .3);
+      popIn("#wkL", S[3] + .7); popIn("#wkR", S[3] + 1.0);
+      ["#pkL", "#pkR"].forEach((p, i) => tl.fromTo(p, { rotation: 0 }, { rotation: i ? 40 : -40, svgOrigin: "0 0", duration: .18, yoyo: true, repeat: Math.round((S[9] - S[3]) / .18), ease: "power1.in", immediateRender: false }, S[3] + 1));
+      popIn("#arL", S[4]); popIn("#arR", S[4] + .15); popIn("#cmL", S[4] + .3); popIn("#cmR", S[4] + .45);
+      const dig = (a, b, t, d) => tl.fromTo("#tnL, #tnR", { strokeDashoffset: 1 - a }, { strokeDashoffset: 1 - b, duration: d, ease: "none", immediateRender: false }, t);
+      dig(0, .25, S[4], S[5] - S[4]);
+      // but the tunnel bends twice
+      hide("#yr2", S[5]); tl.fromTo("#gd2", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: .9, ease: "none", immediateRender: false }, S[5]);
+      popIn("#bn2", S[5] + .8); dig(.25, .45, S[5], S[6] - S[5]);
+      // in the dark, will the two teams meet in the middle?
+      hide("#arL, #arR, #bn2", S[6]); show("#dk2", S[6], .4); popIn("#q2", S[6] + .4); pulse("#q2", S[6] + .9, 3);
+      show("#lmL, #lmR", S[6] + .3);
+      dig(.45, .8, S[6], S[7] - S[6]);
+      // 3 about three years of breaking rock
+      hide("#q2", S[7]); [0, 1, 2, 3].forEach(i => { popIn("#yy" + i, S[7] + i * .45, .25); if (i < 3) hide("#yy" + i, S[7] + i * .45 + .42, .05); });
+      dig(.8, .98, S[7], S[8] - S[7]);
+      // 1866: they meet, the tunnel is done
+      dig(.98, 1, S[8], .3); hide("#lmL, #lmR, #yy3", S[8] + .3); hide("#dk2", S[8] + .2, .3);
+      popIn("#sp2", S[8] + .3, .3); tl.fromTo("#sp2", { rotation: 0 }, { rotation: 90, svgOrigin: "0 0", duration: 1.2, ease: "none", immediateRender: false }, S[8] + .3);
+      stamp("#ok2", S[8] + .7);
+      // 334 m, the second longest railway tunnel in Sri Lanka
+      hide("#sp2, #ok2, #cmR", S[9] - .05); tl.fromTo("#hl2", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: .8, ease: "power1.inOut", immediateRender: false }, S[9]);
+      stamp("#m2", S[9] + .5); popIn("#md2", S[10], .45); popIn("#lg2", S[10] + .5);
+      tl.fromTo("#md2", { rotation: 0 }, { rotation: 8, svgOrigin: "0 0", duration: .2, yoyo: true, repeat: 3, immediateRender: false }, S[10] + 1);
+
+      // 4 but where is the lion's mouth? close-up of the Kadugannawa end
+      swap("#s2", "#s3", S[11]); popIn("#q3", S[11] + .3); pulse("#q3", S[11] + .8, 3);
+      hide("#q3", S[12]); popIn("#ar3", S[12] + .1); tl.fromTo("#ar3", { y: 0 }, { y: 24, duration: .25, yoyo: true, repeat: 5, immediateRender: false }, S[12] + .5);
+      popIn("#kd3", S[12] + .4);
+      // ...the rock over the door looks like an open lion's mouth
+      hide("#ar3, #kd3", S[13] - .05); popIn("#mn3", S[13], .45); popIn("#ey3", S[13] + .25); popIn("#ns3", S[13] + .4);
+      tl.fromTo("#fg3", { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: .3, ease: "bounce.out", immediateRender: false }, S[13] + .5); shake(S[13] + .55);
+      tl.fromTo("#mn3", { rotation: 0 }, { rotation: 6, svgOrigin: "540 700", duration: .5, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, S[13] + .9);
+      // so the Moragalla tunnel is called "the lion's mouth"
+      popIn("#mg3", S[14]); stamp("#sk3", S[14] + .8);
+      tl.fromTo("#lids3", { scaleY: 0 }, { scaleY: 1, transformOrigin: "50% 50%", duration: .08, yoyo: true, repeat: 1, immediateRender: false }, S[14] + 1.4);
+      // 5 the ask: the train drives into the lion's mouth; A/B cards
+      hide("#mg3, #sk3", S[15] - .05); show("#p11", S[15] + .1);
+      gsap.set("#tr3", { x: -300, y: 1080 });
+      tl.fromTo("#tr3", { x: -300 }, { x: 560, duration: 2.2, ease: "power1.inOut", immediateRender: false }, S[15] + .1);
+      tl.to("#tr3", { opacity: 0, duration: .4 }, S[15] + 1.9);
+      tl.fromTo("#lids3", { scaleY: 0 }, { scaleY: 1, transformOrigin: "50% 50%", duration: .08, yoyo: true, repeat: 1, immediateRender: false }, S[16] - .3);
+      [["#abA", S[16]], ["#abB", S[17]]].forEach(([q, t]) => popIn(q, t));
+      // last half-second: cut back to the opening picture so the replay is seamless
+      TL.to("#s3", { x: -260, opacity: 0, duration: .22, ease: "power2.in" }, END - .5);
+      TL.fromTo("#s1", { x: 260, opacity: 0 }, { x: 0, opacity: 1, duration: .3, ease: "back.out(1.4)", immediateRender: false }, END - .4);
+      tl.set("#tr1", { x: -90 }, END - .5); tl.set("#bd1, #gl1, #q1b, #en1", { opacity: 0 }, END - .5);
+      TL.fromTo("#tr1", { x: -90 }, { x: -60, duration: .45, ease: "none", immediateRender: false }, END - .45);
+      TL.to("#p11, #abA, #abB", { opacity: 0, duration: .12 }, END - .3); TL.fromTo("#p1", { opacity: 0 }, { opacity: 1, duration: .12, immediateRender: false }, END - .25);
+      // bushes and trees in the lower half drift slowly; one pattern width over the video, so the loop matches
+      TL.fromTo("#tea", { x: 0 }, { x: -400, duration: END, ease: "none", immediateRender: false }, 0);
+      TL.fromTo("#pines", { x: 0 }, { x: -540, duration: END, ease: "none", immediateRender: false }, 0);
+
+      const cues = []; let g = [];
+      W.forEach((w, i) => { g.push(w); const nx = W[i + 1];
+        if (!nx || opens(nx) || g.length === 4 || g.map(x => x[0]).join(" ").length + nx[0].length + 1 > 22) { cues.push(g); g = []; } });
+      for (let i = 0; i < cues.length - 1; i++) { const dur = cues[i + 1][0][1] - cues[i][0][1];
+        const txt = cues[i].concat(cues[i + 1]).map(x => x[0]).join(" ");
+        if (dur < 0.7 && txt.length <= 24 && !opens(cues[i + 1][0])) { cues.splice(i, 2, cues[i].concat(cues[i + 1])); i--; } }
+      // a lone last word takes the word before it along, so no one-word caption flashes by
+      for (let i = 1; i < cues.length; i++) if (cues[i].length === 1 && !opens(cues[i][0]) && cues[i - 1].length > 2) cues[i].unshift(cues[i - 1].pop());
+      const box = $("#caps");
+      cues.forEach((c, i) => {
+        const key = c.reduce((a, b) => (b[0].length > a[0].length ? b : a));
+        const d = document.createElement("div"); d.className = "cap";
+        d.innerHTML = c.map(w => (w === key && c.length > 1 ? `<b>${w[0]}</b>` : w[0])).join(" ");
+        box.appendChild(d);
+        const start = i === 0 ? 0.05 : c[0][1], end = i < cues.length - 1 ? cues[i + 1][0][1] : 39.6;
+        TL.fromTo(d, { opacity: 0, scale: 0.8, xPercent: -50 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(2.4)" }, start);
+        TL.set(d, { opacity: 0 }, end);
+      });
+
+
+      TL.set({}, {}, END);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = TL;
+
+    </script>
+  </body>
+</html>

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="si" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="assets/words.js"></script>
+    <script src="assets/rig.js"></script>
+    <script src="assets/props.js"></script>
+    <!-- Vishwalokaya · video 20: Galle Fort and the 2004 tsunami. Style: Vishwa Denuma cartoon. Built by build.py -->
+    <style>
+      @font-face { font-family: "SinhalaUI"; src: url("assets/fonts/NirmalaB.ttf"); font-weight: 700; font-display: block; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #CFEAF7; }
+      body { font-family: "SinhalaUI", sans-serif; font-weight: 700; color: #22252C; }
+      .layer { position: absolute; inset: 0; }
+      .ph { opacity: 0; }
+      svg text { font-family: "SinhalaUI", sans-serif; font-weight: 700; }
+      .num { font-family: "Arial Black", "SinhalaUI", sans-serif; font-weight: 900; }
+      .k { stroke: #22252C; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+      .ks { stroke: #22252C; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+      #prog { position: absolute; left: 120px; top: 296px; width: 768px; height: 24px; display: flex; gap: 14px; }
+      #prog i { flex: 1; background: #FFFDF7; border: 4px solid #22252C; border-radius: 12px; overflow: hidden; }
+      #prog b { display: block; height: 100%; background: #FFC93C; transform-origin: 0 50%; }
+      #caps { position: absolute; left: 0; top: 1105px; width: 1080px; height: 120px; }
+      .cap { position: absolute; left: 540px; top: 0; white-space: nowrap; opacity: 0; background: #FFFDF7; color: #22252C; font-size: 56px; line-height: 1;
+        padding: 20px 34px 28px; border: 6px solid #22252C; border-radius: 26px; box-shadow: 0 8px 0 #22252C; }
+      .cap b { background: #FFC93C; border-radius: 10px; padding: 0 10px; font-weight: 700; }
+      .pill { position: absolute; left: 120px; top: 360px; font-size: 64px; line-height: 1; padding: 18px 34px 26px; background: #FFFDF7; border: 6px solid #22252C; border-radius: 40px; box-shadow: 0 8px 0 #22252C; white-space: nowrap; }
+      .pill b { background: #FFC93C; border-radius: 10px; padding: 0 10px; }
+      .ab { position: absolute; top: 520px; width: 300px; height: 180px; border: 6px solid #22252C; border-radius: 34px; box-shadow: 0 10px 0 #22252C;
+        display: flex; align-items: center; justify-content: center; gap: 22px; font-size: 64px; color: #fff; }
+      .ab b { font-family: "Arial Black", sans-serif; font-size: 100px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="31.3" data-width="1080" data-height="1920">
+      <div id="world" class="layer clip" data-start="0" data-duration="31.3" data-track-index="0" data-track-kind="graphics"><svg width="1080" height="1920" style="position:absolute;inset:0" data-layout-allow-overlap data-layout-allow-overflow>
+        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3F5"/><stop offset="1" stop-color="#EAF6FC"/></linearGradient></defs>
+        <rect width="1080" height="1920" fill="url(#sky)"/><g id="clouds"></g>
+        <g id="cam">
+<g id="s1"><path class="k" fill="#4FA3D9" d="M-20 1000 H420 V1320 H-20Z"/><path d="M40 1040 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".65"/><path d="M180 1100 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".65"/><path d="M60 1180 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".65"/><path d="M260 1220 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".65"/><path class="k" fill="#E9D7A8" d="M380 1000 H1100 V1320 H380Z"/>
+  <g id="town1"><g id="ck1"><path class="k" fill="#7CC36B" d="M560 1000 Q680 960 800 1000Z"/><rect class="k" x="590" y="900" width="180" height="70" fill="#FFFDF7"/><path class="k" fill="#3D8BD9" d="M580 900 L680 860 L780 900Z"/><path d="M670 985 V950 M680 985 V950 M690 985 V950" stroke="#22252C" stroke-width="5"/></g>
+    <g id="h1"><rect class="k" x="820" y="910" width="110" height="90" fill="#FFC93C"/><path class="k" fill="#B5532E" d="M808 910 L875 860 L942 910Z"/><rect class="k" x="860" y="948" width="30" height="52" fill="#6B4A2E"/></g><g id="h2"><rect class="k" x="950" y="910" width="110" height="90" fill="#9BD18E"/><path class="k" fill="#B5532E" d="M938 910 L1005 860 L1072 910Z"/><rect class="k" x="990" y="948" width="30" height="52" fill="#6B4A2E"/></g></g>
+  <g id="fort1"><path class="k" fill="#C9B48A" d="M380 1000 L410 850 H550 V1000Z"/><path d="M420 884 H540" stroke="#8C7A56" stroke-width="5" stroke-dasharray="46 22"/><path d="M420 924 H540" stroke="#8C7A56" stroke-width="5" stroke-dasharray="46 22"/><path d="M420 964 H540" stroke="#8C7A56" stroke-width="5" stroke-dasharray="46 22"/><rect class="k" x="406" y="834" width="144" height="18" fill="#8C7A56"/><rect class="k" x="470" y="620" width="56" height="230" fill="#FFFDF7"/><rect class="k" x="462" y="588" width="72" height="34" fill="#FFC93C"/><path class="k" fill="#E8453C" d="M458 588 L498 550 L538 588Z"/></g>
+  <path id="fl1" class="ph" fill="#2E86C1" opacity=".85" d="M550 1000 V880 Q700 860 820 890 T1100 880 V1000Z"/>
+  <g transform="translate(0 90)"><g id="wave1"><path class="k" fill="#2E86C1" d="M-300 1000 V700 Q-160 420 120 400 Q340 390 420 520 Q330 470 250 520 Q330 560 360 640 Q380 820 520 1000Z"/><path d="M-200 900 Q-100 600 120 480" fill="none" stroke="#BFE3F5" stroke-width="16" stroke-linecap="round" opacity=".7"/><circle cx="420" cy="515" r="22" fill="#FFFDF7" class="ks"/><circle cx="390" cy="490" r="16" fill="#FFFDF7" class="ks"/><circle cx="440" cy="545" r="14" fill="#FFFDF7" class="ks"/><circle cx="300" cy="420" r="18" fill="#FFFDF7" class="ks"/><circle cx="360" cy="440" r="14" fill="#FFFDF7" class="ks"/></g></g>
+  <g transform="translate(560 760)"><g id="tc1" class="ph"><rect width="280" height="84" rx="20" fill="#E8453C" class="k"/><text x="140.0" y="57.959999999999994" text-anchor="middle" font-size="44" fill="#FFFDF7">ක්‍රිකට් පිටිය</text></g></g><g transform="translate(800 640)"><g id="tn1" class="ph"><rect width="200" height="84" rx="20" fill="#E8453C" class="k"/><text x="100.0" y="57.959999999999994" text-anchor="middle" font-size="46" fill="#FFFDF7">නගරය</text></g></g>
+  <g transform="translate(500 760)"><g id="gl1" class="ph"><ellipse rx="190" ry="160" fill="#FFC93C" opacity=".35"/></g></g>
+  <g transform="translate(470 470)"><g id="q1" class="ph"><circle r="90" fill="#E8453C" class="k"/><text y="43.199999999999996" text-anchor="middle" class="num" font-size="125.99999999999999" fill="#FFFDF7">?</text></g></g><g transform="translate(120 440)"><g id="en1" class="ph"><rect width="300" height="96" rx="20" fill="#22252C" class="k"/><text x="150.0" y="66.24" text-anchor="middle" font-size="54" fill="#FFC93C">අන්තිමට!</text></g></g></g>
+<g id="s2" class="ph"><path class="k" fill="#4FA3D9" d="M-20 1000 H300 V1320 H-20Z"/><path d="M40 1040 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".65"/><path d="M180 1100 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".65"/><path d="M60 1180 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".65"/><path d="M260 1220 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".65"/><path class="k" fill="#E9D7A8" d="M280 1000 H1100 V1320H280Z"/>
+  <g id="wl2"><path class="k" fill="#C9B48A" d="M240 1000 L270 700 H1060 V1000Z"/><path d="M280 734 H1050" stroke="#8C7A56" stroke-width="5" stroke-dasharray="46 22"/><path d="M280 774 H1050" stroke="#8C7A56" stroke-width="5" stroke-dasharray="46 22"/><path d="M280 814 H1050" stroke="#8C7A56" stroke-width="5" stroke-dasharray="46 22"/><path d="M280 854 H1050" stroke="#8C7A56" stroke-width="5" stroke-dasharray="46 22"/><path d="M280 894 H1050" stroke="#8C7A56" stroke-width="5" stroke-dasharray="46 22"/><path d="M280 934 H1050" stroke="#8C7A56" stroke-width="5" stroke-dasharray="46 22"/><path d="M280 974 H1050" stroke="#8C7A56" stroke-width="5" stroke-dasharray="46 22"/><rect class="k" x="266" y="684" width="794" height="18" fill="#8C7A56"/></g>
+  <g id="blk2"><g id="bk0" class="ph"><rect class="k" x="300" y="640" width="120" height="60" fill="#F4E3E0"/><circle cx="324" cy="660" r="6" fill="#D9A3A0"/><circle cx="360" cy="678" r="6" fill="#D9A3A0"/><circle cx="392" cy="658" r="6" fill="#D9A3A0"/></g><g id="bk1" class="ph"><rect class="k" x="420" y="640" width="120" height="60" fill="#9AA0A8"/></g><g id="bk2" class="ph"><rect class="k" x="540" y="640" width="120" height="60" fill="#F4E3E0"/><circle cx="564" cy="660" r="6" fill="#D9A3A0"/><circle cx="600" cy="678" r="6" fill="#D9A3A0"/><circle cx="632" cy="658" r="6" fill="#D9A3A0"/></g><g id="bk3" class="ph"><rect class="k" x="660" y="640" width="120" height="60" fill="#9AA0A8"/></g><g id="bk4" class="ph"><rect class="k" x="780" y="640" width="120" height="60" fill="#F4E3E0"/><circle cx="804" cy="660" r="6" fill="#D9A3A0"/><circle cx="840" cy="678" r="6" fill="#D9A3A0"/><circle cx="872" cy="658" r="6" fill="#D9A3A0"/></g><g id="bk5" class="ph"><rect class="k" x="900" y="640" width="120" height="60" fill="#9AA0A8"/></g><g id="bk6" class="ph"><rect class="k" x="300" y="580" width="120" height="60" fill="#9AA0A8"/></g><g id="bk7" class="ph"><rect class="k" x="420" y="580" width="120" height="60" fill="#F4E3E0"/><circle cx="444" cy="600" r="6" fill="#D9A3A0"/><circle cx="480" cy="618" r="6" fill="#D9A3A0"/><circle cx="512" cy="598" r="6" fill="#D9A3A0"/></g><g id="bk8" class="ph"><rect class="k" x="540" y="580" width="120" height="60" fill="#9AA0A8"/></g><g id="bk9" class="ph"><rect class="k" x="660" y="580" width="120" height="60" fill="#F4E3E0"/><circle cx="684" cy="600" r="6" fill="#D9A3A0"/><circle cx="720" cy="618" r="6" fill="#D9A3A0"/><circle cx="752" cy="598" r="6" fill="#D9A3A0"/></g><g id="bk10" class="ph"><rect class="k" x="780" y="580" width="120" height="60" fill="#9AA0A8"/></g><g id="bk11" class="ph"><rect class="k" x="900" y="580" width="120" height="60" fill="#F4E3E0"/><circle cx="924" cy="600" r="6" fill="#D9A3A0"/><circle cx="960" cy="618" r="6" fill="#D9A3A0"/><circle cx="992" cy="598" r="6" fill="#D9A3A0"/></g></g>
+  <g transform="translate(160 640)"><g id="fp2" class="ph"><path d="M0 0 V-220" stroke="#22252C" stroke-width="9"/><path class="k" fill="#FFFDF7" d="M0 -220 H130 V-170 H0Z"/><path class="k" fill="#3D8BD9" d="M0 -170 H130 V-120 H0Z"/><rect x="-60" y="10" width="250" height="80" rx="20" fill="#FFFDF7" class="k"/><text x="65" y="66" text-anchor="middle" font-size="44">පෘතුගීසි</text></g></g><g transform="translate(160 640)"><g id="fd2" class="ph"><path d="M0 0 V-220" stroke="#22252C" stroke-width="9"/><path class="k" fill="#E8453C" d="M0 -220 H130 V-170 H0Z"/><path class="k" fill="#FFFDF7" d="M0 -170 H130 V-120 H0Z"/><rect x="-60" y="10" width="250" height="80" rx="20" fill="#FFFDF7" class="k"/><text x="65" y="66" text-anchor="middle" font-size="44">ලන්දේසි</text></g></g>
+  <g transform="translate(540 440)"><g id="gf2" class="ph"><rect width="360" height="106" rx="20" fill="#FFC93C" class="k"/><text x="180.0" y="73.14" text-anchor="middle" font-size="62" fill="#22252C">ගාලු කොටුව</text></g></g><g transform="translate(560 1010)"><g id="gr2" class="ph"><rect width="160" height="80" rx="20" fill="#9AA0A8" class="k"/><text x="80.0" y="55.199999999999996" text-anchor="middle" font-size="46" fill="#FFFDF7">ගල්</text></g></g><g transform="translate(760 1010)"><g id="co2" class="ph"><rect width="200" height="80" rx="20" fill="#F4E3E0" class="k"/><text x="100.0" y="55.199999999999996" text-anchor="middle" font-size="46" fill="#22252C">කොරල්</text></g></g></g>
+<g id="s3" class="ph"><rect class="k" x="110" y="430" width="860" height="760" rx="30" fill="#4FA3D9"/>
+  <path d="M150 500 q18 -10 36 0 t36 0" fill="none" stroke="#FFFDF7" stroke-width="5" stroke-linecap="round" opacity=".7"/><path d="M860 480 q18 -10 36 0 t36 0" fill="none" stroke="#FFFDF7" stroke-width="5" stroke-linecap="round" opacity=".7"/><path d="M150 1120 q18 -10 36 0 t36 0" fill="none" stroke="#FFFDF7" stroke-width="5" stroke-linecap="round" opacity=".7"/><path d="M880 1130 q18 -10 36 0 t36 0" fill="none" stroke="#FFFDF7" stroke-width="5" stroke-linecap="round" opacity=".7"/><path d="M140 820 q18 -10 36 0 t36 0" fill="none" stroke="#FFFDF7" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+  <path class="k" fill="#E9D7A8" d="M300 560 L450 500 L620 520 L780 560 L850 680 L880 820 L840 960 L760 1060 L620 1100 L470 1090 L340 1030 L260 920 L230 790 L250 660Z"/><path d="M300 560 L450 500 L620 520 L780 560 L850 680 L880 820 L840 960 L760 1060 L620 1100 L470 1090 L340 1030 L260 920 L230 790 L250 660Z" fill="none" stroke="#8C7A56" stroke-width="18" stroke-linejoin="round"/>
+  <g id="b0" class="ph"><path class="k" fill="#C9B48A" d="M325 536 L267 528 L277 585Z"/></g><g id="b1" class="ph"><path class="k" fill="#C9B48A" d="M483 490 L435 456 L418 512Z"/></g><g id="b2" class="ph"><path class="k" fill="#C9B48A" d="M653 528 L630 475 L587 514Z"/></g><g id="b3" class="ph"><path class="k" fill="#C9B48A" d="M805 583 L811 526 L754 538Z"/></g><g id="b4" class="ph"><path class="k" fill="#C9B48A" d="M863 712 L892 661 L835 649Z"/></g><g id="b5" class="ph"><path class="k" fill="#C9B48A" d="M878 854 L926 821 L880 786Z"/></g><g id="b6" class="ph"><path class="k" fill="#C9B48A" d="M823 990 L881 981 L855 929Z"/></g><g id="b7" class="ph"><path class="k" fill="#C9B48A" d="M733 1081 L789 1096 L786 1038Z"/></g><g id="b8" class="ph"><path class="k" fill="#C9B48A" d="M587 1106 L630 1145 L653 1092Z"/></g><g id="b9" class="ph"><path class="k" fill="#C9B48A" d="M438 1079 L457 1134 L503 1099Z"/></g><g id="b10" class="ph"><path class="k" fill="#C9B48A" d="M316 1006 L308 1063 L365 1053Z"/></g><g id="b11" class="ph"><path class="k" fill="#C9B48A" d="M249 888 L217 936 L273 951Z"/></g><g id="b12" class="ph"><path class="k" fill="#C9B48A" d="M233 756 L184 787 L229 824Z"/></g><g id="b13" class="ph"><path class="k" fill="#C9B48A" d="M266 630 L209 640 L236 691Z"/></g>
+  <rect x="420" y="700" width="60" height="44" rx="6" fill="#FFFDF7" class="ks"/><path d="M414 700 L450 678 L486 700Z" fill="#B5532E" class="ks"/><rect x="560" y="680" width="60" height="44" rx="6" fill="#FFFDF7" class="ks"/><path d="M554 680 L590 658 L626 680Z" fill="#B5532E" class="ks"/><rect x="660" y="760" width="60" height="44" rx="6" fill="#FFFDF7" class="ks"/><path d="M654 760 L690 738 L726 760Z" fill="#B5532E" class="ks"/><rect x="460" y="860" width="60" height="44" rx="6" fill="#FFFDF7" class="ks"/><path d="M454 860 L490 838 L526 860Z" fill="#B5532E" class="ks"/><rect x="600" y="900" width="60" height="44" rx="6" fill="#FFFDF7" class="ks"/><path d="M594 900 L630 878 L666 900Z" fill="#B5532E" class="ks"/><rect x="520" y="990" width="60" height="44" rx="6" fill="#FFFDF7" class="ks"/><path d="M514 990 L550 968 L586 990Z" fill="#B5532E" class="ks"/>
+  <g transform="translate(300 560)"><g id="ic0" class="ph"><circle r="40" fill="#FFC93C" class="k"/><path d="M50 0 L66 0" stroke="#22252C" stroke-width="8" stroke-linecap="round"/><path d="M35 35 L47 47" stroke="#22252C" stroke-width="8" stroke-linecap="round"/><path d="M0 50 L0 66" stroke="#22252C" stroke-width="8" stroke-linecap="round"/><path d="M-35 35 L-47 47" stroke="#22252C" stroke-width="8" stroke-linecap="round"/><path d="M-50 0 L-66 0" stroke="#22252C" stroke-width="8" stroke-linecap="round"/><path d="M-35 -35 L-47 -47" stroke="#22252C" stroke-width="8" stroke-linecap="round"/><path d="M-0 -50 L-0 -66" stroke="#22252C" stroke-width="8" stroke-linecap="round"/><path d="M35 -35 L47 -47" stroke="#22252C" stroke-width="8" stroke-linecap="round"/></g></g>
+  <g transform="translate(850 680)"><g id="ic1" class="ph"><circle r="52" fill="#FFF3B0" class="k"/><circle cx="26" cy="-14" r="44" fill="#4FA3D9"/></g></g><g transform="translate(260 920)"><g id="ic2" class="ph"><path class="k" fill="#FFC93C" d="M0 -52 L13 -18 L49 -16 L21 7 L31 42 L0 22 L-31 42 L-21 7 L-49 -16 L-13 -18Z"/></g></g>
+  <g transform="translate(330 440)"><g id="n3" class="ph"><rect width="420" height="104" rx="20" fill="#22252C" class="k"/><text x="210.0" y="71.75999999999999" text-anchor="middle" font-size="60" fill="#FFC93C">බලකොටු 14</text></g></g><g transform="translate(130 470)"><g id="is3" class="ph"><rect width="150" height="86" rx="20" fill="#FFC93C" class="k"/><text x="75.0" y="59.339999999999996" text-anchor="middle" font-size="50" fill="#22252C">ඉර</text></g></g><g transform="translate(800 740)"><g id="ms3" class="ph"><rect width="150" height="86" rx="20" fill="#FFC93C" class="k"/><text x="75.0" y="59.339999999999996" text-anchor="middle" font-size="50" fill="#22252C">හඳ</text></g></g><g transform="translate(130 1000)"><g id="ts3" class="ph"><rect width="180" height="86" rx="20" fill="#FFC93C" class="k"/><text x="90.0" y="59.339999999999996" text-anchor="middle" font-size="50" fill="#22252C">තරුව</text></g></g></g>
+<g id="s4" class="ph"><path class="k" fill="#4FA3D9" d="M-20 1000 H640 V1320 H-20Z"/><path d="M40 1040 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".65"/><path d="M180 1100 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".65"/><path d="M60 1180 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".65"/><path d="M260 1220 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".65"/><path class="k" fill="#E9D7A8" d="M600 1000 H1100 V1320 H600Z"/>
+  <g id="wl4"><path class="k" fill="#C9B48A" d="M620 1000 L650 670 H1100 V1000Z"/><path d="M660 704 H1090" stroke="#8C7A56" stroke-width="5" stroke-dasharray="46 22"/><path d="M660 744 H1090" stroke="#8C7A56" stroke-width="5" stroke-dasharray="46 22"/><path d="M660 784 H1090" stroke="#8C7A56" stroke-width="5" stroke-dasharray="46 22"/><path d="M660 824 H1090" stroke="#8C7A56" stroke-width="5" stroke-dasharray="46 22"/><path d="M660 864 H1090" stroke="#8C7A56" stroke-width="5" stroke-dasharray="46 22"/><path d="M660 904 H1090" stroke="#8C7A56" stroke-width="5" stroke-dasharray="46 22"/><path d="M660 944 H1090" stroke="#8C7A56" stroke-width="5" stroke-dasharray="46 22"/><path d="M660 984 H1090" stroke="#8C7A56" stroke-width="5" stroke-dasharray="46 22"/><rect class="k" x="646" y="654" width="454" height="18" fill="#8C7A56"/></g>
+  <g transform="translate(860 520)"><g id="q4" class="ph"><circle r="100" fill="#E8453C" class="k"/><text y="48.0" text-anchor="middle" class="num" font-size="140.0" fill="#FFFDF7">?</text></g></g>
+  <g transform="translate(330 760)"><g id="sw4" class="ph"><path class="k" fill="#2E86C1" d="M-120 60 Q-80 -60 20 -60 Q90 -60 110 -10 Q60 -30 40 10 Q80 30 90 60Z"/></g></g><g transform="translate(330 740) scale(0.7)"><g id="x4" class="ph"><path d="M-70 -70 L70 70 M70 -70 L-70 70" stroke="#22252C" stroke-width="38" stroke-linecap="round"/><path d="M-70 -70 L70 70 M70 -70 L-70 70" stroke="#E8453C" stroke-width="24" stroke-linecap="round"/></g></g>
+  <g transform="translate(120 470)"><g id="nw4" class="ph"><rect width="420" height="90" rx="20" fill="#E8453C" class="k"/><text x="210.0" y="62.099999999999994" text-anchor="middle" font-size="46" fill="#FFFDF7">රළවලට නෙවෙයි</text></g></g>
+  <g id="sh4" class="ph"><g transform="translate(180 990) scale(.9)"><g id="sha"><path class="k" fill="#8B5A2B" d="M-130 0 H130 L100 60 H-110Z"/><path d="M-10 0 V-210 M60 0 V-160" stroke="#22252C" stroke-width="9"/><path class="k" fill="#FFFDF7" d="M-90 -40 Q-10 -110 -10 -200 Q-60 -120 -90 -40Z"/><path class="k" fill="#FFFDF7" d="M0 -40 Q80 -100 60 -150 Q30 -90 0 -40Z"/><circle cx="-60" cy="20" r="9" fill="#22252C"/><circle cx="0" cy="20" r="9" fill="#22252C"/><circle cx="60" cy="20" r="9" fill="#22252C"/></g></g><g transform="translate(420 1010) scale(.7)"><g id="shb"><path class="k" fill="#8B5A2B" d="M-130 0 H130 L100 60 H-110Z"/><path d="M-10 0 V-210 M60 0 V-160" stroke="#22252C" stroke-width="9"/><path class="k" fill="#FFFDF7" d="M-90 -40 Q-10 -110 -10 -200 Q-60 -120 -90 -40Z"/><path class="k" fill="#FFFDF7" d="M0 -40 Q80 -100 60 -150 Q30 -90 0 -40Z"/><circle cx="-60" cy="20" r="9" fill="#22252C"/><circle cx="0" cy="20" r="9" fill="#22252C"/><circle cx="60" cy="20" r="9" fill="#22252C"/></g></g></g>
+  <circle id="cb0" class="ph" cx="0" cy="0" r="14" fill="#22252C"/><circle id="cb1" class="ph" cx="0" cy="0" r="14" fill="#22252C"/><circle id="cb2" class="ph" cx="0" cy="0" r="14" fill="#22252C"/><circle id="cb3" class="ph" cx="0" cy="0" r="14" fill="#22252C"/>
+  <g transform="translate(640 820)"><g id="pf0" class="ph"><circle r="34" fill="#FFFDF7" class="ks"/><circle cx="26" cy="-14" r="24" fill="#FFFDF7" class="ks"/></g></g><g transform="translate(650 900)"><g id="pf1" class="ph"><circle r="34" fill="#FFFDF7" class="ks"/><circle cx="26" cy="-14" r="24" fill="#FFFDF7" class="ks"/></g></g><g transform="translate(640 760)"><g id="pf2" class="ph"><circle r="34" fill="#FFFDF7" class="ks"/><circle cx="26" cy="-14" r="24" fill="#FFFDF7" class="ks"/></g></g><g transform="translate(655 870)"><g id="pf3" class="ph"><circle r="34" fill="#FFFDF7" class="ks"/><circle cx="26" cy="-14" r="24" fill="#FFFDF7" class="ks"/></g></g>
+  <g transform="translate(120 470)"><g id="cn4" class="ph"><rect width="420" height="96" rx="20" fill="#22252C" class="k"/><text x="210.0" y="66.24" text-anchor="middle" font-size="56" fill="#FFC93C">සතුරු නැව්!</text></g></g><g transform="translate(120 470)"><g id="yr4" class="ph"><rect width="560" height="96" rx="20" fill="#2E8B4E" class="k"/><text x="280.0" y="66.24" text-anchor="middle" font-size="48" fill="#FFFDF7">අවුරුදු 350කට පස්සේ</text></g></g>
+  <g id="wave4" class="ph"><path class="k" fill="#2E86C1" d="M-300 1000 V700 Q-160 420 120 400 Q340 390 420 520 Q330 470 250 520 Q330 560 360 640 Q380 820 520 1000Z"/><path d="M-200 900 Q-100 600 120 480" fill="none" stroke="#BFE3F5" stroke-width="16" stroke-linecap="round" opacity=".7"/><circle cx="420" cy="515" r="22" fill="#FFFDF7" class="ks"/><circle cx="390" cy="490" r="16" fill="#FFFDF7" class="ks"/><circle cx="440" cy="545" r="14" fill="#FFFDF7" class="ks"/><circle cx="300" cy="420" r="18" fill="#FFFDF7" class="ks"/><circle cx="360" cy="440" r="14" fill="#FFFDF7" class="ks"/></g><g transform="translate(640 440)"><g id="ok4" class="ph"><rect width="400" height="100" rx="20" fill="#2E8B4E" class="k"/><text x="200.0" y="69.0" text-anchor="middle" font-size="56" fill="#FFFDF7">නොසෙල්වී ✓</text></g></g></g>
+</g>
+        <rect x="-5" y="1086" width="1090" height="214" fill="#D9C08C" class="k"/><rect x="-5" y="1290" width="1090" height="640" fill="#4FA3D9" class="k"/><path d="M30 1340 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".55"/><path d="M210 1340 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".55"/><path d="M390 1340 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".55"/><path d="M570 1340 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".55"/><path d="M750 1340 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".55"/><path d="M930 1340 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".55"/><path d="M120 1450 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".55"/><path d="M300 1450 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".55"/><path d="M480 1450 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".55"/><path d="M660 1450 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".55"/><path d="M840 1450 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".55"/><path d="M1020 1450 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".55"/><path d="M30 1560 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".55"/><path d="M210 1560 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".55"/><path d="M390 1560 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".55"/><path d="M570 1560 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".55"/><path d="M750 1560 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".55"/><path d="M930 1560 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".55"/><path d="M120 1670 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".55"/><path d="M300 1670 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".55"/><path d="M480 1670 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".55"/><path d="M660 1670 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".55"/><path d="M840 1670 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".55"/><path d="M1020 1670 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".55"/><path d="M30 1780 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".55"/><path d="M210 1780 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".55"/><path d="M390 1780 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".55"/><path d="M570 1780 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".55"/><path d="M750 1780 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".55"/><path d="M930 1780 q26 -14 52 0 t52 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+      </svg></div>
+      <div id="over" class="layer clip" data-start="0" data-duration="31.3" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div id="p1" class="pill" style="font-size:88px">සුනාමිය <b>ගාල්ලට!</b></div><div id="p11" class="pill ph" style="font-size:60px">පවුර උඩ <b>ඇවිදලාද?</b></div>
+        <div id="cm" class="pill ph" style="top:520px;font-size:56px;background:#2E8B4E;color:#fff">💬 ඔයාගේ මතකය</div>
+        <div id="prog"><i><b></b></i><i><b></b></i><i><b></b></i></div><div id="caps"></div></div>
+      <audio id="vo" src="voice.wav" data-start="0" data-duration="31.23" data-track-index="9" data-volume="1"></audio>
+      <audio id="music" src="assets/music.mp3" data-start="0" data-duration="31.3" data-track-index="8" data-volume="1"></audio>
+      <audio id="fx0" src="assets/sfx/whoosh.mp3" data-start="0" data-duration="1.0" data-track-index="10" data-volume="0.3"></audio>
+      <audio id="fx1" src="assets/sfx/impact-bass-1.mp3" data-start="1.75" data-duration="1.2" data-track-index="11" data-volume="0.32"></audio>
+      <audio id="fx2" src="assets/sfx/error.mp3" data-start="1.95" data-media-start="0.58" data-duration="0.4" data-track-index="12" data-volume="0.2"></audio>
+      <audio id="fx3" src="assets/sfx/pop.mp3" data-start="2.8" data-duration="0.5" data-track-index="13" data-volume="0.3"></audio>
+      <audio id="fx4" src="assets/sfx/whoosh-short.mp3" data-start="3.3" data-duration="0.57" data-track-index="10" data-volume="0.22"></audio>
+      <audio id="fx5" src="assets/sfx/riser.mp3" data-start="4.75" data-duration="1.5" data-track-index="11" data-volume="0.18"></audio>
+      <audio id="fx6" src="assets/sfx/ping.mp3" data-start="5.4" data-duration="0.8" data-track-index="12" data-volume="0.25"></audio>
+      <audio id="fx7" src="assets/sfx/pop.mp3" data-start="6.6" data-duration="0.5" data-track-index="13" data-volume="0.3"></audio>
+      <audio id="fx8" src="assets/sfx/whoosh-short.mp3" data-start="8.35" data-duration="0.57" data-track-index="10" data-volume="0.22"></audio>
+      <audio id="fx9" src="assets/sfx/pop.mp3" data-start="8.5" data-duration="0.5" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx10" src="assets/sfx/pop.mp3" data-start="9.5" data-duration="0.5" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="fx11" src="assets/sfx/whoosh-short.mp3" data-start="11.1" data-duration="0.57" data-track-index="13" data-volume="0.22"></audio>
+      <audio id="fx12" src="assets/sfx/click-soft.mp3" data-start="11.3" data-duration="0.37" data-track-index="10" data-volume="0.4"></audio>
+      <audio id="fx13" src="assets/sfx/click-soft.mp3" data-start="11.5" data-duration="0.37" data-track-index="11" data-volume="0.4"></audio>
+      <audio id="fx14" src="assets/sfx/click-soft.mp3" data-start="11.7" data-duration="0.37" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="fx15" src="assets/sfx/click-soft.mp3" data-start="11.9" data-duration="0.37" data-track-index="13" data-volume="0.4"></audio>
+      <audio id="fx16" src="assets/sfx/pop.mp3" data-start="12.1" data-duration="0.5" data-track-index="10" data-volume="0.3"></audio>
+      <audio id="fx17" src="assets/sfx/pop.mp3" data-start="12.7" data-duration="0.5" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx18" src="assets/sfx/whoosh-short.mp3" data-start="13.65" data-duration="0.57" data-track-index="12" data-volume="0.22"></audio>
+      <audio id="fx19" src="assets/sfx/pop.mp3" data-start="13.8" data-duration="0.5" data-track-index="13" data-volume="0.3"></audio>
+      <audio id="fx20" src="assets/sfx/chime.mp3" data-start="15.0" data-duration="1.2" data-track-index="10" data-volume="0.22"></audio>
+      <audio id="fx21" src="assets/sfx/pop.mp3" data-start="15.5" data-duration="0.5" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx22" src="assets/sfx/sparkle.mp3" data-start="16.05" data-duration="1.2" data-track-index="12" data-volume="0.22"></audio>
+      <audio id="fx23" src="assets/sfx/whoosh-short.mp3" data-start="17.3" data-duration="0.57" data-track-index="13" data-volume="0.22"></audio>
+      <audio id="fx24" src="assets/sfx/error.mp3" data-start="17.45" data-media-start="0.58" data-duration="0.4" data-track-index="10" data-volume="0.2"></audio>
+      <audio id="fx25" src="assets/sfx/pop.mp3" data-start="19.1" data-duration="0.5" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx26" src="assets/sfx/error.mp3" data-start="19.5" data-media-start="0.58" data-duration="0.4" data-track-index="12" data-volume="0.2"></audio>
+      <audio id="fx27" src="assets/sfx/whoosh-short.mp3" data-start="20.3" data-duration="0.57" data-track-index="13" data-volume="0.22"></audio>
+      <audio id="fx28" src="assets/sfx/impact-bass-2.mp3" data-start="20.9" data-duration="1.0" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="fx29" src="assets/sfx/impact-bass-2.mp3" data-start="21.4" data-duration="1.0" data-track-index="11" data-volume="0.25"></audio>
+      <audio id="fx30" src="assets/sfx/impact-bass-2.mp3" data-start="21.9" data-duration="1.0" data-track-index="12" data-volume="0.25"></audio>
+      <audio id="fx31" src="assets/sfx/whoosh-short.mp3" data-start="23.0" data-duration="0.57" data-track-index="13" data-volume="0.22"></audio>
+      <audio id="fx32" src="assets/sfx/pop.mp3" data-start="23.2" data-duration="0.5" data-track-index="10" data-volume="0.3"></audio>
+      <audio id="fx33" src="assets/sfx/whoosh.mp3" data-start="24.4" data-duration="1.0" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx34" src="assets/sfx/impact-bass-1.mp3" data-start="25.2" data-duration="1.2" data-track-index="12" data-volume="0.32"></audio>
+      <audio id="fx35" src="assets/sfx/chime.mp3" data-start="25.7" data-duration="1.2" data-track-index="13" data-volume="0.22"></audio>
+      <audio id="fx36" src="assets/sfx/whoosh-short.mp3" data-start="27.1" data-duration="0.57" data-track-index="10" data-volume="0.22"></audio>
+      <audio id="fx37" src="assets/sfx/pop.mp3" data-start="27.3" data-duration="0.5" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx38" src="assets/sfx/pop.mp3" data-start="29.6" data-duration="0.5" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="fx39" src="assets/sfx/whoosh.mp3" data-start="30.6" data-duration="1.0" data-track-index="13" data-volume="0.3"></audio>
+    </div>
+    <script>
+      const W = window.WORDS, END = 31.3;
+      const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
+      const STARTS = [1.82, 2.62, 4.75, 6.52, 8.42, 9.46, 11.08, 13.72, 14.99, 15.49, 16.04, 17.34, 19.11, 20.36, 23.04, 25.17, 27.16, 29.63];
+      const opens = w => STARTS.some(t => Math.abs(t - w[1]) < 0.02);
+      const mk = (p, id) => { const g = document.createElementNS("http://www.w3.org/2000/svg", "g"); if (id) g.id = id; $(p).appendChild(g); return g; };
+      [[860, 420, .7], [560, 380, .5], [140, 330, .6]].forEach(([x, y, s], i) => Props.make(mk("#clouds", "cl" + i), "cloud", { x, y, s }));
+
+      const tl = gsap.timeline({ paused: true });
+      const popIn = (sel, t, d = .35) => tl.fromTo(sel, { scale: 0, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: d, ease: "back.out(2.2)", immediateRender: false }, t);
+      const show = (sel, t, d = .2) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d, immediateRender: false }, t);
+      const hide = (sel, t, d = .15) => tl.to(sel, { opacity: 0, duration: d }, t);
+      const stamp = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 1.9, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: .22, ease: "power3.in", immediateRender: false }, t);
+      const shake = t => [14, -11, 8, -5, 3, 0].forEach((x, i) => tl.to("#cam", { x, y: -x * .5, duration: .04, ease: "none" }, t + i * .04));
+      const swap = (a, b, t) => { tl.to(a, { x: -260, opacity: 0, duration: .22, ease: "power2.in" }, t - .12);
+        tl.fromTo(b, { x: 260, opacity: 0 }, { x: 0, opacity: 1, duration: .3, ease: "back.out(1.4)", immediateRender: false }, t + .06); };
+      const cuts = [0, 8.42, 13.72, 17.34, 27.16, END];
+      cuts.slice(0, -1).forEach((a, i) => tl.fromTo("#cam", { scale: 1 }, { scale: 1.04, svgOrigin: "540 760", duration: cuts[i + 1] - a, ease: "none", immediateRender: false }, a));
+      gsap.set("#prog", { opacity: 0 });
+
+      // 1 hook: the tsunami is already towering over Galle at frame 0, then crashes
+      tl.fromTo("#wave1", { x: 0 }, { x: 150, duration: 1.75, ease: "power1.in", immediateRender: false }, 0);
+      tl.to("#wave1", { x: 380, scaleY: .25, opacity: 0, svgOrigin: "100 1000", duration: .45, ease: "power2.in" }, 1.75); shake(1.8);
+      tl.fromTo("#fl1", { y: 130, opacity: 0 }, { y: 0, opacity: 1, duration: .5, ease: "power2.out", immediateRender: false }, 1.8);
+      stamp("#tc1", 1.9); tl.to("#ck1", { y: 30, rotation: -7, svgOrigin: "680 1000", opacity: .35, duration: .6 }, 2.0);
+      stamp("#tn1", 2.75); tl.to("#h1", { x: 140, rotation: 28, svgOrigin: "875 1000", opacity: 0, duration: .8, ease: "power1.in" }, 2.9);
+      tl.to("#h2", { x: 140, rotation: 22, svgOrigin: "1005 1000", opacity: 0, duration: .8, ease: "power1.in" }, 3.15); shake(3.3);
+      hide("#tc1, #tn1", 4.2); tl.to("#fl1", { y: 130, opacity: 0, duration: .8, ease: "power1.in" }, 4.2); hide("#p1", 4.55, .2);
+      // ...but one thing stood: the fort glows, a question, "watch to the end"
+      show("#gl1", 4.75, .3); tl.fromTo("#gl1", { scale: 1 }, { scale: 1.15, transformOrigin: "50% 50%", duration: .4, yoyo: true, repeat: 7, ease: "sine.inOut", immediateRender: false }, 4.9);
+      tl.fromTo("#fort1", { y: 0 }, { y: -10, duration: .2, yoyo: true, repeat: 1, immediateRender: false }, 4.8);
+      popIn("#q1", 5.3); popIn("#en1", 6.6);
+      tl.fromTo("#q1", { rotation: 0 }, { rotation: 360, svgOrigin: "0 0", duration: .6, ease: "power2.inOut", immediateRender: false }, 7.4);
+      // 2 Galle Fort: Portuguese, then the Dutch made it strong with stone and coral
+      swap("#s1", "#s2", 8.42); popIn("#gf2", 8.55);
+      popIn("#fp2", 9.5); tl.fromTo("#fp2", { rotation: 0 }, { rotation: -3, svgOrigin: "0 0", duration: .3, yoyo: true, repeat: 3, immediateRender: false }, 9.9);
+      hide("#fp2", 11.0, .1); popIn("#fd2", 11.1);
+      for (let i = 0; i < 12; i++) tl.fromTo("#bk" + i, { y: -500, opacity: 1 }, { y: 0, opacity: 1, duration: .3, ease: "bounce.out", immediateRender: false }, 11.25 + i * .09);
+      popIn("#gr2", 12.1); popIn("#co2", 12.7);
+      // 3 the map: 14 bastions; Sun, Moon, Star
+      swap("#s2", "#s3", 13.72); stamp("#n3", 13.8);
+      for (let i = 0; i < 14; i++) popIn("#b" + i, 13.95 + i * .065, .25);
+      hide("#n3", 14.9); popIn("#ic0", 14.99); popIn("#is3", 15.05);
+      tl.fromTo("#ic0", { rotation: 0 }, { rotation: 90, svgOrigin: "0 0", duration: 2.3, ease: "none", immediateRender: false }, 15.0);
+      popIn("#ic1", 15.49); popIn("#ms3", 15.55); popIn("#ic2", 16.04); popIn("#ts3", 16.1);
+      tl.fromTo("#ic2", { scale: 1 }, { scale: 1.2, svgOrigin: "0 0", duration: .25, yoyo: true, repeat: 3, immediateRender: false }, 16.4);
+      // 4 why such strong walls? not for waves... for enemy ships' cannons
+      swap("#s3", "#s4", 17.34); stamp("#q4", 17.45); shake(17.5);
+      tl.fromTo("#q4", { scale: 1 }, { scale: 1.12, svgOrigin: "0 0", duration: .25, yoyo: true, repeat: 3, immediateRender: false }, 17.9);
+      hide("#q4", 19.0); popIn("#nw4", 19.15); popIn("#sw4", 19.2); stamp("#x4", 19.5);
+      hide("#nw4, #sw4, #x4", 20.25);
+      show("#sh4", 20.36, .1); tl.fromTo("#sh4", { x: -420 }, { x: 0, duration: .5, ease: "power2.out", immediateRender: false }, 20.36); popIn("#cn4", 20.45);
+      tl.fromTo("#sh4", { y: 0 }, { y: 8, duration: .4, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, 20.9);
+      [[20.9, 230, 960, 640, 820], [21.4, 450, 990, 650, 900], [21.9, 240, 960, 640, 760], [22.4, 460, 990, 655, 870]].forEach(([t, x0, y0, x1, y1], i) => {
+        tl.fromTo("#cb" + i, { attr: { cx: x0, cy: y0 }, opacity: 1 }, { attr: { cx: x1, cy: y1 }, opacity: 1, duration: .35, ease: "power1.in", immediateRender: false }, t - .35);
+        hide("#cb" + i, t, .05); popIn("#pf" + i, t, .2); hide("#pf" + i, t + .35, .2); });
+      // 350 years later, the same walls faced the sea itself
+      hide("#cn4", 23.0); hide("#sh4", 23.0, .5); popIn("#yr4", 23.1);
+      show("#wave4", 24.4, .1); tl.fromTo("#wave4", { x: -450 }, { x: 80, duration: .8, ease: "power2.in", immediateRender: false }, 24.4);
+      hide("#yr4", 25.1); tl.to("#wave4", { x: 330, scaleY: .25, opacity: 0, svgOrigin: "100 1000", duration: .4, ease: "power2.in" }, 25.2); shake(25.25);
+      tl.fromTo("#wl4", { x: 0 }, { x: 6, duration: .06, yoyo: true, repeat: 5, immediateRender: false }, 25.25); stamp("#ok4", 25.65);
+      // 5 the ask over the first picture; the wave grows back to its frame-0 spot (loop)
+      tl.set("#wave1", { x: -220, scaleY: 1, opacity: 1 }, 27.0); tl.set("#fl1, #gl1, #q1, #en1, #tc1, #tn1", { opacity: 0 }, 27.0);
+      tl.set("#ck1, #h1, #h2", { x: 0, y: 0, rotation: 0, opacity: 1 }, 27.0);
+      swap("#s4", "#s1", 27.16); tl.fromTo("#wave1", { x: -220 }, { x: 0, duration: END - 27.16, ease: "none", immediateRender: false }, 27.16);
+      show("#p11", 27.3); popIn("#cm", 29.7);
+      hide("#p11, #cm", 31.05, .12); show("#p1", 31.08, .12);
+
+      const cues = []; let g = [];
+      W.forEach((w, i) => { g.push(w); const nx = W[i + 1];
+        if (!nx || opens(nx) || g.length === 4 || g.map(x => x[0]).join(" ").length + nx[0].length + 1 > 22) { cues.push(g); g = []; } });
+      for (let i = 0; i < cues.length - 1; i++) { const dur = cues[i + 1][0][1] - cues[i][0][1];
+        const txt = cues[i].concat(cues[i + 1]).map(x => x[0]).join(" ");
+        if (dur < 0.7 && txt.length <= 24 && !opens(cues[i + 1][0])) { cues.splice(i, 2, cues[i].concat(cues[i + 1])); i--; } }
+      // a lone last word takes the word before it along, so no one-word caption flashes by
+      for (let i = 1; i < cues.length; i++) if (cues[i].length === 1 && !opens(cues[i][0]) && cues[i - 1].length > 2) cues[i].unshift(cues[i - 1].pop());
+      const box = $("#caps");
+      cues.forEach((c, i) => {
+        const key = c.reduce((a, b) => (b[0].length > a[0].length ? b : a));
+        const d = document.createElement("div"); d.className = "cap";
+        d.innerHTML = c.map(w => (w === key && c.length > 1 ? `<b>${w[0]}</b>` : w[0])).join(" ");
+        box.appendChild(d);
+        const start = i === 0 ? 0.05 : c[0][1], end = i < cues.length - 1 ? cues[i + 1][0][1] : 31.0;
+        tl.fromTo(d, { opacity: 0, scale: 0.8, xPercent: -50 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(2.4)" }, start);
+        tl.set(d, { opacity: 0 }, end);
+      });
+
+
+      tl.set({}, {}, END);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+
+    </script>
+  </body>
+</html>

@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="si" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="assets/words.js"></script>
+    <script src="assets/rig.js"></script>
+    <script src="assets/props.js"></script>
+    <!-- Vishwalokaya · video 14: the Kadugannawa incline. Style: Vishwa Denuma cartoon (vishwa-denuma/CARTOON-STYLE.md). Voice: Gemini TTS -->
+    <style>
+      @font-face { font-family: "SinhalaUI"; src: url("assets/fonts/NirmalaB.ttf"); font-weight: 700; font-display: block; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #CFEAF7; }
+      body { font-family: "SinhalaUI", sans-serif; font-weight: 700; color: #22252C; }
+      .layer { position: absolute; inset: 0; }
+      .ph { opacity: 0; }
+      svg text { font-family: "SinhalaUI", sans-serif; font-weight: 700; }
+      .num { font-family: "Arial Black", "SinhalaUI", sans-serif; font-weight: 900; }
+      .k { stroke: #22252C; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+      .ks { stroke: #22252C; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+      #prog { position: absolute; left: 120px; top: 296px; width: 768px; height: 24px; display: flex; gap: 14px; }
+      #prog i { flex: 1; background: #FFFDF7; border: 4px solid #22252C; border-radius: 12px; overflow: hidden; }
+      #prog b { display: block; height: 100%; background: #FFC93C; transform-origin: 0 50%; }
+      #caps { position: absolute; left: 0; top: 1105px; width: 1080px; height: 120px; }
+      .cap { position: absolute; left: 540px; top: 0; white-space: nowrap; opacity: 0; background: #FFFDF7; color: #22252C; font-size: 56px; line-height: 1;
+        padding: 20px 34px 28px; border: 6px solid #22252C; border-radius: 26px; box-shadow: 0 8px 0 #22252C; }
+      .cap b { background: #FFC93C; border-radius: 10px; padding: 0 10px; font-weight: 700; }
+      .pill { position: absolute; left: 120px; top: 360px; font-size: 64px; line-height: 1; padding: 18px 34px 26px; background: #FFFDF7; border: 6px solid #22252C; border-radius: 40px; box-shadow: 0 8px 0 #22252C; white-space: nowrap; }
+      .pill b { background: #FFC93C; border-radius: 10px; padding: 0 10px; }
+      .ab { position: absolute; top: 520px; width: 300px; height: 180px; border: 6px solid #22252C; border-radius: 34px; box-shadow: 0 10px 0 #22252C;
+        display: flex; align-items: center; justify-content: center; gap: 22px; font-size: 64px; color: #fff; }
+      .ab b { font-family: "Arial Black", sans-serif; font-size: 100px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="46.6" data-width="1080" data-height="1920">
+
+      <div id="world" class="layer clip" data-start="0" data-duration="46.6" data-track-index="0" data-track-kind="graphics">
+        <svg width="1080" height="1920" style="position:absolute;inset:0" data-layout-allow-overlap data-layout-allow-overflow>
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3F5" /><stop offset="1" stop-color="#EAF6FC" /></linearGradient>
+            <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF6FC" stop-opacity="0" /><stop offset="1" stop-color="#EAF6FC" stop-opacity=".9" /></linearGradient>
+            <clipPath id="tunclip"><rect x="-200" y="0" width="870" height="1920" /></clipPath>
+          </defs>
+          <rect width="1080" height="1920" fill="url(#sky)" />
+          <g id="clouds"></g>
+          <path d="M0 860 Q180 760 360 840 T720 820 T1080 800 V1100 H0Z" fill="#A9D9A0" stroke="#22252C" stroke-width="5" opacity=".7" />
+
+          <g id="cam">
+          <!-- S1 · hook: straight up a steep hill, the train slides back -->
+          <g id="s1">
+            <path class="k" fill="#7CC36B" d="M-20 1090 L900 410 L1100 410 V1090 Z" />
+            <g id="trk1"></g>
+            <g transform="translate(480 755) rotate(-38.75)"><g id="tr1"></g></g>
+            <g id="sparks" class="ph" fill="#FFC93C" stroke="#22252C" stroke-width="3"></g>
+            <g transform="translate(700 560)"><g id="x1" class="ph"><path d="M-80 -80 L80 80 M80 -80 L-80 80" stroke="#22252C" stroke-width="40" stroke-linecap="round" /><path d="M-80 -80 L80 80 M80 -80 L-80 80" stroke="#E8453C" stroke-width="26" stroke-linecap="round" /></g></g>
+          </g>
+
+          <!-- S2 · iron wheel on iron rail -->
+          <g id="s2" class="ph">
+            <rect class="k" x="-20" y="1000" width="1120" height="90" fill="#B58A52" />
+            <rect class="k" x="-20" y="960" width="1120" height="48" rx="6" fill="#9AA0A8" />
+            <path d="M-20 972 H1100" stroke="#FFFDF7" stroke-width="6" opacity=".6" />
+            <g transform="translate(540 760)"><g id="wheel">
+              <circle r="200" fill="#5B616C" class="k" /><circle r="165" fill="#9AA0A8" class="ks" />
+              <g stroke="#22252C" stroke-width="18" stroke-linecap="round"><path d="M0 -160 V160 M-160 0 H160 M-113 -113 L113 113 M113 -113 L-113 113" /></g>
+              <circle r="46" fill="#E8453C" class="ks" /><circle r="14" fill="#22252C" />
+            </g></g>
+            <g id="slip" class="ph" stroke="#22252C" stroke-width="10" stroke-linecap="round"><path d="M250 930 H170 M250 900 H140 M830 930 H910 M830 900 H940" /></g>
+            <g transform="translate(120 440)"><g id="tg-w" class="ph"><rect width="340" height="84" rx="20" fill="#FFC93C" class="k" /><text x="170" y="58" text-anchor="middle" font-size="46">යකඩ රෝදය</text></g></g>
+            <g transform="translate(70 860)"><g id="tg-r" class="ph"><rect width="300" height="84" rx="20" fill="#FFC93C" class="k" /><text x="150" y="58" text-anchor="middle" font-size="46">යකඩ පීල්ල</text></g></g>
+            <g transform="translate(620 420)"><g id="tg-n" class="ph"><rect width="300" height="84" rx="20" fill="#E8453C" class="k" /><text x="150" y="58" text-anchor="middle" font-size="44" fill="#FFFDF7">අල්ලන්න බෑ!</text></g></g>
+          </g>
+
+          <!-- S3 · 1867, an engineer's trick, a promise -->
+          <g id="s3" class="ph">
+            <text x="120" y="560" class="num" font-size="200" fill="#FFC93C" stroke="#22252C" stroke-width="10" paint-order="stroke">1867</text>
+            <g id="eng"></g>
+            <g transform="translate(760 560)"><g id="bulb" class="ph">
+              <circle r="62" fill="#FFC93C" class="k" /><rect x="-26" y="54" width="52" height="40" rx="8" fill="#9AA0A8" class="k" />
+              <g stroke="#22252C" stroke-width="8" stroke-linecap="round"><path d="M0 -84 V-112 M-74 -40 L-100 -52 M74 -40 L100 -52 M-64 -72 L-84 -92 M64 -72 L84 -92" /></g>
+            </g></g>
+            <g transform="translate(150 650) rotate(-4)"><g id="teaser" class="ph">
+              <rect width="380" height="330" rx="16" fill="#FFFDF7" class="k" />
+              <rect x="22" y="22" width="336" height="220" fill="#BFE3F5" class="ks" />
+              <path d="M22 140 H180 V242 H22Z" fill="#9AA0A8" class="ks" /><path d="M180 140 H358" stroke="#22252C" stroke-width="8" />
+              <path d="M180 150 L200 242" stroke="#22252C" stroke-width="5" />
+              <text x="270" y="215" text-anchor="middle" class="num" font-size="110" fill="#E8453C" stroke="#22252C" stroke-width="5" paint-order="stroke">?</text>
+              <text x="190" y="300" text-anchor="middle" font-size="44">අන්තිමට!</text>
+              <rect x="150" y="-26" width="90" height="40" fill="#FFC93C" opacity=".85" transform="rotate(6 195 -6)" />
+            </g></g>
+          </g>
+
+          <!-- S4/S5 · Rambukkana to Kadugannawa, 400 m up -->
+          <g id="s4" class="ph">
+            <path class="k" fill="#7CC36B" d="M-20 1090 V1000 Q300 990 450 820 Q600 640 780 600 L1100 580 V1090 Z" />
+            <g id="trk4"></g>
+            <g transform="translate(190 990)"><path d="M0 0 V-120" stroke="#22252C" stroke-width="10" /><rect x="-40" y="-190" width="290" height="76" rx="12" fill="#FFFDF7" class="k" /><text x="105" y="-136" text-anchor="middle" font-size="44">රඹුක්කන</text></g>
+            <g transform="translate(700 604)"><path d="M0 0 V-110" stroke="#22252C" stroke-width="10" /><rect x="-90" y="-180" width="340" height="76" rx="12" fill="#FFFDF7" class="k" /><text x="80" y="-126" text-anchor="middle" font-size="44">කඩුගන්නාව</text></g>
+            <g id="hgt" class="ph">
+              <path d="M140 600 H690" stroke="#22252C" stroke-width="5" stroke-dasharray="14 12" />
+              <path d="M140 990 V610" stroke="#22252C" stroke-width="10" stroke-linecap="round" /><path d="M118 640 L140 604 L162 640" fill="none" stroke="#22252C" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+              <g transform="translate(170 650)"><rect width="250" height="96" rx="24" fill="#FFC93C" class="k" /><text x="125" y="66" text-anchor="middle" class="num" font-size="52">400m+</text></g>
+            </g>
+          </g>
+
+          <!-- S5 · not straight: round and round -->
+          <g id="s5" class="ph">
+            <path class="k" fill="#7CC36B" d="M120 1090 L540 520 L960 1090 Z" />
+            <path d="M540 520 L960 1090 H720 Z" fill="#22252C" opacity=".12" />
+            <g id="straight" class="ph"><path d="M280 1060 L540 540" stroke="#E8453C" stroke-width="12" stroke-dasharray="22 16" stroke-linecap="round" />
+              <g transform="translate(400 780)"><path d="M-60 -60 L60 60 M60 -60 L-60 60" stroke="#22252C" stroke-width="34" stroke-linecap="round" /><path d="M-60 -60 L60 60 M60 -60 L-60 60" stroke="#E8453C" stroke-width="20" stroke-linecap="round" /></g></g>
+            <path id="zz-b" d="M200 1056 Q560 1040 830 972 Q868 946 818 928 Q560 904 312 884 Q276 864 326 846 Q540 822 712 800 Q744 780 700 764 Q560 744 410 726 Q384 708 432 694 Q520 680 616 660 Q632 640 600 622 Q560 600 540 540" fill="none" stroke="#22252C" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" />
+            <path id="zz" d="M200 1056 Q560 1040 830 972 Q868 946 818 928 Q560 904 312 884 Q276 864 326 846 Q540 822 712 800 Q744 780 700 764 Q560 744 410 726 Q384 708 432 694 Q520 680 616 660 Q632 640 600 622 Q560 600 540 540" fill="none" stroke="#FFC93C" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+            <g transform="translate(540 520)"><g id="flag5" class="ph"><path d="M0 0 V-90" stroke="#22252C" stroke-width="8" /><path d="M0 -90 L70 -70 L0 -50 Z" fill="#E8453C" class="ks" /></g></g>
+          </g>
+
+          <!-- S6 · 45 m forward, 1 m up -->
+          <g id="s6" class="ph">
+            <text x="120" y="560" class="num" font-size="170" fill="#FFC93C" stroke="#22252C" stroke-width="10" paint-order="stroke" id="ratio" opacity="0">1 : 45</text>
+            <path class="k" fill="#F2C98A" d="M130 960 L760 960 L760 880 Z" />
+            <path d="M130 960 L760 880" stroke="#22252C" stroke-width="14" stroke-linecap="round" />
+            <g transform="translate(330 935) rotate(-7.24)"><g id="tr6"></g></g>
+            <g id="m45" class="ph"><path d="M130 1010 H760" stroke="#22252C" stroke-width="8" /><path d="M130 990 V1030 M760 990 V1030" stroke="#22252C" stroke-width="8" />
+              <g transform="translate(330 975)"><rect width="230" height="70" rx="18" fill="#FFFDF7" class="k" /><text x="115" y="50" text-anchor="middle" font-size="40">මීටර් 45 →</text></g></g>
+            <g id="m1" class="ph"><path d="M760 880 V960" stroke="#E8453C" stroke-width="14" stroke-linecap="round" />
+              <path d="M700 760 Q750 800 752 860" fill="none" stroke="#22252C" stroke-width="7" stroke-linecap="round" /><path d="M736 840 L752 868 L768 838" fill="none" stroke="#22252C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+              <g transform="translate(500 690)"><rect width="230" height="70" rx="18" fill="#E8453C" class="k" /><text x="115" y="50" text-anchor="middle" font-size="40" fill="#FFFDF7">මීටර් 1 ↑</text></g></g>
+          </g>
+
+          <!-- S7 · the same slope for 19 km -->
+          <g id="s7" class="ph">
+            <path class="k" fill="#7CC36B" d="M-20 1090 V1002 L1100 878 V1090 Z" />
+            <g id="trk7"></g>
+            <g transform="translate(0 1000) rotate(-6.34)"><g id="tr7"></g></g>
+            <g id="puffs7"></g>
+            <g id="r19" class="ph"><path d="M120 700 H880" stroke="#22252C" stroke-width="10" stroke-linecap="round" /><path d="M150 676 L120 700 L150 724 M850 676 L880 700 L850 724" fill="none" stroke="#22252C" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+              <g transform="translate(370 610)"><rect width="300" height="110" rx="28" fill="#FFC93C" class="k" /><text x="150" y="80" text-anchor="middle" class="num" font-size="66">19 km</text></g></g>
+            <g id="same7"></g>
+          </g>
+
+          <!-- S8a · cut the rock -->
+          <g id="s8" class="ph">
+            <path class="k" fill="#9AA0A8" d="M300 1090 V640 Q340 520 480 460 L1100 420 V1090 Z" />
+            <rect x="300" y="690" width="800" height="100" fill="#5B616C" />
+            <g id="chunk"><path class="ks" fill="#9AA0A8" d="M300 690 H1100 V790 H300 Z" /><path d="M420 720 l40 30 M640 710 l-30 40 M880 730 l40 20" stroke="#22252C" stroke-width="5" /></g>
+            <path d="M300 790 H1100" stroke="#22252C" stroke-width="8" />
+            <g id="rail8" class="ph"><path d="M300 782 H1100" stroke="#22252C" stroke-width="14" /><g fill="#B58A52" stroke="#22252C" stroke-width="3" id="ties8"></g></g>
+            <g id="debris" fill="#9AA0A8" stroke="#22252C" stroke-width="4"></g>
+            <g transform="translate(230 760)"><g id="pick"><path d="M0 0 L-90 -170" stroke="#B58A52" stroke-width="20" stroke-linecap="round" /><path d="M0 0 L-90 -170" stroke="#22252C" stroke-width="4" fill="none" opacity="0" /><path class="ks" fill="#5B616C" d="M-150 -150 Q-90 -210 -20 -180 Q-90 -186 -150 -150 Z" /></g></g>
+          </g>
+
+          <!-- S8b · dig the tunnel -->
+          <g id="s9" class="ph">
+            <path class="k" fill="#7CC36B" d="M-20 1090 Q140 520 520 470 Q900 500 1100 860 V1090 Z" />
+            <path d="M410 1090 V880 Q410 760 540 760 Q670 760 670 880 V1090 Z" fill="#22252C" />
+            <path d="M-20 1080 H1100" stroke="#22252C" stroke-width="12" />
+            <g clip-path="url(#tunclip)"><g transform="translate(0 1076)"><g id="tr9"></g></g></g>
+            <path d="M380 1090 V880 Q380 730 540 730 Q700 730 700 880 V1090" fill="none" stroke="#9AA0A8" stroke-width="40" />
+            <path d="M380 1090 V880 Q380 730 540 730 Q700 730 700 880 V1090" fill="none" stroke="#22252C" stroke-width="6" stroke-dasharray="30 24" />
+          </g>
+
+          <!-- S9 · the ledge over the drop: Sensation Rock -->
+          <g id="s10" class="ph">
+            <g id="valley"></g>
+            <rect x="0" y="960" width="1080" height="140" fill="url(#mist)" />
+            <path class="k" fill="#9AA0A8" d="M-20 300 H700 Q760 360 740 470 L760 560 H-20 Z" />
+            <path class="k" fill="#8A9099" d="M-20 600 H660 L600 760 L560 900 L500 1100 H-20 Z" />
+            <path class="k" fill="#B58A52" d="M-20 560 H1100 V600 H-20 Z" />
+            <path d="M-20 554 H1100" stroke="#22252C" stroke-width="12" />
+            <g transform="translate(0 552)"><g id="tr10"></g></g>
+            <g transform="translate(700 610)"><g id="rock10"><circle r="16" fill="#9AA0A8" class="ks" /></g></g>
+            <g id="deep" class="ph"><path d="M860 620 V1040" stroke="#22252C" stroke-width="10" stroke-dasharray="20 14" /><path d="M836 1000 L860 1046 L884 1000" fill="none" stroke="#22252C" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /></g>
+            <g transform="translate(70 700)"><g id="sign10" class="ph"><rect width="520" height="110" rx="20" fill="#FFC93C" class="k" /><text x="260" y="76" text-anchor="middle" class="num" font-size="54">Sensation Rock</text></g></g>
+          </g>
+
+          <!-- S10 · 150+ years, still the same route -->
+          <g id="s11" class="ph">
+            <text x="120" y="450" font-size="60">අවුරුදු</text>
+            <text x="120" y="640" class="num" font-size="200" fill="#FFC93C" stroke="#22252C" stroke-width="10" paint-order="stroke">150+</text>
+            <path class="k" fill="#7CC36B" d="M-20 1090 V1002 L1100 878 V1090 Z" />
+            <g id="trk11"></g>
+            <g transform="translate(0 1000) rotate(-6.34)"><g id="tr11"></g></g>
+          </g>
+
+          <!-- S11 · the ask -->
+          <g id="s12" class="ph">
+            <path class="k" fill="#7CC36B" d="M-20 1090 V1060 Q540 1030 1100 1060 V1090 Z" />
+            <g id="denu"></g>
+          </g>
+          </g>
+          <rect x="0" y="1086" width="1080" height="834" fill="#6BB35C" />
+          <path d="M0 1088 H1080" stroke="#22252C" stroke-width="6" />
+          <rect x="0" y="1300" width="1080" height="620" fill="#B58A52" />
+          <path d="M0 1300 H1080" stroke="#22252C" stroke-width="6" />
+        </svg>
+      </div>
+
+      <div id="over" class="layer clip" data-start="0" data-duration="46.6" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div id="p1" class="pill">කෙළින්ම <b>නැග්ගොත්?</b></div>
+        <div id="p12" class="pill ph" style="font-size:58px">ඔයා මේ පාරේ <b>ගිහින්ද?</b></div>
+        <div id="abA" class="ab ph" style="left:120px;background:#2E8B4E"><b>A</b>ඔව්</div>
+        <div id="abB" class="ab ph" style="left:450px;background:#E8453C"><b>B</b>නෑ</div>
+        <div id="prog"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+        <div id="caps"></div>
+      </div>
+
+      <audio id="vo" src="voice.wav" data-start="0" data-duration="46.43" data-track-index="9" data-volume="1"></audio>
+      <audio id="music" src="assets/music.mp3" data-start="0" data-duration="46.6" data-track-index="8" data-volume="1"></audio>
+      <audio id="fx0" src="assets/sfx/error.mp3" data-start="2.6" data-media-start="0.58" data-duration="0.4" data-track-index="10" data-volume="0.2"></audio>
+      <audio id="fx1" src="assets/sfx/whoosh-short.mp3" data-start="4.0" data-duration="0.57" data-track-index="11" data-volume="0.22"></audio>
+      <audio id="fx2" src="assets/sfx/error.mp3" data-start="6.35" data-media-start="0.58" data-duration="0.4" data-track-index="12" data-volume="0.2"></audio>
+      <audio id="fx3" src="assets/sfx/whoosh-short.mp3" data-start="7.3" data-duration="0.57" data-track-index="13" data-volume="0.22"></audio>
+      <audio id="fx4" src="assets/sfx/sparkle.mp3" data-start="9.6" data-duration="1.2" data-track-index="10" data-volume="0.22"></audio>
+      <audio id="fx5" src="assets/sfx/pop.mp3" data-start="11.68" data-duration="0.5" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx6" src="assets/sfx/whoosh-short.mp3" data-start="14.3" data-duration="0.57" data-track-index="12" data-volume="0.22"></audio>
+      <audio id="fx7" src="assets/sfx/pop.mp3" data-start="16.27" data-duration="0.5" data-track-index="13" data-volume="0.3"></audio>
+      <audio id="fx8" src="assets/sfx/error.mp3" data-start="18.45" data-media-start="0.58" data-duration="0.4" data-track-index="10" data-volume="0.2"></audio>
+      <audio id="fx9" src="assets/sfx/chime.mp3" data-start="19.4" data-duration="1.2" data-track-index="11" data-volume="0.22"></audio>
+      <audio id="fx10" src="assets/sfx/whoosh-short.mp3" data-start="21.0" data-duration="0.57" data-track-index="12" data-volume="0.22"></audio>
+      <audio id="fx11" src="assets/sfx/pop.mp3" data-start="23.23" data-duration="0.5" data-track-index="13" data-volume="0.3"></audio>
+      <audio id="fx12" src="assets/sfx/ping.mp3" data-start="23.9" data-duration="0.8" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="fx13" src="assets/sfx/whoosh-short.mp3" data-start="24.85" data-duration="0.57" data-track-index="11" data-volume="0.22"></audio>
+      <audio id="fx14" src="assets/sfx/whoosh-short.mp3" data-start="28.1" data-duration="0.57" data-track-index="12" data-volume="0.22"></audio>
+      <audio id="fx15" src="assets/sfx/impact-bass-2.mp3" data-start="28.7" data-duration="1.0" data-track-index="13" data-volume="0.25"></audio>
+      <audio id="fx16" src="assets/sfx/whoosh-short.mp3" data-start="30.15" data-duration="0.57" data-track-index="10" data-volume="0.22"></audio>
+      <audio id="fx17" src="assets/sfx/whoosh-short.mp3" data-start="31.85" data-duration="0.57" data-track-index="11" data-volume="0.22"></audio>
+      <audio id="fx18" src="assets/sfx/impact-bass-1.mp3" data-start="34.62" data-duration="1.2" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="fx19" src="assets/sfx/whoosh-short.mp3" data-start="36.45" data-duration="0.57" data-track-index="13" data-volume="0.22"></audio>
+      <audio id="fx20" src="assets/sfx/whoosh-short.mp3" data-start="40.35" data-duration="0.57" data-track-index="10" data-volume="0.22"></audio>
+      <audio id="fx21" src="assets/sfx/click-soft.mp3" data-start="42.46" data-duration="0.37" data-track-index="11" data-volume="0.4"></audio>
+      <audio id="fx22" src="assets/sfx/click-soft.mp3" data-start="43.49" data-duration="0.37" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="fx23" src="assets/sfx/whoosh-short.mp3" data-start="44.4" data-duration="0.57" data-track-index="13" data-volume="0.22"></audio>
+    </div>
+
+    <script>
+      const W = window.WORDS, END = 46.6;
+      const $ = s => document.querySelector(s);
+      let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+      // a steam engine + one carriage, facing right, wheels on y=0 (or a diesel for "today")
+      function train(id, kind) {
+        const body = kind === "diesel" ? "#3D8BD9" : "#2E7D5B", trim = kind === "diesel" ? "#E8453C" : "#E8453C";
+        const wh = (x, r, n) => `<g transform="translate(${x} ${-r})"><g class="wh" id="${id}w${n}"><circle r="${r}" fill="#5B616C" class="ks"/><path d="M0 ${-r + 6} V${r - 6} M${-r + 6} 0 H${r - 6}" stroke="#22252C" stroke-width="5"/><circle r="7" fill="#FFC93C"/></g></g>`;
+        let s = `<rect x="-232" y="-150" width="214" height="108" rx="12" fill="#F2C98A" class="ks"/><rect x="-240" y="-162" width="230" height="18" rx="6" fill="#22252C"/>`
+          + [-212, -150, -88].map(x => `<rect x="${x}" y="-128" width="46" height="40" rx="6" fill="#BFE3F5" class="ks"/>`).join("")
+          + `<path d="M-18 -52 H6" stroke="#22252C" stroke-width="8"/>` + wh(-190, 24, 4) + wh(-60, 24, 5);
+        if (kind === "diesel") {
+          s += `<path d="M0 -150 H230 Q276 -150 284 -96 L290 -44 H0 Z" fill="${body}" class="ks"/><rect x="0" y="-104" width="290" height="22" fill="#FFC93C"/>`
+            + `<rect x="200" y="-138" width="58" height="34" rx="6" fill="#BFE3F5" class="ks"/><rect x="0" y="-52" width="290" height="16" fill="#22252C"/>`
+            + wh(60, 26, 1) + wh(140, 26, 2) + wh(230, 26, 3);
+        } else {
+          s += `<rect x="0" y="-62" width="250" height="22" fill="#22252C"/><rect x="70" y="-134" width="172" height="76" rx="34" fill="${body}" class="ks"/>`
+            + `<rect x="0" y="-172" width="92" height="114" rx="6" fill="${body}" class="ks"/><rect x="-10" y="-186" width="112" height="18" rx="6" fill="#22252C"/>`
+            + `<rect x="22" y="-152" width="48" height="40" rx="6" fill="#BFE3F5" class="ks"/><rect x="190" y="-186" width="34" height="56" fill="#22252C"/><rect x="180" y="-198" width="54" height="18" rx="4" fill="#22252C"/>`
+            + `<circle cx="140" cy="-138" r="16" fill="#FFC93C" class="ks"/><circle cx="244" cy="-112" r="11" fill="#FFC93C" class="ks"/><path d="M250 -42 L286 -4 H250 Z" fill="${trim}" class="ks"/>`
+            + wh(50, 30, 1) + wh(132, 30, 2) + wh(210, 26, 3);
+        }
+        return s;
+      }
+      const put = (sel, id, kind, sc) => { const g = $(sel); g.innerHTML = train(id, kind); g.setAttribute("data-s", sc); };
+      put("#tr1", "a", "steam"); put("#tr6", "b", "steam"); put("#tr7", "c", "steam"); put("#tr9", "d", "steam"); put("#tr10", "e", "steam"); put("#tr11", "f", "diesel");
+      // track: rails + ties along a straight line
+      function track(sel, x0, y0, x1, y1, n) {
+        let s = ""; const dx = (x1 - x0) / n, dy = (y1 - y0) / n, a = Math.atan2(y1 - y0, x1 - x0) * 180 / Math.PI;
+        for (let i = 0; i <= n; i++) s += `<rect x="-8" y="-6" width="16" height="22" fill="#B58A52" stroke="#22252C" stroke-width="3" transform="translate(${x0 + i * dx} ${y0 + i * dy}) rotate(${a})"/>`;
+        $(sel).innerHTML = s + `<path d="M${x0} ${y0} L${x1} ${y1}" stroke="#22252C" stroke-width="12"/>`;
+      }
+      track("#trk1", -20, 1090 - 0, 900, 410, 30); track("#trk7", -20, 1002, 1100, 878, 34); track("#trk11", -20, 1002, 1100, 878, 34);
+      { let s = ""; for (let x = 330; x < 1100; x += 34) s += `<rect x="${x}" y="782" width="14" height="16" />`; $("#ties8").innerHTML = s; }
+      // clouds and the far valley (props kit)
+      [[900, 700, .9], [620, 460, .7], [930, 600, .8], [380, 680, .6]].forEach(([x, y, s], i) => { const g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.id = "cl" + i; $("#clouds").appendChild(g); Props.make(g, "cloud", { x, y, s }); });
+      [[640, 1010, .35], [720, 1030, .3], [820, 1000, .38], [930, 1025, .32], [1020, 1005, .36], [580, 1040, .28]].forEach(([x, y, s]) => Props.make($("#valley"), "tree", { x, y, s }));
+      $("#valley").insertAdjacentHTML("afterbegin", `<path d="M480 1100 Q700 980 1100 990 V1100 Z" fill="#7CC36B" stroke="#22252C" stroke-width="4"/><path d="M560 1080 Q760 1020 1100 1040" fill="none" stroke="#4FA3D9" stroke-width="14" stroke-linecap="round"/>`);
+      { let s = ""; for (let i = 0; i < 8; i++) s += `<path d="M0 -14 L5 -4 L16 0 L5 4 L0 14 L-5 4 L-16 0 L-5 -4 Z" transform="translate(${420 + i * 30 * Math.cos(.676)} ${820 - i * 30 * Math.sin(.676)}) scale(${.8 + rnd() * .6})"/>`; $("#sparks").innerHTML = s; }
+      { let s = ""; for (let i = 0; i < 9; i++) s += `<path d="M${-18 + rnd() * 10} -12 L${14 + rnd() * 8} -16 L${20 + rnd() * 6} 12 L${-14} ${16 + rnd() * 6} Z" id="db${i}"/>`; $("#debris").innerHTML = s; }
+      { let s = ""; for (let i = 0; i < 6; i++) s += `<circle id="pf${i}" r="${26 + i * 3}" fill="#FFFDF7" stroke="#22252C" stroke-width="4" opacity="0"/>`; $("#puffs7").innerHTML = s; }
+      [[170, 984], [455, 952], [720, 922]].forEach(([x, y], i) => $("#same7").insertAdjacentHTML("beforeend", `<g transform="translate(${x} ${y + 62})"><g id="sm${i}" class="ph"><rect x="-70" y="-34" width="140" height="62" rx="16" fill="#FFFDF7" stroke="#22252C" stroke-width="5"/><text y="12" text-anchor="middle" font-family="Arial Black" font-size="32">1:45</text></g></g>`));
+
+      // people (character kit)
+      const eng = Rig.make($("#eng"), { x: 760, y: 900, s: 1.25, top: "shirt", bottom: "trousers", shirt: "#FFFDF7", pants: "#5A4632", hair: "short", mustache: true, flip: true });
+      eng.o.y = 1090 - eng.feet * eng.o.s; eng.apply();
+      const denu = Rig.make($("#denu"), { x: 820, y: 900, s: 1.2, age: "kid", top: "tshirt", bottom: "shorts", shirt: "#FFC93C", pants: "#3D8BD9", hair: "short", flip: true });
+      denu.o.y = 1070 - denu.feet * denu.o.s; denu.apply();
+
+      const tl = gsap.timeline({ paused: true });
+      const popIn = (sel, t, d = 0.35) => tl.fromTo(sel, { scale: 0, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: d, ease: "back.out(2.2)", immediateRender: false }, t);
+      const show = (sel, t, d = 0.2) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d, immediateRender: false }, t);
+      const hide = (sel, t, d = 0.15) => tl.to(sel, { opacity: 0, duration: d }, t);
+      const shake = (sel, t) => [14, -11, 8, -5, 3, 0].forEach((x, i) => tl.to(sel, { x, y: -x * 0.5, duration: 0.04, ease: "none" }, t + i * 0.04));
+      const spin = (pre, t, d, deg) => tl.to("[id^='" + pre + "w']", { rotation: "+=" + deg, svgOrigin: "0 0", duration: d, ease: "none" }, t);
+      // quick whip between scenes: old slides left, new comes in from the right
+      const swap = (a, b, t) => { tl.to(a, { x: -260, opacity: 0, duration: 0.22, ease: "power2.in" }, t - 0.12);
+        tl.fromTo(b, { x: 260, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "back.out(1.4)", immediateRender: false }, t + 0.06); };
+      // slow push-in on every scene
+      [[0, 4.07], [4.07, 7.37], [7.37, 14.36], [14.36, 18.39], [18.39, 21.05], [21.05, 24.91], [24.91, 28.19], [28.19, 30.22], [30.22, 31.93], [31.93, 36.5], [36.5, 40.43], [40.43, 44.48], [44.48, END]]
+        .forEach(([a, b]) => tl.fromTo("#cam", { scale: 1 }, { scale: 1.04, svgOrigin: "540 800", duration: b - a, ease: "none", immediateRender: false }, a));
+      // ambient life
+      [0, 1, 2, 3].forEach(i => tl.fromTo("#cl" + i, { x: -40 - i * 10 }, { x: 80 + i * 20, duration: END, ease: "none" }, 0));
+
+      // progress: four parts (problem · trick · build · today)
+      gsap.set("#prog b", { scaleX: 0 });
+      document.querySelectorAll("#prog b").forEach((b, i) => tl.fromTo(b, { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power2.out", immediateRender: false }, [7.37, 21.05, 31.93, 40.43][i]));
+
+      // S1 · hook: train on a steep line, slides back down (frame 0 already full)
+      tl.fromTo("#tr1", { svgOrigin: "0 0", scale: .8, x: 0 }, { scale: .8, x: 6, duration: 0.18, yoyo: true, repeat: 7, ease: "sine.inOut" }, 0.1);
+      spin("a", 0.1, 1.6, 540);
+      tl.to("#tr1", { x: -330, duration: 1.5, ease: "power2.in" }, 1.81);
+      spin("a", 1.81, 1.5, -900);
+      show("#sparks", 2.3, 0.1); tl.fromTo("#sparks path", { scale: .2, transformOrigin: "50% 50%" }, { scale: 1.2, duration: 0.25, yoyo: true, repeat: 3, stagger: 0.04, immediateRender: false }, 2.3); hide("#sparks", 3.4);
+      tl.fromTo("#x1", { opacity: 0, scale: .3, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: .25, ease: "back.out(3)", immediateRender: false }, 2.6); shake("#cam", 2.65);
+      hide("#p1", 3.9);
+
+      // S2 · wheel on rail
+      swap("#s1", "#s2", 4.07);
+      popIn("#tg-w", 4.2); popIn("#tg-r", 5.1);
+      tl.fromTo("#wheel", { rotation: 0 }, { rotation: 90, svgOrigin: "0 0", duration: 2, ease: "none", immediateRender: false }, 4.1);
+      tl.to("#wheel", { rotation: 1250, svgOrigin: "0 0", duration: 1.3, ease: "power1.in" }, 6.1);
+      show("#slip", 6.2, 0.1); tl.fromTo("#slip", { x: -10 }, { x: 10, duration: 0.08, yoyo: true, repeat: 12, immediateRender: false }, 6.2);
+      tl.fromTo("#tg-n", { opacity: 0, scale: .3, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: .25, ease: "back.out(3)", immediateRender: false }, 6.35); shake("#cam", 6.4);
+
+      // S3 · 1867 + the engineer's idea + the promise
+      swap("#s2", "#s3", 7.37);
+      Rig.breathe(tl, eng, 7.4, 7); Rig.pose(tl, eng, "think", 7.5); Rig.face(tl, eng, "flat", 7.5);
+      Rig.pose(tl, eng, "pointUp", 9.55); Rig.face(tl, eng, "grin", 9.55); popIn("#bulb", 9.6);
+      tl.fromTo("#bulb", { rotation: -8 }, { rotation: 8, svgOrigin: "0 0", duration: .3, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, 10);
+      Rig.blink(tl, eng, 8.4); Rig.blink(tl, eng, 12.6);
+      tl.fromTo("#teaser", { opacity: 0, y: 120, rotation: -10 }, { opacity: 1, y: 0, rotation: 0, duration: .45, ease: "back.out(1.8)", immediateRender: false }, 11.68);
+      Rig.pose(tl, eng, "point", 11.9); Rig.look(tl, eng, -1, 11.9); Rig.face(tl, eng, "wow", 12.4);
+
+      // S4 · Rambukkana → Kadugannawa, 400 m+
+      swap("#s3", "#s4", 14.36);
+      tl.fromTo("#hgt", { opacity: 0, scaleY: 0, transformOrigin: "50% 100%" }, { opacity: 1, scaleY: 1, duration: .5, ease: "back.out(1.6)", immediateRender: false }, 16.27);
+
+      // S5 · not straight: wind round the hill
+      swap("#s4", "#s5", 18.39);
+      tl.fromTo("#straight", { opacity: 0, scale: .6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: .25, ease: "back.out(3)", immediateRender: false }, 18.45); hide("#straight", 19.2);
+      { const L = $("#zz").getTotalLength();
+        ["#zz", "#zz-b"].forEach(s => { gsap.set(s, { strokeDasharray: L, strokeDashoffset: L }); tl.fromTo(s, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: 1.6, ease: "power1.inOut", immediateRender: false }, 19.35); }); }
+      popIn("#flag5", 20.9, 0.3);
+
+      // S6 · 45 m forward, 1 m up
+      swap("#s5", "#s6", 21.05);
+      popIn("#m45", 21.3); tl.fromTo("#tr6", { svgOrigin: "0 0", scale: .32, x: -60 }, { scale: .32, x: 300, duration: 3.6, ease: "none", immediateRender: false }, 21.2); spin("b", 21.2, 3.6, 900);
+      popIn("#m1", 23.23); tl.fromTo("#ratio", { opacity: 0, scale: .5, transformOrigin: "0% 80%" }, { opacity: 1, scale: 1, duration: .35, ease: "back.out(2.4)", immediateRender: false }, 23.85);
+
+      // S7 · same slope for 19 km
+      swap("#s6", "#s7", 24.91);
+      tl.fromTo("#tr7", { svgOrigin: "0 0", scale: .55, x: -320 }, { scale: .55, x: 1150, duration: 3.3, ease: "none", immediateRender: false }, 24.95); spin("c", 24.95, 3.3, 1400);
+      for (let i = 0; i < 6; i++) { const t = 25.2 + i * 0.45, x = -320 + 1470 * ((t - 24.95) / 3.3) + 110;
+        const px = x * Math.cos(-0.1107), py = 1000 + x * Math.sin(-0.1107) - 120;
+        tl.fromTo("#pf" + i, { attr: { cx: px, cy: py, r: 16 }, opacity: .95 }, { attr: { cx: px - 40, cy: py - 150, r: 48 }, opacity: 0, duration: 1.3, ease: "power1.out", immediateRender: false }, t); }
+      tl.fromTo("#r19", { opacity: 0, scaleX: 0, transformOrigin: "50% 50%" }, { opacity: 1, scaleX: 1, duration: .45, ease: "back.out(1.6)", immediateRender: false }, 25.3);
+      [0, 1, 2].forEach(i => popIn("#sm" + i, 26.2 + i * 0.4, .3));
+
+      // S8a · cut the rock: pickaxe, chunk falls, rails laid
+      swap("#s7", "#s8", 28.19);
+      [28.35, 28.75, 29.15].forEach(t => { tl.fromTo("#pick", { rotation: -35 }, { rotation: 18, svgOrigin: "0 0", duration: .16, ease: "power3.in", immediateRender: false }, t); tl.to("#pick", { rotation: -35, svgOrigin: "0 0", duration: .2 }, t + .17); });
+      shake("#s8", 28.52); shake("#s8", 28.92);
+      tl.to("#chunk", { y: 420, rotation: 6, svgOrigin: "700 740", opacity: 0, duration: .6, ease: "power2.in" }, 29.32);
+      for (let i = 0; i < 9; i++) tl.fromTo("#db" + i, { x: 330 + i * 80, y: 740, opacity: 1 }, { x: 300 + i * 85 + rnd() * 40, y: 1150, rotation: 200, opacity: 0, duration: .7, ease: "power2.in", immediateRender: false }, 28.55 + (i % 3) * 0.4);
+      gsap.set("[id^='db']", { opacity: 0 });
+      show("#rail8", 29.6, 0.2);
+
+      // S8b · the tunnel: train runs in
+      swap("#s8", "#s9", 30.22);
+      tl.fromTo("#tr9", { svgOrigin: "0 0", scale: .6, x: -200 }, { scale: .6, x: 780, duration: 1.5, ease: "none", immediateRender: false }, 30.25); spin("d", 30.25, 1.5, 900);
+
+      // S9 · the ledge over the deep drop: Sensation Rock
+      swap("#s9", "#s10", 31.93);
+      tl.fromTo("#tr10", { svgOrigin: "0 0", scale: .62, x: -300 }, { scale: .62, x: 1180, duration: 4.4, ease: "none", immediateRender: false }, 32.0); spin("e", 32.0, 4.4, 1800);
+      tl.fromTo("#rock10", { y: 0, x: 0 }, { y: 520, x: 60, rotation: 300, svgOrigin: "0 0", duration: 1.2, ease: "power2.in", immediateRender: false }, 33.1);
+      tl.fromTo("#deep", { opacity: 0, scaleY: 0, transformOrigin: "50% 0%" }, { opacity: 1, scaleY: 1, duration: .6, ease: "power2.out", immediateRender: false }, 33.3);
+      tl.fromTo("#sign10", { opacity: 0, scale: 1.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: .3, ease: "back.out(2)", immediateRender: false }, 34.62); shake("#cam", 34.66);
+
+      // S10 · 150+ years later: today's train on the same route
+      swap("#s10", "#s11", 36.5);
+      tl.fromTo("#tr11", { svgOrigin: "0 0", scale: .55, x: -340 }, { scale: .55, x: 1160, duration: 3.8, ease: "none", immediateRender: false }, 36.55); spin("f", 36.55, 3.8, 1500);
+
+      // S11 · the ask
+      swap("#s11", "#s12", 40.43);
+      show("#p12", 40.5, .2); tl.fromTo("#p12", { y: 40 }, { y: 0, duration: .3, ease: "back.out(2)", immediateRender: false }, 40.5);
+      Rig.breathe(tl, denu, 40.5, 4); Rig.pose(tl, denu, "think", 40.6); Rig.face(tl, denu, "o", 40.6);
+      popIn("#abA", 42.46); Rig.pose(tl, denu, "point", 42.5); Rig.face(tl, denu, "grin", 42.5); Rig.look(tl, denu, -1, 42.5);
+      popIn("#abB", 43.49); Rig.talk(tl, denu, 42.6, 1.6, "smile");
+      tl.fromTo("#abA, #abB", { y: 0 }, { y: -10, duration: .3, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 43.9);
+
+      // S12 · loop: back to the very first picture
+      hide("#p12, #abA, #abB", 44.36);
+      swap("#s12", "#s1", 44.48);
+      tl.set("#tr1", { x: 0 }, 44.3); tl.set("#x1, #sparks", { opacity: 0 }, 44.3);
+      show("#p1", 44.45, .2);
+      tl.set("#prog b", { scaleX: 0 }, 44.48);
+
+      // captions: phrases at the voice's pauses, longest word on the yellow marker
+      // a new sentence or clause always starts a new caption (word ends run up to the next start, so gaps can't show it)
+      const STARTS = [1.81, 4.07, 5.03, 6.1, 7.37, 11.68, 14.36, 16.27, 18.39, 19.35, 21.05, 23.23, 24.91, 28.19, 30.22, 31.93, 34.62, 36.5, 38.5, 40.43, 42.46, 43.49, 44.48];
+      const opens = w => STARTS.some(t => Math.abs(t - w[1]) < 0.02);
+      const cues = []; let g = [];
+      W.forEach((w, i) => { g.push(w); const nx = W[i + 1];
+        if (!nx || opens(nx) || g.length === 4 || g.map(x => x[0]).join(" ").length + nx[0].length + 1 > 22) { cues.push(g); g = []; } });
+      for (let i = 0; i < cues.length - 1; i++) { const dur = cues[i + 1][0][1] - cues[i][0][1];
+        const txt = cues[i].concat(cues[i + 1]).map(x => x[0]).join(" ");
+        if (dur < 0.7 && txt.length <= 24 && !opens(cues[i + 1][0])) { cues.splice(i, 2, cues[i].concat(cues[i + 1])); i--; } }
+      const box = $("#caps");
+      cues.forEach((c, i) => {
+        const key = c.reduce((a, b) => (b[0].length > a[0].length ? b : a));
+        const d = document.createElement("div"); d.className = "cap";
+        d.innerHTML = c.map(w => (w === key && c.length > 1 ? `<b>${w[0]}</b>` : w[0])).join(" ");
+        box.appendChild(d);
+        const start = i === 0 ? 0.05 : c[0][1], end = i < cues.length - 1 ? cues[i + 1][0][1] : 46.3;
+        tl.fromTo(d, { opacity: 0, scale: 0.8, xPercent: -50 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(2.4)" }, start);
+        tl.set(d, { opacity: 0 }, end);
+      });
+
+      tl.set({}, {}, END);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

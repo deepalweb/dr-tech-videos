@@ -1,0 +1,8 @@
+# Vishwalokaya videos still to post on YouTube (2 a day, top first). Line = mp4|project folder. Remove a line once posted.
+video20-galle-fort.mp4|galle
+video15-labugama.mp4|labugama
+video16-demodara.mp4|demodara
+video18-nine-arch.mp4|ninearch
+video19-kotte.mp4|kotte
+video17-wind-steel.mp4|windsteel
+video21-pattipola.mp4|pattipola
