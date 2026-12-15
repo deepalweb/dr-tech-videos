@@ -1,0 +1,782 @@
+[
+  {
+    "id": "w0",
+    "text": "Why",
+    "start": 0,
+    "end": 0.24
+  },
+  {
+    "id": "w1",
+    "text": "is",
+    "start": 0.24,
+    "end": 0.4
+  },
+  {
+    "id": "w2",
+    "text": "the",
+    "start": 0.4,
+    "end": 0.48
+  },
+  {
+    "id": "w3",
+    "text": "sea",
+    "start": 0.48,
+    "end": 0.8
+  },
+  {
+    "id": "w4",
+    "text": "salty",
+    "start": 0.8,
+    "end": 1.28
+  },
+  {
+    "id": "w5",
+    "text": "if",
+    "start": 1.36,
+    "end": 1.52
+  },
+  {
+    "id": "w6",
+    "text": "the",
+    "start": 1.52,
+    "end": 1.6
+  },
+  {
+    "id": "w7",
+    "text": "rivers",
+    "start": 1.6,
+    "end": 1.92
+  },
+  {
+    "id": "w8",
+    "text": "that",
+    "start": 1.92,
+    "end": 2.08
+  },
+  {
+    "id": "w9",
+    "text": "fill",
+    "start": 2.08,
+    "end": 2.4
+  },
+  {
+    "id": "w10",
+    "text": "it",
+    "start": 2.4,
+    "end": 2.56
+  },
+  {
+    "id": "w11",
+    "text": "are",
+    "start": 2.56,
+    "end": 2.72
+  },
+  {
+    "id": "w12",
+    "text": "fresh?",
+    "start": 2.72,
+    "end": 3.28
+  },
+  {
+    "id": "w13",
+    "text": "Every",
+    "start": 3.28,
+    "end": 3.6
+  },
+  {
+    "id": "w14",
+    "text": "liter",
+    "start": 3.6,
+    "end": 4
+  },
+  {
+    "id": "w15",
+    "text": "of",
+    "start": 4,
+    "end": 4.08
+  },
+  {
+    "id": "w16",
+    "text": "sea",
+    "start": 4.08,
+    "end": 4.4
+  },
+  {
+    "id": "w17",
+    "text": "water",
+    "start": 4.4,
+    "end": 4.8
+  },
+  {
+    "id": "w18",
+    "text": "holds",
+    "start": 4.8,
+    "end": 5.12
+  },
+  {
+    "id": "w19",
+    "text": "about",
+    "start": 5.12,
+    "end": 5.36
+  },
+  {
+    "id": "w20",
+    "text": "35",
+    "start": 5.36,
+    "end": 5.84
+  },
+  {
+    "id": "w21",
+    "text": "grams",
+    "start": 6,
+    "end": 6.48
+  },
+  {
+    "id": "w22",
+    "text": "of",
+    "start": 6.48,
+    "end": 6.64
+  },
+  {
+    "id": "w23",
+    "text": "salt.",
+    "start": 6.64,
+    "end": 7.28
+  },
+  {
+    "id": "w24",
+    "text": "It",
+    "start": 7.28,
+    "end": 7.52
+  },
+  {
+    "id": "w25",
+    "text": "starts",
+    "start": 7.52,
+    "end": 7.84
+  },
+  {
+    "id": "w26",
+    "text": "with",
+    "start": 7.84,
+    "end": 8.08
+  },
+  {
+    "id": "w27",
+    "text": "rain,",
+    "start": 8.08,
+    "end": 8.56
+  },
+  {
+    "id": "w28",
+    "text": "which",
+    "start": 8.56,
+    "end": 8.72
+  },
+  {
+    "id": "w29",
+    "text": "is",
+    "start": 8.72,
+    "end": 8.88
+  },
+  {
+    "id": "w30",
+    "text": "very",
+    "start": 8.88,
+    "end": 9.04
+  },
+  {
+    "id": "w31",
+    "text": "slightly",
+    "start": 9.04,
+    "end": 9.52
+  },
+  {
+    "id": "w32",
+    "text": "acidic.",
+    "start": 9.52,
+    "end": 10.48
+  },
+  {
+    "id": "w33",
+    "text": "It",
+    "start": 10.48,
+    "end": 10.64
+  },
+  {
+    "id": "w34",
+    "text": "slowly",
+    "start": 10.64,
+    "end": 11.12
+  },
+  {
+    "id": "w35",
+    "text": "wears",
+    "start": 11.12,
+    "end": 11.6
+  },
+  {
+    "id": "w36",
+    "text": "down",
+    "start": 11.6,
+    "end": 11.84
+  },
+  {
+    "id": "w37",
+    "text": "rocks",
+    "start": 11.84,
+    "end": 12.16
+  },
+  {
+    "id": "w38",
+    "text": "and",
+    "start": 12.24,
+    "end": 12.48
+  },
+  {
+    "id": "w39",
+    "text": "frees",
+    "start": 12.48,
+    "end": 12.8
+  },
+  {
+    "id": "w40",
+    "text": "tiny",
+    "start": 13.04,
+    "end": 13.36
+  },
+  {
+    "id": "w41",
+    "text": "bits",
+    "start": 13.36,
+    "end": 13.68
+  },
+  {
+    "id": "w42",
+    "text": "of",
+    "start": 13.68,
+    "end": 13.84
+  },
+  {
+    "id": "w43",
+    "text": "salt.",
+    "start": 13.84,
+    "end": 14.48
+  },
+  {
+    "id": "w44",
+    "text": "Rivers",
+    "start": 14.48,
+    "end": 15.04
+  },
+  {
+    "id": "w45",
+    "text": "carry",
+    "start": 15.04,
+    "end": 15.36
+  },
+  {
+    "id": "w46",
+    "text": "that",
+    "start": 15.36,
+    "end": 15.6
+  },
+  {
+    "id": "w47",
+    "text": "salt",
+    "start": 15.6,
+    "end": 16
+  },
+  {
+    "id": "w48",
+    "text": "to",
+    "start": 16,
+    "end": 16.16
+  },
+  {
+    "id": "w49",
+    "text": "the",
+    "start": 16.16,
+    "end": 16.24
+  },
+  {
+    "id": "w50",
+    "text": "sea,",
+    "start": 16.24,
+    "end": 16.88
+  },
+  {
+    "id": "w51",
+    "text": "too",
+    "start": 16.88,
+    "end": 17.12
+  },
+  {
+    "id": "w52",
+    "text": "little",
+    "start": 17.12,
+    "end": 17.44
+  },
+  {
+    "id": "w53",
+    "text": "to",
+    "start": 17.44,
+    "end": 17.6
+  },
+  {
+    "id": "w54",
+    "text": "taste.",
+    "start": 17.6,
+    "end": 18.24
+  },
+  {
+    "id": "w55",
+    "text": "But",
+    "start": 18.24,
+    "end": 18.48
+  },
+  {
+    "id": "w56",
+    "text": "here's",
+    "start": 18.48,
+    "end": 18.8
+  },
+  {
+    "id": "w57",
+    "text": "the",
+    "start": 18.8,
+    "end": 18.96
+  },
+  {
+    "id": "w58",
+    "text": "strange",
+    "start": 18.96,
+    "end": 19.52
+  },
+  {
+    "id": "w59",
+    "text": "part.",
+    "start": 19.52,
+    "end": 20.08
+  },
+  {
+    "id": "w60",
+    "text": "The",
+    "start": 20.08,
+    "end": 20.24
+  },
+  {
+    "id": "w61",
+    "text": "sun",
+    "start": 20.24,
+    "end": 20.48
+  },
+  {
+    "id": "w62",
+    "text": "lifts",
+    "start": 20.64,
+    "end": 21.04
+  },
+  {
+    "id": "w63",
+    "text": "water",
+    "start": 21.04,
+    "end": 21.28
+  },
+  {
+    "id": "w64",
+    "text": "out",
+    "start": 21.28,
+    "end": 21.44
+  },
+  {
+    "id": "w65",
+    "text": "of",
+    "start": 21.44,
+    "end": 21.6
+  },
+  {
+    "id": "w66",
+    "text": "the",
+    "start": 21.6,
+    "end": 21.68
+  },
+  {
+    "id": "w67",
+    "text": "sea",
+    "start": 21.68,
+    "end": 22
+  },
+  {
+    "id": "w68",
+    "text": "as",
+    "start": 22,
+    "end": 22.16
+  },
+  {
+    "id": "w69",
+    "text": "vapor.",
+    "start": 22.16,
+    "end": 22.88
+  },
+  {
+    "id": "w70",
+    "text": "The",
+    "start": 22.88,
+    "end": 23.04
+  },
+  {
+    "id": "w71",
+    "text": "salt",
+    "start": 23.04,
+    "end": 23.44
+  },
+  {
+    "id": "w72",
+    "text": "stays",
+    "start": 23.44,
+    "end": 23.92
+  },
+  {
+    "id": "w73",
+    "text": "behind.",
+    "start": 23.92,
+    "end": 24.64
+  },
+  {
+    "id": "w74",
+    "text": "That",
+    "start": 24.64,
+    "end": 24.88
+  },
+  {
+    "id": "w75",
+    "text": "water",
+    "start": 24.88,
+    "end": 25.28
+  },
+  {
+    "id": "w76",
+    "text": "rains",
+    "start": 25.28,
+    "end": 25.76
+  },
+  {
+    "id": "w77",
+    "text": "on",
+    "start": 25.76,
+    "end": 25.92
+  },
+  {
+    "id": "w78",
+    "text": "land",
+    "start": 25.92,
+    "end": 26.16
+  },
+  {
+    "id": "w79",
+    "text": "again,",
+    "start": 26.16,
+    "end": 26.64
+  },
+  {
+    "id": "w80",
+    "text": "picks",
+    "start": 26.64,
+    "end": 26.96
+  },
+  {
+    "id": "w81",
+    "text": "up",
+    "start": 26.96,
+    "end": 27.12
+  },
+  {
+    "id": "w82",
+    "text": "more",
+    "start": 27.12,
+    "end": 27.28
+  },
+  {
+    "id": "w83",
+    "text": "salt,",
+    "start": 27.28,
+    "end": 27.68
+  },
+  {
+    "id": "w84",
+    "text": "and",
+    "start": 27.68,
+    "end": 27.84
+  },
+  {
+    "id": "w85",
+    "text": "brings",
+    "start": 27.84,
+    "end": 28.16
+  },
+  {
+    "id": "w86",
+    "text": "it",
+    "start": 28.16,
+    "end": 28.4
+  },
+  {
+    "id": "w87",
+    "text": "back.",
+    "start": 28.4,
+    "end": 28.88
+  },
+  {
+    "id": "w88",
+    "text": "Over",
+    "start": 28.88,
+    "end": 29.28
+  },
+  {
+    "id": "w89",
+    "text": "millions",
+    "start": 29.28,
+    "end": 29.68
+  },
+  {
+    "id": "w90",
+    "text": "of",
+    "start": 29.68,
+    "end": 29.84
+  },
+  {
+    "id": "w91",
+    "text": "years",
+    "start": 29.84,
+    "end": 30.08
+  },
+  {
+    "id": "w92",
+    "text": "the",
+    "start": 30.16,
+    "end": 30.32
+  },
+  {
+    "id": "w93",
+    "text": "salt",
+    "start": 30.32,
+    "end": 30.72
+  },
+  {
+    "id": "w94",
+    "text": "built",
+    "start": 30.72,
+    "end": 31.04
+  },
+  {
+    "id": "w95",
+    "text": "up,",
+    "start": 31.04,
+    "end": 31.36
+  },
+  {
+    "id": "w96",
+    "text": "so",
+    "start": 31.36,
+    "end": 31.6
+  },
+  {
+    "id": "w97",
+    "text": "even",
+    "start": 31.6,
+    "end": 31.84
+  },
+  {
+    "id": "w98",
+    "text": "fresh",
+    "start": 31.84,
+    "end": 32.16
+  },
+  {
+    "id": "w99",
+    "text": "rivers",
+    "start": 32.16,
+    "end": 32.56
+  },
+  {
+    "id": "w100",
+    "text": "carry",
+    "start": 32.56,
+    "end": 32.88
+  },
+  {
+    "id": "w101",
+    "text": "a",
+    "start": 32.88,
+    "end": 32.96
+  },
+  {
+    "id": "w102",
+    "text": "little",
+    "start": 32.96,
+    "end": 33.2
+  },
+  {
+    "id": "w103",
+    "text": "salt.",
+    "start": 33.2,
+    "end": 33.84
+  },
+  {
+    "id": "w104",
+    "text": "That's",
+    "start": 33.84,
+    "end": 34.24
+  },
+  {
+    "id": "w105",
+    "text": "the",
+    "start": 34.24,
+    "end": 34.4
+  },
+  {
+    "id": "w106",
+    "text": "main",
+    "start": 34.4,
+    "end": 34.64
+  },
+  {
+    "id": "w107",
+    "text": "reason",
+    "start": 34.64,
+    "end": 34.96
+  },
+  {
+    "id": "w108",
+    "text": "the",
+    "start": 34.96,
+    "end": 35.12
+  },
+  {
+    "id": "w109",
+    "text": "sea",
+    "start": 35.12,
+    "end": 35.44
+  },
+  {
+    "id": "w110",
+    "text": "is",
+    "start": 35.44,
+    "end": 35.6
+  },
+  {
+    "id": "w111",
+    "text": "salty",
+    "start": 35.6,
+    "end": 36.32
+  },
+  {
+    "id": "w112",
+    "text": "Quick",
+    "start": 36.32,
+    "end": 36.64
+  },
+  {
+    "id": "w113",
+    "text": "quiz:",
+    "start": 36.64,
+    "end": 37.12
+  },
+  {
+    "id": "w114",
+    "text": "Where",
+    "start": 37.12,
+    "end": 37.28
+  },
+  {
+    "id": "w115",
+    "text": "does",
+    "start": 37.28,
+    "end": 37.44
+  },
+  {
+    "id": "w116",
+    "text": "most",
+    "start": 37.44,
+    "end": 37.68
+  },
+  {
+    "id": "w117",
+    "text": "sea",
+    "start": 37.68,
+    "end": 38
+  },
+  {
+    "id": "w118",
+    "text": "salt",
+    "start": 38,
+    "end": 38.32
+  },
+  {
+    "id": "w119",
+    "text": "come",
+    "start": 38.32,
+    "end": 38.48
+  },
+  {
+    "id": "w120",
+    "text": "from?",
+    "start": 38.48,
+    "end": 38.72
+  },
+  {
+    "id": "w121",
+    "text": "Common",
+    "start": 38.88,
+    "end": 39.36
+  },
+  {
+    "id": "w122",
+    "text": "for",
+    "start": 39.68,
+    "end": 39.84
+  },
+  {
+    "id": "w123",
+    "text": "rocks",
+    "start": 39.84,
+    "end": 40.16
+  },
+  {
+    "id": "w124",
+    "text": "on",
+    "start": 40.16,
+    "end": 40.32
+  },
+  {
+    "id": "w125",
+    "text": "land",
+    "start": 40.32,
+    "end": 40.56
+  },
+  {
+    "id": "w126",
+    "text": "or",
+    "start": 40.64,
+    "end": 40.8
+  },
+  {
+    "id": "w127",
+    "text": "B",
+    "start": 40.8,
+    "end": 41.04
+  },
+  {
+    "id": "w128",
+    "text": "for",
+    "start": 41.2,
+    "end": 41.36
+  },
+  {
+    "id": "w129",
+    "text": "fish.",
+    "start": 41.36,
+    "end": 41.6
+  }
+]
