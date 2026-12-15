@@ -28,7 +28,19 @@ Week 2 topics (owner approved 2026-12-14), facts checked:
 | Fri 18 Dec | Teaser: "Your house key has a secret code cut into it" | Ends "Full video tomorrow". |
 | Sat 19 Dec | Deep dive: how a lock and key really work (16:9, 4-6 min) | Pin tumbler: pairs of pins of different lengths, springs push them down, the right key lifts every gap to the shear line, the plug turns. Linus Yale Jr. made the modern flat-key pin tumbler lock in the 1860s (no single year). A wooden pin lock was found in the ruins of Sargon II's palace at Khorsabad (about 2,700 years old). Do not say 4,000 or 6,000 years. |
 | Sun 20 Dec | Best bit: the ancient wooden lock from Khorsabad | Same facts as Saturday. Ends "Full video on our channel". |
-After week 2, pick the next topic in each series yourself; never repeat one in `factfrontier/LOG.md`.
+Week 3 topics (owner approved 2026-12-15, from viral research: hidden danger or surprise in something ordinary, question titles), facts checked:
+| Date | Topic | Title idea | Facts to use (and limits) |
+|---|---|---|---|
+| Mon 21 Dec | Where does a lost party balloon go? | Where Does a Lost Balloon Actually Go? | Helium balloon rises; air pressure drops so it expands; most burst high up into pieces (do not give a height); some drift far and slowly come down when the helium leaks. Pieces fall as litter; animals (turtles, seabirds) can mistake them for food, and strings can tangle them. |
+| Tue 22 Dec | Why heat is your phone battery's worst enemy | Why Does Heat Kill Your Phone Battery? | Apple: using or charging above 35 C (95 F) air temperature can permanently reduce battery capacity. Heat speeds up the chemical wear inside a lithium-ion battery. Tips: no charging in hot cars or in direct sun. |
+| Wed 23 Dec | Why you must never throw water on a grease fire | Why Water Makes a Grease Fire Explode | Water is denser, sinks under the hot oil, turns to steam instantly, the steam bursts up and throws burning oil out. Safe way: turn off the heat, cover with a lid; a kitchen fire extinguisher. Never carry the pan. |
+| Thu 24 Dec | Why ice cream gives you brain freeze | Why Does Ice Cream Hurt Your Brain? | The brain is not frozen. Cold hits the roof of the mouth; blood vessels there tighten then widen quickly; a nerve carries the signal and the pain is felt in the forehead ("referred pain"). Say "scientists think". Harmless; pressing the tongue to the roof of the mouth warms it. |
+| Fri 25 Dec | Teaser: "3 things every fire needs" | 3 Things Every Fire Needs | Fire triangle: heat, fuel, oxygen. Ends "Full video tomorrow". |
+| Sat 26 Dec | Deep dive: how fire works and how an extinguisher stops it (16:9, 4-6 min) | How a Fire Extinguisher Stops a Fire | Remove any one side of the triangle and the fire dies. Water cools (heat); a lid, sand or foam smothers (oxygen); CO2 pushes oxygen away and is for electrical and liquid fires; never water on grease or electrical fires. No brand or class tables beyond this. |
+| Sun 27 Dec | Best bit: the grease-fire steam burst | Never Do This to a Kitchen Fire | Same facts as Wednesday. Ends "Full video on our channel". |
+Titles: prefer the question form (27 of the top outliers in the 2026-12-15 research used it).
+
+After week 3, pick the next topic in each series yourself; never repeat one in `factfrontier/LOG.md`.
 Shorts: 35-45 s. YouTube data (2026-12-14): the 41 s octopus kept 58 % of viewers, the 71 s water short 33 %.
 
 ## Rules for every video
