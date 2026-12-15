@@ -58,15 +58,19 @@ Studied: SciShow (neutron stars, 4.4x), MinuteEarth (rabies, 4.2x), Life Noggin 
 4. **Re-hook at about 60 %**: a short turn line: "But it didn't." / "So what gives?" / "And here's the strange part."
 5. **Payoff last, tied back to the hook's word** (neutron stars → "the gold in your ring"). The last spoken line is the
    payoff, short, so the video loops into the hook.
-6. **The ask goes on screen, not in the voice:** in the last 2 s show "Follow FactFrontier" and a comment question
-   ("Did you know this? Yes / No"). Put the same question as the first line of the description.
-Length 35-45 s, about 95-115 words. Sentences under 15 words. Run the draft through `improve-video`'s script check.
+6. **Spoken A/B quiz last (owner's rule 2026-12-15, model `sea/`):** after the payoff the voice says
+   "Quick quiz! <question>? Comment A, for <answer>. Or B, for <wrong answer>." The commas make Kokoro say "A" and "B"
+   clearly (without them Parakeet heard "Common"). A is a fact from this video; B is a short, plainly wrong option.
+   On screen: a speech-bubble card with the question, the blue "A …" pill pops as "A" is spoken, the orange "B …" pill as
+   "B" is spoken, then "COMMENT A OR B" pulses, a small "Follow FactFrontier" chip stays on the card. End by bringing back
+   the hook's title banner so the video loops. Put the same question as the first line of the description.
+Length 38-45 s with the quiz, about 100-120 words. Sentences under 15 words. Run the draft through `improve-video`'s script check.
 
 ## Idea bank (use after week 3, in this order; skip any already in LOG.md)
 Each was picked for one of the four hook types and checked against textbook facts. Keep to the facts given.
 | Series | Title idea | Hook type | Facts to use |
 |---|---|---|---|
-| Where does it go? | Why Is the Sea Salty if Rivers Are Fresh? | Contradiction | Rivers carry tiny amounts of dissolved minerals from rocks to the sea; the sun evaporates water but salt stays behind; over very long times it builds up to about 3.5 % salt. |
+| Where does it go? | ~~Why Is the Sea Salty if Rivers Are Fresh?~~ Made as the model `sea/` (not posted yet, owner decides): skip. | Contradiction | Rivers carry tiny amounts of dissolved minerals from rocks to the sea; the sun evaporates water but salt stays behind; over very long times it builds up to about 3.5 % salt. |
 | Your phone / Tech | Your Fridge Doesn't Make Cold. It Moves Heat. | Reversal | Refrigerant evaporates in pipes inside, taking heat in; the compressor squeezes it; coils at the back release that heat, which is why the back feels warm. |
 | Kitchen science | Your Microwave Doesn't Cook From the Inside | Reversal | Microwaves heat the outer few centimetres; the middle heats by conduction, which is why food needs stirring or standing time. |
 | Your body | Why Doesn't Your Stomach Digest Itself? | Contradiction | Stomach acid is strong; a thick mucus layer and bicarbonate protect the lining; lining cells are replaced every few days. |
@@ -81,16 +85,27 @@ Each was picked for one of the four hook types and checked against textbook fact
 
 ## Rules for every video
 - English voice, Kokoro `am_michael`, speed 1.12. Captions ≤ 3 words, spoken word in red.
-- Style by category (Science → Grid-Paper, History → Halftone Dossier, Tech → Line-Art Cutaway). Copy `octopus/` for shorts.
+- Style by category (Science → Grid-Paper, History → Halftone Dossier, Tech → Line-Art Cutaway). **Copy `sea/` for shorts** (the official
+  template since 2026-12-15: its index.html has the hero, faces, wobble filter, whip-slides, progress bar and quiz card).
   Before drawing, read the full guide for that style: Science `GRID-EXPLAINER-STYLE.md`, History `opuscar-styles/halftone-dossier/STYLE.md`,
   Tech `opuscar-styles/hardcore-info/STYLE.md` + `CHANNEL-STYLE.md` (2D, vertical). Keep its palette, type and motion; topics stay ours.
+- **Kid-friendly polish (official look, from `sea/`):** the audience includes kids, so every short must grab the eye at once:
+  - A **hero character** for the topic (e.g. a salt grain) with a face: breathes, blinks, waves, jumps in key scenes.
+  - **Faces on the big objects** (sun, cloud, rock…), simple dot eyes and a smile.
+  - Bright backgrounds: sky gradient, or a warm paper tone for close-ups. Thick `#22252C` outlines, 6 px.
+  - `#wob` hand-drawn wobble filter on the scene svgs; soft ground-shadow ellipses under objects.
+  - Scenes enter with a whip-slide + whoosh; something always moves (waves, flow dashes, drifting clouds, the hero).
+  - Big rounded label tags that pop with a sound; a step progress bar at the top.
+  The category style (Grid-Paper/Halftone/Cutaway) still sets the palette and type; the polish goes on top.
+- **Accuracy lesson (sea/ review):** no overclaims in the payoff. "So even fresh rivers carry a little salt. That's the
+  main reason…" is right; "rivers were never really fresh" was wrong. The last line must be true word for word.
 - **Basic 2D only**: every beat must be one simple drawing (object, cutaway, arrows, labels). If a beat needs faces, crowds,
   real footage or 3D, change it.
 - **Facts must be textbook-safe.** Only well-known, checkable facts. No shaky numbers, no "scientists say" claims you
   can't name. If unsure, leave it out. A wrong fact under the owner's name is worse than a missed day.
 - Retention plan from `.claude/skills/improve-video/SKILL.md` (hook in 2 s, promise, two open loops, best point last,
-  one ask, loop ending), written on the **Script formula** above. The ask is on screen, not spoken.
-- Shorts 35–45 s (hard limit 90 s for Reels).
+  one ask, loop ending), written on the **Script formula** above. The ask is the spoken A/B quiz.
+- Shorts 38–45 s (hard limit 90 s for Reels).
 - **Layout (lessons from #03):** no empty scenes: from frame 1, every scene has its main drawing on screen within 0.5 s of its
   start. The main drawing fills the frame (about 70 % of the safe area's width); no small objects on a blank page. Nothing
   touches or sits behind the step bar or progress bar: keep labels at least 40 px below it. Snapshot the start and the
