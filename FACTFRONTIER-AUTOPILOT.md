@@ -48,6 +48,20 @@ Shorts: 35-45 s. YouTube data (2026-12-14): the 41 s octopus kept 58 % of viewer
 - Before rendering: `check` with no errors, then `snapshot` and look at every frame (overlaps, cut-off text, empty scenes).
   If it still looks broken after two fixes, do not post: log the failure instead.
 
+## Titles, descriptions, thumbnails (from the youtube-agent audit, 2026-12-15)
+- **Title:** write 10, keep the best. Each must have a **number, a name or a date** ("3 Hearts", "600 People",
+  "7 Steps"); no hype words (amazing, insane, crazy, ultimate, secret); at most 2 all-caps words. Keep the subject inside
+  the first 40 characters (mobile feed) and the whole title under 60 (desktop), not counting " #shorts".
+  Only numbers from the checked facts.
+- **Description, first two lines:** say what the viewer learns, in the words they would search for. Before posting,
+  write the 3 search queries this video should win (e.g. "why does popcorn pop") and check that the title and first
+  two lines contain their words. Then 3-5 hashtags. Same text on Facebook and Instagram.
+- **Tags:** 5-10 plain search terms and spellings. No unrelated tags.
+- **Saturday long video thumbnail:** make a 1280x720 PNG (snapshot a strong frame, add at most 3 big words that do NOT
+  repeat the title), host it on the branch like the video, then call YouTube `update_video_thumbnail` {video_id,
+  image_url} after the upload. If YouTube refuses (channel not verified), note it in the log and go on.
+- The channel's voice profile: short plain sentences, surprising fact first, no "hey guys", no spoken title.
+
 ## Steps for one day
 1. Read `factfrontier/LOG.md` and this file. If the log already has a row for today (Sri Lanka date), stop: today is done. Otherwise work out today's series and topic.
    **If `factfrontier/briefs/YYYY-MM-DD.md` exists for today, follow it**: its topic, script and style win over your own choice.
