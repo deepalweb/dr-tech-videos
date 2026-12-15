@@ -134,13 +134,16 @@ Each was picked for one of the four hook types and checked against textbook fact
 3. Voice, transcribe, build, check, snapshot, render, compress (`make-video` skill, English path).
    Compress: `ffmpeg -i renders/x.mp4 -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -movflags +faststart -af loudnorm=I=-11:TP=-1:LRA=6 -c:a aac -b:a 192k ffNN-slug.mp4`
 4. Host: see "Hosting" below. Check the link returns 200 and the right size.
-5. Post with the Windsor.ai connector (`execute_action`), English caption + 3–5 hashtags, same text everywhere:
-   - Facebook `facebook_organic` account `899799816550720`: `create_reel` `{video_url, description}` (Saturday: `create_video_post`).
-   - Instagram `instagram` account `17841453096421218`: `create_video_post` `{video_url, caption, share_to_feed: true}`.
-   - YouTube `youtube` account `177557`: `upload_video` `{video_url, title (≤100, shorts end with #shorts), description, tags,
-     made_for_kids: false, privacy_status: "public", category_id: "27"}`.
-   If one platform fails, still post the others. Windsor's trial allows 1 YouTube upload a day for the whole team.
-6. Add a row to `factfrontier/LOG.md`: date, series, topic, file, FB/IG/YouTube ids or the error. Commit the project
+5. **Queue it for posting (Facebook + Instagram, since 2026-12-15).** Windsor is being removed; the owner's own Meta app
+   posts from the private repo `deepalweb/social-stats` (workflow "Post FactFrontier queue", every 30 min from 10 PM to
+   2:30 AM Sri Lanka time). Overwrite `factfrontier/post-queue.json` with
+   `{"id": "ffNN-slug", "video_url": "<the raw.githubusercontent.com link>", "caption": "<English caption + 3-5 hashtags>"}`,
+   commit and push it with the MP4. It posts each video_url once, as a FB Reel and an Instagram Reel. Never queue a
+   video that failed its check. You can't see its result; the owner reads it in social-stats `data/posting/log.jsonl`.
+   - **YouTube:** if the Windsor.ai connector is still available, `youtube` account `177557`: `upload_video` `{video_url,
+     title (≤100, shorts end with #shorts), description, tags, made_for_kids: false, privacy_status: "public",
+     category_id: "27"}`. If it is gone, skip YouTube and write "YouTube: not set up" in the log.
+6. Add a row to `factfrontier/LOG.md`: date, series, topic, file, "FB+IG queued", YouTube id or why skipped. Commit the project
    folder (not `renders/`, never `.env` or fonts) and the log to `claude/factfrontier`, and push.
 7. End with a short report: what was posted where (ids), or what failed.
 
