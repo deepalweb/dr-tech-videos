@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!-- FactFrontier test: why is the sea salty? Grid-Paper explainer, new script formula (hook, turn line, payoff loop, on-screen ask). -->
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #F8F8F8; }
+      body { font-family: "Inter", sans-serif; font-weight: 800; color: #111111; }
+      .paper { background-color: #F8F8F8; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M0 0.5H120M0.5 0V120' stroke='%23E6E6E6' stroke-width='2'/%3E%3C/svg%3E"); }
+      .warm { background-color: #FFF4D9; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M0 0.5H120M0.5 0V120' stroke='%23F1E3BD' stroke-width='2'/%3E%3C/svg%3E"); }
+      .sky { background-color: #CFEAF7; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M0 0.5H120M0.5 0V120' stroke='%23FFFFFF' stroke-opacity='.45' stroke-width='2'/%3E%3C/svg%3E"), linear-gradient(#B9E1F6 0%, #E4F4FC 62%, #F8F8F8 70%); }
+      .scene svg { filter: url(#wob); }
+      .layer, .in { position: absolute; inset: 0; }
+      .scene svg { position: absolute; left: 0; top: 0; }
+      svg text { font-family: "Inter", sans-serif; font-weight: 900; }
+      .k { stroke: #22252C; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+      .kt { stroke: #22252C; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+      .dr { stroke-dasharray: 1 1; }
+      .halo { paint-order: stroke; stroke: #F8F8F8; stroke-width: 12; stroke-linejoin: round; }
+      #caps { position: absolute; left: 0; top: 1330px; width: 1080px; height: 160px; }
+      .cap { font-weight: 900; position: absolute; left: 0; top: 0; width: 1080px; text-align: center; font-size: 84px; line-height: 1.25; opacity: 0;
+        text-shadow: 0 0 6px #F8F8F8, 0 0 12px #F8F8F8, 0 0 18px #F8F8F8; white-space: nowrap; }
+      .cap .w { color: #111111; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="43.3" data-width="1080" data-height="1920">
+      <svg width="0" height="0" style="position:absolute"><defs>
+        <filter id="wob" x="-1%" y="-1%" width="102%" height="102%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G" /></filter>
+        <g id="grain"><rect x="-16" y="-16" width="32" height="32" rx="8" fill="#fff" stroke="#22252C" stroke-width="4" /><circle cx="-6" cy="-3" r="3.2" fill="#22252C" /><circle cx="6" cy="-3" r="3.2" fill="#22252C" /><path d="M-5 5 q5 5 10 0" stroke="#22252C" stroke-width="2.5" fill="none" stroke-linecap="round" /></g>
+        <g id="drop"><path d="M0 -22 C8 -8 13 0 13 7 C13 15 7 19 0 19 C-7 19 -13 15 -13 7 C-13 0 -8 -8 0 -22 Z" fill="#5AA9E6" stroke="#22252C" stroke-width="3" /></g>
+        <g id="cloudF"><path class="k" fill="#fff" d="M-170 50 C-235 50 -235 -35 -160 -40 C-160 -110 -70 -125 -35 -75 C0 -145 115 -135 125 -50 C195 -62 215 50 150 50 Z" /><path d="M-70 -2 q12 -12 24 0 M20 -2 q12 -12 24 0" stroke="#22252C" stroke-width="6" fill="none" stroke-linecap="round" /><path d="M-30 18 q16 14 32 0" stroke="#22252C" stroke-width="6" fill="none" stroke-linecap="round" /><circle cx="-82" cy="20" r="10" fill="#F59A9A" opacity=".7" /><circle cx="58" cy="20" r="10" fill="#F59A9A" opacity=".7" /></g>
+        <g id="land">
+          <path class="k" fill="#C9C3B6" d="M40 900 L290 500 L420 690 L540 560 L800 900 Z" />
+          <path fill="#fff" d="M230 596 L290 500 L350 590 L320 575 L290 600 L260 580 Z" />
+          <path class="k" fill="#CFE3B5" d="M-20 880 Q300 840 560 880 T1100 870 V1060 H-20 Z" />
+          <path class="k" fill="#8CC8EE" d="M330 640 C345 720 250 780 300 860 C350 945 560 930 590 1060 L720 1060 C680 890 430 920 390 850 C355 790 405 720 375 640 Z" />
+          <path class="k" fill="#5AA9E6" d="M-20 1040 Q270 1010 540 1040 T1100 1040 V1320 H-20 Z" />
+          <path class="kt" stroke="#fff" d="M120 1140 q30 -14 60 0 M760 1180 q30 -14 60 0 M420 1230 q30 -14 60 0" />
+        </g>
+        <g id="ban"><rect class="k" x="-330" y="-74" width="660" height="148" rx="28" fill="#E63B37" /><text x="0" y="38" text-anchor="middle" font-size="100" fill="#fff">SALTY SEA?</text></g>
+      </defs></svg>
+
+      <div id="bg" class="layer paper clip" data-start="0" data-duration="43.3" data-track-index="0"></div>
+
+      <!-- S1 HOOK: salty sea, fresh rivers? -->
+      <div id="s1" class="layer scene clip" data-start="0" data-duration="3.28" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in sky"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <use href="#land" /><g class="waves" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".85"><path d="M560 1110 q30 -16 60 0 q30 16 60 0" /><path d="M120 1250 q30 -16 60 0 q30 16 60 0" /><path d="M860 1240 q30 -16 60 0" /></g>
+          <g transform="translate(400 1150) scale(1.75)"><g id="heroS1" class="hero" data-mood="wow"></g></g>
+          <g id="splash" fill="#fff" stroke="#22252C" stroke-width="4"><circle cx="300" cy="1080" r="10" /><circle cx="420" cy="1070" r="12" /><circle cx="360" cy="1050" r="8" /></g>
+          <g id="h-salty"><g transform="translate(740 1160) rotate(-3)"><rect class="k" x="-130" y="-46" width="260" height="92" rx="20" fill="#fff" /><text y="24" text-anchor="middle" font-size="62" fill="#E63B37">SALTY</text></g></g>
+          <g id="h-fresh"><g transform="translate(180 975) rotate(2)"><rect class="k" x="-130" y="-46" width="260" height="92" rx="20" fill="#fff" /><text y="24" text-anchor="middle" font-size="62" fill="#2F7FD1">FRESH</text></g></g>
+          <g id="h-q"><text x="790" y="760" text-anchor="middle" font-size="260" fill="#E63B37" class="halo">?</text></g>
+          <g transform="translate(540 380) rotate(-2)"><g id="h-ban"><use href="#ban" /></g></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S2 STAKES: 1 litre holds 35 g -->
+      <div id="s2" class="layer scene clip" data-start="3.28" data-duration="4.0" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in warm"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <ellipse cx="320" cy="1108" rx="170" ry="18" fill="#22252C" opacity=".12" />
+          <g id="gl"><g transform="translate(320 820)">
+            <path id="gl-w" fill="#5AA9E6" d="M-134 -170 L-118 255 L118 255 L134 -170 Z" />
+            <path class="kt" stroke="#fff" stroke-width="6" d="M-90 -120 q30 -14 60 0 q30 14 60 0" />
+            <path class="k" fill="none" style="stroke-width:7" d="M-150 -270 L-122 262 Q-120 282 -100 282 L100 282 Q120 282 122 262 L150 -270" />
+          </g></g>
+          <g id="gl-lab"><rect class="k" x="170" y="1140" width="300" height="84" rx="42" fill="#111" /><text x="320" y="1196" text-anchor="middle" font-size="46" fill="#F2C230">1 LITRE</text></g>
+          <path id="ar" class="dr" pathLength="1" d="M500 760 Q570 690 640 760" stroke="#111" stroke-width="9" fill="none" stroke-linecap="round" />
+          <path id="ar-h" d="M612 742 L644 764 L610 782" stroke="#111" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+          <g transform="translate(730 1000)"><g id="pile">
+            <path class="k" fill="#fff" d="M-190 150 Q-140 40 -70 10 Q0 -70 70 10 Q140 40 190 150 Z" />
+            <g fill="none" stroke="#B5B5B0" stroke-width="4"><rect x="-60" y="40" width="22" height="22" rx="4" /><rect x="20" y="70" width="22" height="22" rx="4" /><rect x="-120" y="100" width="22" height="22" rx="4" /><rect x="80" y="110" width="22" height="22" rx="4" /><rect x="-10" y="-10" width="22" height="22" rx="4" /></g>
+          </g></g>
+          <g transform="translate(730 870) scale(1.15)"><g id="heroS2" class="hero" data-mood="smile"></g></g>
+          <g id="fall"><g transform="translate(700 620)"><use href="#grain" /></g><g transform="translate(760 560)"><use href="#grain" /></g><g transform="translate(730 480)"><use href="#grain" /></g></g>
+          <g id="g35"><g transform="translate(720 470) rotate(3)"><rect class="k" x="-150" y="-76" width="300" height="152" rx="28" fill="#E63B37" /><text y="42" text-anchor="middle" font-size="112" fill="#fff">35 g</text></g></g>
+          <g id="salt-lab"><text x="730" y="1215" text-anchor="middle" font-size="50" fill="#555" class="halo">OF SALT</text></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S3 RAIN, slightly acidic -->
+      <div id="s3" class="layer scene clip" data-start="7.28" data-duration="3.2" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in sky"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <g id="rain3"><g fill="none">
+            <g transform="translate(300 720)"><use href="#drop" /></g><g transform="translate(470 680)"><use href="#drop" /></g><g transform="translate(640 730)"><use href="#drop" /></g><g transform="translate(800 690)"><use href="#drop" /></g>
+            <g transform="translate(380 840)"><use href="#drop" /></g><g transform="translate(560 800)"><use href="#drop" /></g><g transform="translate(720 850)"><use href="#drop" /></g>
+            <g transform="translate(300 960)"><use href="#drop" /></g><g transform="translate(470 920)"><use href="#drop" /></g><g transform="translate(640 970)"><use href="#drop" /></g><g transform="translate(800 930)"><use href="#drop" /></g>
+          </g></g>
+          <ellipse cx="540" cy="1245" rx="420" ry="22" fill="#22252C" opacity=".12" />
+          <g id="rock3"><path class="k" fill="#A8A398" d="M150 1240 C150 1080 260 990 400 980 C470 920 640 920 720 990 C860 1000 940 1110 930 1240 Z" /><path class="kt" d="M330 1080 q40 -20 80 0 M620 1050 q50 -16 90 6" /></g>
+          <g transform="translate(540 625) scale(1.3)"><g id="cl3"><use href="#cloudF" /></g></g>
+          <g id="acid"><g transform="translate(540 398) rotate(-2)"><rect class="k" x="-270" y="-44" width="540" height="88" rx="44" fill="#F2C230" /><text y="20" text-anchor="middle" font-size="52" fill="#111">SLIGHTLY ACIDIC</text></g></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S4 ROCKS wear down, salt bits come out -->
+      <div id="s4" class="layer scene clip" data-start="10.48" data-duration="4.0" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in sky"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <g id="rain4" fill="none"><g transform="translate(260 380)"><use href="#drop" /></g><g transform="translate(540 420)"><use href="#drop" /></g><g transform="translate(820 390)"><use href="#drop" /></g><g transform="translate(400 500)"><use href="#drop" /></g><g transform="translate(680 510)"><use href="#drop" /></g></g>
+          <path class="k" fill="#CFE3B5" d="M-20 1150 Q540 1110 1100 1150 V1320 H-20 Z" />
+          <g id="rock4"><path class="k" fill="#A8A398" d="M150 1140 C130 900 240 700 420 640 C520 560 700 580 790 680 C920 760 960 960 930 1140 Z" />
+            <path class="kt" d="M300 900 q40 -20 80 0 M640 760 q50 -16 90 6 M700 1000 q40 -18 80 0" /></g>
+          <path id="cr1" class="dr" pathLength="1" d="M420 650 L460 760 L420 840 L480 960" stroke="#22252C" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+          <path id="cr2" class="dr" pathLength="1" d="M790 690 L730 800 L770 880 L720 1000" stroke="#22252C" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+          <g id="chips"><g transform="translate(470 980)"><path class="k" fill="#A8A398" d="M-20 -14 L18 -20 L24 12 L-14 20 Z" /></g><g transform="translate(730 1010)"><path class="k" fill="#A8A398" d="M-16 -12 L16 -16 L20 10 L-12 16 Z" /></g></g>
+          <g id="gr4">
+            <g transform="translate(480 900)"><g class="g4"><use href="#grain" /></g></g><g transform="translate(440 800)"><g class="g4"><use href="#grain" /></g></g>
+            <g transform="translate(750 840)"><g class="g4"><use href="#grain" /></g></g><g transform="translate(730 950)"><g class="g4"><use href="#grain" /></g></g>
+            <g transform="translate(600 700)"><g class="g4"><use href="#grain" /></g></g>
+          </g>
+          <g transform="translate(560 1080) scale(1.3)"><g id="heroS4" class="hero" data-mood="wow"></g></g>
+          <g id="lab4"><g transform="translate(600 1215)"><rect class="k" x="-190" y="-44" width="380" height="88" rx="44" fill="#E63B37" /><text y="20" text-anchor="middle" font-size="52" fill="#fff">TINY SALT</text></g></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S5 RIVERS carry it to the sea; too little to taste -->
+      <div id="s5" class="layer scene clip" data-start="14.48" data-duration="3.76" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in sky"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <path class="k" fill="#CFE3B5" d="M-20 470 H1100 V1320 H-20 Z" />
+          <path class="k" fill="#8CC8EE" d="M-20 520 C300 540 420 740 640 800 C820 850 900 930 1100 930 L1100 1090 C860 1090 780 980 600 950 C360 900 260 700 -20 700 Z" />
+          <path class="k" fill="#5AA9E6" d="M520 1320 C600 1140 820 1060 1100 1040 V1320 Z" />
+          <text x="780" y="1240" text-anchor="middle" font-size="60" fill="#fff">SEA</text>
+          <g id="ride"><g transform="translate(60 610)"><g class="rg"><use href="#grain" /></g></g><g transform="translate(-140 600)"><g class="rg"><use href="#grain" /></g></g><g transform="translate(-340 615)"><g class="rg"><use href="#grain" /></g></g></g>
+          <path id="flow" d="M-20 610 C300 630 420 810 640 875 C820 920 900 1010 1100 1010" stroke="#fff" stroke-width="8" stroke-dasharray="40 50" fill="none" stroke-linecap="round" opacity=".8" />
+          <g transform="translate(-60 545) scale(1)"><g id="heroS5"><ellipse cx="0" cy="58" rx="90" ry="22" fill="#4CB86A" stroke="#22252C" stroke-width="6" /><g class="hero" data-mood="smile" data-wave="1"></g></g></g>
+          <g id="lens"><g transform="translate(290 1060)">
+            <path d="M95 95 L170 170" stroke="#22252C" stroke-width="26" stroke-linecap="round" />
+            <circle class="k" r="140" fill="#DDEFFA" style="stroke-width:10" />
+            <g transform="translate(-40 -20) scale(.55)"><use href="#grain" /></g><g transform="translate(50 30) scale(.45)"><use href="#grain" /></g>
+          </g></g>
+          <g id="taste"><g transform="translate(540 402) rotate(-2)"><rect class="k" x="-330" y="-46" width="660" height="92" rx="46" fill="#111" /><text y="20" text-anchor="middle" font-size="52" fill="#F2C230">TOO LITTLE TO TASTE</text></g></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S6 TURN + SUN: water rises as vapour, salt stays -->
+      <div id="s6" class="layer scene clip" data-start="18.24" data-duration="6.4" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in sky"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <g transform="translate(800 820)"><g id="sun"><g id="rays" stroke="#E8A21A" stroke-width="12" stroke-linecap="round"><path d="M0 -150 V-115 M0 150 V115 M-150 0 H-115 M150 0 H115 M-106 -106 L-81 -81 M106 106 L81 81 M-106 106 L-81 81 M106 -106 L81 -81" /></g><circle class="k" r="95" fill="#FFC93C" /><path d="M-38 -14 q12 -12 24 0 M14 -14 q12 -12 24 0" stroke="#22252C" stroke-width="6" fill="none" stroke-linecap="round" /><path d="M-26 22 q26 26 52 0" stroke="#22252C" stroke-width="6" fill="#E8453C" stroke-linecap="round" /><circle cx="-55" cy="20" r="11" fill="#F59A9A" opacity=".8" /><circle cx="55" cy="20" r="11" fill="#F59A9A" opacity=".8" /></g></g>
+          <path class="k" fill="#5AA9E6" d="M-20 820 Q270 790 540 820 T1100 820 V1320 H-20 Z" />
+          <g id="vap" transform="translate(0 60)" fill="none" stroke="#5AA9E6" stroke-width="10" stroke-linecap="round" stroke-dasharray="18 16">
+            <path d="M200 800 C170 740 230 690 200 630 C170 580 230 540 210 500" /><path d="M360 800 C330 740 390 690 360 630 C330 580 390 540 370 500" /><path d="M520 800 C490 740 550 690 520 630 C490 580 550 540 530 500" />
+          </g>
+          <g id="vap-h" transform="translate(0 60)" stroke="#5AA9E6" stroke-width="10" stroke-linecap="round" fill="none"><path d="M190 520 L210 490 L232 520 M350 520 L370 490 L392 520 M510 520 L530 490 L552 520" /></g>
+          <g id="vap-lab"><text x="570" y="765" font-size="54" fill="#2F7FD1" class="halo">VAPOUR</text></g>
+          <g transform="translate(370 480) scale(.85)"><g id="cl6"><use href="#cloudF" /></g></g>
+          <g id="gr6">
+            <g transform="translate(160 980)"><g class="g6"><use href="#grain" /></g></g><g transform="translate(330 1080)"><g class="g6"><use href="#grain" /></g></g><g transform="translate(500 960)"><g class="g6"><use href="#grain" /></g></g>
+            <g transform="translate(660 1100)"><g class="g6"><use href="#grain" /></g></g><g transform="translate(820 990)"><g class="g6"><use href="#grain" /></g></g><g transform="translate(940 1110)"><g class="g6"><use href="#grain" /></g></g>
+          </g>
+          <g transform="translate(250 1040) scale(1.2)"><g id="heroS6" class="hero" data-mood="smile" data-wave="1"></g></g>
+          <g id="stays"><g transform="translate(540 1215) rotate(2)"><rect class="k" x="-230" y="-46" width="460" height="92" rx="46" fill="#E63B37" /><text y="20" text-anchor="middle" font-size="54" fill="#fff">SALT STAYS</text></g></g>
+          <g id="bang"><g transform="translate(540 560)"><circle class="k" r="150" fill="#F2C230" style="stroke-width:8" /><text y="85" text-anchor="middle" font-size="240" fill="#111">!</text></g></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S7 THE LOOP: sea -> cloud -> rock -> river -> sea -->
+      <div id="s7" class="layer scene clip" data-start="24.64" data-duration="4.24" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in sky"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <path class="k" fill="#5AA9E6" d="M560 1240 C560 1060 700 1000 960 1000 Q1000 1000 1000 1040 V1240 Z" />
+          <text x="720" y="1175" text-anchor="middle" font-size="56" fill="#fff">SEA</text>
+          <g id="rock7"><path class="k" fill="#A8A398" d="M110 960 C110 820 180 740 280 730 C350 690 440 720 460 800 C500 840 500 920 480 960 Z" /></g>
+          <g transform="translate(540 515) scale(1.1)"><g id="cl7"><use href="#cloudF" /></g></g>
+          <path id="a1" class="dr" pathLength="1" d="M840 970 C900 820 860 620 720 520" stroke="#2F7FD1" stroke-width="12" fill="none" stroke-linecap="round" />
+          <path id="a1h" d="M748 500 L716 518 L742 550" stroke="#2F7FD1" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+          <path id="a2" class="dr" pathLength="1" d="M360 580 C250 590 230 620 260 700" stroke="#2F7FD1" stroke-width="12" fill="none" stroke-linecap="round" />
+          <path id="a2h" d="M234 676 L260 706 L286 678" stroke="#2F7FD1" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+          <g id="rain7" fill="none"><g transform="translate(240 640) scale(.8)"><use href="#drop" /></g><g transform="translate(320 600) scale(.8)"><use href="#drop" /></g><g transform="translate(400 650) scale(.8)"><use href="#drop" /></g></g>
+          <path id="a3" class="dr" pathLength="1" d="M300 990 C320 1120 450 1130 560 1110" stroke="#8CC8EE" stroke-width="34" fill="none" stroke-linecap="round" />
+          <path id="a3h" d="M532 1080 L572 1110 L532 1140" stroke="#2F7FD1" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+          <g id="gr7"><g transform="translate(240 860)"><g class="g7"><use href="#grain" /></g></g><g transform="translate(320 900)"><g class="g7"><use href="#grain" /></g></g><g transform="translate(390 860)"><g class="g7"><use href="#grain" /></g></g></g>
+          <g id="labs7" class="halo" font-size="44" fill="#555"><text x="700" y="700">UP</text><text x="140" y="560">RAIN</text><text x="150" y="1180">RIVER</text></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S8 MILLIONS OF YEARS: salt builds up -->
+      <div id="s8" class="layer scene clip" data-start="28.88" data-duration="2.52" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in sky"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <path id="sea8" class="k" fill="#5AA9E6" d="M300 700 Q500 680 700 700 T1100 700 V1320 H300 Z" />
+          <g id="gr8"></g>
+          <path class="k" fill="#C9A77C" d="M-20 640 H300 Q335 650 345 700 L420 1000 Q470 1170 640 1190 Q900 1215 1100 1185 V1320 H-20 Z" />
+          <path class="k" fill="#CFE3B5" d="M-20 600 H300 Q330 605 338 640 L300 640 H-20 Z" />
+          <path d="M-20 615 H300 Q332 625 340 690" stroke="#8CC8EE" stroke-width="30" fill="none" />
+          <g class="kt" stroke="#A58459"><path d="M80 800 q40 -14 80 0 M150 950 q40 -14 80 0 M60 1100 q40 -14 80 0 M260 1150 q40 -14 80 0 M700 1260 q40 -14 80 0" /></g>
+          <g id="in8"><g transform="translate(60 612) scale(.8)"><g class="i8"><use href="#grain" /></g></g><g transform="translate(-60 612) scale(.8)"><g class="i8"><use href="#grain" /></g></g><g transform="translate(-180 612) scale(.8)"><g class="i8"><use href="#grain" /></g></g></g>
+          <text x="140" y="580" text-anchor="middle" font-size="44" fill="#555" class="halo">RIVER</text>
+          <text x="880" y="790" text-anchor="middle" font-size="60" fill="#fff">SEA</text>
+          <text x="560" y="1270" text-anchor="middle" font-size="44" fill="#fff">SEABED</text>
+          <g id="years"><g transform="translate(540 430) rotate(-2)"><rect class="k" x="-340" y="-50" width="680" height="100" rx="50" fill="#111" /><text y="22" text-anchor="middle" font-size="58" fill="#F2C230">MILLIONS OF YEARS</text></g></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S9 PAYOFF: rivers were never fresh (back to the hook picture) -->
+      <div id="s9" class="layer scene clip" data-start="31.4" data-duration="4.75" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in sky"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <use href="#land" /><g class="waves" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".85"><path d="M560 1110 q30 -16 60 0 q30 16 60 0" /><path d="M120 1250 q30 -16 60 0 q30 16 60 0" /><path d="M860 1240 q30 -16 60 0" /></g>
+          <g transform="translate(400 1150) scale(1.6)"><g id="heroS9" class="hero" data-mood="smile"></g></g>
+          <g id="gr9"><g transform="translate(360 700) scale(.8)"><g class="g9"><use href="#grain" /></g></g><g transform="translate(320 820) scale(.8)"><g class="g9"><use href="#grain" /></g></g><g transform="translate(450 905) scale(.8)"><g class="g9"><use href="#grain" /></g></g><g transform="translate(620 990) scale(.8)"><g class="g9"><use href="#grain" /></g></g></g>
+          <g id="p-fresh"><g transform="translate(180 975) rotate(2)"><rect class="k" x="-130" y="-46" width="260" height="92" rx="20" fill="#fff" /><text y="24" text-anchor="middle" font-size="62" fill="#2F7FD1">FRESH</text></g></g>
+          <g id="p-little"><g transform="translate(330 740) rotate(-3)"><rect class="k" x="-210" y="-44" width="420" height="88" rx="44" fill="#E63B37" /><text y="20" text-anchor="middle" font-size="48" fill="#fff">+ A LITTLE SALT</text></g></g>
+          <g id="p-salty"><g transform="translate(740 1160) rotate(-3)"><rect class="k" x="-130" y="-46" width="260" height="92" rx="20" fill="#fff" /><text y="24" text-anchor="middle" font-size="62" fill="#E63B37">SALTY</text></g></g>
+          <g id="p-bantxt"><g transform="translate(540 380) rotate(-2)"><rect class="k" x="-370" y="-74" width="740" height="148" rx="28" fill="#111" /><text x="0" y="36" text-anchor="middle" font-size="70" fill="#F2C230">RIVERS CARRY SALT</text></g></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S10 ASK on screen (no voice), then back to the hook banner (loop) -->
+      <div id="s10" class="layer scene clip" data-start="36.15" data-duration="7.15" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in sky"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <use href="#land" /><g class="waves" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".85"><path d="M560 1110 q30 -16 60 0 q30 16 60 0" /><path d="M120 1250 q30 -16 60 0 q30 16 60 0" /><path d="M860 1240 q30 -16 60 0" /></g>
+          <g transform="translate(540 1165) scale(1.5)"><g id="heroS10" class="hero" data-mood="smile" data-wave="1"></g></g>
+          <g id="ask"><path class="k" d="M150 400 H930 Q960 400 960 430 V870 Q960 900 930 900 H600 L540 955 L520 900 H150 Q120 900 120 870 V430 Q120 400 150 400 Z" fill="#fff" />
+            <text x="540" y="480" text-anchor="middle" font-size="52" fill="#111">WHERE DOES MOST</text>
+            <text x="540" y="545" text-anchor="middle" font-size="52" fill="#111">SEA SALT COME FROM?</text>
+            <g id="optA"><rect class="k" x="170" y="590" width="740" height="104" rx="52" fill="#3D8BD9" /><circle class="k" cx="232" cy="642" r="40" fill="#fff" /><text x="232" y="662" text-anchor="middle" font-size="54" fill="#111">A</text><text x="570" y="662" text-anchor="middle" font-size="54" fill="#fff">ROCKS ON LAND</text></g>
+            <g id="optB"><rect class="k" x="170" y="715" width="740" height="104" rx="52" fill="#F28C28" /><circle class="k" cx="232" cy="767" r="40" fill="#fff" /><text x="232" y="787" text-anchor="middle" font-size="54" fill="#111">B</text><text x="570" y="787" text-anchor="middle" font-size="54" fill="#fff">FISH</text></g>
+            <text id="cab" style="opacity:0" x="540" y="872" text-anchor="middle" font-size="42" fill="#E63B37">COMMENT A OR B</text>
+          </g>
+          <g id="follow"><rect class="k" x="220" y="985" width="640" height="90" rx="45" fill="#111" /><text x="540" y="1046" text-anchor="middle" font-size="50" fill="#F2C230">FOLLOW FACTFRONTIER</text></g>
+          <g transform="translate(540 380) rotate(-2)"><g id="e-ban"><use href="#ban" /></g></g>
+        </g></svg></div>
+      </div>
+
+      <!-- progress: rain, rocks, river, sun -->
+      <div id="prog" class="layer clip" data-start="7.28" data-duration="21.6" data-track-index="4" data-track-kind="graphics" style="z-index:20">
+        <svg width="1080" height="400" viewBox="0 0 1080 400" style="position:absolute;left:0;top:0">
+          <g fill="#DCDCD8"><rect x="150" y="300" width="180" height="22" rx="11" /><rect x="350" y="300" width="180" height="22" rx="11" /><rect x="550" y="300" width="180" height="22" rx="11" /><rect x="750" y="300" width="180" height="22" rx="11" /></g>
+          <g fill="#E63B37"><rect id="pg1" x="150" y="300" width="180" height="22" rx="11" /><rect id="pg2" x="350" y="300" width="180" height="22" rx="11" /><rect id="pg3" x="550" y="300" width="180" height="22" rx="11" /><rect id="pg4" x="750" y="300" width="180" height="22" rx="11" /></g>
+        </svg>
+      </div>
+
+      <div id="caps" class="clip" data-start="0" data-duration="43.3" data-track-index="3" data-track-kind="captions" style="z-index:40"></div>
+      <audio id="vo" src="voice.wav" data-start="0" data-duration="41.9" data-track-index="2" data-volume="1"></audio>
+    </div>
+
+    <script src="assets/words.js"></script>
+    <script>
+      const END = 43.3, VEND = 42.0;
+      // ---- sound effects: [file, time, volume]
+      const FX = [
+        ["impact-bass-1", 0.02, .25], ["whoosh-short", 0.05, .25], ["pop", 0.8, .3], ["pop", 2.7, .3], ["ping", 1.4, .25],
+        ["whoosh-short", 3.24, .3], ["pop", 3.4, .3], ["click-soft", 3.7, .5], ["pop", 5.36, .3], ["sparkle", 6.0, .25],
+        ["whoosh-short", 7.24, .3], ["pop", 9.5, .3],
+        ["whoosh-short", 10.44, .3], ["error", 11.1, .15], ["sparkle", 12.5, .3], ["pop", 13.84, .3],
+        ["whoosh-short", 14.44, .3], ["pop", 16.88, .3], ["click-soft", 17.4, .5],
+        ["whoosh-short", 18.2, .3], ["impact-bass-1", 18.3, .2], ["riser", 19.3, .15], ["sparkle", 20.64, .25], ["pop", 22.9, .3], ["pop", 23.4, .3],
+        ["whoosh-short", 24.6, .3], ["pop", 25.3, .25], ["sparkle", 26.64, .25], ["whoosh-short", 27.84, .25],
+        ["whoosh-short", 28.84, .3], ["pop", 29.3, .3],
+        ["whoosh-short", 31.36, .3], ["pop", 32.96, .3], ["chime", 33.84, .3], ["pop", 35.52, .3],
+        ["whoosh-short", 36.11, .3], ["pop", 36.2, .3], ["pop", 36.5, .3], ["pop", 39.25, .3], ["pop", 40.85, .3], ["click-soft", 41.5, .5], ["pop", 43.0, .3]
+      ];
+      const root = document.getElementById("root");
+      FX.forEach(([f, t, v], i) => {
+        const a = document.createElement("audio");
+        a.id = "fx" + i; a.src = "assets/sfx/" + f + ".mp3";
+        a.setAttribute("data-start", t); a.setAttribute("data-duration", 1.2); a.setAttribute("data-track-index", 7 + (i % 2)); a.setAttribute("data-volume", v);
+        root.appendChild(a);
+      });
+
+      // ---- salt grains piling up in S8 (fixed positions, no randomness)
+      const gr8 = document.getElementById("gr8"), NS = "http://www.w3.org/2000/svg";
+      for (let i = 0; i < 40; i++) {
+        // spread through the water (dissolved), not piled on the bottom; fixed pseudo-random spots
+        const x = 470 + Math.round(((0.5 + i * 0.7548777) % 1) * 540); let y = 760 + Math.round(((0.5 + i * 0.5698403) % 1) * 380);
+        if (x > 790 && y < 830) y += 90;
+        if (x < 640 && y > 990) y -= 240;
+        const o = document.createElementNS(NS, "g"); o.setAttribute("transform", `translate(${x} ${y})`);
+        const g = document.createElementNS(NS, "g"); g.setAttribute("class", "g8"); g.id = "g8_" + i;
+        const u = document.createElementNS(NS, "use"); u.setAttribute("href", "#grain");
+        g.appendChild(u); o.appendChild(g); gr8.appendChild(o);
+      }
+
+      // ---- the hero: a salt grain with a face (built once per slot, same markup everywhere)
+      document.querySelectorAll(".hero").forEach(h => {
+        const wow = h.dataset.mood === "wow";
+        h.innerHTML = `<g class="hb">
+          <path d="M-46 14 q-26 4 -30 22" stroke="#22252C" stroke-width="7" fill="none" stroke-linecap="round" />
+          <g class="harm"><path d="M46 10 q26 -6 32 -32" stroke="#22252C" stroke-width="7" fill="none" stroke-linecap="round" /></g>
+          <rect x="-52" y="-52" width="104" height="104" rx="24" fill="#fff" />
+          <rect x="18" y="-46" width="28" height="92" rx="12" fill="#DCE9F2" />
+          <path d="M-36 -36 l14 0 M-36 -36 l0 14" stroke="#CFE0EC" stroke-width="6" stroke-linecap="round" />
+          <rect x="-52" y="-52" width="104" height="104" rx="24" fill="none" stroke="#22252C" stroke-width="6" />
+          <g class="he"><ellipse cx="-18" cy="-8" rx="9" ry="12" fill="#22252C" /><ellipse cx="18" cy="-8" rx="9" ry="12" fill="#22252C" />
+            <circle cx="-15" cy="-12" r="3.5" fill="#fff" /><circle cx="21" cy="-12" r="3.5" fill="#fff" /></g>
+          <circle cx="-34" cy="14" r="8" fill="#F59A9A" opacity=".8" /><circle cx="34" cy="14" r="8" fill="#F59A9A" opacity=".8" />
+          ${wow ? '<ellipse cx="0" cy="24" rx="9" ry="11" fill="#22252C" />' : '<path d="M-13 16 q13 15 26 0" stroke="#22252C" stroke-width="5" fill="#E8453C" stroke-linecap="round" />'}
+        </g>`;
+      });
+
+      // ---- captions: up to 3 words, the spoken word turns red
+      const W = window.WORDS, cues = [];
+      let g = [];
+      W.forEach((w, i) => {
+        g.push(w);
+        const nx = W[i + 1], len = g.map(x => x[0]).join(" ").length;
+        if (!nx || /[.!?:,]$/.test(w[0]) || g.length === 3 || nx[1] - w[2] > 0.45 || len + nx[0].length + 1 > 18) { cues.push(g); g = []; }
+      });
+      const capHost = document.getElementById("caps");
+      cues.forEach((c, i) => {
+        const el = document.createElement("div");
+        el.className = "cap"; el.id = "cap" + i;
+        el.innerHTML = c.map((w, j) => `<span class="w" id="cap${i}w${j}">${w[0]}</span>`).join(" ");
+        capHost.appendChild(el);
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const pop = (sel, t, d = 0.35) => tl.fromTo(sel, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: d, ease: "back.out(2)" }, t);
+      const draw = (sel, t, d = 0.4) => tl.fromTo(sel, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d, ease: "power2.out" }, t);
+      const show = (sel, t, d = 0.25) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d }, t);
+      const slam = (sel, t) => tl.fromTo(sel, { scale: 1.6, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.25, ease: "power3.in" }, t);
+
+      // every scene: punch-in on entry, then a slow push-in while on screen
+      [["s1", 0, 3.28], ["s2", 3.28, 4.0], ["s3", 7.28, 3.2], ["s4", 10.48, 4.0], ["s5", 14.48, 3.76], ["s6", 18.24, 6.4], ["s7", 24.64, 4.24], ["s8", 28.88, 2.52], ["s9", 31.4, 4.75], ["s10", 36.15, 7.15]].forEach(([id, s, d]) => {
+        if (s > 0) tl.fromTo(`#${id} .in`, { x: 180, scale: 1.05, transformOrigin: "50% 40%" }, { x: 0, scale: 1, duration: 0.3, ease: "power3.out" }, s);
+        tl.fromTo(`#${id} .pz`, { scale: 1 }, { scale: 1.04, svgOrigin: "540 800", duration: d, ease: "none" }, s);
+      });
+
+      // S1 HOOK (visible from frame 0)
+      tl.fromTo("#h-ban", { scale: 1.15, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, ease: "power2.out" }, 0);
+      pop("#h-salty", 0.8, 0.3);
+      pop("#h-q", 1.4, 0.4);
+      tl.to("#h-q", { rotation: 8, transformOrigin: "50% 80%", duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 3 }, 1.8);
+      pop("#h-fresh", 2.7, 0.3);
+
+      // hero life: breathe, blink, wave; sea waves; river flow
+      tl.fromTo(".hb", { scaleY: 1, scaleX: 1, transformOrigin: "50% 100%" }, { scaleY: 1.05, scaleX: 0.97, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: Math.ceil(END / 0.6) }, 0);
+      for (let b = 1.1; b < END; b += 2.6) tl.fromTo(".he", { scaleY: 1, transformOrigin: "50% 50%" }, { scaleY: 0.1, duration: 0.07, yoyo: true, repeat: 1, immediateRender: false }, b);
+      tl.fromTo("[data-wave] .harm", { rotation: -10, svgOrigin: "46 10" }, { rotation: 22, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: Math.ceil(END / 0.3) }, 0);
+      tl.fromTo(".waves", { x: -24 }, { x: 24, duration: 1.1, ease: "sine.inOut", yoyo: true, repeat: Math.ceil(END / 1.1) }, 0);
+      tl.fromTo("#flow", { strokeDashoffset: 0 }, { strokeDashoffset: -90 * 8, duration: 3.8, ease: "none" }, 14.48);
+
+      // hook extras: the hero jumps out of the sea with a splash at frame 1
+      tl.fromTo("#heroS1", { y: 140, scale: 0.6, transformOrigin: "50% 50%" }, { y: 0, scale: 1, duration: 0.45, ease: "back.out(2.2)" }, 0.05);
+      tl.fromTo("#splash circle", { y: 0, opacity: 1 }, { y: -120, opacity: 0, duration: 0.7, ease: "power2.out", stagger: 0.05 }, 0.1);
+      tl.to("#heroS1", { rotation: -8, transformOrigin: "50% 100%", duration: 0.25, yoyo: true, repeat: 3 }, 1.4);
+
+      // S2 STAKES
+      pop("#gl", 3.4, 0.35);
+      tl.fromTo("#gl-w", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.7, ease: "power2.out" }, 3.6);
+      pop("#gl-lab", 3.7, 0.3);
+      draw("#ar", 4.8, 0.35); show("#ar-h", 5.1, 0.1);
+      pop("#pile", 5.2, 0.4); slam("#g35", 5.36); pop("#heroS2", 5.5, 0.4);
+      tl.fromTo("#fall use", { y: -40, opacity: 0 }, { y: 260, opacity: 1, duration: 0.6, ease: "power1.in", stagger: 0.15 }, 6.0);
+      show("#salt-lab", 6.6);
+
+      // progress
+      tl.fromTo("#pg1, #pg2, #pg3, #pg4", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 0, duration: 0.01 }, 7.28);
+      tl.to("#pg1", { scaleX: 1, duration: 0.5, ease: "power2.out" }, 7.3);
+      tl.to("#pg2", { scaleX: 1, duration: 0.5, ease: "power2.out" }, 10.5);
+      tl.to("#pg3", { scaleX: 1, duration: 0.5, ease: "power2.out" }, 14.5);
+      tl.to("#pg4", { scaleX: 1, duration: 0.5, ease: "power2.out" }, 20.08);
+
+      // S3 RAIN
+      tl.fromTo("#cl3", { x: -30 }, { x: 30, duration: 3.2, ease: "sine.inOut" }, 7.28);
+      tl.fromTo("#rain3", { y: -120 }, { y: 0, duration: 0.4, ease: "none", repeat: 7 }, 7.28);
+      pop("#acid", 9.5, 0.35);
+
+      // S4 ROCKS
+      tl.fromTo("#rain4", { y: 0 }, { y: 120, duration: 0.4, ease: "none", repeat: 9 }, 10.48);
+      draw("#cr1", 11.1, 0.4); draw("#cr2", 11.35, 0.4);
+      tl.fromTo("#chips g path", { y: -60, opacity: 0 }, { y: 120, opacity: 1, duration: 0.6, ease: "power2.in", stagger: 0.2 }, 11.8);
+      pop("#gr4 .g4", 12.5, 0.3); tl.to("#gr4 .g4", { y: 230, duration: 0.7, ease: "bounce.out", stagger: 0.12 }, 12.9);
+      pop("#lab4", 13.84, 0.3);
+      tl.fromTo("#heroS4", { y: -300, scale: 0.3, transformOrigin: "50% 50%" }, { y: 0, scale: 1, duration: 0.7, ease: "bounce.out" }, 12.6);
+
+      // S5 RIVER
+      tl.fromTo("#ride .rg", { x: 0, y: 0 }, { x: 1100, y: 420, duration: 3.0, ease: "none", stagger: 0.25 }, 14.6);
+      tl.fromTo("#ride .rg", { rotation: -20 }, { rotation: 20, transformOrigin: "50% 50%", duration: 0.4, ease: "sine.inOut", yoyo: true, repeat: 7, immediateRender: false }, 14.6);
+      pop("#taste", 16.9, 0.3);
+      tl.fromTo("#heroS5", { x: 0, y: 0 }, { x: 1150, y: 460, duration: 3.4, ease: "none" }, 14.5);
+      tl.fromTo("#heroS5", { rotation: -6 }, { rotation: 6, transformOrigin: "50% 80%", duration: 0.45, ease: "sine.inOut", yoyo: true, repeat: 7, immediateRender: false }, 14.5); pop("#lens", 17.1, 0.4);
+
+      // S6 TURN + SUN
+      tl.set("#bang", { opacity: 1 }, 0);
+      tl.fromTo("#bang", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 18.3);
+      tl.to("#bang", { rotation: 10, transformOrigin: "50% 50%", duration: 0.12, yoyo: true, repeat: 5 }, 18.9);
+      tl.to("#bang", { scale: 0, duration: 0.25, ease: "power2.in" }, 19.6);
+      tl.fromTo("#sun", { y: 200 }, { y: -270, duration: 1.2, ease: "power2.out" }, 19.4);
+      tl.fromTo("#rays", { rotation: 0, svgOrigin: "0 0" }, { rotation: 45, duration: 5, ease: "none" }, 19.4);
+      show("#vap", 20.64, 0.3);
+      tl.fromTo("#vap", { strokeDashoffset: 0 }, { strokeDashoffset: 34 * 12, duration: 3.9, ease: "none" }, 20.64);
+      show("#vap-h", 21.2, 0.3);
+      pop("#vap-lab", 22.16, 0.3);
+      pop("#cl6", 21.6, 0.4);
+      pop("#gr6 .g6", 22.9, 0.3);
+      tl.fromTo("#gr6 .g6", { y: 0 }, { y: -12, duration: 0.4, ease: "sine.inOut", yoyo: true, repeat: 3, immediateRender: false }, 23.2);
+      pop("#stays", 23.4, 0.3); pop("#heroS6", 22.9, 0.4);
+
+      // S7 THE LOOP
+      draw("#a1", 24.9, 0.5); show("#a1h", 25.3, 0.1);
+      draw("#a2", 25.3, 0.4); show("#a2h", 25.6, 0.1);
+      tl.fromTo("#rain7 use", { y: -30, opacity: 0 }, { y: 50, opacity: 1, duration: 0.5, ease: "none", stagger: 0.1, repeat: 4 }, 25.5);
+      pop("#gr7 .g7", 26.64, 0.3);
+      draw("#a3", 27.84, 0.5); show("#a3h", 28.3, 0.1);
+      tl.to("#gr7 .g7", { x: 330, y: 250, duration: 0.6, ease: "power1.in", stagger: 0.08 }, 28.1);
+
+      // S8 MILLIONS OF YEARS
+      pop("#years", 29.0, 0.35);
+      tl.fromTo("#gr8 .g8", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.2, ease: "back.out(3)", stagger: 0.055 }, 29.2);
+      tl.to("#sea8", { fill: "#3F8FCB", duration: 2.2, ease: "none" }, 29.2);
+      tl.fromTo("#in8 .i8", { x: 0, y: 0 }, { x: 760, y: 250, duration: 1.4, ease: "power1.in", stagger: 0.3 }, 28.95);
+
+      // S9 PAYOFF
+      tl.fromTo("#gr9 .g9", { y: 0 }, { y: 18, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 8 }, 31.4);
+      pop("#p-little", 32.96, 0.35);
+      pop("#p-salty", 35.52, 0.3);
+      tl.to("#heroS9", { y: -60, duration: 0.25, ease: "power2.out", yoyo: true, repeat: 1 }, 35.52);
+      tl.set("#p-bantxt", { opacity: 0 }, 0);
+      tl.fromTo("#p-bantxt", { opacity: 0, scale: 1.15, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, 33.84);
+
+      // S10 ASK + loop back to the hook banner
+      pop("#ask", 36.5, 0.35); pop("#follow", 36.3, 0.3);
+      pop("#optA", 39.25, 0.3); pop("#optB", 40.85, 0.3);
+      show("#cab", 41.4, 0.15); tl.fromTo("#cab", { scale: 1, transformOrigin: "50% 50%" }, { scale: 1.1, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 5 }, 41.5);
+      tl.set("#e-ban", { opacity: 0 }, 0);
+      tl.to("#ask, #follow", { opacity: 0, duration: 0.12 }, 43.0);
+      tl.fromTo("#e-ban", { opacity: 0, scale: 1.15, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.15, ease: "power2.out", immediateRender: false }, 43.0);
+
+      // ---- captions on the timeline
+      cues.forEach((c, i) => {
+        const start = i === 0 ? 0 : c[0][1];
+        const end = i < cues.length - 1 ? cues[i + 1][0][1] : VEND;
+        tl.fromTo("#cap" + i, { opacity: 0, scale: 0.92, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, start);
+        tl.set("#cap" + i, { opacity: 0 }, end);
+        c.forEach((w, j) => {
+          const wEnd = j < c.length - 1 ? c[j + 1][1] : end;
+          tl.set(`#cap${i}w${j}`, { color: "#E63B37" }, Math.max(start, w[1])).set(`#cap${i}w${j}`, { color: "#111111" }, wEnd);
+        });
+      });
+
+      tl.set({}, {}, END);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
