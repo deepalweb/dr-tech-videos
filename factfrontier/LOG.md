@@ -4,6 +4,6 @@
 |---|---|---|---|---|---|---|---|
 | 01 | 2026-12-11 | (launch) | The octopus has 3 hearts | ff01-octopus-hearts.mp4 | 29834123986227769 | 18094330310310722 | QteGUJbf9Rs |
 | 02 | 2026-12-11 | Fri teaser | How river water becomes tap water (5 steps) | ff02-water-journey.mp4 | 2101842390524212 | 18156568342574729 | VYWc-7k2128 |
-| 03 | 2026-12-12 | Sat deep dive | How tap water gets to your home (7 steps, 4:15, 16:9) | ff03-tapwater.mp4 | video 1187349457063454 (post 899799816550720_122155802445149475) | n/a (Saturday: no Instagram) | EVbEYO-Lr_E |
+| 03 | 2026-12-12 | Sat deep dive | How tap water gets to your home (7 steps, 4:15, 16:9) | ff03-tapwater.mp4 (repackaged 2026-12-15: title "How Cities Clean River Water in 7 Steps" + thumbnail) | video 1187349457063454 (post 899799816550720_122155802445149475) | n/a (Saturday: no Instagram) | EVbEYO-Lr_E |
 | 04 | 2026-12-13 | Sun best bit | The 1854 London water pump (John Snow), brief approved by owner | ff04-pump.mp4 | 1538093498224896 (post 899799816550720_122155915983149475) | 18120906383107656 | YElhkQUBcdc |
 | 05 | 2026-12-14 | Mon Where does it go? | Where does the toilet waste on a plane go? | ff05-plane-toilet.mp4 | 1196529746181186 (post 899799816550720_122156064963149475) | 18084747554380285 | h5QMNECbVKI |
