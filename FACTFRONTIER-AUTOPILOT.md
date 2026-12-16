@@ -3,7 +3,14 @@
 The owner's decision on 2026-12-11: FactFrontier videos are made **and posted without asking** by a cloud scheduled task.
 This replaces the "get a yes before posting" rule **for FactFrontier only**. Every other page still needs the owner's yes.
 
-## Weekly plan (posts at about 11:30 PM Sri Lanka time = 1 PM New York)
+## Audience and post time (owner, 2026-12-16): the **US**
+- Write for Americans: US spelling (liter, vapor, color), °F first then °C, miles first then km, US examples.
+- Post at US lunch / weekend late morning. In the queue set `post_after` (UTC):
+  Mon–Fri **17:00 UTC** = 12:00 PM ET / 9 AM PT (10:30 PM Sri Lanka); Sat–Sun **16:00 UTC** = 11:00 AM ET (9:30 PM SL).
+  (From 8 Mar 2027, US summer time: 16:00 / 15:00 UTC.) The build starts at 7:00 PM Sri Lanka time, so it's ready first.
+- Data so far (2026-12-16) was too thin to pick a time from views; re-check after 2 weeks of posts at these times.
+
+## Weekly plan
 
 | Day | Series (same every week) | Format |
 |---|---|---|
@@ -30,6 +37,8 @@ Week 2 topics (owner approved 2026-12-14), facts checked:
 | Fri 18 Dec | Teaser: "Your house key has a secret code cut into it" | Ends "Full video tomorrow". |
 | Sat 19 Dec | Deep dive: how a lock and key really work (16:9, 4-6 min) | Pin tumbler: pairs of pins of different lengths, springs push them down, the right key lifts every gap to the shear line, the plug turns. Linus Yale Jr. made the modern flat-key pin tumbler lock in the 1860s (no single year). A wooden pin lock was found in the ruins of Sargon II's palace at Khorsabad (about 2,700 years old). Do not say 4,000 or 6,000 years. |
 | Sun 20 Dec | Best bit: the ancient wooden lock from Khorsabad | Same facts as Saturday. Ends "Full video on our channel". |
+**This week (17-20 Dec) follows `factfrontier/briefs/` (owner, 2026-12-16): every day is a Short posted automatically,
+including Saturday. Thu hiccups, Fri house-key code, Sat the 2,700-year-old wooden lock, Sun the fridge moves heat.**
 Week 3 topics (owner approved 2026-12-15, from viral research: hidden danger or surprise in something ordinary, question titles), facts checked:
 | Date | Topic | Title idea | Facts to use (and limits) |
 |---|---|---|---|
@@ -143,6 +152,7 @@ Each was picked for one of the four hook types and checked against textbook fact
    {"id": "ffNN-slug", "video_url": "<the raw.githubusercontent.com link>",
     "caption": "<FB + IG text: quiz question first line, then 1-2 lines, then 3-5 hashtags>",
     "quiz_answer": "A",
+    "post_after": "<today's time from 'Audience and post time', e.g. 2026-12-17T17:00:00Z>",
     "thumbnail_url": "<raw link to ffNN-slug-thumb.jpg>",
     "youtube": {"title": "<title rules above, ≤100, ends with #shorts>", "description": "<description rules above>",
                 "tags": ["5-10 plain search terms"]}}
