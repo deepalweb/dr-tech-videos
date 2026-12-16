@@ -20,6 +20,13 @@ CLI = `node ~/.claude/skills/hyperframes/scripts/plugin-cli.mjs <command>`, run 
 | Vishwa Denuma kids' "how things work" | විශ්ව ලෝකය | Cartoon, mascot Denu | `vishwa-denuma/01-ship-cartoon/` |
 | Horror | විශ්ව ලෝකය | Liminal Found Footage / Woodcut | none yet |
 | Funny tip, light "what if" story | either | **Stickman**, your call | none yet (draw in SVG) |
+| **FactFrontier** English short (science, body, tech, "where does it go?") | FactFrontier | Kid-friendly polish on the category style: hero character with a face, faces on objects, sky/warm backgrounds, `#wob`, `#22252C` 6 px outlines, whip-slides, progress bar | **`sea/`** (official template since 2026-12-15) |
+
+FactFrontier: English voice (`am_michael` 1.12), captions ≤ 3 words, 38–45 s, script on the formula in
+`FACTFRONTIER-AUTOPILOT.md` (branch `claude/factfrontier`). It ends with a **spoken A/B quiz**: "Quick quiz! <question>?
+Comment A, for <answer>. Or B, for <wrong answer>." (the commas make Kokoro say the letters clearly); each option pill pops
+as its letter is spoken, then "COMMENT A OR B" pulses and the hook banner returns for the loop. A is a fact from the video.
+Posting: the `post-video` skill's FactFrontier section (social-stats queue, not Windsor).
 
 Stickman: decide yourself per video, and say in one line why. Use it only where humour fits. Never use it for History,
 Science diagrams or horror: it makes them look like a joke. No copyrighted characters.
@@ -36,10 +43,38 @@ one ask that loops back to the start), using the row for the video's type. Run t
 `improve-video` skill's script check before showing it. Owner approves the script before any voice work, unless they
 already sent the voice.
 
+**Script gate (owner's rules 2026-12-13 and 2026-12-15; every Vishwalokaya script must pass all of it before it is shown).** Viewers leave
+at 13–15 s (Dec 2026 watch-time data; the best reel, Kadugannawa, held 23 s on a danger hook and a loop ending). Time each
+line at ~2.1 words/s after the speed-up and check:
+1. **Hook ≤ 2 s:** danger, problem or conflict words first; no title, date or filler. Frame 0 shows it moving, with a big
+   headline pill (voice, text and visual hook together).
+2. **Line 2 says why it's hard** (the obstacle).
+3. **Teaser by ~5 s:** one short line promising a surprise at the end, e.g. "අන්තිමට තියෙන්නේ කවුරුත් නොදන්න කතාවක්…".
+   This is open loop 1 and the reason to stay past 13 s. Never "පියවර 3කින් බලමු" ceremony.
+4. **First real fact by ~10 s.**
+5. **Never answer the hook early.** The middle gives only part of the answer; the full answer comes in the last ~5 s.
+   (Nine Arch said "රහස තියෙන්නේ හැඩයේ" at 11 s and viewers left there; Kadugannawa kept Sensation Rock for the end.)
+6. **A new question every 7–8 s** (re-hooks, so ~4 in a video): each answer opens the next one with "ඒත්…" / "ඒ නිසා…".
+   Tell it as a story (problem → danger or failed try → fix → twist), never a list ("ඊළඟට", "තවද", "හෝඩුවාව 1, 2, 3").
+7. **Twist or best point last** (it pays off the hook and the teaser), then **one ask** whose last line runs back into
+   line 1 (loop). The ask is **"…? ඔව් නම් A, නැත්නම් B!"** with A/B cards on screen (owner's rule 2026-12-15; don't
+   swap it for an open question).
+8. **75–80 words, 30–34 s** (Facebook rewards the share watched: 14 s of 30 s beats 14 s of 39 s). Cut setup, keep the twist.
+9. **Build rule from it:** between 10 s and 25 s something moves or appears every ~2 s (zoom, arrow, tag, camera cut);
+   `audit.sh` longest stretch ≤ 2.5 s there.
+When you show the script, add a small table: line · ~time · which gate item it covers. If an item fails, fix the script,
+don't ship it.
+
 ## 3. Voice
 
-- **Sinhala (standard, since 2026-12-09):** generate it here: `python -I -X utf8 tools/gemini_tts.py script.txt voice.wav`
-  (key and model in the git-ignored `.env`; never print the key). It splits into parts of ≤ 6 lines and prints each length.
+- **Sinhala (standard since 2026-12-15): one clip per phrase**, inside the project folder:
+  `python -I -X utf8 ../tools/si_phrases.py script.txt --tempo 1.15` writes `voice.wav`, `assets/words.js` and prints
+  STARTS for `scenes.js`. **Write years and tricky numbers in Sinhala words in `script.txt`** (video 21: the TTS read
+  "1893දී" as 1933; "එක්දහස් අටසිය අනූතුනේදී" fixed it). Keep the digits in the caption (merge the words in
+  `words.js`). To fix one line, edit its clip and re-run with `--reuse`. Every phrase start is exact, so captions stay in sync (video 21's first cut, timed by
+  `align_si.py`, drifted). Keep `--tempo` ≤ 1.2: at 1.25 the owner heard the quality drop. Skip step 4 then.
+  Old way: `tools/gemini_tts.py script.txt voice.wav` (parts of ≤ 6 lines) + `align_si.py`. Key and model are in the
+  git-ignored `.env`; never print the key.
   Send the owner `voice.wav` to **listen once** (Sinhala TTS is a Preview feature; we can't hear it) before building.
   Fallback: the owner records in Google AI Studio in parts of ≤ ~6 lines and sends the files **plus the exact text**
   of each. If the text is missing, ask for it once; alignment needs it.
@@ -76,6 +111,15 @@ Rules learned the hard way (each one broke a render before):
   visible actions only.
 - 2D only (SVG/CSS), no WebGL: CPU-only laptop.
 
+Look rules from the owner's review of video 21 (2026-12-15):
+- **The top pill must not repeat the caption.** Make it a curiosity hook ("ලංකාවේ උසම රහස!"), never the first spoken line.
+- **No empty bottom half.** The band under the drawing (y ~1086–1700) gets slow moving detail all video long (tea rows,
+  pines, waves, road), shifted by exactly one pattern width over the video so the loop still matches.
+- **The ending gets its own picture.** Don't show the opening drawing during the ask; end on a new close-up of the payoff
+  (video 21: the train entering the misty summit tunnel, with the A/B cards), and cut back to the opening picture only in
+  the last ~0.5 s for the loop.
+- Caption phrase breaks: match phrase starts to word starts with a tolerance of ~0.06 s, or phrases merge.
+
 ## 6. Check, look, render, finish
 
 1. `check --json`: fix every error.
@@ -86,10 +130,11 @@ Rules learned the hard way (each one broke a render before):
 3. `render --output renders/<name>.mp4` (~3 min per 40 s; run in background).
 4. Compress + loudness, save to the repo root as `videoN-<topic>.mp4`:
 ```
-ffmpeg -y -i renders/x.mp4 -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -movflags +faststart -af loudnorm=I=-11:TP=-1:LRA=6 -c:a aac -b:a 192k ../videoN-topic.mp4
+ffmpeg -y -i renders/x.mp4 -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -movflags +faststart -af loudnorm=I=-11:TP=-1:LRA=6 -c:a aac -b:a 192k ../videoN-topic.mp4
 ```
 5. Send the file to the owner with a short scene table (time · voice · picture). Say plainly that you can't hear audio,
    so they should watch once with sound.
-6. Offer to post it (the `post-video` skill). Don't post without their yes.
+6. Vishwalokaya: post it to YouTube right away, no need to ask (owner, 2026-12-16; `post-video` skill). Offer the
+   Facebook/Instagram post; don't post there without their yes.
 
 Commit only when asked. Exclude `renders/`, fonts, `.env`.

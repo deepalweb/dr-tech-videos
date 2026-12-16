@@ -24,11 +24,12 @@ Lessons, now hard rules for Vishwalokaya:
 - **Never speak a title.** No "ගොනුව 07: … බලමු" in the voice. That 5–6 s of ceremony is where people left.
   Show the series name as a small chip on screen instead.
 - **Real value by 5 s.**
-- **40–45 s at most.** Videos 9–11 ran 71–75 s.
-- **Our Gemini voice is slow** (about 2.1 words/s after the speed-up). Write 85–95 words and use `atempo` 1.12–1.15.
+- **30–34 s target (40 s at most).** Videos 9–11 ran 71–75 s; the share watched is what Facebook rewards.
+- **Our Gemini voice is slow** (about 2.1 words/s after the speed-up). Write 75–80 words and use `atempo` 1.12–1.2.
   Squeeze pauses to ≤ 0.3 s (`stop_silence=0.2`).
 - **Curiosity-gap hook.** Line 1 asks something whose answer is the last beat, so leaving early means never finding out.
-- **Visuals change every 2–3 s in the first 10 s**, then every 3–4 s.
+- **Visuals change every 2–3 s in the first 10 s, every ~2 s from 10 to 25 s** (where viewers leave), then every 3–4 s.
+- **Don't answer the hook before the end; re-hook every 7–8 s** (see the Script gate in `make-video`).
 
 ## The rules
 
@@ -43,7 +44,7 @@ Lessons, now hard rules for Vishwalokaya:
 | 7 | **Give before you ask** | Real value by ~10 s; the best point saved for last; no follow/comment ask before the end | "Most reels break: they ask before they give" |
 | 8 | **Progress** | Step videos show a segmented progress bar at the top (one segment per step, inside the safe zone, y ≈ 300) or a "පියවර 3/6" chip. **Never in horror** | People finish what they can see the end of; in horror it kills the mood |
 | 9 | **One ask** | The last line asks for one thing only (see the beat plan for which, per page) | Comments push reach; the owner's comment posts did better |
-| 10 | **Loop** | The last frame matches or leads into the first (same picture, or the last sentence runs into the first) | A smooth replay counts as more watch time |
+| 10 | **Loop** | The last frame matches or leads into the first (same picture, or the last sentence runs into the first); the ask itself sits on a new payoff picture, and only the last ~0.5 s returns to the opening | A smooth replay counts as more watch time; reusing the opening drawing for the whole ending looks lazy (owner's review, video 21) |
 
 ## The 8-beat plan (from a viral-format reel, 1.3K comments; the formula is generic, its look is not ours to copy)
 
@@ -87,8 +88,10 @@ let captions cover the safe zone's bottom or right edges.
 Score the draft against rules 1, 3, 6, 7, 8, 9 and 10 (the rest are build rules). Rewrite it onto the 8-beat plan,
 using the row for its type, before the owner records:
 1. Line 1 = the payoff or the question. Move the setup later or drop it.
-2. Line 2 (by ~5 s) = the promise.
-3. Value early; the two loop lines at ~35 % and ~65 %; the best point last. Steps numbered, if it has steps.
+2. Line 2 = why it's hard; by ~5 s a **teaser line** promising a surprise at the end (open loop 1). Video 18 lacked it
+   and its promise came at 11 s, past where viewers leave (13–15 s).
+3. First real fact by ~10 s; loop 2 at ~55–65 %; the best point last, paying off the teaser. Steps numbered, if it has steps.
+   (Full checklist: the "Script gate" in `make-video` step 2; a script must pass all of it.)
 4. Last line = the one ask, written so it can lead back into line 1 for the loop.
 5. Count: about 100 Sinhala words ≈ 35–40 s at the owner's AI Studio speed (×1.15).
 Show the owner the before/after first lines side by side, so the change is easy to approve.
