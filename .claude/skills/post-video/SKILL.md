@@ -11,7 +11,8 @@ Windsor.ai was removed on 2026-12-16. Posting now runs the **Post video** workfl
 ## FactFrontier (English): the post queue (since 2026-12-15)
 The daily autopilot doesn't call "Post video"; it uses the queue workflow (own Meta app + YouTube secret `YT_REFRESH_TOKEN_ENGLISH`):
 - Write `factfrontier/post-queue.json` on branch `claude/factfrontier` of this repo:
-  `{"id", "video_url", "caption", "quiz_answer", "youtube": {"title", "description", "tags"}}` (MP4 on the same branch,
+  `{"id", "video_url", "caption", "quiz_answer", "thumbnail_url", "youtube": {"title", "description", "tags"}}`
+  (the thumbnail JPG becomes the FB reel cover, the Instagram cover and the YouTube custom thumbnail) (MP4 on the same branch,
   raw.githubusercontent.com link). Push, then run `gh workflow run post-queue.yml -R deepalweb/social-stats -f mode=publish`
   (or wait: it runs every 30 min from 10 PM to 2:30 AM Sri Lanka time). `mode=test` = FB draft, IG prepared, YouTube private.
 - It posts each video_url once per platform and saves the quiz answer to `quiz-answers.json`. Results:
