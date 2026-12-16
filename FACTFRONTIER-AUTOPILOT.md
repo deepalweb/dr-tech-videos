@@ -143,10 +143,20 @@ Each was picked for one of the four hook types and checked against textbook fact
    {"id": "ffNN-slug", "video_url": "<the raw.githubusercontent.com link>",
     "caption": "<FB + IG text: quiz question first line, then 1-2 lines, then 3-5 hashtags>",
     "quiz_answer": "A",
+    "thumbnail_url": "<raw link to ffNN-slug-thumb.jpg>",
     "youtube": {"title": "<title rules above, ≤100, ends with #shorts>", "description": "<description rules above>",
                 "tags": ["5-10 plain search terms"]}}
    ```
-   Commit and push it with the MP4. Each platform posts each video_url once. Never queue a video that failed its check.
+   **Thumbnail (all 3 platforms, since 2026-12-16):** take the hook frame where the title banner and hero are on screen
+   (about 2.4 s; never a frame with a half caption), crop off the caption area and add 2-3 big words that make the
+   question sharper without repeating the title, black line + red line, e.g. "BUT RIVERS / ARE FRESH!":
+   ```
+   F=$(fc-match -f '%{file}' 'DejaVu Sans:bold')
+   ffmpeg -y -ss 2.4 -i ffNN-slug.mp4 -frames:v 1 -vf "crop=1080:1300:0:0,pad=1080:1920:0:0:0xF7F7F5,drawtext=fontfile=$F:text='LINE ONE':fontsize=140:fontcolor=0x22252C:x=(w-tw)/2:y=1390,drawtext=fontfile=$F:text='LINE TWO':fontsize=150:fontcolor=0xD7263D:x=(w-tw)/2:y=1580" -q:v 3 ffNN-slug-thumb.jpg
+   ```
+   Look at it (Read the JPG): words inside the frame (≤ 12 characters a line, smaller fontsize if longer), under 2 MB.
+   Model: `ff-test-sea-thumb.jpg`. Facebook gets it as the reel cover, Instagram as the cover, YouTube as the custom thumbnail.
+   Commit and push the queue with the MP4 and the thumbnail. Each platform posts each video_url once. Never queue a video that failed its check.
    You can't see the result; the owner reads it in social-stats `data/posting/log.jsonl`.
 5b. **Reply to comments (owner's rule 2026-12-15: reply to as many FactFrontier comments as you can, no approval).**
    The private repo `deepalweb/social-stats` is checked out next to this one (if not: `git clone` it read-only). Read
