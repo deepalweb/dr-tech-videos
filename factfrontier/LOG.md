@@ -8,4 +8,4 @@
 | 04 | 2026-12-13 | Sun best bit | The 1854 London water pump (John Snow), brief approved by owner | ff04-pump.mp4 | 1538093498224896 (post 899799816550720_122155915983149475) | 18120906383107656 | YElhkQUBcdc |
 | 05 | 2026-12-14 | Mon Where does it go? | Where does the toilet waste on a plane go? | ff05-plane-toilet.mp4 | 1196529746181186 (post 899799816550720_122156064963149475) | 18084747554380285 | h5QMNECbVKI |
 | 06 | extra post (not a daily slot; still make the Tue 15 Dec video) | owner asked | Why is the sea salty if rivers are fresh? (official template, spoken A/B quiz, answer A) | ff-test-sea-salty-v5.mp4 (sea/) | 1479032817010894 | 18112245761394041 | Uof5t6_JzcQ |
-| 07 | 2026-12-15 | Tue Your phone, explained | Why your touchscreen ignores gloves (hook + quiz A = conductive thread) | ff06-gloves.mp4 (ff/06-gloves) | queued | queued | queued |
+| 07 | 2026-12-15 | Tue Your phone, explained | Why your touchscreen ignores gloves (hook + quiz A = conductive thread) | ff06-gloves.mp4 (ff/06-gloves) | 28833959256277046 (posted 16 Dec 1 PM, GitHub schedule late) | 18122538154804727 | uQMdTowQC0U (retried 16 Dec) |
