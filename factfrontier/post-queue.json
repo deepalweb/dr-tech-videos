@@ -1,19 +1,4 @@
-{
- "id": "ff06-gloves",
- "video_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff06-gloves.mp4",
- "caption": "What makes touchscreen gloves work? A: conductive thread. B: extra warm wool. Comment A or B!\n\nYour touchscreen holds a weak electric field. A bare finger conducts and disturbs it, so the phone sees a tap. A woolly glove doesn't conduct, so nothing happens. Touchscreen gloves have conductive thread in the fingertips.\n\n#FactFrontier #science #tech #touchscreen #howitworks",
- "quiz_answer": "A",
- "youtube": {
-  "title": "Why Touchscreens Ignore Gloves (3 Steps) #shorts",
-  "description": "Why does a touchscreen ignore gloves? Phone screens hold a weak electric field; a bare finger conducts and changes it, but a wool glove does not. Touchscreen gloves fix this with conductive thread in the fingertips.\n\nQuick quiz: what makes touchscreen gloves work? Comment A (conductive thread) or B (extra warm wool).\n\n#shorts #touchscreen #science #FactFrontier",
-  "tags": [
-   "why touchscreen ignores gloves",
-   "touchscreen gloves",
-   "how touchscreen works",
-   "capacitive touchscreen",
-   "why gloves don't work on phone",
-   "phone explained",
-   "science shorts"
-  ]
- }
-}
+{"id": "test-thumb", "video_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff-test-sea-salty-v5.mp4?thumbtest=1",
+ "thumbnail_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff-test-sea-thumb.jpg",
+ "caption": "Test only - not published",
+ "youtube": {"title": "TEST thumbnail - Why Is the Sea Salty? #shorts", "description": "Private test.", "tags": ["test"]}}
