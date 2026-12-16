@@ -1,28 +1,23 @@
 ---
 name: post-video
-description: Post a finished video from this repo to the owner's Facebook Pages (විශ්ව ලෝකය AI Stories, DR TECH, FactFrontier), Instagram or YouTube through the Windsor.ai connector, with a Sinhala caption (English for FactFrontier), after the owner's yes. Use it whenever the owner says post, publish, upload, share it on Facebook/FB/Reels/Instagram, "put it on the page", or asks to schedule a video.
+description: Post a finished video from this repo to the owner's Facebook Pages (විශ්ව ලෝකය AI Stories, DR TECH, FactFrontier), Instagram or YouTube through the owner's own Meta and Google apps (the "Post video" workflow in the private repo deepalweb/social-stats), with a Sinhala caption (English for FactFrontier), after the owner's yes. Use it whenever the owner says post, publish, upload, share it on Facebook/FB/Reels/Instagram, "put it on the page", or asks to schedule a video.
 ---
 
-# Post a video (Windsor.ai)
+# Post a video (direct Meta + YouTube apps, via deepalweb/social-stats)
 
-## Accounts (connector `facebook_organic` unless noted)
+Windsor.ai was removed on 2026-12-16. Posting now runs the **Post video** workflow in the private repo
+`deepalweb/social-stats`. The tokens live only in that repo's Actions secrets. Never ask for them, print them or put them in chat.
 
-| Page | Account id | Use for |
+## Accounts (workflow input `page`)
+
+| page | Posts to | Use for |
 |---|---|---|
-| විශ්ව ලෝකය AI Stories | `1000661203131992` | History, science, stories, horror, Vishwa Denuma |
-| DR TECH | `202083859663677` | Repair/IT tips and service videos |
-| Instagram drtechservice (connector `instagram`) | `17841479700824406` | DR TECH videos, optional |
-| FactFrontier (English) | `899799816550720` | All FactFrontier videos (the renamed Travel Buddy Page) |
-| Instagram factfrontiervlog (connector `instagram`) | `17841453096421218` | FactFrontier, same post |
-| YouTube FactFrontier (connector `youtube`) | `177557` | FactFrontier, same post, as a Short |
-| Instagram vishwalokaya.ai (connector `instagram`) | `17841414536628451` | Every විශ්ව ලෝකය video, same post |
-| YouTube විශ්ව ලෝකය AI Stories (connector `youtube`) | `177270` | Every විශ්ව ලෝකය video, as a Short (channel `UCKGSM5t1RcjBLr8U3oVWXyg`, the old DR TECH SRVICES channel renamed by the owner on 2026-12-11; DR TECH has no YouTube channel now) |
+| `SINHALA` | FB විශ්ව ලෝකය AI Stories + Instagram vishwalokaya.ai + YouTube විශ්ව ලෝකය AI Stories | History, science, stories, horror, Vishwa Denuma |
+| `FACTFRONTIER` | FB FactFrontier + Instagram factfrontiervlog + YouTube FactFrontier | All FactFrontier videos (the daily autopilot queues these itself, see FACTFRONTIER-AUTOPILOT.md on branch claude/factfrontier) |
+| DR TECH | not connected | Needs a `FB_PAGE_TOKEN_DRTECH` secret (same Meta steps as the others) before it can be posted to |
 
-A විශ්ව ලෝකය video goes to all three: the FB Page, Instagram vishwalokaya.ai and the YouTube channel (verified 2026-12-11).
-On 2026-12-11 the DR TECH and Deal Finder Pages and Instagram drtechservice were unticked in Windsor: reconnect them before posting there.
-
-TikTok through Windsor posts **private only** (Windsor's app isn't approved). The owner uploads TikTok by hand.
-If an account is missing or inactive, run `show_connected_accounts` and give the owner the connect link.
+TikTok has no connection: the owner uploads TikTok by hand.
+Check every connection with the **Check connections** workflow (writes `data/status/connections.json`).
 
 ## Steps
 
@@ -42,16 +37,21 @@ If an account is missing or inactive, run `show_connected_accounts` and give the
    `bash .claude/skills/post-video/upload.sh <video.mp4>` creates release `<file name>` with the MP4 attached, checks the
    download is the full size and prints `https://github.com/deepalweb/dr-tech-videos/releases/download/<tag>/<file>`.
    The repo is public: never commit `.env`, keys or `assets/fonts/` (Microsoft font). Litterbox was the old host (500s on 2026-12-11).
-5. **Post** with `execute_action`:
-   - Reel: action `create_reel`, params `{video_url, description}`.
-   - Longer or scheduled video: `create_video_post` with `{video_url, title, description, scheduled_publish_time}`
-     (UTC ISO 8601; Sri Lanka = UTC+5:30).
-   - Instagram: connector `instagram`, `create_video_post` with `{video_url, caption, share_to_feed: true}`.
-   - YouTube: connector `youtube`, `upload_video` with `{video_url, title (≤100, end with #shorts), description, tags,
-     made_for_kids: false, privacy_status: "public", category_id: "27"}` (27 = Education; `publish_at` schedules a private one).
-6. **Check it's live.** Open `https://www.facebook.com/reel/<video id>` in the built-in browser. It works logged out.
-   Confirm "Public", the caption and the page name. Send the owner the link.
-7. Add a line to the "Posting" log in `CLAUDE.md` (date, video, page, reel id).
+5. **Post** by starting the workflow (the session needs `deepalweb/social-stats` attached with push access):
+   ```
+   gh api -X POST repos/deepalweb/social-stats/actions/workflows/post-video.yml/dispatches -f ref=main \
+     -f 'inputs[page]=SINHALA' -f 'inputs[platform]=all' -f 'inputs[video_url]=<release link>' \
+     -f 'inputs[caption]=<caption>' -f 'inputs[yt_title]=<title, ends with #shorts>' -f 'inputs[mode]=publish'
+   ```
+   `platform`: `all` (FB + IG + YouTube), `both` (FB + IG), or one of `facebook`, `instagram`, `youtube`.
+   `mode=test` makes a Facebook draft, prepares Instagram without publishing and uploads YouTube as private.
+   Reels are 3–90 s, 9:16. YouTube uploads from the owner's own Google app may be locked to private until the app passes
+   YouTube's API audit; check the YouTube result.
+   The result (ids and links, or the error) is committed to `data/posting/log.jsonl` in social-stats within ~2 minutes:
+   `git -C <social-stats clone> pull` and read the last line.
+6. **Check it's live.** Open the Facebook link from the log (`https://www.facebook.com/reel/<video id>`) in the built-in
+   browser. It works logged out. Confirm "Public", the caption and the page name. Send the owner the links.
+7. Add a line to the "Posting" log in `CLAUDE.md` (date, video, page, ids).
 
-Mistakes: Reels can't be edited through the API, so a wrong caption needs `delete_post` (permanent; confirm with the
-owner first) and a re-post.
+Mistakes: a Reel's caption can't be edited through the API. A wrong caption means deleting the post by hand in Meta
+Business Suite (ask the owner) and posting again.

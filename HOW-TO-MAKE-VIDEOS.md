@@ -107,13 +107,13 @@ What to know:
 - **Reels (3–90 seconds)** go out immediately and can't be scheduled.
 - **Longer videos (3 minutes and more)** go up as normal videos, and those **can be scheduled** (10 minutes to 29 days ahead).
   Say `schedule it for Saturday 7 pm`.
-- A Reel's caption can't be edited later through Windsor. A mistake means deleting and re-posting, so read the caption
+- A Reel's caption can't be edited later through the API. A mistake means deleting and re-posting, so read the caption
   before saying yes.
 - Instagram `drtechservice` also works: `post this to Instagram too`.
 
 ## Step 9: TikTok (by hand)
 
-Windsor can only post *private* TikTok videos for now, so upload in the TikTok app yourself. Ask Claude for a
+TikTok isn't connected, so upload in the TikTok app yourself. Ask Claude for a
 TikTok caption (shorter, with TikTok hashtags).
 
 ---
@@ -132,7 +132,7 @@ TikTok caption (shorter, with TikTok hashtags).
 
 ## Costs
 
-Everything is free: HyperFrames, the English voice, sound effects, Windsor.ai's current plan, GitHub releases for the public video link.
+Everything is free: HyperFrames, the English voice, sound effects, your own free Meta and Google apps (the private social-stats repo), GitHub releases for the public video link.
 AI Studio (Sinhala voice) is free within Google's limits. Claude uses your Claude plan's usage; fewer change rounds = less usage.
 
 ## If something goes wrong
@@ -141,6 +141,6 @@ AI Studio (Sinhala voice) is free within Google's limits. Claude uses your Claud
 |---|---|
 | Voice file ends mid-word | Re-generate that part in AI Studio with fewer lines |
 | Captions out of time with the voice | Tell Claude the second and the words; it re-times that sentence |
-| "Page not connected" when posting | Claude gives you the Windsor connect link; tick the page under "Edit previous settings" |
+| "Page not connected" or a token error when posting | Run **Check connections** in social-stats; Claude tells you which token to make again |
 | Video too big or too quiet | Claude re-runs the finishing step |
 | New PC | Follow "Use it on another PC" in `README.md` |

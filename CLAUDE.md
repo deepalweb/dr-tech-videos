@@ -10,7 +10,7 @@ New PC? Run `setup.ps1` once (see README.md).
 | TikTok `@drtechai` | AI & digital-growth tips (best post: TikTok-ads tip, ~10× others) | **Dark Tech Keynote** or the dark Myth-or-Fact look |
 | FB `vishwalokayai` "විශ්ව ලෝකය AI Stories" | Sinhala horror / facts / strange stories | Horror: Liminal Found Footage or Woodcut; facts/explainers: **Grid-Paper Sinhala Explainer** (`GRID-EXPLAINER-STYLE.md`, main style) or Halftone Dossier; folk tales: Shadow Puppetry or Red Paper-cut. No copyrighted characters (Marvel etc.) |
 | same page, **Vishwa Denuma** series | "How things work" + local-angle knowledge, 30–40 s | **Cartoon style drawn in code** (`vishwa-denuma/CARTOON-STYLE.md`, mascot Denu); template `vishwa-denuma/01-ship-cartoon/`. Reference page: `vishwa-denuma/REFERENCE-onnaithin.md` |
-| FB + YouTube Shorts **FactFrontier** (new, Dec 2026) | English educational facts and explainers (science, history, tech) for a global audience | **English voice** (Kokoro `am_michael`, the `water-en/` pipeline, captions ≤ 3 words). Style by category, as below: Science → Grid-Paper, History → Halftone Dossier, Tech → Line-Art Cutaway. No Sinhala and no DR TECH end card. **Pick only topics that simple 2D animation can explain** (see the topic rule under Workflow). Windsor (all connected 2026-12-11): FB Page `899799816550720` (the renamed Travel Buddy Page; Windsor may still show the old name), Instagram `factfrontiervlog` `17841453096421218`, YouTube account `177557` (channel `UC6DSZPK3fJ8uogUdx1sx_Lw`) |
+| FB + YouTube Shorts **FactFrontier** (new, Dec 2026) | English educational facts and explainers (science, history, tech) for a global audience | **English voice** (Kokoro `am_michael`, the `water-en/` pipeline, captions ≤ 3 words). Style by category, as below: Science → Grid-Paper, History → Halftone Dossier, Tech → Line-Art Cutaway. No Sinhala and no DR TECH end card. **Pick only topics that simple 2D animation can explain** (see the topic rule under Workflow). Posts: FB Page `899799816550720`, Instagram `factfrontiervlog`, YouTube channel `UC6DSZPK3fJ8uogUdx1sx_Lw` |
 **Educational explainers: style by category** (owner's choice, Dec 2026): History → Halftone Dossier (`sigiriya/`, "CASE nnn" series),
 Science → Grid-Paper (`water/`, `style-tests/sci`), Technology → Line-Art Cutaway (`style-tests/tech`).
 **Stickman look** (idea from kaomei/stickman-video-director, drawn in code here, no image API): Claude decides per video and uses it
@@ -27,7 +27,7 @@ Tips/how-to posts beat plain promos. Opuscar style guides: `opuscar-styles/` (in
 - `STORYLINES.md`, `SCRIPT.md`, `charge-script.txt` — video 1's planning files (pattern for new videos).
 - `*.mp4` at the root — finished videos. Each project's `renders/` is git-ignored.
 
-**Project skills:** `.claude/skills/make-video` (idea → finished MP4), `.claude/skills/improve-video` (retention rules + `audit.sh` to measure a video) and `.claude/skills/post-video` (Windsor.ai posting,
+**Project skills:** `.claude/skills/make-video` (idea → finished MP4), `.claude/skills/improve-video` (retention rules + `audit.sh` to measure a video) and `.claude/skills/post-video` (posting via the social-stats "Post video" workflow,
 `upload.sh` for the public link). Use them; keep them in step with this file when the workflow changes.
 Owner-facing guide: `HOW-TO-MAKE-VIDEOS.md` (update it too when the owner's steps change).
 
@@ -82,18 +82,20 @@ Never print or commit the key; `.env.txt` is NOT ignored, so check the file is n
   `.swim` fish, bubbles, blinks), cutaway cards slowly zooming, white-outlined captions. Wrap animated `<use>` in a positioned `<g>`.
 - Use `python -I -X utf8` when printing Sinhala (the Windows console is cp1252).
 
-## Posting to Facebook (Windsor.ai connector, set up Dec 2026)
-- Windsor.ai (verified 2026-12-11): **විශ්ව ලෝකය** posts go to FB Page `1000661203131992` + Instagram vishwalokaya.ai `17841414536628451` + YouTube `177270` (channel `UCKGSM5t1RcjBLr8U3oVWXyg`, the old DR TECH SRVICES channel renamed විශ්ව ලෝකය AI Stories). FactFrontier: see the channel table. DR TECH FB Page and Instagram drtechservice are unticked (reconnect before posting there); TikTok posts stay private until TikTok approves Windsor's app. Full table: `.claude/skills/post-video/SKILL.md`.
+## Posting (own Meta + Google apps via `deepalweb/social-stats`; Windsor.ai removed 2026-12-16)
+- Posting, stats and comment replies run as GitHub Actions in the **private** repo `deepalweb/social-stats` (tokens only in its
+  Actions secrets). **විශ්ව ලෝකය** = page `SINHALA` (FB `1000661203131992` + Instagram vishwalokaya.ai + YouTube `UCKGSM5t1RcjBLr8U3oVWXyg`);
+  FactFrontier = `FACTFRONTIER`. DR TECH has no token yet. TikTok: by hand. Full steps: `.claude/skills/post-video/SKILL.md`.
 - The platforms pull the video from a **public URL**: attach the MP4 to a release of this repo (owner's rule, 2026-12-11; the repo
   `deepalweb/dr-tech-videos` is **public** now, so never commit `.env`, keys or fonts): `bash .claude/skills/post-video/upload.sh video.mp4`
   prints the direct link. (Litterbox, the old host, gave 500s.)
-- Then run `execute_action` connector `facebook_organic`, action `create_reel` (3–90 s, 9:16), with `{video_url, description}`. For longer videos use `create_video_post` (can be scheduled).
+- Then start the social-stats **Post video** workflow (`page`, `platform` all/both/facebook/instagram/youtube, `video_url`, `caption`, `yt_title`, `mode` test/publish); the result lands in social-stats `data/posting/log.jsonl`.
 - **Always show the owner the page, video and caption and get a "yes" before posting.** Exception (owner, 2026-12-11): FactFrontier is made and posted daily by a cloud scheduled task without asking; its playbook is `FACTFRONTIER-AUTOPILOT.md`, its log `factfrontier/LOG.md` on branch `claude/factfrontier`. Check the post afterwards at `facebook.com/reel/<video id>`.
 - First post: Sigiriya (video3), 2026-12-06, reel 1875233243825178.
 - FactFrontier #1 (octopus, `ff01-octopus-hearts.mp4`), 2026-12-11: FB reel 29834123986227769, Instagram media 18094330310310722,
   YouTube `QteGUJbf9Rs`. Hosted on a release of the public repo `deepalweb/factfrontier-media` (Litterbox was down).
 - Video 13 (lion flag, `video13-lion-flag.mp4`), 2026-12-11: FB reel 1154789287473965, Instagram media 18436052365145281.
-  YouTube refused: Windsor's trial allows **1 YouTube upload a day per team** (resets midnight Pacific = 1:30 pm SL), shared with FactFrontier.
+  YouTube refused at the time (Windsor trial limit; Windsor is gone now).
 
 ## Not solved yet
 - **Sinhala font**: Nirmala UI is a stand-in; an open heavy rounded Sinhala font would match the style better.

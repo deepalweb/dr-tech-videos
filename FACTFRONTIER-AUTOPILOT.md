@@ -39,7 +39,7 @@ After that, pick the next topic in each series yourself; never repeat one in `fa
 3. Voice, transcribe, build, check, snapshot, render, compress (`make-video` skill, English path).
    Compress: `ffmpeg -i renders/x.mp4 -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -movflags +faststart -af loudnorm=I=-11:TP=-1:LRA=6 -c:a aac -b:a 192k ffNN-slug.mp4`
 4. Host: see "Hosting" below. Check the link returns 200 and the right size.
-5. Post with the Windsor.ai connector (`execute_action`), English caption + 3–5 hashtags, same text everywhere:
+5. (Old, before 2026-12-15. The live playbook is this file on branch `claude/factfrontier`, which queues the video for the social-stats "Post FactFrontier queue" workflow. Windsor is removed.) Post with English caption + 3–5 hashtags, same text everywhere:
    - Facebook `facebook_organic` account `899799816550720`: `create_reel` `{video_url, description}` (Saturday: `create_video_post`).
    - Instagram `instagram` account `17841453096421218`: `create_video_post` `{video_url, caption, share_to_feed: true}`.
    - YouTube `youtube` account `177557`: `upload_video` `{video_url, title (≤100, shorts end with #shorts), description, tags,
