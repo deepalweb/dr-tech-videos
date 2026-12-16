@@ -1,0 +1,650 @@
+[
+  {
+    "id": "w0",
+    "text": "Why",
+    "start": 0,
+    "end": 0.24
+  },
+  {
+    "id": "w1",
+    "text": "does",
+    "start": 0.24,
+    "end": 0.4
+  },
+  {
+    "id": "w2",
+    "text": "a",
+    "start": 0.4,
+    "end": 0.48
+  },
+  {
+    "id": "w3",
+    "text": "hard",
+    "start": 0.48,
+    "end": 0.72
+  },
+  {
+    "id": "w4",
+    "text": "little",
+    "start": 0.72,
+    "end": 0.96
+  },
+  {
+    "id": "w5",
+    "text": "corn",
+    "start": 0.96,
+    "end": 1.44
+  },
+  {
+    "id": "w6",
+    "text": "kernel",
+    "start": 1.44,
+    "end": 1.84
+  },
+  {
+    "id": "w7",
+    "text": "explode",
+    "start": 1.84,
+    "end": 2.32
+  },
+  {
+    "id": "w8",
+    "text": "into",
+    "start": 2.32,
+    "end": 2.48
+  },
+  {
+    "id": "w9",
+    "text": "fluffy",
+    "start": 2.48,
+    "end": 3.04
+  },
+  {
+    "id": "w10",
+    "text": "popcorn?",
+    "start": 3.04,
+    "end": 3.84
+  },
+  {
+    "id": "w11",
+    "text": "Every",
+    "start": 3.84,
+    "end": 4.16
+  },
+  {
+    "id": "w12",
+    "text": "kernel",
+    "start": 4.16,
+    "end": 4.64
+  },
+  {
+    "id": "w13",
+    "text": "hides",
+    "start": 4.64,
+    "end": 5.04
+  },
+  {
+    "id": "w14",
+    "text": "a",
+    "start": 5.04,
+    "end": 5.12
+  },
+  {
+    "id": "w15",
+    "text": "little",
+    "start": 5.12,
+    "end": 5.36
+  },
+  {
+    "id": "w16",
+    "text": "water",
+    "start": 5.36,
+    "end": 5.68
+  },
+  {
+    "id": "w17",
+    "text": "inside.",
+    "start": 5.68,
+    "end": 6.48
+  },
+  {
+    "id": "w18",
+    "text": "Around",
+    "start": 6.48,
+    "end": 6.96
+  },
+  {
+    "id": "w19",
+    "text": "it",
+    "start": 6.96,
+    "end": 7.12
+  },
+  {
+    "id": "w20",
+    "text": "is",
+    "start": 7.12,
+    "end": 7.28
+  },
+  {
+    "id": "w21",
+    "text": "a",
+    "start": 7.28,
+    "end": 7.44
+  },
+  {
+    "id": "w22",
+    "text": "hard",
+    "start": 7.44,
+    "end": 7.76
+  },
+  {
+    "id": "w23",
+    "text": "shell",
+    "start": 7.76,
+    "end": 8.16
+  },
+  {
+    "id": "w24",
+    "text": "sealed",
+    "start": 8.24,
+    "end": 8.8
+  },
+  {
+    "id": "w25",
+    "text": "tight.",
+    "start": 8.8,
+    "end": 9.36
+  },
+  {
+    "id": "w26",
+    "text": "Heat",
+    "start": 9.36,
+    "end": 9.76
+  },
+  {
+    "id": "w27",
+    "text": "the",
+    "start": 9.76,
+    "end": 9.84
+  },
+  {
+    "id": "w28",
+    "text": "kernel,",
+    "start": 9.84,
+    "end": 10.32
+  },
+  {
+    "id": "w29",
+    "text": "and",
+    "start": 10.32,
+    "end": 10.48
+  },
+  {
+    "id": "w30",
+    "text": "that",
+    "start": 10.48,
+    "end": 10.72
+  },
+  {
+    "id": "w31",
+    "text": "water",
+    "start": 10.72,
+    "end": 11.04
+  },
+  {
+    "id": "w32",
+    "text": "turns",
+    "start": 11.04,
+    "end": 11.36
+  },
+  {
+    "id": "w33",
+    "text": "into",
+    "start": 11.36,
+    "end": 11.6
+  },
+  {
+    "id": "w34",
+    "text": "steam.",
+    "start": 11.6,
+    "end": 12.32
+  },
+  {
+    "id": "w35",
+    "text": "But",
+    "start": 12.32,
+    "end": 12.56
+  },
+  {
+    "id": "w36",
+    "text": "the",
+    "start": 12.56,
+    "end": 12.64
+  },
+  {
+    "id": "w37",
+    "text": "steam",
+    "start": 12.64,
+    "end": 13.04
+  },
+  {
+    "id": "w38",
+    "text": "can't",
+    "start": 13.04,
+    "end": 13.36
+  },
+  {
+    "id": "w39",
+    "text": "get",
+    "start": 13.36,
+    "end": 13.6
+  },
+  {
+    "id": "w40",
+    "text": "out,",
+    "start": 13.6,
+    "end": 13.84
+  },
+  {
+    "id": "w41",
+    "text": "so",
+    "start": 13.84,
+    "end": 14.08
+  },
+  {
+    "id": "w42",
+    "text": "the",
+    "start": 14.08,
+    "end": 14.16
+  },
+  {
+    "id": "w43",
+    "text": "pressure",
+    "start": 14.16,
+    "end": 14.56
+  },
+  {
+    "id": "w44",
+    "text": "keeps",
+    "start": 14.56,
+    "end": 14.88
+  },
+  {
+    "id": "w45",
+    "text": "building.",
+    "start": 14.88,
+    "end": 15.52
+  },
+  {
+    "id": "w46",
+    "text": "And",
+    "start": 15.52,
+    "end": 15.76
+  },
+  {
+    "id": "w47",
+    "text": "here's",
+    "start": 15.76,
+    "end": 16.08
+  },
+  {
+    "id": "w48",
+    "text": "the",
+    "start": 16.08,
+    "end": 16.32
+  },
+  {
+    "id": "w49",
+    "text": "strange",
+    "start": 16.32,
+    "end": 16.88
+  },
+  {
+    "id": "w50",
+    "text": "part.",
+    "start": 16.88,
+    "end": 17.36
+  },
+  {
+    "id": "w51",
+    "text": "The",
+    "start": 17.36,
+    "end": 17.6
+  },
+  {
+    "id": "w52",
+    "text": "shell",
+    "start": 17.6,
+    "end": 18
+  },
+  {
+    "id": "w53",
+    "text": "holds",
+    "start": 18,
+    "end": 18.32
+  },
+  {
+    "id": "w54",
+    "text": "on",
+    "start": 18.32,
+    "end": 18.56
+  },
+  {
+    "id": "w55",
+    "text": "until",
+    "start": 18.56,
+    "end": 18.88
+  },
+  {
+    "id": "w56",
+    "text": "it",
+    "start": 18.88,
+    "end": 19.04
+  },
+  {
+    "id": "w57",
+    "text": "can't.",
+    "start": 19.04,
+    "end": 19.6
+  },
+  {
+    "id": "w58",
+    "text": "Pop,",
+    "start": 19.6,
+    "end": 20.16
+  },
+  {
+    "id": "w59",
+    "text": "it",
+    "start": 20.16,
+    "end": 20.32
+  },
+  {
+    "id": "w60",
+    "text": "burst",
+    "start": 20.32,
+    "end": 20.72
+  },
+  {
+    "id": "w61",
+    "text": "open.",
+    "start": 20.72,
+    "end": 21.28
+  },
+  {
+    "id": "w62",
+    "text": "The",
+    "start": 21.28,
+    "end": 21.44
+  },
+  {
+    "id": "w63",
+    "text": "soft",
+    "start": 21.44,
+    "end": 21.84
+  },
+  {
+    "id": "w64",
+    "text": "starch",
+    "start": 21.84,
+    "end": 22.32
+  },
+  {
+    "id": "w65",
+    "text": "inside",
+    "start": 22.32,
+    "end": 22.72
+  },
+  {
+    "id": "w66",
+    "text": "puffs",
+    "start": 22.72,
+    "end": 23.2
+  },
+  {
+    "id": "w67",
+    "text": "out",
+    "start": 23.2,
+    "end": 23.36
+  },
+  {
+    "id": "w68",
+    "text": "like",
+    "start": 23.36,
+    "end": 23.52
+  },
+  {
+    "id": "w69",
+    "text": "foam,",
+    "start": 23.52,
+    "end": 23.92
+  },
+  {
+    "id": "w70",
+    "text": "then",
+    "start": 23.92,
+    "end": 24.24
+  },
+  {
+    "id": "w71",
+    "text": "cools",
+    "start": 24.24,
+    "end": 24.64
+  },
+  {
+    "id": "w72",
+    "text": "and",
+    "start": 24.64,
+    "end": 24.88
+  },
+  {
+    "id": "w73",
+    "text": "sets.",
+    "start": 24.88,
+    "end": 25.52
+  },
+  {
+    "id": "w74",
+    "text": "That's",
+    "start": 25.52,
+    "end": 25.76
+  },
+  {
+    "id": "w75",
+    "text": "why",
+    "start": 25.76,
+    "end": 26
+  },
+  {
+    "id": "w76",
+    "text": "dried",
+    "start": 26,
+    "end": 26.4
+  },
+  {
+    "id": "w77",
+    "text": "out",
+    "start": 26.48,
+    "end": 26.64
+  },
+  {
+    "id": "w78",
+    "text": "kernels",
+    "start": 26.64,
+    "end": 27.2
+  },
+  {
+    "id": "w79",
+    "text": "often",
+    "start": 27.2,
+    "end": 27.52
+  },
+  {
+    "id": "w80",
+    "text": "don't",
+    "start": 27.52,
+    "end": 27.76
+  },
+  {
+    "id": "w81",
+    "text": "pop.",
+    "start": 27.76,
+    "end": 28.4
+  },
+  {
+    "id": "w82",
+    "text": "No",
+    "start": 28.4,
+    "end": 28.64
+  },
+  {
+    "id": "w83",
+    "text": "water,",
+    "start": 28.64,
+    "end": 29.12
+  },
+  {
+    "id": "w84",
+    "text": "no",
+    "start": 29.12,
+    "end": 29.36
+  },
+  {
+    "id": "w85",
+    "text": "steam.",
+    "start": 29.36,
+    "end": 30
+  },
+  {
+    "id": "w86",
+    "text": "So",
+    "start": 30,
+    "end": 30.24
+  },
+  {
+    "id": "w87",
+    "text": "every",
+    "start": 30.24,
+    "end": 30.56
+  },
+  {
+    "id": "w88",
+    "text": "pop",
+    "start": 30.56,
+    "end": 30.8
+  },
+  {
+    "id": "w89",
+    "text": "is",
+    "start": 30.96,
+    "end": 31.12
+  },
+  {
+    "id": "w90",
+    "text": "a",
+    "start": 31.12,
+    "end": 31.2
+  },
+  {
+    "id": "w91",
+    "text": "tiny",
+    "start": 31.2,
+    "end": 31.6
+  },
+  {
+    "id": "w92",
+    "text": "steam",
+    "start": 31.6,
+    "end": 32
+  },
+  {
+    "id": "w93",
+    "text": "explosion.",
+    "start": 32,
+    "end": 32.8
+  },
+  {
+    "id": "w94",
+    "text": "Quick",
+    "start": 32.8,
+    "end": 33.2
+  },
+  {
+    "id": "w95",
+    "text": "quiz.",
+    "start": 33.2,
+    "end": 33.84
+  },
+  {
+    "id": "w96",
+    "text": "What",
+    "start": 33.84,
+    "end": 34.08
+  },
+  {
+    "id": "w97",
+    "text": "makes",
+    "start": 34.08,
+    "end": 34.4
+  },
+  {
+    "id": "w98",
+    "text": "popcorn",
+    "start": 34.4,
+    "end": 35.04
+  },
+  {
+    "id": "w99",
+    "text": "pop?",
+    "start": 35.04,
+    "end": 35.52
+  },
+  {
+    "id": "w100",
+    "text": "Comment",
+    "start": 35.52,
+    "end": 36
+  },
+  {
+    "id": "w101",
+    "text": "A",
+    "start": 36,
+    "end": 36.08
+  },
+  {
+    "id": "w102",
+    "text": "for",
+    "start": 36.32,
+    "end": 36.48
+  },
+  {
+    "id": "w103",
+    "text": "steam",
+    "start": 36.48,
+    "end": 36.88
+  },
+  {
+    "id": "w104",
+    "text": "or",
+    "start": 36.96,
+    "end": 37.12
+  },
+  {
+    "id": "w105",
+    "text": "B",
+    "start": 37.12,
+    "end": 37.36
+  },
+  {
+    "id": "w106",
+    "text": "for",
+    "start": 37.52,
+    "end": 37.68
+  },
+  {
+    "id": "w107",
+    "text": "oil?",
+    "start": 37.68,
+    "end": 38.08
+  }
+]

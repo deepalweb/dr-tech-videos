@@ -1,1 +1,21 @@
-{"id": "", "video_url": "", "caption": ""}
+{
+ "id": "ff07-popcorn",
+ "video_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff07-popcorn.mp4",
+ "thumbnail_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff07-popcorn-thumb.jpg",
+ "quiz_answer": "A",
+ "caption": "What makes popcorn pop? A: steam. B: oil. Comment A or B 👇\nEvery kernel hides a little water inside a hard, sealed shell. Heat turns it to steam, the pressure builds, then POP!\n#science #kitchenscience #popcorn #facts #FactFrontier",
+ "youtube": {
+  "title": "Why Does Popcorn Pop? A Tiny Steam Explosion #shorts",
+  "description": "Why does popcorn pop? Each corn kernel holds a little water inside a hard, sealed shell. Heat turns the water to steam, the pressure builds, and the shell bursts open.\nWhat makes popcorn pop? Comment A or B.\n\n#science #popcorn #kitchenscience",
+  "tags": [
+   "why does popcorn pop",
+   "how popcorn pops",
+   "popcorn science",
+   "kitchen science",
+   "steam pressure",
+   "corn kernel",
+   "science for kids",
+   "science facts"
+  ]
+ }
+}

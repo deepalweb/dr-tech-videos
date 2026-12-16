@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!-- FactFrontier ff07: why popcorn pops. Built on the sea/ template (kid polish + spoken A/B quiz). -->
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #F8F8F8; }
+      body { font-family: "Inter", sans-serif; font-weight: 800; color: #111111; }
+      .paper { background-color: #F8F8F8; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M0 0.5H120M0.5 0V120' stroke='%23E6E6E6' stroke-width='2'/%3E%3C/svg%3E"); }
+      .warm { background-color: #FFF4D9; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M0 0.5H120M0.5 0V120' stroke='%23F1E3BD' stroke-width='2'/%3E%3C/svg%3E"), linear-gradient(#FFE9B8 0%, #FFF4D9 60%, #F8F8F8 68%); }
+      .sky { background-color: #CFEAF7; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M0 0.5H120M0.5 0V120' stroke='%23FFFFFF' stroke-opacity='.45' stroke-width='2'/%3E%3C/svg%3E"), linear-gradient(#B9E1F6 0%, #E4F4FC 62%, #F8F8F8 70%); }
+      .scene svg { filter: url(#wob); }
+      .layer, .in { position: absolute; inset: 0; }
+      .scene svg { position: absolute; left: 0; top: 0; }
+      svg text { font-family: "Inter", sans-serif; font-weight: 900; }
+      .k { stroke: #22252C; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+      .kt { stroke: #22252C; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+      .dr { stroke-dasharray: 1 1; }
+      .halo { paint-order: stroke; stroke: #F8F8F8; stroke-width: 12; stroke-linejoin: round; }
+      #caps { position: absolute; left: 0; top: 1330px; width: 1080px; height: 160px; }
+      .cap { font-weight: 900; position: absolute; left: 0; top: 0; width: 1080px; text-align: center; font-size: 84px; line-height: 1.25; opacity: 0;
+        text-shadow: 0 0 6px #F8F8F8, 0 0 12px #F8F8F8, 0 0 18px #F8F8F8; white-space: nowrap; }
+      .cap .w { color: #111111; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="39.6" data-width="1080" data-height="1920">
+      <svg width="0" height="0" style="position:absolute"><defs>
+        <filter id="wob" x="-1%" y="-1%" width="102%" height="102%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G" /></filter>
+        <g id="kern"><path class="k" fill="#F2C230" d="M0 -62 C44 -62 58 -18 52 22 C46 54 22 66 0 66 C-22 66 -46 54 -52 22 C-58 -18 -44 -62 0 -62 Z" /><path d="M-20 52 Q0 66 20 52 L12 64 Q0 70 -12 64 Z" fill="#E2C98A" /><path d="M-30 -38 q10 -12 24 -14" stroke="#FFF1B8" stroke-width="8" fill="none" stroke-linecap="round" /></g>
+        <g id="pc"><path class="k" fill="#FFF7E2" d="M-70 10 C-100 -20 -72 -70 -30 -60 C-20 -96 32 -96 40 -60 C82 -76 106 -30 80 0 C110 32 80 72 40 60 C30 92 -30 92 -42 60 C-86 70 -102 30 -70 10 Z" /><path d="M-14 62 Q0 74 16 62 L8 80 Q0 84 -8 80 Z" fill="#F2C230" stroke="#22252C" stroke-width="3" /><path class="kt" d="M-40 -20 q10 -10 22 -6 M30 20 q12 -4 18 8" stroke="#E8D9B0" /></g>
+        <g id="drop"><path d="M0 -22 C8 -8 13 0 13 7 C13 15 7 19 0 19 C-7 19 -13 15 -13 7 C-13 0 -8 -8 0 -22 Z" fill="#5AA9E6" stroke="#22252C" stroke-width="3" /></g>
+        <g id="flame"><path class="k" fill="#FF8A3D" d="M0 -80 C28 -46 40 -18 28 12 C20 34 -20 34 -28 12 C-40 -18 -12 -34 0 -80 Z" /><path fill="#FFD23F" d="M0 -36 C12 -20 16 -6 10 8 C6 16 -6 16 -10 8 C-16 -6 -8 -16 0 -36 Z" /></g>
+        <g id="pan"><rect class="k" x="860" y="978" width="220" height="40" rx="20" fill="#3B3F48" /><ellipse class="k" cx="540" cy="1000" rx="340" ry="72" fill="#3B3F48" /><ellipse cx="540" cy="990" rx="300" ry="52" fill="#5A606C" /></g>
+        <g id="kcut"><g transform="scale(3)"><path class="k" vector-effect="non-scaling-stroke" style="stroke-width:8" fill="#F2C230" d="M0 -62 C44 -62 58 -18 52 22 C46 54 22 66 0 66 C-22 66 -46 54 -52 22 C-58 -18 -44 -62 0 -62 Z" /><path transform="scale(.8)" vector-effect="non-scaling-stroke" stroke="#C9A227" stroke-width="4" fill="#FFF3CF" d="M0 -62 C44 -62 58 -18 52 22 C46 54 22 66 0 66 C-22 66 -46 54 -52 22 C-58 -18 -44 -62 0 -62 Z" /></g></g>
+        <g id="ban"><rect class="k" x="-430" y="-74" width="860" height="148" rx="28" fill="#E63B37" /><text x="0" y="30" text-anchor="middle" font-size="80" fill="#fff">WHY DOES IT POP?</text></g>
+      </defs></svg>
+
+      <div id="bg" class="layer paper clip" data-start="0" data-duration="39.6" data-track-index="0"></div>
+
+      <!-- S1 HOOK: hard kernel in a hot pan, fluffy popcorn? -->
+      <div id="s1" class="layer scene clip" data-start="0" data-duration="3.84" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in warm"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <g class="fl" transform="translate(0 0)"><g transform="translate(380 1150)"><use href="#flame" /></g><g transform="translate(540 1165) scale(1.2)"><use href="#flame" /></g><g transform="translate(700 1150)"><use href="#flame" /></g></g>
+          <use href="#pan" />
+          <g transform="translate(470 880) scale(1.7)"><g id="heroS1" class="hero" data-kind="kern" data-mood="wow"></g></g>
+          <g id="h-hard"><g transform="translate(220 700) rotate(-3)"><rect class="k" x="-120" y="-46" width="240" height="92" rx="20" fill="#fff" /><text y="24" text-anchor="middle" font-size="62" fill="#22252C">HARD</text></g></g>
+          <g id="h-pc"><g transform="translate(800 760) scale(1.3)"><use href="#pc" /></g></g>
+          <g id="h-fluffy"><g transform="translate(800 590) rotate(3)"><rect class="k" x="-140" y="-46" width="280" height="92" rx="20" fill="#fff" /><text y="24" text-anchor="middle" font-size="62" fill="#E63B37">FLUFFY</text></g></g>
+          <g id="h-q"><text x="600" y="740" text-anchor="middle" font-size="170" fill="#E63B37" class="halo">?</text></g>
+          <g transform="translate(540 380) rotate(-2)"><g id="h-ban"><use href="#ban" /></g></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S2 A LITTLE WATER INSIDE (cutaway) -->
+      <div id="s2" class="layer scene clip" data-start="3.84" data-duration="2.64" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in warm"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <ellipse cx="500" cy="1105" rx="160" ry="20" fill="#22252C" opacity=".12" />
+          <g transform="translate(500 840)"><g id="cut2"><use href="#kcut" />
+            <g id="dr2"><g transform="translate(-50 -20) scale(1.6)"><g class="d2"><use href="#drop" /></g></g><g transform="translate(55 30) scale(1.4)"><g class="d2"><use href="#drop" /></g></g><g transform="translate(-10 90) scale(1.2)"><g class="d2"><use href="#drop" /></g></g></g>
+          </g></g>
+          <g transform="translate(830 1060) scale(1.1)"><g id="heroS2" class="hero" data-kind="kern" data-mood="smile" data-wave="1"></g></g>
+          <g id="w2"><g transform="translate(540 450) rotate(-2)"><rect class="k" x="-300" y="-46" width="600" height="92" rx="46" fill="#3D8BD9" /><text y="20" text-anchor="middle" font-size="54" fill="#fff">A LITTLE WATER</text></g></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S3 HARD SHELL, SEALED TIGHT -->
+      <div id="s3" class="layer scene clip" data-start="6.48" data-duration="2.88" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in warm"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <ellipse cx="500" cy="1105" rx="160" ry="20" fill="#22252C" opacity=".12" />
+          <g transform="translate(500 840)"><use href="#kcut" />
+            <g transform="translate(-50 -20) scale(1.6)"><use href="#drop" /></g><g transform="translate(55 30) scale(1.4)"><use href="#drop" /></g><g transform="translate(-10 90) scale(1.2)"><use href="#drop" /></g>
+            <g transform="scale(3)"><path id="ring3" class="dr" pathLength="1" vector-effect="non-scaling-stroke" fill="none" stroke="#E63B37" stroke-width="14" d="M0 -62 C44 -62 58 -18 52 22 C46 54 22 66 0 66 C-22 66 -46 54 -52 22 C-58 -18 -44 -62 0 -62 Z" /></g>
+            <g id="bounce" stroke="#3D8BD9" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M60 -40 L120 -110 L150 -60" /><path d="M-60 40 L-128 70 L-110 120" /></g>
+          </g>
+          <g id="shell3"><g transform="translate(830 640)"><rect class="k" x="-130" y="-44" width="260" height="88" rx="44" fill="#fff" /><text y="20" text-anchor="middle" font-size="52" fill="#22252C">SHELL</text></g></g>
+          <g id="seal"><g transform="translate(540 450) rotate(2)"><rect class="k" x="-280" y="-46" width="560" height="92" rx="46" fill="#111" /><text y="20" text-anchor="middle" font-size="54" fill="#F2C230">SEALED TIGHT</text></g></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S4 HEAT: water turns into steam -->
+      <div id="s4" class="layer scene clip" data-start="9.36" data-duration="2.96" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in warm"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <g id="fl4"><g transform="translate(340 1190)"><g class="f4"><use href="#flame" /></g></g><g transform="translate(540 1205) scale(1.3)"><g class="f4"><use href="#flame" /></g></g><g transform="translate(740 1190)"><g class="f4"><use href="#flame" /></g></g></g>
+          <g transform="translate(540 760) scale(.8)"><use href="#kcut" />
+            <g id="dr4"><g transform="translate(-50 -20) scale(1.6)"><use href="#drop" /></g><g transform="translate(55 30) scale(1.4)"><use href="#drop" /></g><g transform="translate(-10 90) scale(1.2)"><use href="#drop" /></g></g>
+            <g id="st4" fill="none" stroke="#8FB8D8" stroke-width="12" stroke-linecap="round" stroke-dasharray="16 14"><path d="M-70 60 C-90 20 -50 0 -70 -40 C-90 -80 -50 -100 -70 -130" /><path d="M0 80 C-20 40 20 20 0 -20 C-20 -60 20 -80 0 -120" /><path d="M70 60 C50 20 90 0 70 -40 C50 -80 90 -100 70 -130" /></g>
+          </g>
+          <g id="heat"><g transform="translate(220 450) rotate(-3)"><rect class="k" x="-120" y="-44" width="240" height="88" rx="44" fill="#FF8A3D" /><text y="20" text-anchor="middle" font-size="54" fill="#fff">HEAT</text></g></g>
+          <g id="steam4"><g transform="translate(830 450) rotate(3)"><rect class="k" x="-140" y="-44" width="280" height="88" rx="44" fill="#fff" /><text y="20" text-anchor="middle" font-size="54" fill="#2F7FD1">STEAM</text></g></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S5 PRESSURE keeps building -->
+      <div id="s5" class="layer scene clip" data-start="12.32" data-duration="3.2" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in warm"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <ellipse cx="420" cy="1120" rx="160" ry="20" fill="#22252C" opacity=".12" />
+          <g transform="translate(420 860) scale(.85)"><g id="k5"><use href="#kcut" />
+            <g fill="none" stroke="#8FB8D8" stroke-width="12" stroke-linecap="round" stroke-dasharray="16 14" class="st5"><path d="M-70 60 C-90 20 -50 0 -70 -40 C-90 -80 -50 -100 -70 -130" /><path d="M0 80 C-20 40 20 20 0 -20 C-20 -60 20 -80 0 -120" /><path d="M70 60 C50 20 90 0 70 -40 C50 -80 90 -100 70 -130" /></g>
+            <g id="push" stroke="#E63B37" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <g class="pa"><path d="M0 -60 V-150 M-26 -124 L0 -152 L26 -124" /></g><g class="pa"><path d="M0 60 V160 M-26 134 L0 162 L26 134" /></g>
+              <g class="pa"><path d="M-40 0 H-150 M-124 -26 L-152 0 L-124 26" /></g><g class="pa"><path d="M40 0 H150 M124 -26 L152 0 L124 26" /></g>
+            </g>
+          </g></g>
+          <g transform="translate(830 760)"><g id="gauge"><circle class="k" r="120" fill="#fff" /><path d="M-85 40 A92 92 0 1 1 85 40" stroke="#E6E6E6" stroke-width="22" fill="none" /><path d="M30 -88 A92 92 0 0 1 85 40" stroke="#E63B37" stroke-width="22" fill="none" /><g id="needle"><path d="M0 0 L0 -86" stroke="#22252C" stroke-width="10" stroke-linecap="round" /></g><circle r="16" fill="#22252C" /></g></g>
+          <g id="press"><g transform="translate(540 450) rotate(-2)"><rect class="k" x="-270" y="-46" width="540" height="92" rx="46" fill="#E63B37" /><text y="20" text-anchor="middle" font-size="54" fill="#fff">PRESSURE UP</text></g></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S6 TURN + POP -->
+      <div id="s6" class="layer scene clip" data-start="15.52" data-duration="5.76" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in warm"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <g class="fl"><g transform="translate(380 1150)"><use href="#flame" /></g><g transform="translate(540 1165) scale(1.2)"><use href="#flame" /></g><g transform="translate(700 1150)"><use href="#flame" /></g></g>
+          <use href="#pan" />
+          <g transform="translate(540 840) scale(2.2)"><g id="k6"><g class="hero" data-kind="kern" data-mood="wow"></g>
+            <g id="cr6" stroke="#22252C" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="dr" pathLength="1" d="M-10 -60 L4 -34 L-8 -14 L8 8" /><path class="dr" pathLength="1" d="M40 -40 L24 -20 L34 0" /></g>
+          </g></g>
+          <g id="bits6"><g transform="translate(540 840)"><path class="k b6" fill="#F2C230" d="M-20 -14 L18 -20 L24 12 L-14 20 Z" /><path class="k b6" fill="#F2C230" d="M-16 -12 L16 -16 L20 10 L-12 16 Z" /><path class="k b6" fill="#F2C230" d="M-14 -10 L14 -14 L16 8 L-10 14 Z" /></g></g>
+          <g transform="translate(540 820)"><g id="burst"><path class="k" fill="#FFD23F" style="stroke-width:8" d="M0 -250 L50 -110 L190 -170 L120 -40 L250 20 L110 70 L160 210 L20 120 L-60 250 L-80 110 L-230 150 L-130 30 L-240 -60 L-100 -90 L-150 -220 L-30 -120 Z" /><text y="50" text-anchor="middle" font-size="150" fill="#E63B37" class="halo">POP!</text></g></g>
+          <g transform="translate(540 800) scale(2.4)"><g id="pop6" class="hero" data-kind="pc" data-mood="wow"></g></g>
+          <g id="bang"><g transform="translate(540 560)"><circle class="k" r="150" fill="#F2C230" style="stroke-width:8" /><text y="85" text-anchor="middle" font-size="240" fill="#111">!</text></g></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S7 STARCH PUFFS LIKE FOAM, COOLS, SETS -->
+      <div id="s7" class="layer scene clip" data-start="21.28" data-duration="4.24" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in sky"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <ellipse cx="540" cy="1130" rx="230" ry="24" fill="#22252C" opacity=".12" />
+          <g transform="translate(540 800) scale(1.4)"><g id="kseed"><use href="#kern" /></g></g>
+          <g transform="translate(540 820) scale(3.2)"><g id="pop7" class="hero" data-kind="pc" data-mood="smile" data-wave="1"></g></g>
+          <g id="foam" fill="#fff" stroke="#22252C" stroke-width="4"><circle cx="300" cy="700" r="18" /><circle cx="790" cy="660" r="22" /><circle cx="250" cy="930" r="14" /><circle cx="830" cy="960" r="16" /></g>
+          <g id="starch"><g transform="translate(540 440) rotate(-2)"><rect class="k" x="-290" y="-46" width="580" height="92" rx="46" fill="#111" /><text y="20" text-anchor="middle" font-size="54" fill="#F2C230">STARCH FOAM</text></g></g>
+          <g id="sets"><g transform="translate(540 1210) rotate(2)"><rect class="k" x="-240" y="-44" width="480" height="88" rx="44" fill="#3D8BD9" /><text y="20" text-anchor="middle" font-size="52" fill="#fff">COOLS + SETS</text></g></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S8 DRIED-OUT KERNELS DON'T POP -->
+      <div id="s8" class="layer scene clip" data-start="25.52" data-duration="4.48" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in warm"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <use href="#pan" />
+          <g transform="translate(330 880) scale(1.5)"><g id="good8"><g id="good8k" class="hero" data-kind="kern" data-mood="smile"></g></g></g>
+          <g transform="translate(330 830) scale(1.7)"><g id="good8p" class="hero" data-kind="pc" data-mood="smile"></g></g>
+          <g transform="translate(760 880) scale(1.5)"><g id="dry8"><g class="hero" data-kind="dry" data-mood="sad"></g></g></g>
+          <g id="dry-lab"><g transform="translate(760 660) rotate(3)"><rect class="k" x="-150" y="-44" width="300" height="88" rx="44" fill="#fff" /><text y="20" text-anchor="middle" font-size="52" fill="#A0742B">DRIED</text></g></g>
+          <g id="x8" stroke="#E63B37" stroke-width="24" stroke-linecap="round"><path d="M660 760 L860 980 M860 760 L660 980" /></g>
+          <g id="nows"><g transform="translate(540 450) rotate(-2)"><rect class="k" x="-370" y="-46" width="740" height="92" rx="46" fill="#111" /><text y="20" text-anchor="middle" font-size="52" fill="#F2C230">NO WATER = NO STEAM</text></g></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S9 PAYOFF: a tiny steam explosion (back to the pan) -->
+      <div id="s9" class="layer scene clip" data-start="30.0" data-duration="2.8" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in warm"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <g class="fl"><g transform="translate(380 1150)"><use href="#flame" /></g><g transform="translate(540 1165) scale(1.2)"><use href="#flame" /></g><g transform="translate(700 1150)"><use href="#flame" /></g></g>
+          <use href="#pan" />
+          <g id="pile9"><g transform="translate(330 950) scale(.8)"><g class="p9"><use href="#pc" /></g></g><g transform="translate(750 950) scale(.8)"><g class="p9"><use href="#pc" /></g></g><g transform="translate(430 900) scale(.7)"><g class="p9"><use href="#pc" /></g></g><g transform="translate(660 900) scale(.7)"><g class="p9"><use href="#pc" /></g></g></g>
+          <g transform="translate(540 850) scale(1.8)"><g id="heroS9" class="hero" data-kind="pc" data-mood="smile" data-wave="1"></g></g>
+          <g id="puffs9" fill="none" stroke="#8FB8D8" stroke-width="10" stroke-linecap="round" stroke-dasharray="16 14"><path d="M300 840 C280 790 320 760 300 710" /><path d="M780 840 C760 790 800 760 780 710" /></g>
+          <g id="p-ban"><g transform="translate(540 420) rotate(-2)"><rect class="k" x="-420" y="-74" width="840" height="148" rx="28" fill="#111" /><text x="0" y="28" text-anchor="middle" font-size="66" fill="#F2C230">TINY STEAM EXPLOSION</text></g></g>
+        </g></svg></div>
+      </div>
+
+      <!-- S10 SPOKEN QUIZ, then back to the hook banner (loop) -->
+      <div id="s10" class="layer scene clip" data-start="32.8" data-duration="6.8" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="in warm"><svg width="1080" height="1300" viewBox="0 0 1080 1300"><g class="pz">
+          <g class="fl"><g transform="translate(380 1150)"><use href="#flame" /></g><g transform="translate(540 1165) scale(1.2)"><use href="#flame" /></g><g transform="translate(700 1150)"><use href="#flame" /></g></g>
+          <use href="#pan" />
+          <g transform="translate(540 1000) scale(1.3)"><g id="heroS10" class="hero" data-kind="pc" data-mood="smile" data-wave="1"></g></g>
+          <g id="ask"><path class="k" d="M150 400 H930 Q960 400 960 430 V870 Q960 900 930 900 H600 L540 955 L520 900 H150 Q120 900 120 870 V430 Q120 400 150 400 Z" fill="#fff" />
+            <text x="540" y="480" text-anchor="middle" font-size="56" fill="#111">WHAT MAKES</text>
+            <text x="540" y="545" text-anchor="middle" font-size="56" fill="#111">POPCORN POP?</text>
+            <g id="optA"><rect class="k" x="170" y="590" width="740" height="104" rx="52" fill="#3D8BD9" /><circle class="k" cx="232" cy="642" r="40" fill="#fff" /><text x="232" y="662" text-anchor="middle" font-size="54" fill="#111">A</text><text x="570" y="662" text-anchor="middle" font-size="54" fill="#fff">STEAM</text></g>
+            <g id="optB"><rect class="k" x="170" y="715" width="740" height="104" rx="52" fill="#F28C28" /><circle class="k" cx="232" cy="767" r="40" fill="#fff" /><text x="232" y="787" text-anchor="middle" font-size="54" fill="#111">B</text><text x="570" y="787" text-anchor="middle" font-size="54" fill="#fff">OIL</text></g>
+            <text id="cab" style="opacity:0" x="540" y="872" text-anchor="middle" font-size="42" fill="#E63B37">COMMENT A OR B</text>
+          </g>
+          <g id="follow"><rect class="k" x="220" y="1185" width="640" height="90" rx="45" fill="#111" /><text x="540" y="1246" text-anchor="middle" font-size="50" fill="#F2C230">FOLLOW FACTFRONTIER</text></g>
+          <g transform="translate(540 380) rotate(-2)"><g id="e-ban"><use href="#ban" /></g></g>
+        </g></svg></div>
+      </div>
+
+      <!-- progress: water, shell, heat, pressure -->
+      <div id="prog" class="layer clip" data-start="3.84" data-duration="11.68" data-track-index="4" data-track-kind="graphics" style="z-index:20">
+        <svg width="1080" height="400" viewBox="0 0 1080 400" style="position:absolute;left:0;top:0">
+          <g fill="#E8DDC0"><rect x="150" y="300" width="180" height="22" rx="11" /><rect x="350" y="300" width="180" height="22" rx="11" /><rect x="550" y="300" width="180" height="22" rx="11" /><rect x="750" y="300" width="180" height="22" rx="11" /></g>
+          <g fill="#E63B37"><rect id="pg1" x="150" y="300" width="180" height="22" rx="11" /><rect id="pg2" x="350" y="300" width="180" height="22" rx="11" /><rect id="pg3" x="550" y="300" width="180" height="22" rx="11" /><rect id="pg4" x="750" y="300" width="180" height="22" rx="11" /></g>
+        </svg>
+      </div>
+
+      <div id="caps" class="clip" data-start="0" data-duration="39.6" data-track-index="3" data-track-kind="captions" style="z-index:40"></div>
+      <audio id="vo" src="voice.wav" data-start="0" data-duration="38.3" data-track-index="2" data-volume="1"></audio>
+    </div>
+
+    <script src="assets/words.js"></script>
+    <script>
+      const END = 39.6, VEND = 38.4;
+      // ---- sound effects: [file, time, volume]
+      const FX = [
+        ["impact-bass-1", 0.02, .25], ["whoosh-short", 0.05, .25], ["pop", 0.5, .3], ["ping", 1.5, .25], ["pop", 2.5, .3],
+        ["whoosh-short", 3.8, .3], ["pop", 5.3, .3], ["sparkle", 5.6, .2],
+        ["whoosh-short", 6.44, .3], ["click-soft", 8.2, .5], ["pop", 8.3, .3],
+        ["whoosh-short", 9.32, .3], ["riser", 9.6, .15], ["sparkle", 11.4, .25], ["pop", 11.6, .3],
+        ["whoosh-short", 12.28, .3], ["pop", 14.16, .3], ["error", 14.9, .12],
+        ["whoosh-short", 15.48, .3], ["impact-bass-1", 15.6, .2], ["riser", 17.4, .2], ["click-soft", 18.6, .5],
+        ["impact-bass-1", 19.58, .45], ["pop", 19.62, .5], ["sparkle", 20.0, .3],
+        ["whoosh-short", 21.24, .3], ["pop", 22.7, .35], ["sparkle", 23.5, .25], ["pop", 24.86, .3],
+        ["whoosh-short", 25.48, .3], ["pop", 26.0, .3], ["error", 27.76, .2], ["pop", 28.4, .3],
+        ["whoosh-short", 29.96, .3], ["chime", 31.6, .3],
+        ["whoosh-short", 32.76, .3], ["pop", 32.9, .3], ["pop", 33.3, .3], ["pop", 36.0, .3], ["pop", 37.12, .3], ["click-soft", 37.8, .5], ["pop", 39.3, .3]
+      ];
+      const root = document.getElementById("root");
+      FX.forEach(([f, t, v], i) => {
+        const a = document.createElement("audio");
+        a.id = "fx" + i; a.src = "assets/sfx/" + f + ".mp3";
+        a.setAttribute("data-start", t); a.setAttribute("data-duration", 1.2); a.setAttribute("data-track-index", 7 + (i % 2)); a.setAttribute("data-volume", v);
+        root.appendChild(a);
+      });
+
+      // ---- heroes: a corn kernel, a popped piece, or a dried kernel, each with a face
+      document.querySelectorAll(".hero").forEach(h => {
+        const kind = h.dataset.kind, mood = h.dataset.mood;
+        const body = kind === "pc" ? '<use href="#pc" />'
+          : kind === "dry" ? '<path class="k" fill="#D9B46A" d="M0 -56 C40 -56 52 -16 47 20 C42 48 20 58 0 58 C-20 58 -42 48 -47 20 C-52 -16 -40 -56 0 -56 Z" /><path class="kt" d="M-26 -30 l10 14 l-8 10 M20 -36 l-6 16 l10 8 M-30 26 l14 -6" />'
+          : '<use href="#kern" />';
+        const mouth = mood === "wow" ? '<ellipse cx="0" cy="24" rx="9" ry="11" fill="#22252C" />'
+          : mood === "sad" ? '<path d="M-13 28 q13 -14 26 0" stroke="#22252C" stroke-width="5" fill="none" stroke-linecap="round" />'
+          : '<path d="M-13 16 q13 15 26 0" stroke="#22252C" stroke-width="5" fill="#E8453C" stroke-linecap="round" />';
+        h.innerHTML = `<g class="hb">
+          <path d="M-46 14 q-26 4 -30 22" stroke="#22252C" stroke-width="7" fill="none" stroke-linecap="round" />
+          <g class="harm"><path d="M46 10 q26 -6 32 -32" stroke="#22252C" stroke-width="7" fill="none" stroke-linecap="round" /></g>
+          ${body}
+          <g class="he"><ellipse cx="-18" cy="-8" rx="9" ry="12" fill="#22252C" /><ellipse cx="18" cy="-8" rx="9" ry="12" fill="#22252C" />
+            <circle cx="-15" cy="-12" r="3.5" fill="#fff" /><circle cx="21" cy="-12" r="3.5" fill="#fff" /></g>
+          <circle cx="-34" cy="14" r="8" fill="#F59A9A" opacity=".8" /><circle cx="34" cy="14" r="8" fill="#F59A9A" opacity=".8" />
+          ${mouth}
+        </g>`;
+      });
+
+      // ---- captions: up to 3 words, the spoken word turns red
+      const W = window.WORDS, cues = [];
+      let g = [];
+      W.forEach((w, i) => {
+        g.push(w);
+        const nx = W[i + 1], len = g.map(x => x[0]).join(" ").length;
+        if (!nx || /[.!?:,]$/.test(w[0]) || g.length === 3 || nx[1] - w[2] > 0.45 || len + nx[0].length + 1 > 18) { cues.push(g); g = []; }
+      });
+      const capHost = document.getElementById("caps");
+      cues.forEach((c, i) => {
+        const el = document.createElement("div");
+        el.className = "cap"; el.id = "cap" + i;
+        el.innerHTML = c.map((w, j) => `<span class="w" id="cap${i}w${j}">${w[0]}</span>`).join(" ");
+        capHost.appendChild(el);
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const pop = (sel, t, d = 0.35) => tl.fromTo(sel, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: d, ease: "back.out(2)" }, t);
+      const draw = (sel, t, d = 0.4) => tl.fromTo(sel, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d, ease: "power2.out" }, t);
+      const show = (sel, t, d = 0.25) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d }, t);
+      const slam = (sel, t) => tl.fromTo(sel, { scale: 1.6, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.25, ease: "power3.in" }, t);
+
+      // every scene: whip-slide on entry, then a slow push-in while on screen
+      [["s1", 0, 3.84], ["s2", 3.84, 2.64], ["s3", 6.48, 2.88], ["s4", 9.36, 2.96], ["s5", 12.32, 3.2], ["s6", 15.52, 5.76], ["s7", 21.28, 4.24], ["s8", 25.52, 4.48], ["s9", 30.0, 2.8], ["s10", 32.8, 6.8]].forEach(([id, s, d]) => {
+        if (s > 0) tl.fromTo(`#${id} .in`, { x: 180, scale: 1.05, transformOrigin: "50% 40%" }, { x: 0, scale: 1, duration: 0.3, ease: "power3.out" }, s);
+        tl.fromTo(`#${id} .pz`, { scale: 1 }, { scale: 1.04, svgOrigin: "540 800", duration: d, ease: "none" }, s);
+      });
+
+      // ambient life: heroes breathe and blink, waving arms, flames flicker
+      tl.fromTo(".hb", { scaleY: 1, scaleX: 1, transformOrigin: "50% 100%" }, { scaleY: 1.05, scaleX: 0.97, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: Math.ceil(END / 0.6) }, 0);
+      for (let b = 1.1; b < END; b += 2.6) tl.fromTo(".he", { scaleY: 1, transformOrigin: "50% 50%" }, { scaleY: 0.1, duration: 0.07, yoyo: true, repeat: 1, immediateRender: false }, b);
+      tl.fromTo("[data-wave] .harm", { rotation: -10, svgOrigin: "46 10" }, { rotation: 22, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: Math.ceil(END / 0.3) }, 0);
+      tl.fromTo(".fl use, .f4 use", { scaleY: 1, scaleX: 1, transformOrigin: "50% 100%" }, { scaleY: 1.18, scaleX: 0.92, duration: 0.18, ease: "sine.inOut", yoyo: true, repeat: Math.ceil(END / 0.18), stagger: 0.06 }, 0);
+
+      // S1 HOOK (visible from frame 0)
+      tl.fromTo("#h-ban", { scale: 1.15, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, ease: "power2.out" }, 0);
+      tl.fromTo("#heroS1", { y: -260, scale: 0.6, transformOrigin: "50% 50%" }, { y: 0, scale: 1, duration: 0.5, ease: "bounce.out" }, 0.0);
+      pop("#h-hard", 0.5, 0.3);
+      pop("#h-q", 1.5, 0.4);
+      tl.to("#h-q", { rotation: 8, transformOrigin: "50% 80%", duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 3 }, 1.9);
+      tl.to("#heroS1", { x: 6, duration: 0.06, yoyo: true, repeat: 15 }, 1.84);
+      pop("#h-pc", 2.48, 0.35); pop("#h-fluffy", 2.6, 0.3);
+
+      // progress
+      tl.fromTo("#pg1, #pg2, #pg3, #pg4", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 0, duration: 0.01 }, 3.84);
+      tl.to("#pg1", { scaleX: 1, duration: 0.5, ease: "power2.out" }, 3.9);
+      tl.to("#pg2", { scaleX: 1, duration: 0.5, ease: "power2.out" }, 6.5);
+      tl.to("#pg3", { scaleX: 1, duration: 0.5, ease: "power2.out" }, 9.4);
+      tl.to("#pg4", { scaleX: 1, duration: 0.5, ease: "power2.out" }, 12.4);
+
+      // S2 WATER INSIDE
+      pop("#cut2", 3.9, 0.35); pop("#heroS2", 4.3, 0.35);
+      pop("#dr2 .d2", 5.3, 0.3);
+      tl.fromTo("#dr2 .d2", { y: 0 }, { y: -10, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 3, immediateRender: false }, 5.7);
+      pop("#w2", 5.4, 0.3);
+
+      // S3 SEALED SHELL
+      pop("#shell3", 7.7, 0.3);
+      draw("#ring3", 7.6, 0.6);
+      tl.fromTo("#bounce path", { opacity: 0 }, { opacity: 1, duration: 0.2, stagger: 0.25 }, 8.0);
+      pop("#seal", 8.24, 0.3);
+
+      // S4 HEAT -> STEAM
+      tl.fromTo("#fl4 .f4", { scale: 0.3, transformOrigin: "50% 100%" }, { scale: 1, duration: 0.5, ease: "back.out(2)", stagger: 0.08 }, 9.4);
+      pop("#heat", 9.6, 0.3);
+      tl.to("#dr4", { opacity: 0, scale: 0.4, transformOrigin: "50% 50%", duration: 0.4 }, 11.2);
+      tl.set("#st4", { opacity: 0 }, 0);
+      tl.to("#st4", { opacity: 1, duration: 0.3 }, 11.3);
+      tl.fromTo("#st4", { strokeDashoffset: 0 }, { strokeDashoffset: -30 * 8, duration: 1.1, ease: "none", immediateRender: false }, 11.3);
+      pop("#steam4", 11.6, 0.3);
+
+      // S5 PRESSURE
+      tl.fromTo(".st5", { strokeDashoffset: 0 }, { strokeDashoffset: -30 * 20, duration: 3.2, ease: "none" }, 12.32);
+      tl.fromTo("#push .pa", { scale: 0.2, svgOrigin: "0 0", opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(2)", stagger: 0.12 }, 13.0);
+      tl.fromTo("#needle", { rotation: -120, svgOrigin: "0 0" }, { rotation: 75, duration: 1.6, ease: "power2.in" }, 13.6);
+      tl.to("#k5", { x: 8, duration: 0.05, yoyo: true, repeat: 23 }, 14.2);
+      pop("#press", 14.16, 0.3);
+
+      // S6 TURN, SHAKE, POP
+      tl.set("#bang", { opacity: 1 }, 0);
+      tl.fromTo("#bang", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 15.6);
+      tl.to("#bang", { rotation: 10, transformOrigin: "50% 50%", duration: 0.12, yoyo: true, repeat: 5 }, 16.1);
+      tl.to("#bang", { scale: 0, duration: 0.25, ease: "power2.in" }, 16.9);
+      tl.to("#k6", { x: 5, duration: 0.05, yoyo: true, repeat: 43 }, 17.4);
+      draw("#cr6 path", 18.6, 0.5);
+      tl.to("#k6", { scale: 1.12, transformOrigin: "50% 50%", duration: 0.9, ease: "power1.in" }, 18.6);
+      tl.to("#k6", { opacity: 0, duration: 0.05 }, 19.6);
+      tl.set("#burst", { opacity: 0 }, 0);
+      tl.fromTo("#burst", { scale: 0.2, opacity: 1, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.25, ease: "back.out(3)", immediateRender: false }, 19.6);
+      tl.to("#burst", { scale: 1.3, opacity: 0, duration: 0.5, ease: "power2.in" }, 20.3);
+      tl.set("#bits6 .b6", { opacity: 0 }, 0);
+      tl.fromTo("#bits6 .b6", { x: 0, y: 0, opacity: 1 }, { x: (i) => [-320, 330, 60][i], y: (i) => [-260, -180, 300][i], rotation: 260, duration: 0.8, ease: "power2.out", immediateRender: false }, 19.62);
+      tl.to("#bits6 .b6", { opacity: 0, duration: 0.2 }, 20.4);
+      tl.fromTo("#pop6", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.45, ease: "back.out(2.5)" }, 20.2);
+
+      // S7 FOAM, COOLS, SETS
+      tl.to("#kseed", { scale: 1.25, transformOrigin: "50% 50%", duration: 0.5, ease: "power2.in" }, 22.2);
+      tl.to("#kseed", { opacity: 0, duration: 0.05 }, 22.7);
+      tl.fromTo("#pop7", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.7, ease: "elastic.out(1, 0.5)" }, 22.72);
+      pop("#foam circle", 23.3, 0.3);
+      tl.to("#foam circle", { y: -60, opacity: 0, duration: 1.2, ease: "power1.out", stagger: 0.1 }, 23.7);
+      pop("#starch", 23.52, 0.3);
+      pop("#sets", 24.88, 0.3);
+      tl.to("#pop7", { rotation: 3, transformOrigin: "50% 100%", duration: 0.2, yoyo: true, repeat: 1 }, 24.9);
+
+      // S8 DRIED-OUT
+      pop("#good8", 25.6, 0.3); pop("#dry8", 25.9, 0.3);
+      pop("#dry-lab", 26.0, 0.3);
+      tl.to("#good8k", { opacity: 0, duration: 0.05 }, 27.0);
+      tl.fromTo("#good8p", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.45, ease: "back.out(2.5)" }, 27.0);
+      tl.to("#dry8", { x: 4, duration: 0.05, yoyo: true, repeat: 7 }, 27.2);
+      tl.set("#x8", { opacity: 0 }, 0);
+      tl.fromTo("#x8 path", { strokeDasharray: "320 320", strokeDashoffset: 320 }, { strokeDashoffset: 0, duration: 0.25, stagger: 0.12, immediateRender: false }, 27.76);
+      tl.to("#x8", { opacity: 1, duration: 0.01 }, 27.76);
+      pop("#nows", 28.4, 0.3);
+
+      // S9 PAYOFF
+      pop("#pile9 .p9", 30.1, 0.3);
+      tl.fromTo("#pile9 .p9", { y: 0 }, { y: -40, duration: 0.25, ease: "power2.out", yoyo: true, repeat: 3, stagger: 0.12, immediateRender: false }, 30.6);
+      tl.fromTo("#puffs9", { strokeDashoffset: 0 }, { strokeDashoffset: -30 * 8, duration: 2.8, ease: "none" }, 30.0);
+      tl.set("#p-ban", { opacity: 0 }, 0);
+      tl.fromTo("#p-ban", { opacity: 0, scale: 1.15, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, 31.6);
+      tl.to("#heroS9", { y: -50, duration: 0.25, ease: "power2.out", yoyo: true, repeat: 1 }, 32.0);
+
+      // S10 SPOKEN QUIZ + loop back to the hook banner
+      pop("#ask", 32.95, 0.35); pop("#follow", 33.3, 0.3);
+      pop("#optA", 36.0, 0.3); pop("#optB", 37.12, 0.3);
+      show("#cab", 37.7, 0.15); tl.fromTo("#cab", { scale: 1, transformOrigin: "50% 50%" }, { scale: 1.1, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 3 }, 37.8);
+      tl.set("#e-ban", { opacity: 0 }, 0);
+      tl.to("#ask, #follow", { opacity: 0, duration: 0.12 }, 39.3);
+      tl.fromTo("#e-ban", { opacity: 0, scale: 1.15, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.15, ease: "power2.out", immediateRender: false }, 39.3);
+
+      // ---- captions on the timeline
+      cues.forEach((c, i) => {
+        const start = i === 0 ? 0 : c[0][1];
+        const end = i < cues.length - 1 ? cues[i + 1][0][1] : VEND;
+        tl.fromTo("#cap" + i, { opacity: 0, scale: 0.92, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, start);
+        tl.set("#cap" + i, { opacity: 0 }, end);
+        c.forEach((w, j) => {
+          const wEnd = j < c.length - 1 ? c[j + 1][1] : end;
+          tl.set(`#cap${i}w${j}`, { color: "#E63B37" }, Math.max(start, w[1])).set(`#cap${i}w${j}`, { color: "#111111" }, wEnd);
+        });
+      });
+
+      tl.set({}, {}, END);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
