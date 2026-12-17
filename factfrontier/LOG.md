@@ -10,3 +10,4 @@
 | 06 | extra post (not a daily slot; still make the Tue 15 Dec video) | owner asked | Why is the sea salty if rivers are fresh? (official template, spoken A/B quiz, answer A) | ff-test-sea-salty-v5.mp4 (sea/) | 1479032817010894 | 18112245761394041 | Uof5t6_JzcQ |
 | 07 | 2026-12-15 | Tue Your phone, explained | Why your touchscreen ignores gloves (hook + quiz A = conductive thread) | ff06-gloves.mp4 (ff/06-gloves) | 28833959256277046 (posted 16 Dec 1 PM, GitHub schedule late) | 18122538154804727 | uQMdTowQC0U (retried 16 Dec) |
 | 08 | 2026-12-16 | Wed Kitchen science | Why popcorn pops (quiz A = steam; made by hand in the local session, owner asked) | ff07-popcorn.mp4 (ff/07-popcorn) | 1839464384046853 | 18084081200476296 | yYH4OT0mjvM |
+| 09 | 2026-12-17 | Thu Your body | Why we hiccup (brief; quiz A = diaphragm) | ff08-hiccups.mp4 (ff/08-hiccups) | queued, post_after 2026-12-17T17:00:00Z | queued | queued |

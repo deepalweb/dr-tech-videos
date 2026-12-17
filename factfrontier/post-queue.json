@@ -1,1 +1,21 @@
-{"id": "", "video_url": "", "caption": ""}
+{
+ "id": "ff08-hiccups",
+ "video_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff08-hiccups.mp4",
+ "caption": "Quick quiz! Which muscle twitches when you hiccup? Comment A for the diaphragm, or B for the heart.\n\nA hiccup starts as a twitch of your diaphragm, the big breathing muscle under your lungs. Air rushes in, then your vocal cords snap shut. That sudden slam is the \"hic\" sound. Scientists still aren't sure what starts most hiccups.\n\n#hiccups #humanbody #science #factfrontier #didyouknow",
+ "quiz_answer": "A",
+ "post_after": "2026-12-17T17:00:00Z",
+ "thumbnail_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff08-hiccups-thumb.jpg",
+ "youtube": {
+  "title": "Why Do We Hiccup? (The Twitch and the Slam) #shorts",
+  "description": "Why do we hiccup? A hiccup starts when your diaphragm, the big muscle under your lungs, suddenly twitches. Air rushes in, and your vocal cords snap shut. That slam makes the \"hic\" sound. Scientists still aren't sure what starts most hiccups.\n\nQuick quiz! Which muscle twitches when you hiccup? Comment A for the diaphragm, or B for the heart.\n\n#hiccups #humanbody #science #shorts",
+  "tags": [
+   "why do we hiccup",
+   "what causes hiccups",
+   "hiccups explained",
+   "diaphragm",
+   "vocal cords",
+   "human body facts",
+   "science for kids"
+  ]
+ }
+}
