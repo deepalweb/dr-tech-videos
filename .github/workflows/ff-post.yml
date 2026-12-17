@@ -43,4 +43,4 @@ jobs:
         if: steps.wait.outputs.go == 'yes'
         env:
           GH_TOKEN: ${{ secrets.SOCIAL_STATS_DISPATCH }}
-        run: gh workflow run post-queue.yml -R deepalweb/social-stats -f mode=publish && echo "Started."
+        run: gh api -X POST repos/deepalweb/social-stats/actions/workflows/post-queue.yml/dispatches -f ref=main -f 'inputs[mode]=publish' && echo "Started."
