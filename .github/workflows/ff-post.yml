@@ -1,0 +1,46 @@
+name: FactFrontier post on time
+
+# When the autopilot pushes factfrontier/post-queue.json, wait until its post_after time, then start the
+# "Post FactFrontier queue" workflow in the private repo deepalweb/social-stats (it posts once, to FB + IG + YouTube).
+# A push always triggers, unlike GitHub's scheduled jobs, which are often late or skipped.
+# Needs the secret SOCIAL_STATS_DISPATCH: a fine-grained token for deepalweb/social-stats with Actions: Read and write.
+on:
+  push:
+    branches: [claude/factfrontier]
+    paths: [factfrontier/post-queue.json]
+  workflow_dispatch:
+
+concurrency:
+  group: ff-post
+  cancel-in-progress: true   # a newer queue push replaces a waiting one
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait until post_after
+        id: wait
+        run: |
+          python3 - <<'PY'
+          import json, datetime as dt, time, os
+          q = json.load(open("factfrontier/post-queue.json", encoding="utf-8"))
+          out = open(os.environ["GITHUB_OUTPUT"], "a")
+          if not (q.get("video_url") or "").strip():
+              print("Queue is empty: nothing to post."); out.write("go=no\n"); raise SystemExit
+          after = (q.get("post_after") or "").strip()
+          if after:
+              when = dt.datetime.fromisoformat(after.replace("Z", "+00:00")) + dt.timedelta(seconds=30)
+              wait = (when - dt.datetime.now(dt.timezone.utc)).total_seconds()
+              if wait > 5.5 * 3600:
+                  print(f"post_after {after} is more than 5.5 h away; leaving it to the scheduled checks."); out.write("go=no\n"); raise SystemExit
+              if wait > 0:
+                  print(f"Waiting {wait/60:.0f} min for post_after {after}"); time.sleep(wait)
+          out.write("go=yes\n")
+          PY
+      - name: Start posting in social-stats
+        if: steps.wait.outputs.go == 'yes'
+        env:
+          GH_TOKEN: ${{ secrets.SOCIAL_STATS_DISPATCH }}
+        run: gh workflow run post-queue.yml -R deepalweb/social-stats -f mode=publish && echo "Started."
