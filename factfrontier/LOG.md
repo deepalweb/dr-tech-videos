@@ -11,3 +11,4 @@
 | 07 | 2026-12-15 | Tue Your phone, explained | Why your touchscreen ignores gloves (hook + quiz A = conductive thread) | ff06-gloves.mp4 (ff/06-gloves) | 28833959256277046 (posted 16 Dec 1 PM, GitHub schedule late) | 18122538154804727 | uQMdTowQC0U (retried 16 Dec) |
 | 08 | 2026-12-16 | Wed Kitchen science | Why popcorn pops (quiz A = steam; made by hand in the local session, owner asked) | ff07-popcorn.mp4 (ff/07-popcorn) | 1839464384046853 | 18084081200476296 | yYH4OT0mjvM |
 | 09 | 2026-12-17 | Thu Your body | Why we hiccup (brief; quiz A = diaphragm) | ff08-hiccups.mp4 (ff/08-hiccups) | queued, post_after 2026-12-17T17:00:00Z | queued | queued |
+| 10 | 2026-12-18 | Fri (brief) Your house key's secret code | How a pin tumbler lock works (quiz A = a pin in the way) | ff09-key-code.mp4 (ff/09-key-code) | queued, post_after 2026-12-18T17:00:00Z | queued | queued |

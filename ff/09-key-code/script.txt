@@ -1,0 +1,11 @@
+Your house key has a secret code cut into it.
+Look at the bumps. Each one is a different height.
+Inside the lock are pairs of tiny pins, pushed down by springs.
+They block the part that turns, called the plug.
+Slide in the right key, and every bump lifts its pins.
+And here's the strange part.
+Each gap between the pins lands exactly on one line, the shear line.
+Now nothing blocks the plug, and it turns.
+A wrong key leaves just one pin in the way.
+So your key's secret code is just heights.
+Quick quiz! What stops a wrong key from turning? Comment A, for a pin in the way. Or B, for a magnet.

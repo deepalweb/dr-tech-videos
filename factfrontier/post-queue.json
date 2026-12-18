@@ -1,20 +1,20 @@
 {
- "id": "ff08-hiccups",
- "video_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff08-hiccups.mp4",
- "caption": "Quick quiz! Which muscle twitches when you hiccup? Comment A for the diaphragm, or B for the heart.\n\nA hiccup starts as a twitch of your diaphragm, the big breathing muscle under your lungs. Air rushes in, then your vocal cords snap shut. That sudden slam is the \"hic\" sound. Scientists still aren't sure what starts most hiccups.\n\n#hiccups #humanbody #science #factfrontier #didyouknow",
+ "id": "ff09-key-code",
+ "video_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff09-key-code.mp4",
+ "caption": "Quick quiz! What stops a wrong key from turning? Comment A for a pin in the way, or B for a magnet.\n\nYour key's secret code is just bump heights. Inside the lock, springs push pairs of pins down and block the plug. The right key lifts every pin gap to one line, the shear line, and the plug turns. A wrong key leaves a pin in the way.\n\n#lock #howthingswork #science #factfrontier #didyouknow",
  "quiz_answer": "A",
- "post_after": "2026-12-17T17:00:00Z",
- "thumbnail_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff08-hiccups-thumb.jpg",
+ "post_after": "2026-12-18T17:00:00Z",
+ "thumbnail_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff09-key-code-thumb.jpg",
  "youtube": {
-  "title": "Why Do We Hiccup? (The Twitch and the Slam) #shorts",
-  "description": "Why do we hiccup? A hiccup starts when your diaphragm, the big muscle under your lungs, suddenly twitches. Air rushes in, and your vocal cords snap shut. That slam makes the \"hic\" sound. Scientists still aren't sure what starts most hiccups.\n\nQuick quiz! Which muscle twitches when you hiccup? Comment A for the diaphragm, or B for the heart.\n\n#hiccups #humanbody #science #shorts",
+  "title": "Your House Key Has a Secret Code (5 Pins) #shorts",
+  "description": "How does a lock work? Your house key's secret code is just the height of its bumps. Inside a pin tumbler lock, springs push pairs of pins down so they block the plug. The right key lifts every pin gap to one line, the shear line, and the plug turns. A wrong key leaves a pin in the way.\n\nQuick quiz! What stops a wrong key from turning? Comment A for a pin in the way, or B for a magnet.\n\n#lock #howthingswork #science #shorts",
   "tags": [
-   "why do we hiccup",
-   "what causes hiccups",
-   "hiccups explained",
-   "diaphragm",
-   "vocal cords",
-   "human body facts",
+   "how does a lock work",
+   "pin tumbler lock",
+   "how keys work",
+   "lock and key",
+   "shear line",
+   "how things work",
    "science for kids"
   ]
  }
