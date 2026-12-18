@@ -1,0 +1,1 @@
+Each gap between the pins lands exactly on one line, the shear line.
