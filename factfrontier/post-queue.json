@@ -1,21 +1,21 @@
 {
- "id": "ff09-key-code",
- "video_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff09-key-code.mp4",
- "caption": "Quick quiz! What stops a wrong key from turning? Comment A for a pin in the way, or B for a magnet.\n\nYour key's secret code is just bump heights. Inside the lock, springs push pairs of pins down and block the plug. The right key lifts every pin gap to one line, the shear line, and the plug turns. A wrong key leaves a pin in the way.\n\n#lock #howthingswork #science #factfrontier #didyouknow",
+ "id": "ff10-wooden-lock",
+ "video_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff10-wooden-lock.mp4",
+ "caption": "Quick quiz! What was this ancient lock made of? Comment A for wood, or B for gold.\n\nThis lock is about 2,700 years old, and it's made of wood. It was found in the ruins of a palace at Khorsabad, in today's Iraq. Wooden pins drop into holes in a bar, and only a key with the right pegs can lift them. Your house key still uses the same idea.\n\n#ancienthistory #locks #howthingswork #historyfacts #factfrontier",
  "quiz_answer": "A",
- "post_after": "2026-12-18T17:00:00Z",
- "thumbnail_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff09-key-code-thumb.jpg",
+ "post_after": "2026-12-19T16:00:00Z",
+ "thumbnail_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff10-wooden-lock-thumb.jpg",
  "youtube": {
-  "title": "Your House Key Has a Secret Code (5 Pins) #shorts",
-  "description": "How does a lock work? Your house key's secret code is just the height of its bumps. Inside a pin tumbler lock, springs push pairs of pins down so they block the plug. The right key lifts every pin gap to one line, the shear line, and the plug turns. A wrong key leaves a pin in the way.\n\nQuick quiz! What stops a wrong key from turning? Comment A for a pin in the way, or B for a magnet.\n\n#lock #howthingswork #science #shorts",
+  "title": "This 2,700-Year-Old Lock Was Made of Wood #shorts",
+  "description": "How did ancient locks work? This wooden lock is about 2,700 years old. It was found in the ruins of a palace at Khorsabad, in today's Iraq. Wooden pins drop into holes in a bar so it can't slide, and only a key with the right pegs lifts them out of the way. Your house key still uses the same idea.\n\nQuick quiz! What was this ancient lock made of? Comment A for wood, or B for gold.\n\n#history #locks #ancienttechnology #shorts",
   "tags": [
-   "how does a lock work",
-   "pin tumbler lock",
-   "how keys work",
-   "lock and key",
-   "shear line",
-   "how things work",
-   "science for kids"
+   "ancient lock",
+   "wooden lock",
+   "history of locks",
+   "Khorsabad",
+   "how locks work",
+   "ancient technology",
+   "history facts"
   ]
  }
 }
