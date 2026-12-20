@@ -1,21 +1,21 @@
 {
- "id": "ff10-wooden-lock",
- "video_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff10-wooden-lock.mp4",
- "caption": "Quick quiz! What was this ancient lock made of? Comment A for wood, or B for gold.\n\nThis lock is about 2,700 years old, and it's made of wood. It was found in the ruins of a palace at Khorsabad, in today's Iraq. Wooden pins drop into holes in a bar, and only a key with the right pegs can lift them. Your house key still uses the same idea.\n\n#ancienthistory #locks #howthingswork #historyfacts #factfrontier",
+ "id": "ff11-fridge-heat",
+ "video_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff11-fridge-heat.mp4",
+ "caption": "Quick quiz! Where does the heat from your food go? Comment A for into your kitchen, or B for it disappears.\n\nYour fridge doesn't make cold, it moves heat. A liquid called refrigerant evaporates inside and pulls heat out of your food. A compressor squeezes the gas, which makes it hot, and coils on the back release that heat into your kitchen. That's why the back of a fridge feels warm.\n\n#howthingswork #science #fridge #kitchenscience #factfrontier",
  "quiz_answer": "A",
- "post_after": "2026-12-19T16:00:00Z",
- "thumbnail_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff10-wooden-lock-thumb.jpg",
+ "post_after": "2026-12-20T16:00:00Z",
+ "thumbnail_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff11-fridge-heat-thumb.jpg",
  "youtube": {
-  "title": "This 2,700-Year-Old Lock Was Made of Wood #shorts",
-  "description": "How did ancient locks work? This wooden lock is about 2,700 years old. It was found in the ruins of a palace at Khorsabad, in today's Iraq. Wooden pins drop into holes in a bar so it can't slide, and only a key with the right pegs lifts them out of the way. Your house key still uses the same idea.\n\nQuick quiz! What was this ancient lock made of? Comment A for wood, or B for gold.\n\n#history #locks #ancienttechnology #shorts",
+  "title": "Your Fridge Doesn't Make Cold. It Moves Heat. #shorts",
+  "description": "How does a fridge work? It doesn't make cold, it moves heat. A liquid called refrigerant evaporates inside the fridge and pulls heat out of your food. The compressor squeezes the gas, which makes it hot, and coils on the back release that heat into your kitchen. That's why the back of a fridge feels warm.\n\nQuick quiz! Where does the heat from your food go? Comment A for into your kitchen, or B for it disappears.\n\n#howthingswork #science #fridge #shorts",
   "tags": [
-   "ancient lock",
-   "wooden lock",
-   "history of locks",
-   "Khorsabad",
-   "how locks work",
-   "ancient technology",
-   "history facts"
+   "how does a fridge work",
+   "how refrigerators work",
+   "refrigerant",
+   "compressor",
+   "why is the back of my fridge warm",
+   "how things work",
+   "science for kids"
   ]
  }
 }

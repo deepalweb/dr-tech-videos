@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!-- FactFrontier ff11: your fridge moves heat. Built on the sea/ template (kid polish + spoken A/B quiz). -->
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #F8F8F8; }
+      body { font-family: "Inter", sans-serif; font-weight: 800; color: #111111; }
+      .paper { background-color: #F8F8F8; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M0 0.5H120M0.5 0V120' stroke='%23E6E6E6' stroke-width='2'/%3E%3C/svg%3E"); }
+      .warm { background-color: #FFF4D9; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M0 0.5H120M0.5 0V120' stroke='%23F1E3BD' stroke-width='2'/%3E%3C/svg%3E"), linear-gradient(#FFE9B8 0%, #FFF4D9 60%, #F8F8F8 68%); }
+      .sky { background-color: #CFEAF7; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M0 0.5H120M0.5 0V120' stroke='%23FFFFFF' stroke-opacity='.45' stroke-width='2'/%3E%3C/svg%3E"), linear-gradient(#B9E1F6 0%, #E4F4FC 62%, #F8F8F8 70%); }
+      .scene svg { filter: url(#wob); }
+      .layer, .in { position: absolute; inset: 0; }
+      .scene svg { position: absolute; left: 0; top: 0; }
+      svg text { font-family: "Inter", sans-serif; font-weight: 900; }
+      .k { stroke: #22252C; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+      .kt { stroke: #22252C; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+      .dr { stroke-dasharray: 1 1; }
+      .halo { paint-order: stroke; stroke: #F8F8F8; stroke-width: 12; stroke-linejoin: round; }
+      #caps { position: absolute; left: 0; top: 1330px; width: 1080px; height: 160px; }
+      .cap { font-weight: 900; position: absolute; left: 0; top: 0; width: 1080px; text-align: center; font-size: 84px; line-height: 1.25; opacity: 0;
+        text-shadow: 0 0 6px #F8F8F8, 0 0 12px #F8F8F8, 0 0 18px #F8F8F8; white-space: nowrap; }
+      .cap .w { color: #111111; }
+      .harm { transform-box: fill-box; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="37.5" data-width="1080" data-height="1920">
+      <svg width="0" height="0" style="position:absolute"><defs>
+        <filter id="wob" x="-1%" y="-1%" width="102%" height="102%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G" /></filter>
+        <g id="ban"><rect class="k" x="-430" y="-74" width="860" height="148" rx="28" fill="#E63B37" /><text x="0" y="22" text-anchor="middle" font-size="54" fill="#fff">YOUR FRIDGE MOVES HEAT</text></g>
+      </defs></svg>
+
+      <div id="bg" class="layer paper clip" data-start="0" data-duration="37.5" data-track-index="0"></div>
+      <div id="prog" class="layer clip" data-start="6.86" data-duration="20.1" data-track-index="4" data-track-kind="graphics" style="z-index:20">
+        <svg width="1080" height="400" viewBox="0 0 1080 400" style="position:absolute;left:0;top:0">
+          <g fill="#E8DDC0"><rect x="150" y="300" width="180" height="22" rx="11" /><rect x="350" y="300" width="180" height="22" rx="11" /><rect x="550" y="300" width="180" height="22" rx="11" /><rect x="750" y="300" width="180" height="22" rx="11" /></g>
+          <g fill="#E63B37"><rect id="pg1" x="150" y="300" width="180" height="22" rx="11" /><rect id="pg2" x="350" y="300" width="180" height="22" rx="11" /><rect id="pg3" x="550" y="300" width="180" height="22" rx="11" /><rect id="pg4" x="750" y="300" width="180" height="22" rx="11" /></g>
+        </svg>
+      </div>
+
+      <div id="caps" class="clip" data-start="0" data-duration="37.5" data-track-index="3" data-track-kind="captions" style="z-index:40"></div>
+      <audio id="vo" src="voice.wav" data-start="0" data-duration="36.65" data-track-index="2" data-volume="1"></audio>
+    </div>
+
+    <script src="assets/words.js"></script>
+    <script>
+      const END = 37.5, VEND = 36.65;
+      const SC = [[0, 3.16, "warm"], [3.16, 3.7, "warm"], [6.86, 5.58, "warm"], [12.44, 5.88, "warm"], [18.32, 2.94, "sky"], [21.26, 2.56, "warm"], [23.82, 3.14, "paper"], [26.96, 4.26, "sky"], [31.22, 6.28, "warm"]];
+      const scHost = document.createElement("div");
+      SC.forEach(([s, d, bg], i) => {
+        scHost.innerHTML += `<div id="s${i + 1}" class="layer scene clip" data-start="${s}" data-duration="${d}" data-track-index="1" data-track-kind="graphics" style="z-index:2"><div class="in ${bg}"><svg width="1080" height="1300" viewBox="0 0 1080 1300"></svg></div></div>`;
+      });
+      const bgEl = document.getElementById("bg");
+      while (scHost.firstChild) bgEl.after(scHost.lastChild);
+      const FX = [
+        ["impact-bass-1", 0.02, .25], ["whoosh-short", 0.05, .25], ["pop", 0.6, .3], ["pop", 2.0, .3],
+        ["whoosh-short", 3.12, .3], ["pop", 3.4, .3], ["pop", 4.45, .3], ["pop", 5.2, .3],
+        ["whoosh-short", 6.82, .3], ["pop", 6.95, .3], ["pop", 9.0, .3], ["pop", 10.98, .3], ["sparkle", 11.3, .2],
+        ["whoosh-short", 12.4, .3], ["pop", 12.8, .3], ["click-soft", 13.5, .4], ["pop", 13.55, .3], ["impact-bass-1", 14.9, .3], ["click-soft", 15.3, .4], ["click-soft", 15.8, .4], ["pop", 17.1, .3], ["riser", 16.9, .15],
+        ["whoosh-short", 18.28, .3], ["pop", 18.4, .3], ["pop", 19.5, .3],
+        ["whoosh-short", 21.22, .3], ["pop", 21.3, .3], ["pop", 21.95, .3], ["pop", 22.5, .3],
+        ["whoosh-short", 23.78, .3], ["pop", 24.25, .3], ["pop", 24.9, .3], ["pop", 25.5, .3], ["pop", 25.85, .3],
+        ["whoosh-short", 26.92, .3], ["pop", 27.1, .3], ["pop", 28.5, .3], ["chime", 28.6, .3], ["pop", 30.0, .3], ["error", 30.4, .2],
+        ["whoosh-short", 31.18, .3], ["pop", 31.5, .3], ["pop", 31.9, .3], ["pop", 33.59, .3], ["pop", 35.2, .3], ["click-soft", 36.1, .5], ["pop", 36.75, .3]
+      ];
+      const root = document.getElementById("root");
+      FX.forEach(([f, t, v], i) => {
+        const a = document.createElement("audio");
+        a.id = "fx" + i; a.src = "assets/sfx/" + f + ".mp3";
+        a.setAttribute("data-start", t); a.setAttribute("data-duration", 1.2); a.setAttribute("data-track-index", 7 + (i % 2)); a.setAttribute("data-volume", v);
+        root.appendChild(a);
+      });
+
+      const tag = (id, x, y, text, fill, fs = 54, rot = 0, tc = "#fff") => {
+        const w = Math.round(text.length * fs * 0.64 + 90);
+        return `<g id="${id}"><g transform="translate(${x} ${y}) rotate(${rot})"><rect class="k" x="${-w / 2}" y="${-fs * 0.95}" width="${w}" height="${fs * 1.75}" rx="${fs * 0.87}" fill="${fill}" /><text y="${fs * 0.36}" text-anchor="middle" font-size="${fs}" fill="${tc}">${text}</text></g></g>`;
+      };
+      const faceG = (cx, cy, mood) => {
+        const mouth = mood === "wow" ? `<ellipse cx="${cx}" cy="${cy + 26}" rx="10" ry="12" fill="#22252C" />`
+          : mood === "sad" ? `<path d="M${cx - 14} ${cy + 32} q14 -15 28 0" stroke="#22252C" stroke-width="5" fill="none" stroke-linecap="round" />`
+          : `<path d="M${cx - 14} ${cy + 16} q14 16 28 0" stroke="#22252C" stroke-width="5" fill="#E8453C" stroke-linecap="round" />`;
+        return `<g class="he"><ellipse cx="${cx - 24}" cy="${cy - 8}" rx="10" ry="13" fill="#22252C" /><ellipse cx="${cx + 24}" cy="${cy - 8}" rx="10" ry="13" fill="#22252C" /><circle cx="${cx - 21}" cy="${cy - 12}" r="4" fill="#fff" /><circle cx="${cx + 27}" cy="${cy - 12}" r="4" fill="#fff" /></g><circle cx="${cx - 48}" cy="${cy + 16}" r="9" fill="#E8758A" opacity=".8" /><circle cx="${cx + 48}" cy="${cy + 16}" r="9" fill="#E8758A" opacity=".8" />${mouth}`;
+      };
+      const setup = (id, html) => { document.getElementById(id).getElementsByTagName("svg")[0].innerHTML = `<g class="pz">${html}</g>`; };
+      const heroAt = (id, x, y, sc, mood, wave) => `<g transform="translate(${x} ${y}) scale(${sc})"><g id="hero${id}" class="hero" data-mood="${mood}"${wave ? ' data-wave="1"' : ""}></g></g>`;
+      const shadow = (x, y, rx) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="26" fill="#22252C" opacity=".12" />`;
+      const wave = (x, y) => `<path d="M${x} ${y} q22 -26 0 -52 q-22 -26 0 -52" stroke="#E63B37" stroke-width="9" fill="none" stroke-linecap="round" />`;
+
+      // ---- fridge cutaway (front view, everything in 0..1000 coords, shifted down 150)
+      const P1 = "M850 420 L710 405 L650 360 L590 450 L530 360 L470 450 L410 360 L350 450 L290 360 L250 405 L225 405 L225 1015 L330 1015";
+      const P2 = "M580 1015 L850 1015 L850 960 L810 920 L890 860 L810 800 L890 740 L810 680 L890 620 L810 560 L890 500 L850 460 L850 420";
+      const COLD = "#3D8BD9", HOT = "#E8453C";
+      const pipe = (d, col, extra = "", draw = true) => `<path class="${draw ? "dr " : ""}pp" d="${d}" ${draw ? 'pathLength="1"' : ""} fill="none" stroke="#22252C" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" />` +
+        `<path class="${draw ? "dr " : ""}pp" d="${d}" ${draw ? 'pathLength="1"' : ""} fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" ${extra} />`;
+      const drop = (id, x, y) => `<g id="drp${id}"><g transform="translate(${x} ${y})"><path class="k" d="M0 -44 C28 -6 34 22 0 38 C-34 22 -28 -6 0 -44 Z" fill="#7CC4F4" /><g transform="scale(.42) translate(0 8)">${faceG(0, 0, "smile")}</g></g></g>`;
+      const fridge = (id, o) => {
+        let s = `<g transform="translate(0 150)">` + shadow(480, 1118, 360);
+        s += `<rect x="785" y="440" width="130" height="540" rx="18" fill="#FFD9D2" stroke="#22252C" stroke-width="5" />`;
+        s += `<rect class="k" x="200" y="320" width="560" height="780" rx="34" fill="#EAF4FA" />`;
+        s += `<path d="M203 930 H757 V1066 Q757 1097 726 1097 H234 Q203 1097 203 1066 Z" fill="#CBD5DF" />`;
+        s += `<path d="M230 560 H730 M230 760 H730" stroke="#22252C" stroke-width="6" stroke-linecap="round" />`;
+        // food
+        s += `<g id="ap${id}"><circle class="k" cx="330" cy="515" r="44" fill="#E8453C" /><path d="M330 472 q6 -22 24 -26" stroke="#2FA866" stroke-width="8" fill="none" stroke-linecap="round" /><g transform="translate(330 520) scale(.42)">${faceG(0, 0, "smile")}</g></g>`;
+        s += `<rect class="k" x="560" y="470" width="80" height="88" rx="8" fill="#fff" /><path d="M560 500 H640" stroke="#3D8BD9" stroke-width="10" /><path class="k" d="M430 558 L520 558 L520 520 Z" fill="#FFD23F" />`;
+        s += `<rect class="k" x="290" y="684" width="76" height="74" rx="12" fill="#B9E1B0" /><ellipse class="k" cx="500" cy="730" rx="70" ry="30" fill="#F2A65A" /><rect class="k" x="590" y="668" width="70" height="90" rx="10" fill="#FFE9B8" />`;
+        // pipes
+        s += pipe(P1, COLD, "", true) + pipe(P2, COLD, "", true);
+        if (o.red) s += `<path id="p2r${id}" d="${P2}" fill="none" stroke="${HOT}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />`;
+        s += `<path class="flowp" d="${P1}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="4 30" /><path class="flowp" d="${P2}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="4 30" />`;
+        // compressor
+        s += `<g id="cmp${id}"><rect class="k" id="cmpf${id}" x="330" y="960" width="250" height="110" rx="22" fill="#9AA3B2" /><path d="M360 985 H420 M360 1005 H420 M360 1025 H420" stroke="#22252C" stroke-width="5" stroke-linecap="round" /><g transform="translate(500 1015) scale(.55)">${faceG(0, 0, "smile")}</g></g>`;
+        return s + `</g>`;
+      };
+
+      // S1 hook
+      setup("s1", shadow(540, 1170, 250) + heroAt("S1", 540, 820, 2.2, "wow") +
+        `<g id="h-heat"><g transform="translate(850 620) rotate(6)"><rect class="k" x="-170" y="-70" width="340" height="140" rx="30" fill="#FFD23F" /><text y="30" text-anchor="middle" font-size="84" fill="#E63B37">HEAT!</text></g></g>` +
+        `<g id="h-q"><text x="210" y="740" text-anchor="middle" font-size="190" fill="#3D8BD9" class="halo">?</text></g>` +
+        `<g transform="translate(540 400) rotate(-2)"><g id="h-ban"><use href="#ban" /></g></g>`);
+
+      // S2 liquid in pipes
+      setup("s2", fridge("2", {}) + `<g transform="translate(0 150)">${drop("2", 225, 700)}</g>` +
+        tag("t2a", 540, 400, "REFRIGERANT", "#3D8BD9", 58, -2) + tag("t2b", 540, 400, "FLOWS IN PIPES", "#2FA866", 56, 2));
+
+      // S3 evaporates, pulls heat out
+      const FOOD = [[330, 515], [600, 515], [500, 730], [330, 722]];
+      setup("s3", fridge("3", {}) + `<g transform="translate(0 150)">${drop("3", 225, 700)}` +
+        [0, 1, 2, 3].map(i => `<circle id="bb3_${i}" class="kt" cx="${330 + i * 100}" cy="460" r="${14 - i % 2 * 3}" fill="#fff" />`).join("") +
+        FOOD.map((f, i) => `<circle id="hd3_${i}" class="k" cx="${f[0]}" cy="${f[1] - 60}" r="15" fill="#E63B37" style="stroke-width:4" />`).join("") + `</g>` +
+        tag("t3a", 540, 400, "INSIDE THE FRIDGE", "#7A4E26", 48, -2) + tag("t3b", 540, 400, "IT EVAPORATES", "#3D8BD9", 54, 2) + tag("t3c", 540, 400, "PULLS HEAT OUT", "#E63B37", 54, -2));
+
+      // S4 compressor
+      setup("s4", fridge("4", { red: true }) + `<g transform="translate(0 150)"><g id="hum4"><text x="455" y="925" text-anchor="middle" font-size="64" fill="#7A4E26" class="halo">HUM~</text></g><g id="stm4">${wave(400, 940)}${wave(520, 940)}</g></g>` +
+        tag("t4a", 540, 400, "THE COMPRESSOR", "#9AA3B2", 54, -2) + tag("t4b", 540, 400, "THE HUMMING BOX", "#7A4E26", 50, 2) + tag("t4c", 540, 400, "SQUEEZES THE GAS", "#3D8BD9", 50, -2) + tag("t4d", 540, 400, "SQUEEZED = HOT!", "#E63B37", 54, 2));
+
+      // S5 strange part
+      setup("s5", shadow(540, 1170, 250) + heroAt("S5", 540, 830, 2.2, "wow") +
+        `<g id="q5"><text x="230" y="720" text-anchor="middle" font-size="200" fill="#E63B37" class="halo">?</text><text x="850" y="780" text-anchor="middle" font-size="150" fill="#E63B37" class="halo">?</text></g>` +
+        `<g id="strange"><g transform="translate(540 430) rotate(-2)"><rect class="k" x="-400" y="-60" width="800" height="120" rx="30" fill="#111" /><text y="28" text-anchor="middle" font-size="66" fill="#F2C230">THE STRANGE PART...</text></g></g>`);
+
+      // S6 coils on the back release heat
+      setup("s6", fridge("6", { red: true }) + `<g transform="translate(0 150)"><g id="hw6">${wave(950, 800)}${wave(985, 650)}${wave(1020, 780)}</g></g>` +
+        tag("t6a", 540, 400, "COILS ON THE BACK", "#E63B37", 50, -2) + tag("t6b", 540, 400, "HEAT INTO YOUR KITCHEN", "#E8794A", 44, 2) + tag("t6c", 540, 400, "BACK FEELS WARM", "#E63B37", 52, -2));
+
+      // S7 around again
+      const RC = [540, 830], RR = 270;
+      setup("s7", `<circle id="ring7" cx="${RC[0]}" cy="${RC[1]}" r="${RR}" fill="none" stroke="#3D8BD9" stroke-width="16" stroke-linecap="round" stroke-dasharray="40 26" />` +
+        `<g id="orb7"><g id="orbi7"><g transform="translate(540 ${RC[1] - RR})"><path class="k" d="M0 -50 C32 -6 38 26 0 44 C-38 26 -32 -6 0 -50 Z" fill="#7CC4F4" /><g transform="scale(.5) translate(0 10)">${faceG(0, 0, "smile")}</g></g></g></g>` +
+        tag("n7a", 540, RC[1] - RR - 100, "EVAPORATE", "#3D8BD9", 44, 0) + tag("n7b", 790, RC[1] + 230, "SQUEEZE", "#E8794A", 44, 0) + tag("n7c", 290, RC[1] + 230, "RELEASE", "#E63B37", 44, 0) +
+        `<g id="again7"><text x="540" y="810" text-anchor="middle" font-size="96" fill="#E63B37" class="halo">OVER</text><text x="540" y="910" text-anchor="middle" font-size="96" fill="#E63B37" class="halo">&amp; OVER</text></g>`);
+
+      // S8 payoff
+      setup("s8", shadow(500, 1160, 200) + heroAt("S8", 500, 990, 1.5, "smile", true) +
+        `<g id="hw8">${wave(800, 1000)}${wave(850, 940)}</g>` +
+        tag("pm", 540, 440, "HEAT MOVER", "#2FA866", 78, -2) +
+        tag("pc", 540, 620, "COLD MAKER", "#8A94A3", 64, 2) + `<g id="x8" stroke="#E63B37" stroke-width="14" stroke-linecap="round"><path d="M260 625 L820 600" /></g>`);
+
+      // S9 quiz + loop banner
+      setup("s9", shadow(230, 1210, 95) + heroAt("S9", 230, 1085, 0.72, "smile", true) +
+        `<g id="ask"><path class="k" d="M150 400 H930 Q960 400 960 430 V870 Q960 900 930 900 H600 L540 955 L520 900 H150 Q120 900 120 870 V430 Q120 400 150 400 Z" fill="#fff" />
+          <text x="540" y="480" text-anchor="middle" font-size="54" fill="#111">WHERE DOES THE HEAT</text>
+          <text x="540" y="545" text-anchor="middle" font-size="54" fill="#111">FROM YOUR FOOD GO?</text>
+          <g id="optA"><rect class="k" x="170" y="590" width="740" height="104" rx="52" fill="#3D8BD9" /><circle class="k" cx="232" cy="642" r="40" fill="#fff" /><text x="232" y="662" text-anchor="middle" font-size="54" fill="#111">A</text><text x="590" y="660" text-anchor="middle" font-size="46" fill="#fff">INTO YOUR KITCHEN</text></g>
+          <g id="optB"><rect class="k" x="170" y="715" width="740" height="104" rx="52" fill="#F28C28" /><circle class="k" cx="232" cy="767" r="40" fill="#fff" /><text x="232" y="787" text-anchor="middle" font-size="54" fill="#111">B</text><text x="590" y="785" text-anchor="middle" font-size="46" fill="#fff">IT DISAPPEARS</text></g>
+          <text id="cab" style="opacity:0" x="540" y="872" text-anchor="middle" font-size="42" fill="#E63B37">COMMENT A OR B</text></g>
+        <g id="follow"><rect class="k" x="320" y="1215" width="560" height="90" rx="45" fill="#111" /><text x="600" y="1274" text-anchor="middle" font-size="44" fill="#F2C230">FOLLOW FACTFRONTIER</text></g>
+        <g transform="translate(540 400) rotate(-2)"><g id="e-ban"><use href="#ban" /></g></g>`);
+
+      // hero: a fridge with a face
+      document.querySelectorAll(".hero").forEach(h => {
+        const mood = h.dataset.mood;
+        h.innerHTML = `<g class="hb">
+          <path d="M-92 30 q-30 8 -34 40" stroke="#22252C" stroke-width="7" fill="none" stroke-linecap="round" />
+          <g class="harm"><path d="M92 20 q30 -8 36 -42" stroke="#22252C" stroke-width="7" fill="none" stroke-linecap="round" /></g>
+          <rect class="k" x="-70" y="164" width="44" height="22" rx="8" fill="#9AA3B2" /><rect class="k" x="26" y="164" width="44" height="22" rx="8" fill="#9AA3B2" />
+          <rect class="k" x="-92" y="-150" width="184" height="320" rx="30" fill="#DCEFFA" />
+          <path d="M-92 -20 H92" stroke="#22252C" stroke-width="6" />
+          <rect x="62" y="-110" width="12" height="62" rx="6" fill="#9AA3B2" stroke="#22252C" stroke-width="4" /><rect x="62" y="0" width="12" height="70" rx="6" fill="#9AA3B2" stroke="#22252C" stroke-width="4" />
+          <path d="M-70 -128 q4 -12 30 -14" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" />
+          ${faceG(-6, -78, mood)}
+        </g>`;
+      });
+
+      // ---- captions: up to 3 words, the spoken word turns red
+      const FIX = { "doesnt": "doesn't", "heres": "here's", "thats": "that's" };
+      const W = window.WORDS.map(w => [FIX[w[0]] || w[0], w[1], w[2]]), cues = [];
+      let g = [];
+      W.forEach((w, i) => {
+        g.push(w);
+        const nx = W[i + 1], len = g.map(x => x[0]).join(" ").length;
+        if (!nx || g.length === 3 || nx[1] - w[2] > 0.2 || len + nx[0].length + 1 > 18) { cues.push(g); g = []; }
+      });
+      const capHost = document.getElementById("caps");
+      cues.forEach((c, i) => {
+        const el = document.createElement("div");
+        el.className = "cap"; el.id = "cap" + i;
+        el.innerHTML = c.map((w, j) => `<span class="w" id="cap${i}w${j}">${w[0]}</span>`).join(" ");
+        capHost.appendChild(el);
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const pop = (sel, t, d = 0.35) => tl.fromTo(sel, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: d, ease: "back.out(2)" }, t);
+      const show = (sel, t, d = 0.25) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d }, t);
+      const hide = (sel, t, d = 0.12) => tl.to(sel, { opacity: 0, duration: d }, t);
+      const hold = (sel) => tl.set(sel, { opacity: 0 }, 0);
+      const swap = (a, b, t) => { hold(b); hide(a, t); tl.fromTo(b, { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, t); };
+
+      SC.forEach(([s, d], i) => {
+        const id = "s" + (i + 1);
+        if (s > 0) tl.fromTo(`#${id} .in`, { x: 180, scale: 1.05, transformOrigin: "50% 40%" }, { x: 0, scale: 1, duration: 0.3, ease: "power3.out" }, s);
+        tl.fromTo(`#${id} .pz`, { scale: 1 }, { scale: 1.04, svgOrigin: "540 800", duration: d, ease: "none" }, s);
+      });
+
+      // ambient life
+      tl.fromTo(".hb", { scaleY: 1, scaleX: 1, transformOrigin: "50% 100%" }, { scaleY: 1.05, scaleX: 0.97, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: Math.ceil(END / 0.6) }, 0);
+      for (let b = 1.1; b < END; b += 2.6) tl.fromTo(".he", { scaleY: 1, transformOrigin: "50% 50%" }, { scaleY: 0.1, duration: 0.07, yoyo: true, repeat: 1, immediateRender: false }, b);
+      tl.fromTo("[data-wave] .harm", { rotation: -10, transformOrigin: "0% 100%" }, { rotation: 22, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: Math.ceil(END / 0.3) }, 0);
+      tl.fromTo(".flowp", { strokeDashoffset: 0 }, { strokeDashoffset: -68, duration: 1, ease: "none", repeat: Math.ceil(END) }, 0);
+
+      // S1 HOOK
+      tl.fromTo("#h-ban", { scale: 1.15, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, ease: "power2.out" }, 0);
+      tl.fromTo("#heroS1", { y: -260, scale: 0.6, transformOrigin: "50% 50%" }, { y: 0, scale: 1, duration: 0.5, ease: "bounce.out" }, 0);
+      pop("#h-q", 0.6, 0.4);
+      tl.to("#h-q", { rotation: 8, transformOrigin: "50% 80%", duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 5 }, 1.0);
+      pop("#h-heat", 2.0, 0.3);
+      tl.to("#heroS1", { y: -50, duration: 0.12, ease: "power2.out", yoyo: true, repeat: 1 }, 2.0);
+
+      // progress
+      tl.fromTo("#pg1, #pg2, #pg3, #pg4", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 0, duration: 0.01 }, 6.86);
+      tl.to("#pg1", { scaleX: 1, duration: 0.5, ease: "power2.out" }, 6.95);
+      tl.to("#pg2", { scaleX: 1, duration: 0.5, ease: "power2.out" }, 12.5);
+      tl.to("#pg3", { scaleX: 1, duration: 0.5, ease: "power2.out" }, 21.3);
+      tl.to("#pg4", { scaleX: 1, duration: 0.5, ease: "power2.out" }, 23.9);
+
+      // S2 PIPES
+      hold("#t2b"); hold("#s2 .flowp"); hold("#drp2");
+      tl.fromTo("#s2 .dr", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.4, ease: "power1.inOut" }, 3.25);
+      pop("#t2a", 4.4, 0.3);
+      show("#drp2", 4.5, 0.2);
+      tl.fromTo("#drp2", { y: -120 }, { y: 150, duration: 1.0, ease: "sine.inOut", yoyo: true, repeat: 3 }, 4.5);
+      show("#s2 .flowp", 4.9, 0.2);
+      swap("#t2a", "#t2b", 5.2);
+
+      // S3 EVAPORATES, PULLS HEAT
+      hold("#t3b"); hold("#t3c"); hold("#drp3"); hold("#s3 [id^=hd3_]"); hold("#s3 [id^=bb3_]");
+      pop("#t3a", 6.95, 0.3);
+      show("#drp3", 7.0, 0.2);
+      tl.fromTo("#drp3", { y: -120 }, { y: 150, duration: 1.0, ease: "sine.inOut", yoyo: true, repeat: 4 }, 7.0);
+      swap("#t3a", "#t3b", 9.0);
+      [0, 1, 2, 3].forEach(i => { show(`#bb3_${i}`, 9.1 + i * 0.1, 0.1); tl.to(`#bb3_${i}`, { y: -50, opacity: 0, duration: 0.8, ease: "power1.out", repeat: 2, immediateRender: false }, 9.4 + i * 0.15); });
+      swap("#t3b", "#t3c", 10.98);
+      FOOD.forEach((f, i) => {
+        show(`#hd3_${i}`, 11.0 + i * 0.12, 0.1);
+        tl.to(`#hd3_${i}`, { x: 480 - f[0], y: 405 - (f[1] - 60), duration: 0.9, ease: "power2.in", immediateRender: false }, 11.1 + i * 0.12);
+        hide(`#hd3_${i}`, 12.0 + i * 0.1, 0.1);
+      });
+
+      // S4 COMPRESSOR
+      hold("#t4b"); hold("#t4c"); hold("#t4d"); hold("#hum4"); hold("#stm4"); hold("#p2r4");
+      pop("#t4a", 12.6, 0.3);
+      swap("#t4a", "#t4b", 13.45);
+      pop("#hum4", 13.5, 0.3);
+      tl.fromTo("#cmp4", { x: 0 }, { x: 5, duration: 0.05, yoyo: true, repeat: 40, ease: "none", immediateRender: false }, 13.5);
+      swap("#t4b", "#t4c", 14.9); hide("#hum4", 14.9);
+      tl.to("#cmp4", { scaleY: 0.84, svgOrigin: "455 1015", duration: 0.25, yoyo: true, repeat: 5, ease: "sine.inOut" }, 14.95);
+      swap("#t4c", "#t4d", 17.1);
+      tl.to("#cmpf4", { attr: { fill: "#E8453C" }, duration: 0.4 }, 17.2);
+      show("#p2r4", 17.3, 0.5);
+      show("#stm4", 17.6, 0.2);
+      tl.fromTo("#stm4 path", { y: 0 }, { y: -30, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 3, immediateRender: false }, 17.6);
+
+      // S5 STRANGE
+      tl.fromTo("#heroS5", { y: 40, scale: .9, transformOrigin: "50% 50%" }, { y: 0, scale: 1, duration: 0.4, ease: "back.out(2)" }, 18.32);
+      pop("#strange", 18.9, 0.3);
+      pop("#q5 text", 19.5, 0.3);
+
+      // S6 COILS
+      hold("#t6b"); hold("#t6c");
+      pop("#t6a", 21.3, 0.3);
+      tl.fromTo("#hw6 path", { opacity: 0, y: 20 }, { opacity: 1, y: -30, duration: 0.7, ease: "none", repeat: 4, stagger: 0.18, immediateRender: true }, 21.8);
+      swap("#t6a", "#t6b", 21.95);
+      swap("#t6b", "#t6c", 22.5);
+
+      // S7 LOOP
+      hold("#n7b"); hold("#n7c"); hold("#again7");
+      tl.fromTo("#ring7", { strokeDashoffset: 0 }, { strokeDashoffset: -460, duration: 3.1, ease: "none" }, 23.82);
+      tl.fromTo("#orb7", { rotation: 0, svgOrigin: "540 830" }, { rotation: 360, svgOrigin: "540 830", duration: 3.1, ease: "none" }, 23.82);
+      tl.fromTo("#orbi7", { rotation: 0, svgOrigin: "540 560" }, { rotation: -360, svgOrigin: "540 560", duration: 3.1, ease: "none" }, 23.82);
+      pop("#n7a", 23.95, 0.3); show("#n7b", 24.9, 0.1); pop("#n7b", 24.9, 0.3); show("#n7c", 25.5, 0.1); pop("#n7c", 25.5, 0.3);
+      show("#again7", 25.85, 0.1); pop("#again7", 25.85, 0.3);
+
+      // S8 PAYOFF
+      hold("#pm"); hold("#pc"); hold("#x8");
+      tl.fromTo("#heroS8", { y: 40, scale: .9, transformOrigin: "50% 50%" }, { y: 0, scale: 1, duration: 0.4, ease: "back.out(2)" }, 26.98);
+      tl.fromTo("#hw8 path", { opacity: 0, y: 10 }, { opacity: 1, y: -30, duration: 0.7, ease: "none", repeat: 5, stagger: 0.2 }, 27.5);
+      show("#pm", 28.5, 0.1); pop("#pm", 28.5, 0.3);
+      show("#pc", 30.0, 0.1); pop("#pc", 30.0, 0.3);
+      show("#x8", 30.4, 0.1); pop("#x8", 30.4, 0.25);
+
+      // S9 QUIZ + loop
+      pop("#ask", 31.4, 0.35); pop("#follow", 31.8, 0.3);
+      pop("#heroS9", 31.5, 0.4);
+      pop("#optA", 33.59, 0.3); pop("#optB", 35.2, 0.3);
+      show("#cab", 36.1, 0.15); tl.fromTo("#cab", { scale: 1, transformOrigin: "50% 50%" }, { scale: 1.1, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 1 }, 36.2);
+      tl.set("#e-ban", { opacity: 0 }, 0);
+      tl.to("#ask, #follow", { opacity: 0, duration: 0.12 }, 36.7);
+      tl.fromTo("#e-ban", { opacity: 0, scale: 1.15, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.15, ease: "power2.out", immediateRender: false }, 36.7);
+
+      // ---- captions
+      cues.forEach((c, i) => {
+        const start = i === 0 ? 0 : c[0][1];
+        const end = i < cues.length - 1 ? cues[i + 1][0][1] : VEND;
+        tl.fromTo("#cap" + i, { opacity: 0, scale: 0.92, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, start);
+        tl.set("#cap" + i, { opacity: 0 }, end);
+        c.forEach((w, j) => {
+          const wEnd = j < c.length - 1 ? c[j + 1][1] : end;
+          tl.set(`#cap${i}w${j}`, { color: "#E63B37" }, Math.max(start, w[1])).set(`#cap${i}w${j}`, { color: "#111111" }, wEnd);
+        });
+      });
+
+      tl.set({}, {}, END);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
