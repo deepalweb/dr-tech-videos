@@ -32,7 +32,8 @@ Tips/how-to posts beat plain promos. Opuscar style guides: `opuscar-styles/` (in
 Owner-facing guide: `HOW-TO-MAKE-VIDEOS.md` (update it too when the owner's steps change).
 **This repo is the one home of the video-style skills (owner, 2026-12-21).** The owner uses it from every device and improves the
 style here continuously: whenever the owner changes a rule, likes or rejects a look, or a video teaches something, write it into the
-matching skill / style file in the same session, commit and push, so the next session on any device starts from it.
+matching skill / style file in the same session, commit and push, then merge it into `main` without asking (owner, 2026-12-21)
+so the next session on any device starts from it.
 
 ## Workflow for a new video (keep it cheap: fewer rounds)
 1. Idea → 3 storylines (only if asked) → script (~100 words ≈ 35–40 s) → user approves.
