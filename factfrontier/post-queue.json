@@ -1,19 +1,19 @@
 {
- "id": "ff11-fridge-heat",
- "video_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff11-fridge-heat.mp4",
- "caption": "Quick quiz! Where does the heat from your food go? Comment A for into your kitchen, or B for it disappears.\n\nYour fridge doesn't make cold, it moves heat. A liquid called refrigerant evaporates inside and pulls heat out of your food. A compressor squeezes the gas, which makes it hot, and coils on the back release that heat into your kitchen. That's why the back of a fridge feels warm.\n\n#howthingswork #science #fridge #kitchenscience #factfrontier",
+ "id": "ff12-balloon",
+ "video_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff12-balloon.mp4",
+ "caption": "Quick quiz! What happens to most balloons high up? Comment A for they pop, or B for they float to space.\n\nWhere does a lost balloon actually go? Helium lifts it up, the thinner air lets it swell, and it stretches too far and pops. The pieces fall back down as litter, and turtles and seabirds can mistake them for food.\n\n#howthingswork #science #balloon #factfrontier #didyouknow",
  "quiz_answer": "A",
- "post_after": "2026-12-20T16:00:00Z",
- "thumbnail_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff11-fridge-heat-thumb.jpg",
+ "post_after": "2026-12-21T17:00:00Z",
+ "thumbnail_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff12-balloon-thumb.jpg",
  "youtube": {
-  "title": "Your Fridge Doesn't Make Cold. It Moves Heat. #shorts",
-  "description": "How does a fridge work? It doesn't make cold, it moves heat. A liquid called refrigerant evaporates inside the fridge and pulls heat out of your food. The compressor squeezes the gas, which makes it hot, and coils on the back release that heat into your kitchen. That's why the back of a fridge feels warm.\n\nQuick quiz! Where does the heat from your food go? Comment A for into your kitchen, or B for it disappears.\n\n#howthingswork #science #fridge #shorts",
+  "title": "Where Does a Lost Balloon Actually Go? #shorts",
+  "description": "Where does a lost helium balloon go? It floats up, the air gets thinner so it swells, and it stretches too far and pops. Most pieces fall back down as litter, and turtles and seabirds can mistake them for food.\n\nQuick quiz! What happens to most balloons high up? Comment A for they pop, or B for they float to space.\n\n#howthingswork #science #balloon #shorts",
   "tags": [
-   "how does a fridge work",
-   "how refrigerators work",
-   "refrigerant",
-   "compressor",
-   "why is the back of my fridge warm",
+   "where do lost balloons go",
+   "what happens to a helium balloon",
+   "why do balloons pop high up",
+   "helium balloon",
+   "balloon litter",
    "how things work",
    "science for kids"
   ]
