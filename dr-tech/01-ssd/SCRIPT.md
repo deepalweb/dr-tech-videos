@@ -1,5 +1,5 @@
 # DR TECH 01 — "Laptop slow? Don't buy a new one yet." (SSD upgrade)
-Style: **Cartoon** (vishwa-denuma/CARTOON-STYLE.md, template vishwa-denuma/01-ship-cartoon/). Sinhala voice (owner makes it in Google AI Studio). About 30–40 s. Tip first, service second.
+Style: **Cartoon** (cartoon-2d/STYLE.md, template vishwa-denuma/01-ship-cartoon/). Sinhala voice (owner makes it in Google AI Studio). About 30–40 s. Tip first, service second.
 Facts: older/budget laptops often have a spinning hard disk (HDD); an SSD has no moving parts and is much faster, so boot and
 app-open times usually drop a lot; Task Manager → Performance/Processes shows Disk at 100% when the disk is the bottleneck;
 cloning moves Windows and files across. No prices or "10× faster" claims.

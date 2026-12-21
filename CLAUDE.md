@@ -6,10 +6,10 @@ New PC? Run `setup.ps1` once (see README.md).
 ## Channels (owner: DR TECH, Pita Kotte, Sri Lanka; audience speaks Sinhala)
 | Channel | What | Style to use |
 |---|---|---|
-| FB `drtechserviceslk` + TikTok `@drtechservices` + YouTube `@drtechlk` Shorts | Home/on-site IT repair, laptops, printers, Azure for SMEs. Goal: calls/WhatsApp leads | **Cartoon drawn in code** (`vishwa-denuma/CARTOON-STYLE.md`, owner's pick Dec 2026; Line-Art Cutaway rejected); Sinhala voice; end card DR TECH · 076 084 6996 · WhatsApp. Ideas: `dr-tech/IDEAS.md` |
+| FB `drtechserviceslk` + TikTok `@drtechservices` + YouTube `@drtechlk` Shorts | Home/on-site IT repair, laptops, printers, Azure for SMEs. Goal: calls/WhatsApp leads | **Cartoon drawn in code** (`cartoon-2d/STYLE.md`, owner's pick Dec 2026; Line-Art Cutaway rejected); Sinhala voice; end card DR TECH · 076 084 6996 · WhatsApp. Ideas: `dr-tech/IDEAS.md` |
 | TikTok `@drtechai` | AI & digital-growth tips (best post: TikTok-ads tip, ~10× others) | **Dark Tech Keynote** or the dark Myth-or-Fact look |
 | FB `vishwalokayai` "විශ්ව ලෝකය AI Stories" | Sinhala horror / facts / strange stories | Horror: Liminal Found Footage or Woodcut; facts/explainers: **Grid-Paper Sinhala Explainer** (`GRID-EXPLAINER-STYLE.md`, main style) or Halftone Dossier; folk tales: Shadow Puppetry or Red Paper-cut. No copyrighted characters (Marvel etc.) |
-| same page, **Vishwa Denuma** series | "How things work" + local-angle knowledge, 30–40 s | **Cartoon style drawn in code** (`vishwa-denuma/CARTOON-STYLE.md`, mascot Denu); template `vishwa-denuma/01-ship-cartoon/`. Reference page: `vishwa-denuma/REFERENCE-onnaithin.md` |
+| same page, **Vishwa Denuma** series | "How things work" + local-angle knowledge, 30–40 s | **Cartoon style drawn in code** (`cartoon-2d/STYLE.md`, mascot Denu); template `vishwa-denuma/01-ship-cartoon/`. Reference page: `vishwa-denuma/REFERENCE-onnaithin.md` |
 | FB + YouTube Shorts **FactFrontier** (new, Dec 2026) | English educational facts and explainers (science, history, tech) for a global audience | **English voice** (Kokoro `am_michael`, the `water-en/` pipeline, captions ≤ 3 words). Style by category, as below: Science → Grid-Paper, History → Halftone Dossier, Tech → Line-Art Cutaway. No Sinhala and no DR TECH end card. **Pick only topics that simple 2D animation can explain** (see the topic rule under Workflow). Template: **`sea/`** (kid polish + spoken A/B quiz, 2026-12-15). Posts and comment replies through `deepalweb/social-stats` (see `post-video`): FB Page `899799816550720`, Instagram `factfrontiervlog`, YouTube channel `UC6DSZPK3fJ8uogUdx1sx_Lw` |
 **Educational explainers: style by category** (owner's choice, Dec 2026): History → Halftone Dossier (`sigiriya/`, "CASE nnn" series),
 Science → Grid-Paper (`water/`, `style-tests/sci`), Technology → Line-Art Cutaway (`style-tests/tech`).
@@ -18,6 +18,9 @@ only where it fits: DR TECH tips/humour and light "what if" stories. Never for H
 Tips/how-to posts beat plain promos. Opuscar style guides: `opuscar-styles/` (index in its README).
 
 ## Folder map
+- **Two cartoon styles, two folders (owner, 2026-12-21):** `cartoon-2d/` (flat cartoon with outlines; DR TECH and Vishwa Denuma use it)
+  and `cartoon-3d/` (soft toy/clay 3D look, drawn in SVG/CSS, no WebGL). Each has `STYLE.md` (the rules + change log) and a README with its templates.
+  Every style change goes into the matching `STYLE.md`; keep the two looks apart. Use 3D only when the owner asks for it.
 - `CHANNEL-STYLE.md` — the Line-Art Cutaway rules for vertical video (palette, type, layout, motion, sound).
 - `GRID-EXPLAINER-STYLE.md` — Grid-Paper Sinhala Explainer (hand-drawn world + travelling camera + 2-word red-highlight captions), reverse-engineered from a reference page; copy the grammar, never their content.
 - `charge-cutaway/` — **template to copy for new DR TECH videos** (video 1 in Cutaway style).

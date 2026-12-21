@@ -1,6 +1,6 @@
 # Vishwa Denuma (විශ්ව දැනුම) — "How things work" series
 Page: විශ්ව ලෝකය AI Stories (Facebook). Voice: English first (free Kokoro); Sinhala later.
-Style: **cartoon, drawn in code** (`CARTOON-STYLE.md`, mascot Denu, yellow marker = the key word / the force). Template: `01-ship-cartoon/`.
+Style: **cartoon, drawn in code** (`../cartoon-2d/STYLE.md`, mascot Denu, yellow marker = the key word / the force). Template: `01-ship-cartoon/`.
 (Line-Art Cutaway was tried for 01 and rejected as too plain.)
 Length: 30–40 s. Shape: question hook → the one mechanism, drawn → one surprising fact → one-line answer → "Follow for more".
 

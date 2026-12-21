@@ -1,4 +1,5 @@
-# Vishwa Denuma cartoon style (our own, drawn in code)
+# 2D cartoon style (our own, drawn in code)
+Used by DR TECH and the Vishwa Denuma series. Its sister style is `cartoon-3d/` (3D look); keep the two apart.
 Same genre as popular Sinhala explainer pages (flat cartoon, local hook), but our own identity: no copied characters, colours or covers.
 
 ## Look

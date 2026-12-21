@@ -16,8 +16,9 @@ CLI = `node ~/.claude/skills/hyperframes/scripts/plugin-cli.mjs <command>`, run 
 | History ("CASE nnn" series) | විශ්ව ලෝකය AI Stories | Halftone Dossier | `sigiriya/` |
 | Science / how things work | විශ්ව ලෝකය AI Stories | Grid-Paper explainer (`GRID-EXPLAINER-STYLE.md`) | `water/` |
 | Technology explainer | either | Line-Art Cutaway (`CHANNEL-STYLE.md`) | `style-tests/tech/`, `charge-cutaway/` |
-| DR TECH service/tip (leads) | DR TECH | Line-Art Cutaway + phone/WhatsApp end card | `charge-cutaway/` |
-| Vishwa Denuma kids' "how things work" | විශ්ව ලෝකය | Cartoon, mascot Denu | `vishwa-denuma/01-ship-cartoon/` |
+| DR TECH service/tip (leads) | DR TECH | **2D cartoon** (`cartoon-2d/STYLE.md`) + phone/WhatsApp end card | `dr-tech/01-ssd/` |
+| Vishwa Denuma kids' "how things work" | විශ්ව ලෝකය | **2D cartoon** (`cartoon-2d/STYLE.md`), mascot Denu | `vishwa-denuma/01-ship-cartoon/` |
+| Any video the owner wants in **3D cartoon** | as asked | 3D-look cartoon (`cartoon-3d/STYLE.md`) | none yet: the first one becomes the template |
 | Horror | විශ්ව ලෝකය | Liminal Found Footage / Woodcut | none yet |
 | Funny tip, light "what if" story | either | **Stickman**, your call | none yet (draw in SVG) |
 | **FactFrontier** English short (science, body, tech, "where does it go?") | FactFrontier | Kid-friendly polish on the category style: hero character with a face, faces on objects, sky/warm backgrounds, `#wob`, `#22252C` 6 px outlines, whip-slides, progress bar | **`sea/`** (official template since 2026-12-15) |
