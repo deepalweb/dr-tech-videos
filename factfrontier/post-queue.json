@@ -1,21 +1,13 @@
 {
- "id": "ff12-balloon",
- "video_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff12-balloon.mp4",
- "caption": "Quick quiz! What happens to most balloons high up? Comment A for they pop, or B for they float to space.\n\nWhere does a lost balloon actually go? Helium lifts it up, the thinner air lets it swell, and it stretches too far and pops. The pieces fall back down as litter, and turtles and seabirds can mistake them for food.\n\n#howthingswork #science #balloon #factfrontier #didyouknow",
+ "id": "ff13-phone-heat",
+ "video_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff13-phone-heat.mp4",
+ "caption": "Quick quiz! What does heat do to a battery? A: it wears it out faster / B: it makes it stronger.\n\nWhy does heat kill your phone battery? Heat speeds up the chemical wear inside a lithium-ion battery, so it slowly holds less charge. Apple says air above 95°F (35°C) can permanently cut battery capacity. Keep your phone out of hot cars and direct sun.\n\n#howthingswork #science #phonebattery #factfrontier #didyouknow",
  "quiz_answer": "A",
- "post_after": "2026-12-21T17:00:00Z",
- "thumbnail_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff12-balloon-thumb.jpg",
+ "post_after": "2026-12-22T17:00:00Z",
+ "thumbnail_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff13-phone-heat-thumb.jpg",
  "youtube": {
-  "title": "Where Does a Lost Balloon Actually Go? #shorts",
-  "description": "Where does a lost helium balloon go? It floats up, the air gets thinner so it swells, and it stretches too far and pops. Most pieces fall back down as litter, and turtles and seabirds can mistake them for food.\n\nQuick quiz! What happens to most balloons high up? Comment A for they pop, or B for they float to space.\n\n#howthingswork #science #balloon #shorts",
-  "tags": [
-   "where do lost balloons go",
-   "what happens to a helium balloon",
-   "why do balloons pop high up",
-   "helium balloon",
-   "balloon litter",
-   "how things work",
-   "science for kids"
-  ]
+  "title": "Why Does Heat Kill Your Phone Battery? #shorts",
+  "description": "Why does heat kill your phone battery? Heat speeds up the chemical wear inside a lithium-ion battery, so it slowly holds less charge. Apple says air above 95°F (35°C) can permanently cut battery capacity. Keep your phone out of hot cars and direct sun.\n\nQuick quiz! What does heat do to a battery? A: it wears it out faster / B: it makes it stronger.\n\n#howthingswork #phonebattery #shorts",
+  "tags": ["why does heat kill phone battery","phone battery heat","hot car phone battery","lithium-ion battery heat","phone overheating","battery health","how things work"]
  }
 }

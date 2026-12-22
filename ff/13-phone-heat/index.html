@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!-- FactFrontier ff13: heat vs phone battery. Built on the sea/ template (kid polish + spoken A/B quiz). -->
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #F8F8F8; }
+      body { font-family: "Inter", sans-serif; font-weight: 800; color: #111111; }
+      .paper { background-color: #F8F8F8; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M0 0.5H120M0.5 0V120' stroke='%23E6E6E6' stroke-width='2'/%3E%3C/svg%3E"); }
+      .warm { background-color: #FFF4D9; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M0 0.5H120M0.5 0V120' stroke='%23F1E3BD' stroke-width='2'/%3E%3C/svg%3E"), linear-gradient(#FFE9B8 0%, #FFF4D9 60%, #F8F8F8 68%); }
+      .sky { background-color: #CFEAF7; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M0 0.5H120M0.5 0V120' stroke='%23FFFFFF' stroke-opacity='.45' stroke-width='2'/%3E%3C/svg%3E"), linear-gradient(#B9E1F6 0%, #E4F4FC 62%, #F8F8F8 70%); }
+      .scene svg { filter: url(#wob); }
+      .layer, .in { position: absolute; inset: 0; }
+      .scene svg { position: absolute; left: 0; top: 0; }
+      svg text { font-family: "Inter", sans-serif; font-weight: 900; }
+      .k { stroke: #22252C; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+      .kt { stroke: #22252C; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+      .dr { stroke-dasharray: 1 1; }
+      .halo { paint-order: stroke; stroke: #F8F8F8; stroke-width: 12; stroke-linejoin: round; }
+      #caps { position: absolute; left: 0; top: 1330px; width: 1080px; height: 160px; }
+      .cap { font-weight: 900; position: absolute; left: 0; top: 0; width: 1080px; text-align: center; font-size: 84px; line-height: 1.25; opacity: 0;
+        text-shadow: 0 0 6px #F8F8F8, 0 0 12px #F8F8F8, 0 0 18px #F8F8F8; white-space: nowrap; }
+      .cap .w { color: #111111; }
+      .harm { transform-box: fill-box; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="37.4" data-width="1080" data-height="1920">
+      <svg width="0" height="0" style="position:absolute"><defs>
+        <filter id="wob" x="-1%" y="-1%" width="102%" height="102%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G" /></filter>
+        <g id="ban"><rect class="k" x="-430" y="-74" width="860" height="148" rx="28" fill="#E63B37" /><text x="0" y="22" text-anchor="middle" font-size="54" fill="#fff">HEAT VS BATTERY</text></g>
+      </defs></svg>
+
+      <div id="bg" class="layer paper clip" data-start="0" data-duration="37.4" data-track-index="0"></div>
+      <div id="prog" class="layer clip" data-start="7.5" data-duration="21.4" data-track-index="4" data-track-kind="graphics" style="z-index:20">
+        <svg width="1080" height="400" viewBox="0 0 1080 400" style="position:absolute;left:0;top:0">
+          <g fill="#E8DDC0"><rect x="150" y="300" width="180" height="22" rx="11" /><rect x="350" y="300" width="180" height="22" rx="11" /><rect x="550" y="300" width="180" height="22" rx="11" /><rect x="750" y="300" width="180" height="22" rx="11" /></g>
+          <g fill="#E63B37"><rect id="pg1" x="150" y="300" width="180" height="22" rx="11" /><rect id="pg2" x="350" y="300" width="180" height="22" rx="11" /><rect id="pg3" x="550" y="300" width="180" height="22" rx="11" /><rect id="pg4" x="750" y="300" width="180" height="22" rx="11" /></g>
+        </svg>
+      </div>
+
+      <div id="caps" class="clip" data-start="0" data-duration="37.4" data-track-index="3" data-track-kind="captions" style="z-index:40"></div>
+      <audio id="vo" src="voice.wav" data-start="0" data-duration="36.58" data-track-index="2" data-volume="1"></audio>
+    </div>
+
+    <script src="assets/words.js"></script>
+    <script>
+      const END = 37.4, VEND = 36.58;
+      const SC = [[0, 2.2, "sky"], [2.2, 2.74, "sky"], [4.94, 2.72, "warm"], [7.66, 3.14, "warm"], [10.8, 2.96, "warm"], [13.76, 7.62, "sky"], [21.38, 1.88, "warm"], [23.26, 3.44, "sky"], [26.7, 3.32, "warm"], [30.02, 7.38, "warm"]];
+      const scHost = document.createElement("div");
+      SC.forEach(([s, d, bg], i) => {
+        scHost.innerHTML += `<div id="s${i + 1}" class="layer scene clip" data-start="${s}" data-duration="${d}" data-track-index="1" data-track-kind="graphics" style="z-index:2"><div class="in ${bg}"><svg width="1080" height="1300" viewBox="0 0 1080 1300"></svg></div></div>`;
+      });
+      const bgEl = document.getElementById("bg");
+      while (scHost.firstChild) bgEl.after(scHost.lastChild);
+      const FX = [["impact-bass-1", 0.02, 0.25], ["whoosh-short", 0.05, 0.25], ["pop", 0.6, 0.3], ["pop", 1.5, 0.3], ["whoosh-short", 2.16, 0.3], ["pop", 2.4, 0.3], ["pop", 3.4, 0.3], ["whoosh-short", 4.9, 0.3], ["pop", 5.1, 0.3], ["pop", 6.2, 0.3], ["whoosh-short", 7.62, 0.3], ["pop", 7.8, 0.3], ["pop", 9.2, 0.3], ["whoosh-short", 10.76, 0.3], ["pop", 10.9, 0.3], ["pop", 12.3, 0.3], ["whoosh-short", 13.72, 0.3], ["pop", 13.9, 0.3], ["pop", 17.0, 0.3], ["pop", 19.6, 0.3], ["sparkle", 19.9, 0.2], ["whoosh-short", 21.34, 0.3], ["riser", 21.5, 0.15], ["pop", 21.8, 0.3], ["whoosh-short", 23.22, 0.3], ["pop", 23.4, 0.3], ["pop", 24.9, 0.3], ["whoosh-short", 26.66, 0.3], ["pop", 26.8, 0.3], ["pop", 28.2, 0.3], ["pop", 29.2, 0.3], ["whoosh-short", 29.98, 0.3], ["pop", 30.3, 0.3], ["pop", 33.4, 0.3], ["pop", 35.15, 0.3], ["click-soft", 36.6, 0.5], ["pop", 36.8, 0.3]];
+      const root = document.getElementById("root");
+      FX.forEach(([f, t, v], i) => {
+        const a = document.createElement("audio");
+        a.id = "fx" + i; a.src = "assets/sfx/" + f + ".mp3";
+        a.setAttribute("data-start", t); a.setAttribute("data-duration", 1.2); a.setAttribute("data-track-index", 7 + (i % 2)); a.setAttribute("data-volume", v);
+        root.appendChild(a);
+      });
+
+      const tag = (id, x, y, text, fill, fs = 54, rot = 0, tc = "#fff") => {
+        const w = Math.round(text.length * fs * 0.64 + 90);
+        return `<g id="${id}"><g transform="translate(${x} ${y}) rotate(${rot})"><rect class="k" x="${-w / 2}" y="${-fs * 0.95}" width="${w}" height="${fs * 1.75}" rx="${fs * 0.87}" fill="${fill}" /><text y="${fs * 0.36}" text-anchor="middle" font-size="${fs}" fill="${tc}">${text}</text></g></g>`;
+      };
+      const faceG = (cx, cy, mood) => {
+        const mouth = mood === "wow" ? `<ellipse cx="${cx}" cy="${cy + 26}" rx="10" ry="12" fill="#22252C" />`
+          : mood === "sad" ? `<path d="M${cx - 14} ${cy + 32} q14 -15 28 0" stroke="#22252C" stroke-width="5" fill="none" stroke-linecap="round" />`
+          : `<path d="M${cx - 14} ${cy + 16} q14 16 28 0" stroke="#22252C" stroke-width="5" fill="#E8453C" stroke-linecap="round" />`;
+        return `<g class="he"><ellipse cx="${cx - 24}" cy="${cy - 8}" rx="10" ry="13" fill="#22252C" /><ellipse cx="${cx + 24}" cy="${cy - 8}" rx="10" ry="13" fill="#22252C" /><circle cx="${cx - 21}" cy="${cy - 12}" r="4" fill="#fff" /><circle cx="${cx + 27}" cy="${cy - 12}" r="4" fill="#fff" /></g><circle cx="${cx - 48}" cy="${cy + 16}" r="9" fill="#E8758A" opacity=".8" /><circle cx="${cx + 48}" cy="${cy + 16}" r="9" fill="#E8758A" opacity=".8" />${mouth}`;
+      };
+      const setup = (id, html) => { document.getElementById(id).getElementsByTagName("svg")[0].innerHTML = `<g class="pz">${html}</g>`; };
+      const heroAt = (id, x, y, sc, mood, wave) => `<g transform="translate(${x} ${y}) scale(${sc})"><g id="hero${id}" class="hero" data-mood="${mood}"${wave ? ' data-wave="1"' : ""}></g></g>`;
+      const shadow = (x, y, rx) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="26" fill="#22252C" opacity=".12" />`;
+      const wave = (x, y) => `<path d="M${x} ${y} q22 -26 0 -52 q-22 -26 0 -52" stroke="#E63B37" stroke-width="9" fill="none" stroke-linecap="round" />`;
+
+      const CR = "#E8453C";
+      // balloon drawn around (0,0): body ~ 200 wide x 250 tall, string below
+      const bal = (id, col = CR, mood = "smile", str = true) => `<g id="${id}"><g class="bbody">` +
+        (str ? `<path class="kt" d="M0 134 q-22 40 0 80 q22 40 0 80 q-18 30 -4 70" style="stroke-width:6" />` : "") +
+        `<path class="k" d="M0 120 L-16 146 L16 146 Z" fill="${col}" />` +
+        `<ellipse class="k" cx="0" cy="0" rx="104" ry="128" fill="${col}" />` +
+        `<path d="M-62 -80 q10 -30 40 -42" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round" opacity=".85" />` +
+        faceG(0, 0, mood).replace(/class="he"/, 'class="he"') + `</g></g>`;
+      const cloud = (x, y, s, face) => `<g transform="translate(${x} ${y}) scale(${s})"><path class="k" d="M-110 30 q-50 0 -50 -40 q0 -40 50 -40 q10 -50 70 -50 q40 -30 90 0 q60 -10 80 40 q50 10 40 50 q-5 40 -50 40 z" fill="#fff" />${face ? `<g transform="translate(0 -10) scale(.9)">${faceG(0, 0, "smile")}</g>` : ""}</g>`;
+      const scrap = (id, x, y, col, rot = 0, s = 1) => `<g id="${id}"><g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><path class="k" style="stroke-width:5" d="M-34 -12 L-4 -34 L30 -16 L38 14 L8 36 L-22 24 Z" fill="${col}" /></g></g>`;
+      const upArrow = (x, y, col) => `<path class="k" d="M${x} ${y} l70 80 h-40 v120 h-60 v-120 h-40 Z" fill="${col}" />`;
+      const downArrow = (x, y, col) => `<path class="k" d="M${x} ${y + 200} l70 -80 h-40 v-120 h-60 v120 h-40 Z" fill="${col}" />`;
+      const rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+
+      const sun = (x, y, s, face = true) => `<g transform="translate(${x} ${y}) scale(${s})"><g class="rays">${[0,1,2,3,4,5,6,7].map(i => `<path class="k" d="M0 -118 L0 -150" transform="rotate(${i * 45})" />`).join("")}</g><circle class="k" r="88" fill="#FFD23F" />${face ? faceG(0, 0, "smile") : ""}</g>`;
+      // phone with face on the screen, centred at 0,0 (about 200 x 340)
+      const phone = (mood = "smile", extra = "") => `<rect class="k" x="-100" y="-170" width="200" height="340" rx="34" fill="#3D8BD9" /><rect x="-80" y="-140" width="160" height="280" rx="14" fill="#E4F4FC" stroke="#22252C" stroke-width="4" />${extra}${faceG(0, -10, mood)}`;
+      const batt = (id, fillcol = "#2FA866") => `<g id="${id}"><rect class="k" x="-300" y="-150" width="600" height="300" rx="36" fill="#fff" /><rect class="k" x="300" y="-60" width="50" height="120" rx="14" fill="#fff" /><rect class="bf" x="-276" y="-126" width="552" height="252" rx="20" fill="${fillcol}" style="transform-box:fill-box" /></g>`;
+      const heatw = (x, y, n) => Array.from({ length: n }, (_, i) => `<path class="kt hw" d="M${x + i * 110} ${y} q22 -26 0 -52 q-22 -26 0 -52" style="stroke:#E63B37;stroke-width:9" />`).join("");
+
+      // S1 hook
+      setup("s1", cloud(160, 1000, 1, true) + shadow(540, 1180, 230) + sun(900, 640, 1.1) +
+        `<g transform="translate(540 830) scale(1.5)"><g id="heroS1" class="hero" data-mood="wow"></g></g>` +
+        `<g id="h-q"><text x="190" y="760" text-anchor="middle" font-size="190" fill="#E63B37" class="halo">!</text></g>` +
+        `<g id="h-up"><text x="880" y="1010" text-anchor="middle" font-size="140" fill="#E63B37" class="halo">HOT!</text></g>` +
+        `<g transform="translate(540 400) rotate(-2)"><g id="h-ban"><use href="#ban" /></g></g>`);
+
+      // S2 hot car
+      setup("s2", sun(880, 600, 1.0) +
+        `<path class="k" d="M80 1060 Q80 880 200 860 L260 850 L340 660 Q350 640 380 640 L760 640 Q790 640 805 660 L900 850 L960 870 Q1010 890 1010 1010 L1010 1060 Z" fill="#E8453C" />` +
+        `<path class="k" d="M365 670 L760 670 L850 840 L300 840 Z" fill="#CFEAF7" />` +
+        `<g transform="translate(580 770) rotate(-8)"><g id="ph2"><rect class="k" x="-90" y="-60" width="180" height="108" rx="22" fill="#3D8BD9" style="stroke-width:5" /><g transform="scale(.5) translate(0 -8)"><g class="he"></g>${faceG(0, 0, "sad")}</g></g></g>` +
+        `<circle class="k" cx="300" cy="1070" r="85" fill="#22252C" /><circle cx="300" cy="1070" r="38" fill="#ddd" /><circle class="k" cx="790" cy="1070" r="85" fill="#22252C" /><circle cx="790" cy="1070" r="38" fill="#ddd" />` +
+        `<g id="sw2"><path class="k" d="M680 690 q-14 24 0 36 q14 -12 0 -36" fill="#7CC4F4" style="stroke-width:4" /><path class="k" d="M480 700 q-14 24 0 36 q14 -12 0 -36" fill="#7CC4F4" style="stroke-width:4" /></g>` +
+        tag("t2a", 540, 400, "A HOT CAR", "#E63B37", 66, -2) + tag("t2b", 540, 400, "ON THE DASHBOARD", "#F28C28", 54, 2));
+
+      // S3 inside the phone
+      setup("s3", `<rect class="k" x="370" y="400" width="340" height="650" rx="50" fill="#3D8BD9" /><rect x="395" y="440" width="290" height="570" rx="26" fill="#E4F4FC" stroke="#22252C" stroke-width="4" />` +
+        `<g transform="translate(540 760) scale(.46)">${batt("b3i")}${faceG(0, 0, "smile")}</g>` +
+        `` +
+        tag("t3a", 540, 340, "INSIDE: A BATTERY", "#2FA866", 52, -2) + tag("t3b", 540, 1190, "LITHIUM-ION", "#3D8BD9", 62, 2));
+
+      // S4 heat wears chemistry
+      setup("s4", heatw(250, 600, 6) +
+        `<g transform="translate(520 900) scale(1.45)">${batt("b4i")}<g class="cells">${[0,1,2,3].map(i => `<rect id="cl${i}" x="${-250 + i * 130}" y="-100" width="100" height="200" rx="14" fill="#8FD18B" stroke="#22252C" stroke-width="4" />`).join("")}</g></g>` +
+        tag("t4a", 540, 400, "HEAT SPEEDS UP WEAR", "#E63B37", 52, -2) + tag("t4b", 540, 400, "THE CHEMISTRY TIRES OUT", "#F28C28", 46, 2));
+
+      // S5 holds less charge
+      setup("s5", `<g transform="translate(520 860) scale(1.45)"><rect x="-300" y="-150" width="600" height="300" rx="36" fill="none" stroke="#22252C" stroke-width="5" stroke-dasharray="14 14" /><rect class="k" x="300" y="-60" width="50" height="120" rx="14" fill="#fff" /><rect id="fl5" class="k" x="-276" y="-126" width="552" height="252" rx="20" fill="#2FA866" style="transform-box:fill-box" /></g>` +
+        `<g id="g5"><text x="380" y="1180" text-anchor="middle" font-size="56" fill="#22252C" class="halo">NEW</text><text x="700" y="1180" text-anchor="middle" font-size="56" fill="#E63B37" class="halo">LATER</text></g>` +
+        tag("t5a", 540, 400, "THE BATTERY", "#3D8BD9", 60, -2) + tag("t5b", 540, 400, "HOLDS LESS CHARGE", "#E63B37", 56, 2));
+
+      // S6 thermometer
+      setup("s6", sun(170, 900, 1.0) +
+        `<rect class="k" x="470" y="480" width="140" height="560" rx="70" fill="#fff" /><circle class="k" cx="540" cy="1100" r="110" fill="#fff" /><rect id="th6" x="500" y="760" width="80" height="320" rx="40" fill="#E63B37" style="transform-box:fill-box" /><circle cx="540" cy="1100" r="82" fill="#E63B37" />` +
+        `<g transform="translate(540 1096) scale(.85)">${faceG(0, 0, "wow")}</g>` +
+        `<path class="k" d="M440 620 H650" style="stroke:#E63B37" /><text id="m6" x="400" y="630" text-anchor="end" font-size="86" fill="#E63B37" class="halo">95°F</text><g id="c6"><text x="690" y="640" font-size="86" fill="#3D8BD9" class="halo">35°C</text></g>` +
+        tag("t6a", 540, 400, "APPLE SAYS: ABOVE 95°F", "#E63B37", 44, -2) + tag("t6b", 540, 400, "CAN CUT BATTERY CAPACITY", "#F28C28", 40, 2));
+
+      // S7 strange
+      setup("s7", cloud(900, 1000, 0.9, true) + shadow(540, 1180, 230) +
+        `<g transform="translate(540 830) scale(1.5)"><g id="heroS7" class="hero" data-mood="wow"></g></g>` +
+        `<g id="q7"><text x="200" y="720" text-anchor="middle" font-size="200" fill="#E63B37" class="halo">?</text><text x="880" y="780" text-anchor="middle" font-size="150" fill="#E63B37" class="halo">?</text></g>` +
+        `<g id="strange"><g transform="translate(540 430) rotate(-2)"><rect class="k" x="-400" y="-60" width="800" height="120" rx="30" fill="#111" /><text y="28" text-anchor="middle" font-size="66" fill="#F2C230">THE STRANGE PART...</text></g></g>`);
+
+      // S8 charging
+      setup("s8", sun(880, 560, 1.0) + `<path class="k" d="M-40 1130 Q300 1080 600 1120 T1120 1110 V1300 H-40 Z" fill="#8FD18B" />` +
+        `<g transform="translate(560 830) scale(1.5)"><g id="ph8">${phone("wow")}<path class="k" d="M10 -140 L-24 -30 L10 -30 L-10 60 L38 -50 L4 -50 Z" fill="#FFD23F" style="stroke-width:4" transform="translate(0 40) scale(.8)" /></g></g>` +
+        `<path class="k" d="M560 1010 Q560 1090 400 1090 Q200 1090 160 1040" fill="none" /><rect class="k" x="70" y="990" width="110" height="80" rx="16" fill="#fff" /><rect x="40" y="1008" width="30" height="14" fill="#22252C" /><rect x="40" y="1040" width="30" height="14" fill="#22252C" />` +
+        heatw(380, 560, 4) +
+        tag("t8a", 540, 400, "CHARGING MAKES HEAT", "#F28C28", 54, -2) + tag("t8b", 540, 400, "HOT CAR = WORSE", "#E63B37", 62, 2));
+
+      // S9 payoff
+      const X = (x, y) => `<path d="M${x - 70} ${y - 70} L${x + 70} ${y + 70} M${x + 70} ${y - 70} L${x - 70} ${y + 70}" stroke="#E63B37" stroke-width="26" stroke-linecap="round" />`;
+      setup("s9", `<path class="k" d="M-20 1100 Q200 1050 420 1095 T820 1090 T1100 1100 V1300 H-20 Z" fill="#8FD18B" />` +
+        `<g id="car9"><g transform="translate(30 611) scale(.34)"><path class="k" d="M80 1060 Q80 880 200 860 L260 850 L340 660 Q350 640 380 640 L760 640 Q790 640 805 660 L900 850 L960 870 Q1010 890 1010 1010 L1010 1060 Z" fill="#E8453C" /><path class="k" d="M365 670 L760 670 L850 840 L300 840 Z" fill="#CFEAF7" /><circle class="k" cx="300" cy="1070" r="85" fill="#22252C" /><circle class="k" cx="790" cy="1070" r="85" fill="#22252C" /></g>${X(215, 900)}</g>` +
+        `<g id="sun9">${sun(850, 880, 0.8)}${X(850, 880)}</g>` +
+        shadow(540, 1160, 150) + `<g transform="translate(540 940) scale(1.0)"><g id="ph9" class="hero2">${phone("smile")}</g></g>` +
+        tag("pm1", 540, 440, "NOT IN HOT CARS", "#E63B37", 58, -2) + tag("pm2", 540, 590, "NOT IN DIRECT SUN", "#F28C28", 54, 2) + tag("pm3", 540, 740, "KEEP IT COOL", "#2FA866", 70, -2));
+
+      // S10 quiz + loop
+      setup("s10", shadow(230, 1210, 95) + `<g transform="translate(230 1080) scale(.5)"><g id="heroS10" class="hero" data-mood="smile" data-wave="1"></g></g>` +
+        `<g id="ask"><path class="k" d="M150 400 H930 Q960 400 960 430 V870 Q960 900 930 900 H600 L540 955 L520 900 H150 Q120 900 120 870 V430 Q120 400 150 400 Z" fill="#fff" />
+          <text x="540" y="480" text-anchor="middle" font-size="54" fill="#111">WHAT DOES HEAT DO</text>
+          <text x="540" y="545" text-anchor="middle" font-size="54" fill="#111">TO A BATTERY?</text>
+          <g id="optA"><rect class="k" x="170" y="590" width="740" height="104" rx="52" fill="#3D8BD9" /><circle class="k" cx="232" cy="642" r="40" fill="#fff" /><text x="232" y="662" text-anchor="middle" font-size="54" fill="#111">A</text><text x="590" y="660" text-anchor="middle" font-size="42" fill="#fff">WEARS IT OUT FASTER</text></g>
+          <g id="optB"><rect class="k" x="170" y="715" width="740" height="104" rx="52" fill="#F28C28" /><circle class="k" cx="232" cy="767" r="40" fill="#fff" /><text x="232" y="787" text-anchor="middle" font-size="54" fill="#111">B</text><text x="590" y="785" text-anchor="middle" font-size="42" fill="#fff">MAKES IT STRONGER</text></g>
+          <text id="cab" style="opacity:0" x="540" y="872" text-anchor="middle" font-size="42" fill="#E63B37">COMMENT A OR B</text></g>
+        <g id="follow"><rect class="k" x="320" y="1215" width="560" height="90" rx="45" fill="#111" /><text x="600" y="1274" text-anchor="middle" font-size="44" fill="#F2C230">FOLLOW FACTFRONTIER</text></g>
+        <g transform="translate(540 400) rotate(-2)"><g id="e-ban"><use href="#ban" /></g></g>`);
+
+      // hero: a phone with a face
+      document.querySelectorAll(".hero").forEach(h => {
+        h.innerHTML = `<g class="hb"><g class="harm"><path d="M100 20 q40 -10 46 -50" stroke="#22252C" stroke-width="8" fill="none" stroke-linecap="round" /></g>${phone(h.dataset.mood)}</g>`;
+      });
+
+      // ---- captions: up to 3 words, the spoken word turns red
+      const FIX = { "doesnt": "doesn't", "heres": "here's", "thats": "that's" };
+      const W = window.WORDS.map(w => [FIX[w[0].toLowerCase()] || w[0], w[1], w[2]]), cues = [];
+      let g = [];
+      W.forEach((w, i) => {
+        g.push(w);
+        const nx = W[i + 1], len = g.map(x => x[0]).join(" ").length;
+        if (!nx || g.length === 3 || nx[1] - w[2] > 0.2 || len + nx[0].length + 1 > 18) { cues.push(g); g = []; }
+      });
+      const capHost = document.getElementById("caps");
+      cues.forEach((c, i) => {
+        const el = document.createElement("div");
+        el.className = "cap"; el.id = "cap" + i;
+        el.innerHTML = c.map((w, j) => `<span class="w" id="cap${i}w${j}">${w[0]}</span>`).join(" ");
+        capHost.appendChild(el);
+      });
+
+      
+      const tl = gsap.timeline({ paused: true });
+      const pop = (sel, t, d = 0.35) => tl.fromTo(sel, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: d, ease: "back.out(2)" }, t);
+      const show = (sel, t, d = 0.25) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d }, t);
+      const hide = (sel, t, d = 0.12) => tl.to(sel, { opacity: 0, duration: d }, t);
+      const hold = (sel) => tl.set(sel, { opacity: 0 }, 0);
+      const swap = (a, b, t) => { hold(b); hide(a, t); tl.fromTo(b, { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, t); };
+
+      SC.forEach(([s, d], i) => {
+        const id = "s" + (i + 1);
+        if (s > 0) tl.fromTo(`#${id} .in`, { x: 180, scale: 1.05, transformOrigin: "50% 40%" }, { x: 0, scale: 1, duration: 0.3, ease: "power3.out" }, s);
+        tl.fromTo(`#${id} .pz`, { scale: 1 }, { scale: 1.04, svgOrigin: "540 800", duration: d, ease: "none" }, s);
+      });
+
+      // ambient
+      tl.fromTo(".hb", { scaleY: 1, scaleX: 1, transformOrigin: "50% 100%" }, { scaleY: 1.03, scaleX: 0.98, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: Math.ceil(END / 0.6) }, 0);
+      for (let b = 1.1; b < END; b += 2.6) tl.fromTo(".he", { scaleY: 1, transformOrigin: "50% 50%" }, { scaleY: 0.1, duration: 0.07, yoyo: true, repeat: 1, immediateRender: false }, b);
+      tl.fromTo("[data-wave] .harm", { rotation: -10, transformOrigin: "0% 100%" }, { rotation: 22, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: Math.ceil(END / 0.3) }, 0);
+      tl.fromTo(".rays", { rotation: 0, transformOrigin: "50% 50%" }, { rotation: 45, duration: 4, ease: "none", repeat: Math.ceil(END / 4) }, 0);
+      tl.fromTo(".hw", { y: 0, opacity: 0.2 }, { y: -40, opacity: 1, duration: 0.8, ease: "sine.inOut", yoyo: true, repeat: Math.ceil(END / 0.8), stagger: 0.12 }, 0);
+
+      // S1 HOOK
+      tl.fromTo("#h-ban", { scale: 1.15, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, ease: "power2.out" }, 0);
+      tl.fromTo("#heroS1", { y: -260, scale: 0.6, transformOrigin: "50% 50%" }, { y: 0, scale: 1, duration: 0.5, ease: "bounce.out" }, 0);
+      tl.to("#heroS1", { x: 8, duration: 0.06, yoyo: true, repeat: 14 }, 0.8);
+      pop("#h-q", 0.6, 0.4);
+      pop("#h-up", 1.5, 0.3);
+
+      // progress
+      tl.fromTo("#pg1, #pg2, #pg3, #pg4", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 0, duration: 0.01 }, 2.2);
+      tl.to("#pg1", { scaleX: 1, duration: 0.5, ease: "power2.out" }, 2.4);
+      tl.to("#pg2", { scaleX: 1, duration: 0.5, ease: "power2.out" }, 7.8);
+      tl.to("#pg3", { scaleX: 1, duration: 0.5, ease: "power2.out" }, 10.9);
+      tl.to("#pg4", { scaleX: 1, duration: 0.5, ease: "power2.out" }, 13.9);
+
+      // S2 hot car
+      hold("#t2b");
+      pop("#t2a", 2.4, 0.3); swap("#t2a", "#t2b", 3.4);
+      tl.fromTo("#ph2", { y: 0 }, { y: 6, duration: 0.3, yoyo: true, repeat: 7, ease: "sine.inOut" }, 2.3);
+      tl.fromTo("#sw2", { y: -10, opacity: 0 }, { y: 30, opacity: 1, duration: 0.8, repeat: 3, ease: "power1.in" }, 2.8);
+
+      // S3 inside
+      hold("#t3b");
+      pop("#t3a", 5.1, 0.3); pop("#t3b", 6.2, 0.3);
+
+      // S4 chemistry wears
+      hold("#t4b");
+      pop("#t4a", 7.8, 0.3); swap("#t4a", "#t4b", 9.2);
+      [0, 1, 2, 3].forEach(i => tl.to(`#cl${i}`, { fill: "#9A9A9A", duration: 0.3 }, 8.4 + i * 0.55));
+      tl.fromTo("#b4i", { rotation: -1.5, svgOrigin: "0 0" }, { rotation: 1.5, duration: 0.1, yoyo: true, repeat: 20, ease: "none" }, 8.0);
+
+      // S5 less charge
+      hold("#t5b"); hold("#g5");
+      pop("#t5a", 10.9, 0.3); swap("#t5a", "#t5b", 12.3);
+      tl.fromTo("#fl5", { attr: { width: 552 } }, { attr: { width: 304 }, duration: 1.6, ease: "power2.inOut" }, 11.3);
+      show("#g5", 11.3, 0.2);
+
+      // S6 thermometer
+      hold("#t6b"); hold("#c6");
+      pop("#t6a", 13.9, 0.3); swap("#t6a", "#t6b", 17.0);
+      tl.fromTo("#th6", { scaleY: 0.3, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 3.2, ease: "power1.inOut" }, 14.0);
+      pop("#m6", 14.4, 0.3);
+      show("#c6", 19.6, 0.1); pop("#c6", 19.6, 0.3);
+
+      // S7 strange
+      tl.fromTo("#heroS7", { y: 40, scale: .9, transformOrigin: "50% 50%" }, { y: 0, scale: 1, duration: 0.4, ease: "back.out(2)" }, 21.38);
+      pop("#strange", 21.5, 0.3);
+      pop("#q7 text", 21.8, 0.3);
+
+      // S8 charging
+      hold("#t8b");
+      pop("#t8a", 23.4, 0.3); swap("#t8a", "#t8b", 24.9);
+      tl.fromTo("#ph8", { rotation: -2, svgOrigin: "0 0" }, { rotation: 2, duration: 0.1, yoyo: true, repeat: 30, ease: "none" }, 23.4);
+
+      // S9 payoff
+      hold("#pm2"); hold("#pm3");
+      tl.fromTo("#car9, #sun9", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 26.8);
+      tl.fromTo("#ph9", { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "back.out(2)" }, 26.8);
+      pop("#pm1", 26.8, 0.3);
+      show("#pm2", 28.2, 0.1); pop("#pm2", 28.2, 0.3);
+      show("#pm3", 29.2, 0.1); pop("#pm3", 29.2, 0.3);
+
+      // S10 quiz + loop
+      pop("#ask", 30.1, 0.35); pop("#follow", 30.5, 0.3);
+      pop("#heroS10", 30.2, 0.4);
+      pop("#optA", 33.4, 0.3); pop("#optB", 35.15, 0.3);
+      show("#cab", 36.45, 0.15); tl.fromTo("#cab", { scale: 1, transformOrigin: "50% 50%" }, { scale: 1.1, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 1 }, 36.5);
+      tl.set("#e-ban", { opacity: 0 }, 0);
+      tl.to("#ask, #follow", { opacity: 0, duration: 0.12 }, 36.6);
+      tl.fromTo("#e-ban", { opacity: 0, scale: 1.15, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.15, ease: "power2.out", immediateRender: false }, 36.6);
+
+      // ---- captions
+      cues.forEach((c, i) => {
+        const start = i === 0 ? 0 : c[0][1];
+        const end = i < cues.length - 1 ? cues[i + 1][0][1] : VEND;
+        tl.fromTo("#cap" + i, { opacity: 0, scale: 0.92, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, start);
+        tl.set("#cap" + i, { opacity: 0 }, end);
+        c.forEach((w, j) => {
+          const wEnd = j < c.length - 1 ? c[j + 1][1] : end;
+          tl.set(`#cap${i}w${j}`, { color: "#E63B37" }, Math.max(start, w[1])).set(`#cap${i}w${j}`, { color: "#111111" }, wEnd);
+        });
+      });
+
+      tl.set({}, {}, END);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
