@@ -10,7 +10,38 @@ This replaces the "get a yes before posting" rule **for FactFrontier only**. Eve
   (From 8 Mar 2027, US summer time: 16:00 / 15:00 UTC.) The build starts at 7:00 PM Sri Lanka time, so it's ready first.
 - Data so far (2026-12-16) was too thin to pick a time from views; re-check after 2 weeks of posts at these times.
 
-## Weekly plan
+## US content plan (owner, 2026-12-22) — this section wins over the Weekly plan below
+**Niche:** *the hidden science of everyday things* for Americans — things a US viewer touches, eats, feels or sees every
+day (kitchen, home, body, phone, car, weather), plus "how it works" stories of everyday objects (the 2,700-year-old lock held
+83 % of viewers, our best). No pure history, no politics, nothing that needs real footage.
+**One format, every day, Saturday too:** a ~40 s Short in the `sea/` cartoon look (hero with a face, warm/sky background,
+thick outlines, wobble lines), on the Script formula: question hook with a US angle in line 1 → 3-4 steps + progress bar →
+"And here's the strange part." → payoff → spoken A/B quiz → loop. No teasers, no 16:9 deep dives, no "best bit" repeats.
+**Titles:** a question ("Why Does…?", "How Does…?", "What Happens When…?"). **Thumbnail:** hero + 2 big words, black + red.
+**Captions (Facebook/Instagram/YouTube):** line 1 = the quiz question, then "A: … / B: …", then 1-2 lines, then 3-5 hashtags.
+**Never** write "comment", "comment A or B", "like", "share" or "follow" in a caption (Meta demotes posts that ask for
+engagement); the ask is spoken in the video. **US angle:** a US example in the hook or the steps (Thanksgiving, movie
+theaters, snow days, road salt, the 4th of July…), °F first, US spelling. Never repost a video; every day is new.
+**Plan (facts to use and limits; write the script yourself on the formula):**
+| Date | Title | US hook idea | Facts to use (and limits) |
+|---|---|---|---|
+| Tue 22 Dec | Why Does Heat Kill Your Phone Battery? | a phone left on a hot car dashboard | as in the Week 3 table |
+| Wed 23 Dec | Why Water Makes a Grease Fire Explode | holiday cooking, the #1 time for kitchen fires | as in the Week 3 table |
+| Thu 24 Dec | Why Does Ice Cream Hurt Your Brain? | a milkshake too fast | as in the Week 3 table |
+| Fri 25 Dec | Why Do Christmas Trees Stay Green in Winter? | the pine tree in your living room | Pines and firs are evergreens: needles are thin with a waxy coating, so they lose little water when the ground is frozen, and they keep making food whenever there is light. Leafy trees drop leaves to save water. No other numbers. |
+| Sat 26 Dec | How Does a Fire Extinguisher Stop a Fire? | the red extinguisher in every US kitchen and school | Fire triangle: heat, fuel, oxygen; remove one and the fire dies. Water cools; a lid, sand or foam smothers; CO2 pushes oxygen away. Never water on grease or electrical fires. |
+| Sun 27 Dec | Why Can You See Your Breath When It's Cold? | a snowy morning at the bus stop | Your breath is warm and holds water vapor (invisible gas). Cold air cools it fast, the vapor condenses into tiny water droplets = a little cloud. On warm days it stays vapor. |
+| Mon 28 Dec | Why Do Your Ears Pop on a Plane? | holiday flights home | Air pressure drops as the plane climbs; air trapped behind the eardrum pushes out; the Eustachian tube (ear to throat) opens and lets air through = the pop. Swallowing or yawning helps open it. No medical advice beyond that. |
+| Tue 29 Dec | How Does Your Phone Know Which Way Is Up? | turning your phone sideways for a video | An accelerometer chip: a tiny mass on springs; when the phone tilts, gravity moves the mass a little; the chip measures that change and the screen rotates. Keep it simple, no maker names. |
+| Wed 30 Dec | Why Does Salt Melt Ice on the Road? | salt trucks before a snowstorm | Salt dissolves in the thin layer of water on ice; salty water freezes at a lower temperature than plain water (32 °F / 0 °C), so the ice melts. Very cold days: salt works less well. No exact low-limit numbers. |
+| Thu 31 Dec | How Do Fireworks Get Their Colors? | New Year's Eve fireworks | Metal salts glow in colors when heated: strontium red, sodium yellow/orange, barium green, copper blue. Gunpowder lifts and bursts the shell. Safety line: leave fireworks to professionals. |
+| Fri 1 Jan | Why Do We Shiver When We're Cold? | waiting outside on a winter day | When the body gets cold, the brain makes muscles tighten and relax very fast; moving muscles make heat; that warms you. Goosebumps are a separate reflex. No numbers. |
+| Sat 2 Jan | Why Are Plane Windows Round? | looking out of a plane window | 1954: de Havilland Comet jets broke up in flight; investigators found metal fatigue cracks starting at a corner of an opening; rounded corners spread the stress. Don't name casualty numbers. |
+| Sun 3 Jan | Why Does Your Microwave Heat Food Unevenly? | the cold middle of a microwave burrito | Microwaves heat the outer few centimeters (about an inch) of food; the middle heats more slowly by conduction; that's why you stir or wait. Turntables help even it out. |
+After 3 Jan, keep the same niche and format: take the next unused Idea bank topic that fits the niche (skip history-only ones),
+give it a US hook, and never repeat a topic in LOG.md. The Saturday deep-dive rule below no longer applies.
+
+## Weekly plan (old, before 22 Dec)
 
 | Day | Series (same every week) | Format |
 |---|---|---|
@@ -46,9 +77,9 @@ Week 3 topics (owner approved 2026-12-15, from viral research: hidden danger or 
 | Tue 22 Dec | Why heat is your phone battery's worst enemy | Why Does Heat Kill Your Phone Battery? | Apple: using or charging above 35 C (95 F) air temperature can permanently reduce battery capacity. Heat speeds up the chemical wear inside a lithium-ion battery. Tips: no charging in hot cars or in direct sun. |
 | Wed 23 Dec | Why you must never throw water on a grease fire | Why Water Makes a Grease Fire Explode | Water is denser, sinks under the hot oil, turns to steam instantly, the steam bursts up and throws burning oil out. Safe way: turn off the heat, cover with a lid; a kitchen fire extinguisher. Never carry the pan. |
 | Thu 24 Dec | Why ice cream gives you brain freeze | Why Does Ice Cream Hurt Your Brain? | The brain is not frozen. Cold hits the roof of the mouth; blood vessels there tighten then widen quickly; a nerve carries the signal and the pain is felt in the forehead ("referred pain"). Say "scientists think". Harmless; pressing the tongue to the roof of the mouth warms it. |
-| Fri 25 Dec | Teaser: "3 things every fire needs" | 3 Things Every Fire Needs | Fire triangle: heat, fuel, oxygen. Ends "Full video tomorrow". |
-| Sat 26 Dec | Deep dive: how fire works and how an extinguisher stops it (16:9, 4-6 min) | How a Fire Extinguisher Stops a Fire | Remove any one side of the triangle and the fire dies. Water cools (heat); a lid, sand or foam smothers (oxygen); CO2 pushes oxygen away and is for electrical and liquid fires; never water on grease or electrical fires. No brand or class tables beyond this. |
-| Sun 27 Dec | Best bit: the grease-fire steam burst | Never Do This to a Kitchen Fire | Same facts as Wednesday. Ends "Full video on our channel". |
+| ~~Fri 25 Dec~~ (replaced by the US content plan) | Teaser: "3 things every fire needs" | 3 Things Every Fire Needs | Fire triangle: heat, fuel, oxygen. Ends "Full video tomorrow". |
+| ~~Sat 26 Dec~~ (replaced) | Deep dive: how fire works and how an extinguisher stops it (16:9, 4-6 min) | How a Fire Extinguisher Stops a Fire | Remove any one side of the triangle and the fire dies. Water cools (heat); a lid, sand or foam smothers (oxygen); CO2 pushes oxygen away and is for electrical and liquid fires; never water on grease or electrical fires. No brand or class tables beyond this. |
+| ~~Sun 27 Dec~~ (replaced) | Best bit: the grease-fire steam burst | Never Do This to a Kitchen Fire | Same facts as Wednesday. Ends "Full video on our channel". |
 Titles: prefer the question form (27 of the top outliers in the 2026-12-15 research used it).
 
 After week 3, take the next unused topic from the **Idea bank** below; when it runs out, pick topics yourself with the same hook types. Never repeat one in `factfrontier/LOG.md`.
