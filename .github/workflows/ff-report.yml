@@ -1,0 +1,27 @@
+name: FactFrontier report to owner
+
+# When a report is pushed to factfrontier/reports/, open it as a GitHub issue assigned to the owner (GitHub emails it).
+on:
+  push:
+    branches: [claude/factfrontier]
+    paths: ["factfrontier/reports/*.md"]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  issue:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Open an issue per new report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for f in $(git diff --name-only --diff-filter=A HEAD~1 HEAD -- 'factfrontier/reports/*.md'); do
+            title="FactFrontier update: $(basename "$f" .md)"
+            gh issue create --title "$title" --body-file "$f" --assignee deepalweb
+          done
