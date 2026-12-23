@@ -1,13 +1,13 @@
 {
- "id": "ff13-phone-heat",
- "video_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff13-phone-heat.mp4",
- "caption": "Quick quiz! What does heat do to a battery? A: it wears it out faster / B: it makes it stronger.\n\nWhy does heat kill your phone battery? Heat speeds up the chemical wear inside a lithium-ion battery, so it slowly holds less charge. Apple says air above 95°F (35°C) can permanently cut battery capacity. Keep your phone out of hot cars and direct sun.\n\n#howthingswork #science #phonebattery #factfrontier #didyouknow",
+ "id": "ff14-plane-window",
+ "video_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff14-plane-window.mp4",
+ "caption": "Quick quiz! What does the tiny hole in a plane window do? A: it balances the pressure / B: it lets in fresh air.\n\nWhy do plane windows have a tiny hole? A cabin window has layers. The small hole in the middle pane lets cabin air into the gap, so the pressure matches on both sides and the strong outer pane carries the load. It also lets moisture out, so the window fogs less.\n\n#howthingswork #airplane #science #factfrontier #didyouknow",
  "quiz_answer": "A",
- "post_after": "2026-12-22T17:00:00Z",
- "thumbnail_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff13-phone-heat-thumb.jpg",
+ "post_after": "2026-12-23T17:00:00Z",
+ "thumbnail_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff14-plane-window-thumb.jpg",
  "youtube": {
-  "title": "Why Does Heat Kill Your Phone Battery? #shorts",
-  "description": "Why does heat kill your phone battery? Heat speeds up the chemical wear inside a lithium-ion battery, so it slowly holds less charge. Apple says air above 95°F (35°C) can permanently cut battery capacity. Keep your phone out of hot cars and direct sun.\n\nQuick quiz! What does heat do to a battery? A: it wears it out faster / B: it makes it stronger.\n\n#howthingswork #phonebattery #shorts",
-  "tags": ["why does heat kill phone battery","phone battery heat","hot car phone battery","lithium-ion battery heat","phone overheating","battery health","how things work"]
+  "title": "Why Do Plane Windows Have a Tiny Hole? #shorts",
+  "description": "Why do plane windows have a tiny hole? A cabin window is built from layers. The small breather hole in the middle pane lets cabin air into the gap, so the pressure matches on both sides and the strong outer pane carries the load. It also lets moisture out, so the window fogs less, and the middle pane is the backup if the outer one ever failed.\n\nQuick quiz! What does the tiny hole do? A: it balances the pressure / B: it lets in fresh air.\n\n#howthingswork #airplane #shorts",
+  "tags": ["why do plane windows have a hole","airplane window hole","plane window breather hole","how airplane windows work","cabin pressure","airplane facts","how things work"]
  }
 }

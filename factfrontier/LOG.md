@@ -16,3 +16,4 @@
 | 12 | 2026-12-20 | Sun (brief) Your fridge | Your fridge doesn't make cold, it moves heat (quiz A = into your kitchen) | ff11-fridge-heat.mp4 (ff/11-fridge) | queued, post_after 2026-12-20T16:00:00Z | queued | queued |
 | 13 | 2026-12-21 | Mon Where does it go? | Where does a lost balloon go? (quiz A = they pop) | ff12-balloon.mp4 (ff/12-balloon) | queued, post_after 2026-12-21T17:00:00Z | queued | queued |
 | 14 | 2026-12-22 | Tue (US plan) Your phone | Why does heat kill your phone battery? (quiz A = wears it out faster) | ff13-phone-heat.mp4 (ff/13-phone-heat) | queued, post_after 2026-12-22T17:00:00Z | queued | queued |
+| 15 | 2026-12-23 | Wed (US plan) How it works | Why do plane windows have a tiny hole? (quiz A = balances the pressure) | ff14-plane-window.mp4 (ff/14-plane-window) | queued, post_after 2026-12-23T17:00:00Z | queued | queued |
