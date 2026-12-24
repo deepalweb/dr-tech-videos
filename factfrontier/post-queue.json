@@ -1,13 +1,21 @@
 {
- "id": "ff14-plane-window",
- "video_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff14-plane-window.mp4",
- "caption": "Quick quiz! What does the tiny hole in a plane window do? A: it balances the pressure / B: it lets in fresh air.\n\nWhy do plane windows have a tiny hole? A cabin window has layers. The small hole in the middle pane lets cabin air into the gap, so the pressure matches on both sides and the strong outer pane carries the load. It also lets moisture out, so the window fogs less.\n\n#howthingswork #airplane #science #factfrontier #didyouknow",
+ "id": "ff15-wet-hair",
+ "video_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff15-wet-hair.mp4",
+ "caption": "Quick quiz! What gives you a cold? A: a virus / B: wet hair.\n\nCan wet hair really give you a cold? Not by itself. Colds come from viruses, spread by droplets from an infected person or by hands and surfaces. Winter colds are more common partly because we spend more time indoors, close together. Wet hair just makes you feel chilly.\n\n#mythcheck #science #health #factfrontier #didyouknow",
  "quiz_answer": "A",
- "post_after": "2026-12-23T17:00:00Z",
- "thumbnail_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff14-plane-window-thumb.jpg",
+ "post_after": "2026-12-24T17:00:00Z",
+ "thumbnail_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff15-wet-hair-thumb.jpg",
  "youtube": {
-  "title": "Why Do Plane Windows Have a Tiny Hole? #shorts",
-  "description": "Why do plane windows have a tiny hole? A cabin window is built from layers. The small breather hole in the middle pane lets cabin air into the gap, so the pressure matches on both sides and the strong outer pane carries the load. It also lets moisture out, so the window fogs less, and the middle pane is the backup if the outer one ever failed.\n\nQuick quiz! What does the tiny hole do? A: it balances the pressure / B: it lets in fresh air.\n\n#howthingswork #airplane #shorts",
-  "tags": ["why do plane windows have a hole","airplane window hole","plane window breather hole","how airplane windows work","cabin pressure","airplane facts","how things work"]
+  "title": "Can Wet Hair Really Give You a Cold? #shorts",
+  "description": "Can wet hair really give you a cold? Not by itself. A cold comes from a virus, which spreads through droplets from an infected person or on hands and surfaces like doorknobs. Colds are more common in winter partly because people spend more time indoors, close together. Wet hair just makes you feel chilly.\n\nQuick quiz! What gives you a cold? A: a virus / B: wet hair.\n\n#mythcheck #science #shorts",
+  "tags": [
+   "can wet hair give you a cold",
+   "does wet hair cause a cold",
+   "cold myth",
+   "how do you catch a cold",
+   "common cold virus",
+   "myth check",
+   "science myths"
+  ]
  }
 }
