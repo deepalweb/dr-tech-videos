@@ -3,6 +3,7 @@ name: FactFrontier post on time
 # When the autopilot pushes factfrontier/post-queue.json, wait until its post_after time, then start the
 # "Post FactFrontier queue" workflow in the private repo deepalweb/social-stats (it posts once, to FB + IG + YouTube).
 # A push always triggers, unlike GitHub's scheduled jobs, which are often late or skipped.
+# One GitHub job may run 6 h at most, so three jobs wait one after another (up to 16.5 h in all).
 # Needs the secret SOCIAL_STATS_DISPATCH: a fine-grained token for deepalweb/social-stats with Actions: Read and write.
 on:
   push:
@@ -15,32 +16,41 @@ concurrency:
   cancel-in-progress: true   # a newer queue push replaces a waiting one
 
 jobs:
-  post:
+  wait:
     runs-on: ubuntu-latest
     timeout-minutes: 350
+    strategy:
+      max-parallel: 1
+      matrix:
+        part: [1, 2, 3]
     steps:
       - uses: actions/checkout@v4
-      - name: Wait until post_after
-        id: wait
+        with:
+          sparse-checkout: factfrontier
+      - name: Wait until post_after (up to 5.5 h)
         run: |
           python3 - <<'PY'
-          import json, datetime as dt, time, os
+          import json, datetime as dt, time
           q = json.load(open("factfrontier/post-queue.json", encoding="utf-8"))
-          out = open(os.environ["GITHUB_OUTPUT"], "a")
-          if not (q.get("video_url") or "").strip():
-              print("Queue is empty: nothing to post."); out.write("go=no\n"); raise SystemExit
           after = (q.get("post_after") or "").strip()
-          if after:
+          if (q.get("video_url") or "").strip() and after:
               when = dt.datetime.fromisoformat(after.replace("Z", "+00:00")) + dt.timedelta(seconds=30)
               wait = (when - dt.datetime.now(dt.timezone.utc)).total_seconds()
-              if wait > 5.5 * 3600:
-                  print(f"post_after {after} is more than 5.5 h away; leaving it to the scheduled checks."); out.write("go=no\n"); raise SystemExit
-              if wait > 0:
-                  print(f"Waiting {wait/60:.0f} min for post_after {after}"); time.sleep(wait)
-          out.write("go=yes\n")
+              nap = max(0, min(wait, 5.5 * 3600))
+              print(f"post_after {after}: {wait/60:.0f} min left, waiting {nap/60:.0f} min", flush=True)
+              time.sleep(nap)
           PY
+  post:
+    needs: wait
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: factfrontier
       - name: Start posting in social-stats
-        if: steps.wait.outputs.go == 'yes'
         env:
           GH_TOKEN: ${{ secrets.SOCIAL_STATS_DISPATCH }}
-        run: gh api -X POST repos/deepalweb/social-stats/actions/workflows/post-queue.yml/dispatches -f ref=main -f 'inputs[mode]=publish' && echo "Started."
+        run: |
+          [ -n "$(jq -r '.video_url // ""' factfrontier/post-queue.json)" ] || { echo "Queue is empty: nothing to post."; exit 0; }
+          gh api -X POST repos/deepalweb/social-stats/actions/workflows/post-queue.yml/dispatches -f ref=main -f 'inputs[mode]=publish' && echo "Started."
