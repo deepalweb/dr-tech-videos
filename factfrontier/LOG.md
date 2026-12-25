@@ -18,3 +18,4 @@
 | 14 | 2026-12-22 | Tue (US plan) Your phone | Why does heat kill your phone battery? (quiz A = wears it out faster) | ff13-phone-heat.mp4 (ff/13-phone-heat) | queued, post_after 2026-12-22T17:00:00Z | queued | queued |
 | 15 | 2026-12-23 | Wed (US plan) How it works | Why do plane windows have a tiny hole? (quiz A = balances the pressure) | ff14-plane-window.mp4 (ff/14-plane-window) | queued, post_after 2026-12-23T17:00:00Z | queued | queued |
 | 16 | 2026-12-24 | Thu (US plan) Myth check | Can wet hair really give you a cold? (quiz A = a virus) | ff15-wet-hair.mp4 (ff/15-wet-hair) | queued, post_after 2026-12-24T17:00:00Z | queued | queued |
+| 17 | 2026-12-25 | Fri (US plan) What if | What if all the rain fell at once? (quiz A = about 1 inch) | ff16-rain.mp4 (ff/16-rain) | queued, post_after 2026-12-26T01:00:00Z | queued | queued |

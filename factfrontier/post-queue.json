@@ -1,21 +1,13 @@
 {
- "id": "ff15-wet-hair",
- "video_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff15-wet-hair.mp4",
- "caption": "Quick quiz! What gives you a cold? A: a virus / B: wet hair.\n\nCan wet hair really give you a cold? Not by itself. Colds come from viruses, spread by droplets from an infected person or by hands and surfaces. Winter colds are more common partly because we spend more time indoors, close together. Wet hair just makes you feel chilly.\n\n#mythcheck #science #health #factfrontier #didyouknow",
+ "id": "ff16-rain",
+ "video_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff16-rain.mp4",
+ "caption": "Quick quiz! How deep would the water be if all the rain fell at once? A: about 1 inch / B: about 1 mile.\n\nIf every drop of water in the air fell at once, it would cover the whole Earth with only about 1 inch (2.5 cm), spread evenly. Most of that water is invisible vapor, and it keeps evaporating and falling again.\n\n#whatif #science #weather #factfrontier #didyouknow",
  "quiz_answer": "A",
- "post_after": "2026-12-24T17:00:00Z",
- "thumbnail_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff15-wet-hair-thumb.jpg",
+ "post_after": "2026-12-26T01:00:00Z",
+ "thumbnail_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff16-rain-thumb.jpg",
  "youtube": {
-  "title": "Can Wet Hair Really Give You a Cold? #shorts",
-  "description": "Can wet hair really give you a cold? Not by itself. A cold comes from a virus, which spreads through droplets from an infected person or on hands and surfaces like doorknobs. Colds are more common in winter partly because people spend more time indoors, close together. Wet hair just makes you feel chilly.\n\nQuick quiz! What gives you a cold? A: a virus / B: wet hair.\n\n#mythcheck #science #shorts",
-  "tags": [
-   "can wet hair give you a cold",
-   "does wet hair cause a cold",
-   "cold myth",
-   "how do you catch a cold",
-   "common cold virus",
-   "myth check",
-   "science myths"
-  ]
+  "title": "What If All the Rain Fell at Once? 1 Inch #shorts",
+  "description": "What if all the rain fell at once? If all the water in the atmosphere fell at once, it would cover the whole Earth with only about 1 inch (2.5 cm) of water, spread evenly. Most of the water in the air is invisible vapor, and the water cycle keeps recycling it: it evaporates, rises and falls again.\n\nQuick quiz! How deep would the water be? A: about 1 inch / B: about 1 mile.\n\n#whatif #science #shorts",
+  "tags": ["what if all the rain fell at once", "how much water is in the atmosphere", "water cycle", "water vapor", "what if science", "weather facts", "how much rain is in the sky"]
  }
 }
