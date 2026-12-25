@@ -5,9 +5,11 @@ This replaces the "get a yes before posting" rule **for FactFrontier only**. Eve
 
 ## Audience and post time (owner, 2026-12-16): the **US**
 - Write for Americans: US spelling (liter, vapor, color), °F first then °C, miles first then km, US examples.
-- Post at US lunch / weekend late morning. In the queue set `post_after` (UTC):
-  Mon–Fri **17:00 UTC** = 12:00 PM ET / 9 AM PT (10:30 PM Sri Lanka); Sat–Sun **16:00 UTC** = 11:00 AM ET (9:30 PM SL).
-  (From 8 Mar 2027, US summer time: 16:00 / 15:00 UTC.) The build starts at 7:00 PM Sri Lanka time, so it's ready first.
+- Post at **8:00 PM US Eastern (5 PM Pacific), every day** (owner, 2026-12-25). In the queue set `post_after` (UTC) to
+  **01:00 UTC on the day AFTER today's date**: the video made on 25 Dec gets `2026-12-26T01:00:00Z` = 8 PM ET on 25 Dec
+  (6:30 AM on 26 Dec in Sri Lanka). From 14 Mar 2027 (US summer time) use 00:00 UTC on the day after.
+  The build still starts at 7:00 PM Sri Lanka time, about 11 hours before; `ff-post.yml` waits and then starts the posting.
+  Videos up to 24 Dec 2026 were planned for 12 PM ET (weekends 11 AM ET); judge "on time" by the plan that applied that day.
 - Data so far (2026-12-16) was too thin to pick a time from views; re-check after 2 weeks of posts at these times.
 
 ## US content plan (owner, 2026-12-22) — this section wins over the Weekly plan below
@@ -188,13 +190,13 @@ Each was picked for one of the four hook types and checked against textbook fact
    Compress: `ffmpeg -i renders/x.mp4 -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -movflags +faststart -af loudnorm=I=-11:TP=-1:LRA=6 -c:a aac -b:a 192k ffNN-slug.mp4`
 4. Host: see "Hosting" below. Check the link returns 200 and the right size.
 5. **Queue it for posting (Facebook, Instagram, YouTube; since 2026-12-15).** Windsor is removed; the owner's own apps
-   post from the private repo `deepalweb/social-stats` (workflow "Post FactFrontier queue", every 30 min from 10 PM to
-   2:30 AM Sri Lanka time). Overwrite `factfrontier/post-queue.json` with:
+   post from the private repo `deepalweb/social-stats` (workflow "Post FactFrontier queue", started at
+   `post_after`; backup checks 00:05-06:55 UTC). Overwrite `factfrontier/post-queue.json` with:
    ```
    {"id": "ffNN-slug", "video_url": "<the raw.githubusercontent.com link>",
     "caption": "<FB + IG text: quiz question first line, then 1-2 lines, then 3-5 hashtags>",
     "quiz_answer": "A",
-    "post_after": "<today's time from 'Audience and post time', e.g. 2026-12-17T17:00:00Z>",
+    "post_after": "<time from 'Audience and post time': 01:00 UTC tomorrow, e.g. 2026-12-26T01:00:00Z for the 25 Dec video>",
     "thumbnail_url": "<raw link to ffNN-slug-thumb.jpg>",
     "youtube": {"title": "<title rules above, ≤100, ends with #shorts>", "description": "<description rules above>",
                 "tags": ["5-10 plain search terms"]}}
