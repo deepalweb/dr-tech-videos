@@ -1,13 +1,13 @@
 {
- "id": "ff16-rain",
- "video_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff16-rain.mp4",
- "caption": "Quick quiz! How deep would the water be if all the rain fell at once? A: about 1 inch / B: about 1 mile.\n\nIf every drop of water in the air fell at once, it would cover the whole Earth with only about 1 inch (2.5 cm), spread evenly. Most of that water is invisible vapor, and it keeps evaporating and falling again.\n\n#whatif #science #weather #factfrontier #didyouknow",
+ "id": "ff17-breath",
+ "video_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff17-breath.mp4",
+ "caption": "Quick quiz! What is your breath cloud made of on a cold day? A: tiny water drops / B: smoke.\n\nYour warm breath carries invisible water vapor. Cold air cools it fast, and the vapor turns into tiny drops of liquid water: a little cloud. On a warm day the water stays vapor, so you can't see it.\n\n#science #winter #howitworks #factfrontier #didyouknow",
  "quiz_answer": "A",
- "post_after": "2026-12-26T01:00:00Z",
- "thumbnail_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff16-rain-thumb.jpg",
+ "post_after": "2026-12-27T01:00:00Z",
+ "thumbnail_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff17-breath-thumb.jpg",
  "youtube": {
-  "title": "What If All the Rain Fell at Once? 1 Inch #shorts",
-  "description": "What if all the rain fell at once? If all the water in the atmosphere fell at once, it would cover the whole Earth with only about 1 inch (2.5 cm) of water, spread evenly. Most of the water in the air is invisible vapor, and the water cycle keeps recycling it: it evaporates, rises and falls again.\n\nQuick quiz! How deep would the water be? A: about 1 inch / B: about 1 mile.\n\n#whatif #science #shorts",
-  "tags": ["what if all the rain fell at once", "how much water is in the atmosphere", "water cycle", "water vapor", "what if science", "weather facts", "how much rain is in the sky"]
+  "title": "Why Can You See Your Breath When It's Cold? #shorts",
+  "description": "Why can you see your breath when it's cold? Your warm breath holds invisible water vapor. Cold air cools it fast, and the vapor turns into tiny drops of liquid water, a little cloud. On a warm day the water stays vapor, so you can't see it.\n\nQuick quiz! What is the cloud made of? A: tiny water drops / B: smoke.\n\n#science #winter #shorts",
+  "tags": ["why can you see your breath when it's cold", "why can you see your breath", "cold breath cloud", "water vapor condensation", "winter science", "how it works", "science facts"]
  }
 }

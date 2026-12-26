@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!-- FactFrontier ff17: why you can see your breath when cold (how it works). Built on the sea/ template (kid polish + spoken A/B quiz). -->
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #F8F8F8; }
+      body { font-family: "Inter", sans-serif; font-weight: 800; color: #111111; }
+      .paper { background-color: #F8F8F8; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M0 0.5H120M0.5 0V120' stroke='%23E6E6E6' stroke-width='2'/%3E%3C/svg%3E"); }
+      .warm { background-color: #FFF4D9; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M0 0.5H120M0.5 0V120' stroke='%23F1E3BD' stroke-width='2'/%3E%3C/svg%3E"), linear-gradient(#FFE9B8 0%, #FFF4D9 60%, #F8F8F8 68%); }
+      .sky { background-color: #CFEAF7; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M0 0.5H120M0.5 0V120' stroke='%23FFFFFF' stroke-opacity='.45' stroke-width='2'/%3E%3C/svg%3E"), linear-gradient(#B9E1F6 0%, #E4F4FC 62%, #F8F8F8 70%); }
+      .scene svg { filter: url(#wob); }
+      .layer, .in { position: absolute; inset: 0; }
+      .scene svg { position: absolute; left: 0; top: 0; }
+      svg text { font-family: "Inter", sans-serif; font-weight: 900; }
+      .k { stroke: #22252C; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+      .kt { stroke: #22252C; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+      .dr { stroke-dasharray: 1 1; }
+      .halo { paint-order: stroke; stroke: #F8F8F8; stroke-width: 12; stroke-linejoin: round; }
+      #caps { position: absolute; left: 0; top: 1330px; width: 1080px; height: 160px; }
+      .cap { font-weight: 900; position: absolute; left: 0; top: 0; width: 1080px; text-align: center; font-size: 84px; line-height: 1.25; opacity: 0;
+        text-shadow: 0 0 6px #F8F8F8, 0 0 12px #F8F8F8, 0 0 18px #F8F8F8; white-space: nowrap; }
+      .cap .w { color: #111111; }
+      .harm { transform-box: fill-box; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="36.1" data-width="1080" data-height="1920">
+      <svg width="0" height="0" style="position:absolute"><defs>
+        <filter id="wob" x="-1%" y="-1%" width="102%" height="102%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G" /></filter>
+        <g id="ban"><rect class="k" x="-430" y="-74" width="860" height="148" rx="28" fill="#E63B37" /><text x="0" y="22" text-anchor="middle" font-size="54" fill="#fff">SEE YOUR BREATH?</text></g>
+      </defs></svg>
+
+      <div id="bg" class="layer paper clip" data-start="0" data-duration="35.9" data-track-index="0"></div>
+      <div id="prog" class="layer clip" data-start="2.36" data-duration="16.6" data-track-index="4" data-track-kind="graphics" style="z-index:20">
+        <svg width="1080" height="400" viewBox="0 0 1080 400" style="position:absolute;left:0;top:0">
+          <g fill="#E8DDC0"><rect x="150" y="300" width="180" height="22" rx="11" /><rect x="350" y="300" width="180" height="22" rx="11" /><rect x="550" y="300" width="180" height="22" rx="11" /><rect x="750" y="300" width="180" height="22" rx="11" /></g>
+          <g fill="#E63B37"><rect id="pg1" x="150" y="300" width="180" height="22" rx="11" /><rect id="pg2" x="350" y="300" width="180" height="22" rx="11" /><rect id="pg3" x="550" y="300" width="180" height="22" rx="11" /><rect id="pg4" x="750" y="300" width="180" height="22" rx="11" /></g>
+        </svg>
+      </div>
+
+      <div id="caps" class="clip" data-start="0" data-duration="35.9" data-track-index="3" data-track-kind="captions" style="z-index:40"></div>
+      <audio id="vo" src="voice.wav" data-start="0" data-duration="35.3" data-track-index="2" data-volume="1"></audio>
+    </div>
+
+    <script src="assets/words.js"></script>
+    <script>
+      const END = 35.9, VEND = 35.3;
+      const SC = [[0, 2.36, "sky"], [2.36, 3.74, "sky"], [6.1, 2.82, "warm"], [8.92, 4.5, "warm"], [13.42, 2.92, "sky"], [16.34, 3.42, "sky"], [19.76, 3.96, "sky"], [23.72, 2.42, "warm"], [26.14, 3.08, "warm"], [29.22, 6.7, "sky"]];
+      const scHost = document.createElement("div");
+      SC.forEach(([s, d, bg], i) => {
+        scHost.innerHTML += `<div id="s${i + 1}" class="layer scene clip" data-start="${s}" data-duration="${d}" data-track-index="1" data-track-kind="graphics" style="z-index:2"><div class="in ${bg}"><svg width="1080" height="1300" viewBox="0 0 1080 1300"></svg></div></div>`;
+      });
+      const bgEl = document.getElementById("bg");
+      while (scHost.firstChild) bgEl.after(scHost.lastChild);
+      const FX = [["impact-bass-1", 0.02, 0.25], ["whoosh-short", 0.05, 0.25]];
+      SC.forEach(([s], i) => { if (i) FX.push(["whoosh-short", +(s - 0.04).toFixed(2), 0.3]); });
+      [0.6, 1.5, 2.7, 3.4, 4.4, 6.5, 7.3, 9.3, 10.4, 11.6, 13.8, 14.6, 17.0, 17.8, 20.3, 21.4, 22.5, 24.0, 26.5, 28.0, 31.9, 33.0, 34.2].forEach(t => FX.push(["pop", t, 0.3]));
+      FX.push(["sparkle", 19.0, 0.2], ["click-soft", 35.3, 0.5]);
+      const root = document.getElementById("root");
+      FX.forEach(([f, t, v], i) => {
+        const a = document.createElement("audio");
+        a.id = "fx" + i; a.src = "assets/sfx/" + f + ".mp3";
+        a.setAttribute("data-start", t); a.setAttribute("data-duration", 1.2); a.setAttribute("data-track-index", 7 + (i % 2)); a.setAttribute("data-volume", v);
+        root.appendChild(a);
+      });
+
+      const tag = (id, x, y, text, fill, fs = 54, rot = 0, tc = "#fff") => {
+        const w = Math.round(text.length * fs * 0.64 + 90);
+        return `<g id="${id}"><g transform="translate(${x} ${y}) rotate(${rot})"><rect class="k" x="${-w / 2}" y="${-fs * 0.95}" width="${w}" height="${fs * 1.75}" rx="${fs * 0.87}" fill="${fill}" /><text y="${fs * 0.36}" text-anchor="middle" font-size="${fs}" fill="${tc}">${text}</text></g></g>`;
+      };
+      const faceG = (cx, cy, mood) => {
+        const mouth = mood === "wow" ? `<ellipse cx="${cx}" cy="${cy + 26}" rx="10" ry="12" fill="#22252C" />`
+          : mood === "sad" ? `<path d="M${cx - 14} ${cy + 32} q14 -15 28 0" stroke="#22252C" stroke-width="5" fill="none" stroke-linecap="round" />`
+          : `<path d="M${cx - 14} ${cy + 16} q14 16 28 0" stroke="#22252C" stroke-width="5" fill="#E8453C" stroke-linecap="round" />`;
+        return `<g class="he"><ellipse cx="${cx - 24}" cy="${cy - 8}" rx="10" ry="13" fill="#22252C" /><ellipse cx="${cx + 24}" cy="${cy - 8}" rx="10" ry="13" fill="#22252C" /><circle cx="${cx - 21}" cy="${cy - 12}" r="4" fill="#fff" /><circle cx="${cx + 27}" cy="${cy - 12}" r="4" fill="#fff" /></g><circle cx="${cx - 48}" cy="${cy + 16}" r="9" fill="#E8758A" opacity=".8" /><circle cx="${cx + 48}" cy="${cy + 16}" r="9" fill="#E8758A" opacity=".8" />${mouth}`;
+      };
+      const setup = (id, html) => { document.getElementById(id).getElementsByTagName("svg")[0].innerHTML = `<g class="pz">${html}</g>`; };
+      const heroAt = (id, x, y, sc, mood, wave) => `<g transform="translate(${x} ${y}) scale(${sc})"><g id="hero${id}" class="hero" data-mood="${mood}"${wave ? ' data-wave="1"' : ""}></g></g>`;
+      const shadow = (x, y, rx) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="26" fill="#22252C" opacity=".12" />`;
+      const wave = (x, y) => `<path d="M${x} ${y} q22 -26 0 -52 q-22 -26 0 -52" stroke="#E63B37" stroke-width="9" fill="none" stroke-linecap="round" />`;
+
+      
+      const CR = "#E8453C";
+      const cloud = (x, y, s, face) => `<g transform="translate(${x} ${y}) scale(${s})"><path class="k" d="M-110 30 q-50 0 -50 -40 q0 -40 50 -40 q10 -50 70 -50 q40 -30 90 0 q60 -10 80 40 q50 10 40 50 q-5 40 -50 40 z" fill="#fff" />${face ? `<g transform="translate(0 -10) scale(.9)">${faceG(0, 0, "smile")}</g>` : ""}</g>`;
+      const sun = (x, y, s, face = true) => `<g transform="translate(${x} ${y}) scale(${s})"><g class="rays">${[0,1,2,3,4,5,6,7].map(i => `<path class="k" d="M0 -118 L0 -150" transform="rotate(${i * 45})" />`).join("")}</g><circle class="k" r="88" fill="#FFD23F" />${face ? faceG(0, 0, "smile") : ""}</g>`;
+      // rain streaks under a cloud: n drops over width w starting at y
+      const rain = (x, y, n, w, len = 70) => `<g>${Array.from({ length: n }, (_, i) => `<path class="rd" d="M${Math.round(x - w / 2 + (i + .5) * w / n)} ${y + (i % 3) * 18} l-8 ${len}" stroke="#3D8BD9" stroke-width="10" stroke-linecap="round" fill="none" />`).join("")}</g>`;
+      const waves = (y, col = "#5BB6F0") => `<g class="wv"><path class="k" d="M-60 ${y} q60 -36 120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 V1300 H-60 Z" fill="${col}" /></g>`;
+      const vapor = (x, y, n) => Array.from({ length: n }, (_, i) => `<path class="vp" d="M${x + i * 90} ${y} q24 -28 0 -56 q-24 -28 0 -56 q24 -28 0 -56" stroke="#7FA8C9" stroke-width="8" fill="none" stroke-dasharray="3 16" stroke-linecap="round" />`).join("");
+      const globe = (x, y, r, mood = "smile") => `<g transform="translate(${x} ${y})"><circle class="k" r="${r}" fill="#4FA3E8" /><path d="M${-r * .5} ${-r * .55} q${r * .35} -${r * .2} ${r * .5} ${r * .05} q${r * .1} ${r * .3} -${r * .2} ${r * .45} q-${r * .4} ${r * .05} -${r * .3} -${r * .5} Z" fill="#6DBE5B" stroke="#22252C" stroke-width="4" /><path d="M${r * .25} ${r * .35} q${r * .3} -${r * .05} ${r * .4} ${r * .2} q-${r * .1} ${r * .3} -${r * .4} ${r * .25} q-${r * .15} -${r * .25} 0 -${r * .45} Z" fill="#6DBE5B" stroke="#22252C" stroke-width="4" /><g transform="scale(${r / 150})">${faceG(0, 10, mood)}</g></g>`;
+      const hero = (id, x, y, sc, mood) => `<g transform="translate(${x} ${y}) scale(${sc})"><g id="${id}" class="hero" data-mood="${mood}"></g></g>`;
+      const headBody = (mood) => `<path class="k" d="M-60 150 q-40 10 -50 60 h220 q-10 -50 -50 -60 z" fill="#3D8BD9" /><circle class="k" cx="0" cy="20" r="112" fill="#FFD9B3" /><path class="k" d="M-112 10 A112 112 0 0 1 112 10 Q70 -30 0 -22 Q-70 -30 -112 10 Z" fill="#8B5A2B" />${faceG(0, 32, mood)}`;
+
+      const flakes = (n, y0) => `<g>${Array.from({ length: n }, (_, i) => `<g transform="translate(${70 + i * (940 / n) + (i % 2) * 30} ${y0 + (i * 97) % 520})"><g class="fl"><circle r="${9 + (i % 3) * 4}" fill="#fff" stroke="#9CC7E6" stroke-width="3" /></g></g>`).join("")}</g>`;
+      const puff = (id, x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><g id="${id}"><path class="k" d="M-110 30 q-50 0 -50 -40 q0 -40 50 -40 q10 -50 70 -50 q40 -30 90 0 q60 -10 80 40 q50 10 40 50 q-5 40 -50 40 z" fill="#fff" /></g></g>`;
+      const drops = (x, y, n, col = "#3D8BD9") => Array.from({ length: n }, (_, i) => `<g transform="translate(${x + (i % 4) * 90} ${y + Math.floor(i / 4) * 90})"><path class="dp" d="M0 -30 q26 34 0 54 q-26 -20 0 -54 z" fill="${col}" stroke="#22252C" stroke-width="4" /></g>`).join("");
+      const therm = (x, y, col, h) => `<g transform="translate(${x} ${y})"><rect class="k" x="-26" y="-190" width="52" height="300" rx="26" fill="#fff" /><circle class="k" cy="120" r="46" fill="${col}" /><rect x="-12" y="${110 - h}" width="24" height="${h}" rx="12" fill="${col}" /></g>`;
+      const hs = (id, x, y, sc, mood) => `<g transform="translate(${x} ${y}) scale(${sc})"><g id="${id}" class="hero" data-mood="${mood}"></g></g>`;
+
+      // S1 hook
+      setup("s1", shadow(540, 1250, 250) + flakes(9, 520) + hs("heroS1", 400, 960, 1.15, "wow") + puff("pf1", 800, 900, .9) +
+        `<g id="h-q"><text x="150" y="760" text-anchor="middle" font-size="190" fill="#E63B37" class="halo">?</text></g>` +
+        `<g transform="translate(540 400) rotate(-2)"><g id="h-ban"><use href="#ban" /></g></g>`);
+      // S2 bus stop
+      setup("s2", flakes(10, 480) + `<rect class="k" x="690" y="600" width="12" height="540" fill="#9AA3AE" /><rect class="k" x="610" y="560" width="180" height="90" rx="14" fill="#F2C230" /><text x="700" y="620" text-anchor="middle" font-size="42" fill="#111">BUS</text>` +
+        shadow(420, 1210, 220) + hs("heroS2", 400, 950, 1.3, "smile") + puff("pf2", 150, 850, .5) + tag("t2a", 540, 400, "SNOWY MORNING", "#3D8BD9", 56, -2));
+      // S3 warm day
+      setup("s3", sun(820, 640, .9) + shadow(400, 1210, 220) + hs("heroS3", 400, 960, 1.3, "smile") + `<g id="no3"><text x="760" y="1000" text-anchor="middle" font-size="190" fill="#E63B37" class="halo">NO!</text></g>` + tag("t3a", 540, 400, "WARM DAY: NOTHING", "#F28C28", 54, -2));
+      // S4 vapor inside breath
+      setup("s4", shadow(380, 1210, 200) + hs("heroS4", 380, 950, 1.25, "smile") + `<g id="vp4">${vapor(640, 1040, 3)}</g>` +
+        `<g id="vp4b">${vapor(230, 560, 0)}</g>` + tag("t4a", 540, 400, "WARM BREATH", "#F28C28", 58, -2) + tag("t4b", 540, 400, "HOLDS WATER VAPOR", "#3D8BD9", 52, 2) + tag("t4c", 540, 400, "AN INVISIBLE GAS", "#2FA866", 54, -2));
+      // S5 cold air hits
+      setup("s5", flakes(8, 470) + therm(170, 760, "#3D8BD9", 70) + `<g class="ar5"><path class="k" d="M300 900 H520" stroke="#3D8BD9" fill="none" /><path class="k" d="M500 870 L540 900 L500 930" fill="none" stroke="#3D8BD9" /></g>` +
+        `<g id="vp5">${vapor(620, 1030, 3)}</g>` + shadow(800, 1210, 150) + hs("heroS5", 830, 960, .9, "wow") + tag("t5a", 540, 400, "COLD AIR HITS IT", "#3D8BD9", 54, -2) + tag("t5b", 540, 400, "COOLS FAST", "#3D8BD9", 60, 2));
+      // S6 drops
+      setup("s6", `<g id="vp6">${vapor(200, 900, 4)}</g>` + `<g id="dr6">${drops(280, 920, 8)}</g>` + tag("t6a", 540, 400, "VAPOR TURNS TO DROPS", "#3D8BD9", 52, -2) + tag("t6b", 540, 400, "TINY LIQUID DROPS", "#2FA866", 54, 2));
+      // S7 strange: tiny drops = cloud
+      setup("s7", shadow(540, 1180, 230) + `<g id="cl7">${cloud(540, 960, 1.6, true)}</g>` + `<g id="q7"><text x="150" y="760" text-anchor="middle" font-size="190" fill="#E63B37" class="halo">?</text><text x="900" y="800" text-anchor="middle" font-size="150" fill="#E63B37" class="halo">?</text></g>` +
+        `<g id="strange"><g transform="translate(540 430) rotate(-2)"><rect class="k" x="-400" y="-60" width="800" height="120" rx="30" fill="#111" /><text y="28" text-anchor="middle" font-size="66" fill="#F2C230">THE STRANGE PART...</text></g></g>`);
+      // S8 water was always there
+      setup("s8", shadow(400, 1210, 220) + hs("heroS8", 400, 950, 1.3, "wow") + `<g id="vp8">${vapor(640, 1040, 3)}</g>` + tag("t8a", 540, 400, "THE WATER WAS THERE", "#3D8BD9", 52, -2) + tag("t8b", 540, 400, "THE WHOLE TIME", "#E63B37", 58, 2));
+      // S9 warm: stays vapor
+      setup("s9", sun(850, 620, .8) + shadow(380, 1210, 200) + hs("heroS9", 380, 950, 1.25, "smile") + `<g id="vp9">${vapor(640, 1040, 3)}</g>` + tag("t9a", 540, 400, "WARM DAY: STAYS VAPOR", "#F28C28", 50, -2) + tag("t9b", 540, 400, "SO YOU CAN'T SEE IT", "#2FA866", 54, 2));
+      // S10 quiz + loop
+      setup("s10", shadow(230, 1210, 95) + `<g transform="translate(230 1080) scale(.5)"><g id="heroS10" class="hero" data-mood="smile" data-wave="1"></g></g>` +
+        `<g id="ask"><path class="k" d="M150 400 H930 Q960 400 960 430 V870 Q960 900 930 900 H600 L540 955 L520 900 H150 Q120 900 120 870 V430 Q120 400 150 400 Z" fill="#fff" />
+          <text x="540" y="480" text-anchor="middle" font-size="54" fill="#111">WHAT IS YOUR</text>
+          <text x="540" y="545" text-anchor="middle" font-size="54" fill="#111">BREATH CLOUD MADE OF?</text>
+          <g id="optA"><rect class="k" x="170" y="590" width="740" height="104" rx="52" fill="#3D8BD9" /><circle class="k" cx="232" cy="642" r="40" fill="#fff" /><text x="232" y="662" text-anchor="middle" font-size="54" fill="#111">A</text><text x="590" y="660" text-anchor="middle" font-size="44" fill="#fff">TINY WATER DROPS</text></g>
+          <g id="optB"><rect class="k" x="170" y="715" width="740" height="104" rx="52" fill="#F28C28" /><circle class="k" cx="232" cy="767" r="40" fill="#fff" /><text x="232" y="787" text-anchor="middle" font-size="54" fill="#111">B</text><text x="590" y="785" text-anchor="middle" font-size="46" fill="#fff">SMOKE</text></g>
+          <text id="cab" style="opacity:0" x="540" y="872" text-anchor="middle" font-size="42" fill="#E63B37">COMMENT A OR B</text></g>
+        <g id="follow"><rect class="k" x="320" y="1215" width="560" height="90" rx="45" fill="#111" /><text x="600" y="1274" text-anchor="middle" font-size="44" fill="#F2C230">FOLLOW FACTFRONTIER</text></g>
+        <g transform="translate(540 400) rotate(-2)"><g id="e-ban"><use href="#ban" /></g></g>`);
+
+      document.querySelectorAll(".hero").forEach(h => {
+        h.innerHTML = `<g class="hb"><g class="harm"><path d="M100 60 q40 -10 46 -50" stroke="#22252C" stroke-width="8" fill="none" stroke-linecap="round" /></g>${headBody(h.dataset.mood)}</g>`;
+      });
+
+      // ---- captions: up to 3 words, the spoken word turns red
+      const FIX = { "its": "it's", "cant": "can't", "doesnt": "doesn't", "heres": "here's", "thats": "that's" };
+      const W = window.WORDS.map(w => [FIX[w[0].toLowerCase()] || w[0], w[1], w[2]]), cues = [];
+      let g = [];
+      W.forEach((w, i) => {
+        g.push(w);
+        const nx = W[i + 1], len = g.map(x => x[0]).join(" ").length;
+        if (!nx || g.length === 3 || nx[1] - w[2] > 0.2 || len + nx[0].length + 1 > 18) { cues.push(g); g = []; }
+      });
+      const capHost = document.getElementById("caps");
+      cues.forEach((c, i) => {
+        const el = document.createElement("div");
+        el.className = "cap"; el.id = "cap" + i;
+        el.innerHTML = c.map((w, j) => `<span class="w" id="cap${i}w${j}">${w[0]}</span>`).join(" ");
+        capHost.appendChild(el);
+      });
+
+      
+
+      
+      const tl = gsap.timeline({ paused: true });
+      const pop = (sel, t, d = 0.35) => tl.fromTo(sel, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: d, ease: "back.out(2)" }, t);
+      const show = (sel, t, d = 0.25) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d }, t);
+      const hide = (sel, t, d = 0.12) => tl.to(sel, { opacity: 0, duration: d }, t);
+      const hold = (sel) => tl.set(sel, { opacity: 0 }, 0);
+      const swap = (a, b, t) => { hold(b); hide(a, t); tl.fromTo(b, { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, t); };
+
+      SC.forEach(([s, d], i) => {
+        const id = "s" + (i + 1);
+        if (s > 0) tl.fromTo(`#${id} .in`, { x: 180, scale: 1.05, transformOrigin: "50% 40%" }, { x: 0, scale: 1, duration: 0.3, ease: "power3.out" }, s);
+        tl.fromTo(`#${id} .pz`, { scale: 1 }, { scale: 1.04, svgOrigin: "540 800", duration: d, ease: "none" }, s);
+      });
+
+      // ambient
+      tl.fromTo(".hb", { scaleY: 1, scaleX: 1, transformOrigin: "50% 100%" }, { scaleY: 1.03, scaleX: 0.98, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: Math.ceil(END / 0.6) }, 0);
+      for (let b = 1.1; b < END; b += 2.6) tl.fromTo(".he", { scaleY: 1, transformOrigin: "50% 50%" }, { scaleY: 0.1, duration: 0.07, yoyo: true, repeat: 1, immediateRender: false }, b);
+      tl.fromTo("[data-wave] .harm", { rotation: -10, transformOrigin: "0% 100%" }, { rotation: 22, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: Math.ceil(END / 0.3) }, 0);
+      tl.fromTo(".fl", { y: 0 }, { y: 120, duration: 2.2, ease: "none", repeat: Math.ceil(END / 2.2), stagger: 0.12 }, 0);
+      tl.fromTo(".vp", { y: 0, opacity: 0.9 }, { y: -50, opacity: 0.15, duration: 1.6, ease: "power1.in", repeat: Math.ceil(END / 1.6), stagger: 0.2 }, 0);
+      tl.fromTo(".rays", { rotation: 0, transformOrigin: "50% 50%" }, { rotation: 45, duration: 4, ease: "none", repeat: Math.ceil(END / 4) }, 0);
+      tl.fromTo(".dp", { y: 0 }, { y: 14, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: Math.ceil(END / 0.5), stagger: 0.07 }, 0);
+      tl.fromTo(".ar5", { x: 0 }, { x: 24, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: Math.ceil(END / 0.5) }, 0);
+
+      // S1 HOOK
+      tl.fromTo("#h-ban", { scale: 1.15, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, ease: "power2.out" }, 0);
+      tl.fromTo("#heroS1", { y: -260, scale: 0.6, transformOrigin: "50% 50%" }, { y: 0, scale: 1, duration: 0.5, ease: "bounce.out" }, 0);
+      tl.fromTo("#pf1", { scale: 0, opacity: 0, transformOrigin: "0% 50%" }, { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(2)" }, 1.0);
+      pop("#h-q", 0.6, 0.4);
+
+      // progress (4 steps)
+      tl.fromTo("#pg1, #pg2, #pg3, #pg4", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 0, duration: 0.01 }, 2.36);
+      tl.to("#pg1", { scaleX: 1, duration: 0.5, ease: "power2.out" }, 9.3);
+      tl.to("#pg2", { scaleX: 1, duration: 0.5, ease: "power2.out" }, 13.7);
+      tl.to("#pg3", { scaleX: 1, duration: 0.5, ease: "power2.out" }, 16.8);
+      tl.to("#pg4", { scaleX: 1, duration: 0.5, ease: "power2.out" }, 19.0);
+
+      // S2
+      pop("#t2a", 2.5, 0.3);
+      tl.fromTo("#pf2", { scale: 0, opacity: 0, transformOrigin: "100% 50%" }, { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(2)" }, 4.3);
+      tl.fromTo("#heroS2", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "back.out(2)" }, 2.6);
+      // S3
+      pop("#t3a", 6.3, 0.3); pop("#no3", 7.0, 0.3);
+      // S4
+      hold("#t4b"); hold("#t4c");
+      pop("#t4a", 9.0, 0.3); swap("#t4a", "#t4b", 10.0); swap("#t4b", "#t4c", 11.7);
+      tl.fromTo("#vp4", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 10.3);
+      // S5
+      hold("#t5b");
+      pop("#t5a", 13.5, 0.3); swap("#t5a", "#t5b", 15.0);
+      tl.fromTo("#vp5", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 13.7);
+      // S6
+      hold("#t6b");
+      pop("#t6a", 16.5, 0.3); swap("#t6a", "#t6b", 17.9);
+      tl.fromTo("#dr6", { opacity: 0, scale: 0.5, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, 17.0);
+      tl.to("#vp6", { opacity: 0.25, duration: 0.6 }, 17.2);
+      // S7
+      tl.fromTo("#cl7", { scale: 0.5, opacity: 0, transformOrigin: "540px 960px" }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(2)" }, 19.9);
+      pop("#strange", 20.9, 0.3); pop("#q7 text", 21.5, 0.3);
+      // S8
+      hold("#t8b");
+      pop("#t8a", 23.85, 0.3); swap("#t8a", "#t8b", 24.9);
+      tl.fromTo("#vp8", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 24.0);
+      // S9
+      hold("#t9b");
+      pop("#t9a", 26.3, 0.3); swap("#t9a", "#t9b", 27.7);
+      tl.fromTo("#vp9", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 26.5);
+      // S10 quiz + loop
+      pop("#ask", 29.4, 0.35); pop("#follow", 29.7, 0.3); pop("#heroS10", 29.5, 0.4);
+      pop("#optA", 32.6, 0.3); pop("#optB", 34.4, 0.3);
+      show("#cab", 35.1, 0.15); tl.fromTo("#cab", { scale: 1, transformOrigin: "50% 50%" }, { scale: 1.1, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 1 }, 35.1);
+      tl.set("#e-ban", { opacity: 0 }, 0);
+      tl.to("#ask, #follow", { opacity: 0, duration: 0.12 }, 35.3);
+      tl.fromTo("#e-ban", { opacity: 0, scale: 1.15, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.15, ease: "power2.out", immediateRender: false }, 35.3);
+
+      // ---- captions
+      cues.forEach((c, i) => {
+        const start = i === 0 ? 0 : c[0][1];
+        const end = i < cues.length - 1 ? cues[i + 1][0][1] : VEND;
+        tl.fromTo("#cap" + i, { opacity: 0, scale: 0.92, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, start);
+        tl.set("#cap" + i, { opacity: 0 }, end);
+        c.forEach((w, j) => {
+          const wEnd = j < c.length - 1 ? c[j + 1][1] : end;
+          tl.set(`#cap${i}w${j}`, { color: "#E63B37" }, Math.max(start, w[1])).set(`#cap${i}w${j}`, { color: "#111111" }, wEnd);
+        });
+      });
+
+      tl.set({}, {}, END);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
