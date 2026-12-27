@@ -53,4 +53,6 @@ jobs:
           GH_TOKEN: ${{ secrets.SOCIAL_STATS_DISPATCH }}
         run: |
           [ -n "$(jq -r '.video_url // ""' factfrontier/post-queue.json)" ] || { echo "Queue is empty: nothing to post."; exit 0; }
-          gh api -X POST repos/deepalweb/social-stats/actions/workflows/post-queue.yml/dispatches -f ref=main -f 'inputs[mode]=publish' && echo "Started."
+          reply=$(gh api -i -X POST repos/deepalweb/social-stats/actions/workflows/post-queue.yml/dispatches -f ref=main -f 'inputs[mode]=publish')
+          echo "Started."
+          echo "$reply" | grep -i 'token-expiration' || echo "Timer key: no expiry date reported."
