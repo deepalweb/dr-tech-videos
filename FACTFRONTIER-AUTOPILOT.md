@@ -17,8 +17,8 @@ This replaces the "get a yes before posting" rule **for FactFrontier only**. Eve
 day (kitchen, home, body, phone, car, weather), plus "how it works" stories of everyday objects (the 2,700-year-old lock held
 83 % of viewers, our best). No pure history, no politics, nothing that needs real footage.
 **One format, every day, Saturday too:** a ~40 s Short in the `sea/` cartoon look (hero with a face, warm/sky background,
-thick outlines, wobble lines), on the Script formula: question hook with a US angle in line 1 → 3-4 steps + progress bar →
-"And here's the strange part." → payoff → spoken A/B quiz → loop. No teasers, no 16:9 deep dives, no "best bit" repeats.
+thick outlines, wobble lines), on the Script formula: question hook in line 1 → lock-in (2-3 lines) → block 1 → re-hook 1 →
+block 2 → re-hook 2 → payoff → spoken A/B quiz → loop, with the progress bar. No teasers, no 16:9 deep dives, no "best bit" repeats.
 **Titles:** a question ("Why Does…?", "How Does…?", "What Happens When…?"). **Thumbnail:** hero + 2 big words, black + red.
 **Captions (Facebook/Instagram/YouTube):** line 1 = the quiz question, then "A: … / B: …", then 1-2 lines, then 3-5 hashtags.
 **Never** write "comment", "comment A or B", "like", "share" or "follow" in a caption (Meta demotes posts that ask for
@@ -102,10 +102,15 @@ Studied: SciShow (neutron stars, 4.4x), MinuteEarth (rabies, 4.2x), Life Noggin 
    - Reversal: "X isn't trying to A. It's trying to B."
    - Start mid-action: "As the crowd stepped on, the motor began to speed up..."
    No intro, no "Did you know", no channel name. The hook is also the on-screen title card for 2 s.
-2. **Name it + stakes, 3-8 s.** What the thing is and why it matters to the viewer.
-3. **Body: 3-4 steps chained with "but", "so", "which means".** Each step has one concrete number or one picture change.
-   Never two facts in one sentence.
-4. **Re-hook at about 60 %**: a short turn line: "But it didn't." / "So what gives?" / "And here's the strange part."
+2. **Lock-in, 3-9 s: 2-3 short sentences** (owner, 2026-12-27, from a scriptwriting reel). They make the hook bigger and give a
+   reason to stay: what is odd about it, what is at stake, or what most people get wrong. Put the US angle here.
+   **Never answer the hook here**, and no background facts yet.
+3. **Block 1, 9-17 s:** the first real step. **Block 2, 20-28 s:** the next step. Chain sentences with "but", "so", "which means".
+   Each step has one concrete number or one picture change. Never two facts in one sentence.
+4. **Two re-hooks, one short line each:** re-hook 1 after block 1 (about 17 s), re-hook 2 after block 2 (about 28 s, the bigger one).
+   Each opens a **new question** and the very next lines must answer it with something **new**. Write it for this topic
+   ("Landing is where it gets tricky."). **Do not use "here's the strange part"** (it was in all 12 scripts from popcorn to gum), and
+   never use the same re-hook line as any of the last 7 scripts. New picture and a sound on each re-hook.
 5. **Payoff last, tied back to the hook's word** (neutron stars → "the gold in your ring"). The last spoken line is the
    payoff, short, so the video loops into the hook.
 6. **Spoken A/B quiz last (owner's rule 2026-12-15, model `sea/`):** after the payoff the voice says
@@ -114,6 +119,10 @@ Studied: SciShow (neutron stars, 4.4x), MinuteEarth (rabies, 4.2x), Life Noggin 
    On screen: a speech-bubble card with the question, the blue "A …" pill pops as "A" is spoken, the orange "B …" pill as
    "B" is spoken, then "COMMENT A OR B" pulses, a small "Follow FactFrontier" chip stays on the card. End by bringing back
    the hook's title banner so the video loops. Put the same question as the first line of the description.
+**Script check before the voice (fix the script until all are yes):** lock-in has 2-3 sentences? The hook's answer is not
+given before the payoff (for a Myth check: no "it's not true" early; gum on 27 Dec gave it away in line 4)? Two re-hooks, both new
+wording? Something new after each re-hook? Payoff answers the hook?
+This order wins over older wording in the skills and in old scripts. Model script: `factfrontier/briefs/2026-12-28.md`.
 Length 38-45 s with the quiz, about 100-120 words. Sentences under 15 words. Run the draft through `improve-video`'s script check.
 
 ## Idea bank (use after week 3, in this order; skip any already in LOG.md)
@@ -158,7 +167,7 @@ Each was picked for one of the four hook types and checked against textbook fact
   real footage or 3D, change it.
 - **Facts must be textbook-safe.** Only well-known, checkable facts. No shaky numbers, no "scientists say" claims you
   can't name. If unsure, leave it out. A wrong fact under the owner's name is worse than a missed day.
-- Retention plan from `.claude/skills/improve-video/SKILL.md` (hook in 2 s, promise, two open loops, best point last,
+- Retention plan from `.claude/skills/improve-video/SKILL.md` (hook in 2 s, lock-in, two re-hooks, best point last,
   one ask, loop ending), written on the **Script formula** above. The ask is the spoken A/B quiz.
 - Shorts 38–45 s (hard limit 90 s for Reels).
 - **Layout (lessons from #03):** no empty scenes: from frame 1, every scene has its main drawing on screen within 0.5 s of its
