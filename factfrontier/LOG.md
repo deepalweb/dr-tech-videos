@@ -20,3 +20,4 @@
 | 16 | 2026-12-24 | Thu (US plan) Myth check | Can wet hair really give you a cold? (quiz A = a virus) | ff15-wet-hair.mp4 (ff/15-wet-hair) | queued, post_after 2026-12-24T17:00:00Z | queued | queued |
 | 17 | 2026-12-25 | Fri (US plan) What if | What if all the rain fell at once? (quiz A = about 1 inch) | ff16-rain.mp4 (ff/16-rain) | queued, post_after 2026-12-26T01:00:00Z | queued | queued |
 | 18 | 2026-12-26 | Sat (US plan) How it works | Why can you see your breath when it's cold? (quiz A = tiny water drops) | ff17-breath.mp4 (ff/17-breath) | queued, post_after 2026-12-27T01:00:00Z | queued | queued |
+| 19 | 2026-12-27 | Sun (US plan) Myth check | Does swallowed gum really stay in you for 7 years? (quiz A = a few days). No comments pending in social-stats, replies.json = [] | ff18-gum.mp4 (ff/18-gum) | queued, post_after 2026-12-28T01:00:00Z | queued | queued |

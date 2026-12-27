@@ -1,13 +1,13 @@
 {
- "id": "ff17-breath",
- "video_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff17-breath.mp4",
- "caption": "Quick quiz! What is your breath cloud made of on a cold day? A: tiny water drops / B: smoke.\n\nYour warm breath carries invisible water vapor. Cold air cools it fast, and the vapor turns into tiny drops of liquid water: a little cloud. On a warm day the water stays vapor, so you can't see it.\n\n#science #winter #howitworks #factfrontier #didyouknow",
+ "id": "ff18-gum",
+ "video_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff18-gum.mp4",
+ "caption": "Quick quiz! How long does swallowed gum usually stay in you? A: a few days / B: seven years.\n\nThe seven-year story is a myth. Your body can't fully break down gum base, but the gum doesn't get stuck: it moves along with your food and leaves, usually within days. Still, gum is for chewing, not swallowing.\n\n#mythbusting #science #didyouknow #factfrontier #howitworks",
  "quiz_answer": "A",
- "post_after": "2026-12-27T01:00:00Z",
- "thumbnail_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff17-breath-thumb.jpg",
+ "post_after": "2026-12-28T01:00:00Z",
+ "thumbnail_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff18-gum-thumb.jpg",
  "youtube": {
-  "title": "Why Can You See Your Breath When It's Cold? #shorts",
-  "description": "Why can you see your breath when it's cold? Your warm breath holds invisible water vapor. Cold air cools it fast, and the vapor turns into tiny drops of liquid water, a little cloud. On a warm day the water stays vapor, so you can't see it.\n\nQuick quiz! What is the cloud made of? A: tiny water drops / B: smoke.\n\n#science #winter #shorts",
-  "tags": ["why can you see your breath when it's cold", "why can you see your breath", "cold breath cloud", "water vapor condensation", "winter science", "how it works", "science facts"]
+  "title": "Does Swallowed Gum Really Stay in You for 7 Years? #shorts",
+  "description": "Does swallowed gum really stay in you for 7 years? No. Your body can't fully break down gum base, but the gum doesn't get stuck. It moves along with your food and leaves your body, usually within days. Still, gum is for chewing, not for swallowing.\n\nQuick quiz! How long does swallowed gum usually stay in you? A: a few days / B: seven years.\n\n#mythbusting #science #shorts",
+  "tags": ["does swallowed gum stay in you for 7 years", "swallowed gum myth", "what happens if you swallow gum", "swallowing gum", "gum base", "health myths", "myth or fact", "science facts"]
  }
 }
