@@ -61,7 +61,7 @@ give it a US hook, and never repeat a topic in LOG.md. The Saturday deep-dive ru
 | Sat | **Deep dive**: Saturday's topic in full, 16:9 (1920×1080), **4–6 min** for now | YouTube video + FB video |
 | Sun | **Best bit**: the best fact from Saturday re-made as a vertical short, ends "Full video on our channel" | Short |
 
-Shorts go to YouTube Shorts, Instagram Reels and the FactFrontier Facebook Page.
+Shorts go to YouTube Shorts (Facebook and Instagram by hand since 2026-12-28, see step 5).
 **Saturday's deep dive is posted by the owner by hand (owner's rule 2026-12-15):** make it, commit the MP4 and a
 `ffNN-slug.txt` with the title, description, tags and thumbnail file name, but do NOT write post-queue.json that day.
 Log it as "made, owner posts manually".
@@ -198,7 +198,9 @@ Each was picked for one of the four hook types and checked against textbook fact
 3. Voice, transcribe, build, check, snapshot, render, compress (`make-video` skill, English path).
    Compress: `ffmpeg -i renders/x.mp4 -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -movflags +faststart -af loudnorm=I=-11:TP=-1:LRA=6 -c:a aac -b:a 192k ffNN-slug.mp4`
 4. Host: see "Hosting" below. Check the link returns 200 and the right size.
-5. **Queue it for posting (Facebook, Instagram, YouTube; since 2026-12-15).** Windsor is removed; the owner's own apps
+5. **Queue it for posting. Only YouTube posts by itself (owner, 2026-12-28).** Facebook and Instagram are off; the owner uploads
+   there by hand if they want to. This wins over any older line here or in the task prompt that says all 3 platforms. Still write
+   the full queue file, caption too (the owner can copy it), and do not log a missing Facebook or Instagram post as an error. Windsor is removed; the owner's own apps
    post from the private repo `deepalweb/social-stats` (workflow "Post FactFrontier queue", started at
    `post_after`; backup checks 00:05-06:55 UTC). Overwrite `factfrontier/post-queue.json` with:
    ```
@@ -210,7 +212,7 @@ Each was picked for one of the four hook types and checked against textbook fact
     "youtube": {"title": "<title rules above, ≤100, ends with #shorts>", "description": "<description rules above>",
                 "tags": ["5-10 plain search terms"]}}
    ```
-   **Thumbnail (all 3 platforms, since 2026-12-16):** take the hook frame where the title banner and hero are on screen
+   **Thumbnail (since 2026-12-16):** take the hook frame where the title banner and hero are on screen
    (about 2.4 s; never a frame with a half caption), crop off the caption area and add 2-3 big words that make the
    question sharper without repeating the title, black line + red line, e.g. "BUT RIVERS / ARE FRESH!":
    ```
