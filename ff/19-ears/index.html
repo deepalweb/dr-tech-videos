@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!-- FactFrontier ff19: why ears pop on a plane. Built on the sea/ template (kid polish + spoken A/B quiz). -->
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #F8F8F8; }
+      body { font-family: "Inter", sans-serif; font-weight: 800; color: #111111; }
+      .paper { background-color: #F8F8F8; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M0 0.5H120M0.5 0V120' stroke='%23E6E6E6' stroke-width='2'/%3E%3C/svg%3E"); }
+      .warm { background-color: #FFF4D9; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M0 0.5H120M0.5 0V120' stroke='%23F1E3BD' stroke-width='2'/%3E%3C/svg%3E"), linear-gradient(#FFE9B8 0%, #FFF4D9 60%, #F8F8F8 68%); }
+      .sky { background-color: #CFEAF7; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M0 0.5H120M0.5 0V120' stroke='%23FFFFFF' stroke-opacity='.45' stroke-width='2'/%3E%3C/svg%3E"), linear-gradient(#B9E1F6 0%, #E4F4FC 62%, #F8F8F8 70%); }
+      .scene svg { filter: url(#wob); }
+      .layer, .in { position: absolute; inset: 0; }
+      .scene svg { position: absolute; left: 0; top: 0; }
+      svg text { font-family: "Inter", sans-serif; font-weight: 900; }
+      .k { stroke: #22252C; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+      .kt { stroke: #22252C; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+      .dr { stroke-dasharray: 1 1; }
+      .halo { paint-order: stroke; stroke: #F8F8F8; stroke-width: 12; stroke-linejoin: round; }
+      #caps { position: absolute; left: 0; top: 1330px; width: 1080px; height: 160px; }
+      .cap { font-weight: 900; position: absolute; left: 0; top: 0; width: 1080px; text-align: center; font-size: 84px; line-height: 1.25; opacity: 0;
+        text-shadow: 0 0 6px #F8F8F8, 0 0 12px #F8F8F8, 0 0 18px #F8F8F8; white-space: nowrap; }
+      .cap .w { color: #111111; }
+      .harm { transform-box: fill-box; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="39.95" data-width="1080" data-height="1920">
+      <svg width="0" height="0" style="position:absolute"><defs>
+        <filter id="wob" x="-1%" y="-1%" width="102%" height="102%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G" /></filter>
+        <g id="ban"><rect class="k" x="-430" y="-74" width="860" height="148" rx="28" fill="#E63B37" /><text x="0" y="22" text-anchor="middle" font-size="54" fill="#fff">WHY DO EARS POP?</text></g>
+      </defs></svg>
+
+      <div id="bg" class="layer paper clip" data-start="0" data-duration="39.95" data-track-index="0"></div>
+      <div id="prog" class="layer clip" data-start="10.02" data-duration="24.2" data-track-index="4" data-track-kind="graphics" style="z-index:20">
+        <svg width="1080" height="400" viewBox="0 0 1080 400" style="position:absolute;left:0;top:0">
+          <g fill="#E8DDC0"><rect x="150" y="300" width="246" height="22" rx="11" /><rect x="416" y="300" width="246" height="22" rx="11" /><rect x="682" y="300" width="246" height="22" rx="11" /></g>
+          <g fill="#E63B37"><rect id="pg1" x="150" y="300" width="246" height="22" rx="11" /><rect id="pg2" x="416" y="300" width="246" height="22" rx="11" /><rect id="pg3" x="682" y="300" width="246" height="22" rx="11" /></g>
+        </svg>
+      </div>
+
+      <div id="caps" class="clip" data-start="0" data-duration="39.95" data-track-index="3" data-track-kind="captions" style="z-index:40"></div>
+      <audio id="vo" src="voice.wav" data-start="0" data-duration="39.2" data-track-index="2" data-volume="1"></audio>
+    </div>
+
+    <script src="assets/words.js"></script>
+    <script>
+      const END = 39.95, VEND = 39.2;
+      // sentence starts (align_si.py); w("word", n) = when the n-th "word" is spoken
+      const w = (word, n = 0) => window.WORDS.filter(x => x[0].toLowerCase() === word)[n][1];
+      const P = [0, 1.94, 3.6, 7.44, 10.02, 12.26, 15.16, 18.08, 20.2, 23.2, 24.66, 26.06, 28.72, 31.12, 34.26];
+      P.push(w("comment"), w("or", 1));
+      const BG = ['sky', 'sky', 'warm', 'sky', 'warm', 'sky', 'warm', 'sky', 'warm', 'warm', 'warm', 'warm', 'warm', 'warm', 'warm'];
+      const SC = BG.map((b, i) => [P[i], +((i < 14 ? P[i + 1] : END) - P[i]).toFixed(2), b]);
+      const scHost = document.createElement("div");
+      SC.forEach(([s, d, bg], i) => {
+        scHost.innerHTML += `<div id="s${i + 1}" class="layer scene clip" data-start="${s}" data-duration="${d}" data-track-index="1" data-track-kind="graphics" style="z-index:2"><div class="in ${bg}"><svg width="1080" height="1300" viewBox="0 0 1080 1300"></svg></div></div>`;
+      });
+      const bgEl = document.getElementById("bg");
+      while (scHost.firstChild) bgEl.after(scHost.lastChild);
+      const FX = [["impact-bass-1", 0.02, 0.25], ["riser", P[10] - 0.35, 0.15], ["impact-bass-1", P[7], 0.22], ["sparkle", w("evens"), 0.2], ["impact-bass-1", w("pop", 2), 0.35], ["click-soft", w("opens"), 0.5], ["click-soft", END - 0.8, 0.5],
+        ...P.slice(0, 15).map(t => ["whoosh-short", Math.max(0.05, t - 0.04), 0.3]),
+        ...[w("pop"), P[1] + 0.7, w("changing"), w("worse"), w("eardrum"), w("cabin"), w("pushes"), w("everything"), w("pushes", 1), P[9] + 0.1, P[10] + 0.4, w("ear"), w("throat"), w("evens"), P[14] + 0.2, P[15], P[16]].map(t => ["pop", t, 0.3])].map(([f, t, v]) => [f, +t.toFixed(2), v]);
+      const root = document.getElementById("root");
+      FX.forEach(([f, t, v], i) => {
+        const a = document.createElement("audio");
+        a.id = "fx" + i; a.src = "assets/sfx/" + f + ".mp3";
+        a.setAttribute("data-start", t); a.setAttribute("data-duration", 1.2); a.setAttribute("data-track-index", 7 + (i % 2)); a.setAttribute("data-volume", v);
+        root.appendChild(a);
+      });
+
+      const tag = (id, x, y, text, fill, fs = 54, rot = 0, tc = "#fff") => {
+        const w = Math.round(text.length * fs * 0.64 + 90);
+        return `<g id="${id}"><g transform="translate(${x} ${y}) rotate(${rot})"><rect class="k" x="${-w / 2}" y="${-fs * 0.95}" width="${w}" height="${fs * 1.75}" rx="${fs * 0.87}" fill="${fill}" /><text y="${fs * 0.36}" text-anchor="middle" font-size="${fs}" fill="${tc}">${text}</text></g></g>`;
+      };
+      const faceG = (cx, cy, mood) => {
+        const mouth = mood === "wow" ? `<ellipse cx="${cx}" cy="${cy + 26}" rx="10" ry="12" fill="#22252C" />`
+          : mood === "sad" ? `<path d="M${cx - 14} ${cy + 32} q14 -15 28 0" stroke="#22252C" stroke-width="5" fill="none" stroke-linecap="round" />`
+          : `<path d="M${cx - 14} ${cy + 16} q14 16 28 0" stroke="#22252C" stroke-width="5" fill="#E8453C" stroke-linecap="round" />`;
+        return `<g class="he"><ellipse cx="${cx - 24}" cy="${cy - 8}" rx="10" ry="13" fill="#22252C" /><ellipse cx="${cx + 24}" cy="${cy - 8}" rx="10" ry="13" fill="#22252C" /><circle cx="${cx - 21}" cy="${cy - 12}" r="4" fill="#fff" /><circle cx="${cx + 27}" cy="${cy - 12}" r="4" fill="#fff" /></g><circle cx="${cx - 48}" cy="${cy + 16}" r="9" fill="#E8758A" opacity=".8" /><circle cx="${cx + 48}" cy="${cy + 16}" r="9" fill="#E8758A" opacity=".8" />${mouth}`;
+      };
+      const setup = (id, html) => { document.getElementById(id).getElementsByTagName("svg")[0].innerHTML = `<g class="pz">${html}</g>`; };
+      const heroAt = (id, x, y, sc, mood, wave) => `<g transform="translate(${x} ${y}) scale(${sc})"><g id="hero${id}" class="hero" data-mood="${mood}"${wave ? ' data-wave="1"' : ""}></g></g>`;
+      const shadow = (x, y, rx) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="26" fill="#22252C" opacity=".12" />`;
+      const wave = (x, y) => `<path d="M${x} ${y} q22 -26 0 -52 q-22 -26 0 -52" stroke="#E63B37" stroke-width="9" fill="none" stroke-linecap="round" />`;
+
+      const cloud = (x, y, s, face) => `<g transform="translate(${x} ${y}) scale(${s})"><path class="k" d="M-110 30 q-50 0 -50 -40 q0 -40 50 -40 q10 -50 70 -50 q40 -30 90 0 q60 -10 80 40 q50 10 40 50 q-5 40 -50 40 z" fill="#fff" />${face ? `<g transform="translate(0 -10) scale(.9)">${faceG(0, 0, "smile")}</g>` : ""}</g>`;
+      // ---------- drawing helpers (ears)
+      const SKIN = "#F9C9A3", PINK = "#EE8A78";
+      const earBody = (mood, mouth = "") => `<path class="k" d="M-30 -168 C70 -196 128 -110 112 -20 C102 44 56 62 52 116 C46 184 -52 186 -74 126 C-96 60 -112 -144 -30 -168 Z" fill="${SKIN}" /><path d="M-24 -132 C44 -150 84 -92 76 -36" stroke="${PINK}" stroke-width="12" fill="none" stroke-linecap="round" />${faceG(-4, 10, mood)}${mouth}`;
+      const plane = (id, mood = "smile") => `<g id="${id}"><path class="k" d="M-190 -20 L-240 -110 L-190 -110 L-130 -40 Z" fill="#E63B37" /><path class="k" d="M-210 -30 Q-200 -62 -120 -62 H110 Q210 -56 226 0 Q210 52 110 56 H-110 Q-190 50 -210 -30 Z" fill="#fff" /><g fill="#9BD3F0" stroke="#22252C" stroke-width="4"><circle cx="-110" cy="-20" r="15" /><circle cx="-62" cy="-20" r="15" /><circle cx="-14" cy="-20" r="15" /></g><g transform="translate(120 -4) scale(.72)">${faceG(0, 0, mood)}</g><path class="k" d="M-50 20 L30 20 L-50 120 L-100 120 Z" fill="#3D8BD9" /></g>`;
+      const dot = (x, y, c) => `<circle cx="${x}" cy="${y}" r="11" fill="${c}" stroke="#22252C" stroke-width="3" />`;
+      const DR = b => `M500 655 Q${500 + b * 2} 760 500 865`;
+      const TUBE = "M735 860 C750 960 650 1010 640 1215";
+      // the ear from the side: cabin (left), canal, eardrum, air pocket, tube with a small door, throat (bottom)
+      const cut = (n, o = {}) => `<path class="k" d="M210 490 H930 Q1010 490 1010 580 V1140 Q1010 1225 930 1225 H290 Q210 1225 210 1140 V880 Q120 960 110 860 Q112 800 210 815 V705 Q90 700 96 590 Q110 490 210 490 Z" fill="${SKIN}" />` +
+        `<path class="k" d="M96 705 H500 V815 H110" fill="#FFF4D9" />` +
+        `<path d="${TUBE}" stroke="#22252C" stroke-width="82" fill="none" /><path d="${TUBE}" stroke="${o.tube || PINK}" stroke-width="68" fill="none" />` +
+        `<path class="k" d="M500 655 Q520 610 610 610 H740 Q850 620 850 750 Q850 880 740 880 H600 Q520 880 500 865 Z" fill="#E4F4FC" />` +
+        `<g id="ap${n}">${[[570, 690], [640, 665], [720, 680], [790, 720], [590, 770], [670, 750], [750, 775], [560, 830], [640, 830], [720, 840]].map(p => dot(p[0], p[1], "#F28C28")).join("")}</g>` +
+        `<g id="cb${n}">${[[150, 735], [215, 780], [280, 738], [345, 785], [405, 742]].slice(0, o.cab ?? 5).map(p => dot(p[0], p[1], "#7CC4F4")).join("")}</g>` +
+        `<path id="dr${n}" d="${DR(o.b || 0)}" stroke="#22252C" stroke-width="30" fill="none" stroke-linecap="round" /><path id="dq${n}" d="${DR(o.b || 0)}" stroke="#E63B37" stroke-width="18" fill="none" stroke-linecap="round" />` +
+        `<g transform="translate(735 893) rotate(4)"><g id="door${n}"><rect class="k" x="-42" y="-12" width="84" height="24" rx="8" fill="#8A5A3C" /></g></g>` +
+        `<g id="fc${n}"><g transform="translate(700 950) scale(.01)"></g></g>`;
+      const drumTo = (n, b, t, d = 0.5, ease = "back.out(2)") => tl.to(`#dr${n}, #dq${n}`, { attr: { d: DR(b) }, duration: d, ease }, t);
+      const black = (id, text, fs = 66) => { const w = text.length * fs * 0.66 + 90; return `<g id="${id}"><g transform="translate(540 430) rotate(-2)"><rect class="k" x="${-w / 2}" y="-60" width="${w}" height="120" rx="30" fill="#111" /><text y="${fs * .36}" text-anchor="middle" font-size="${fs}" fill="#F2C230">${text}</text></g></g>`; };
+      const qm = (id, x, y, s = 190) => `<g id="${id}"><text x="${x}" y="${y}" text-anchor="middle" font-size="${s}" fill="#E63B37" class="halo">?</text></g>`;
+      const head = (n, mood, mouth) => `<circle class="k" cx="-262" cy="10" r="58" fill="${SKIN}" /><circle class="k" cx="262" cy="10" r="58" fill="${SKIN}" /><circle class="k" r="262" fill="${SKIN}" /><path class="k" d="M-240 -110 Q-190 -290 0 -290 Q190 -290 240 -110 Q120 -190 40 -130 Q-80 -200 -240 -110 Z" fill="#6B4630" /><g transform="scale(2)">${mouth ? faceG(0, 5, mood).replace(/<\/g><circle/, "</g><circle").replace(/<path d="M-14[^>]*>/, "") : faceG(0, 5, mood)}</g>${mouth || ""}`;
+
+      // S1 hook
+      setup("s1", cloud(190, 1090, .9, true) + `<g transform="translate(850 620) scale(.62) rotate(-14)">${plane("pl1")}</g>` + shadow(540, 1200, 220) +
+        heroAt("S1", 520, 880, 1.65, "wow") + `<g id="h-pop"><g transform="translate(845 900) rotate(8)"><path class="k" d="M0 -120 L34 -62 L98 -92 L88 -24 L150 8 L88 40 L100 106 L34 78 L0 134 L-34 78 L-100 106 L-88 40 L-150 8 L-88 -24 L-98 -92 L-34 -62 Z" fill="#FFD23F" /><text y="30" text-anchor="middle" font-size="76" fill="#E63B37">POP!</text></g></g>` + qm("h-q", 200, 800) +
+        `<g transform="translate(540 400) rotate(-2)"><g id="h-ban"><use href="#ban" /></g></g>`);
+      // S2 nothing is touching them
+      setup("s2", shadow(540, 1200, 220) + heroAt("S2", 520, 880, 1.65, "smile") +
+        `<g id="fin2"><rect class="k" x="800" y="820" width="330" height="92" rx="46" fill="${SKIN}" /><path class="k" d="M812 866 q0 -28 30 -28 v56 q-30 0 -30 -28" fill="#fff" style="stroke-width:4" /></g>` +
+        `<g id="no2"><path d="M810 780 L960 950 M960 780 L810 950" stroke="#E63B37" stroke-width="26" stroke-linecap="round" /></g>` + tag("t2a", 540, 400, "NOTHING TOUCHES THEM", "#3D8BD9", 52, -2));
+      // S3 a pocket of air inside your head
+      setup("s3", shadow(540, 1190, 230) + `<g transform="translate(540 850)">${head(3, "wow")}</g><g id="pk3"><circle class="k" cx="336" cy="860" r="42" fill="#E4F4FC" />${dot(322, 848, "#F28C28")}${dot(350, 856, "#F28C28")}${dot(334, 878, "#F28C28")}</g>` +
+        `<circle id="r3" cx="336" cy="860" r="86" fill="none" stroke="#E63B37" stroke-width="10" stroke-dasharray="18 12" />` + tag("t3a", 540, 400, "A TINY AIR POCKET", "#F28C28", 56, -2) + tag("t3b", 540, 400, "IT CHANGES SIZE", "#E63B37", 58, 2));
+      // S4 landing is worse
+      setup("s4", cloud(850, 560, .6) + cloud(200, 980, .7) + `<path class="k" d="M40 1190 H1040" /><g transform="translate(300 720) scale(.85) rotate(-18)">${plane("pl4a")}</g><g id="ld4"><g transform="translate(770 960) scale(.95) rotate(16)">${plane("pl4b", "sad")}</g></g>` +
+        tag("t4a", 290, 890, "TAKEOFF", "#2FA866", 44, -2) + tag("t4b", 800, 770, "LANDING", "#E63B37", 44, 3) + tag("t4c", 540, 400, "TAKEOFF OR LANDING?", "#3D8BD9", 52, -2) + tag("t4d", 540, 400, "USUALLY WORSE!", "#E63B37", 62, 2));
+      // S5 behind your eardrum
+      setup("s5", cut(5) + `<ellipse id="r5" cx="500" cy="760" rx="60" ry="136" fill="none" stroke="#E63B37" stroke-width="10" stroke-dasharray="18 12" />` + tag("c5", 285, 630, "CABIN AIR", "#3D8BD9", 36, -2) + tag("t5a", 540, 434, "BEHIND YOUR EARDRUM", "#E63B37", 52, -2) + tag("k5", 820, 555, "TRAPPED AIR", "#F28C28", 38, 2));
+      // S6 climb, pressure drops
+      const gauge = (n, x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><circle class="k" r="150" fill="#fff" /><path d="M-105 50 A116 116 0 0 1 -58 -100" stroke="#3D8BD9" stroke-width="24" fill="none" /><path d="M-40 -109 A116 116 0 0 1 40 -109" stroke="#FFD23F" stroke-width="24" fill="none" /><path d="M58 -100 A116 116 0 0 1 105 50" stroke="#E63B37" stroke-width="24" fill="none" /><g id="nd${n}"><path class="k" d="M-12 0 L0 -100 L12 0 Z" fill="#22252C" /></g><circle r="18" fill="#22252C" /><text y="100" text-anchor="middle" font-size="34" fill="#111">PRESSURE</text></g>`;
+      setup("s6", cloud(860, 620, .8, true) + cloud(180, 700, .6) + `<g id="up6"><g transform="translate(400 850) scale(1.35) rotate(-20)">${plane("pl6")}</g></g>` + gauge(6, 800, 1050, 1) + tag("t6a", 540, 434, "THE PLANE CLIMBS", "#3D8BD9", 56, -2) + tag("t6b", 540, 434, "PRESSURE DROPS", "#E63B37", 60, 2));
+      // S7 air expands, eardrum out
+      setup("s7", cut(7, { cab: 2 }) + `<g id="ar7"><path class="k" d="M690 720 v-44 l-110 84 l110 84 v-44 h90 v-80 Z" fill="#E63B37" /></g>` + tag("t7a", 540, 434, "THE AIR EXPANDS", "#F28C28", 58, -2) + tag("t7b", 540, 434, "EARDRUM PUSHED OUT", "#E63B37", 54, 2));
+      // S8 re-hook 1: everything flips
+      setup("s8", cloud(220, 620, .8, true) + cloud(880, 1110, .8) + `<g transform="translate(540 850)"><g id="fl8"><g transform="scale(1.75)">${plane("pl8", "wow")}</g></g></g>` + black("bk8", "EVERYTHING FLIPS"));
+      // S9 pressure rises, eardrum in
+      setup("s9", cut(9, { b: -45 }) + `<g id="ar9"><path class="k" d="M250 722 v-46 l116 84 l-116 84 v-46 h-110 v-76 Z" fill="#3D8BD9" /></g>` + tag("t9a", 540, 434, "PRESSURE RISES", "#3D8BD9", 60, -2) + tag("t9b", 540, 434, "EARDRUM PUSHED IN", "#E63B37", 56, 2));
+      // S10 muffled
+      setup("s10", shadow(620, 1200, 220) + heroAt("S10", 650, 880, 1.65, "sad") + `<g id="sw10">${[0, 1, 2].map(i => `<path class="sw" d="M${330 - i * 80} ${760 - i * 26} q${50 + i * 14} ${120 + i * 26} 0 ${240 + i * 52}" stroke="#3D8BD9" stroke-width="18" fill="none" stroke-linecap="round" />`).join("")}</g><g transform="translate(610 905)"><g id="pil10"><rect class="k" x="-430" y="-150" width="170" height="300" rx="60" fill="#fff" style="opacity:.0" /></g></g>` +
+        `<g id="hey10"><text x="215" y="660" text-anchor="middle" font-size="92" fill="#3D8BD9" class="halo">HELLO?</text></g>` + tag("t10a", 540, 434, "SOUNDS GET MUFFLED", "#111111", 54, -2, "#F2C230"));
+      // S11 re-hook 2: what makes the pop?
+      setup("s11", `<g transform="translate(540 850) scale(1.8) translate(-720 -900)">${cut(11, { b: 45 })}</g><circle id="r11" cx="567" cy="838" r="150" fill="none" stroke="#E63B37" stroke-width="13" stroke-dasharray="24 16" />` + qm("q11", 830, 1010, 240) + black("bk11", "WHAT MAKES THE POP?", 60));
+      // S12 the tube
+      setup("s12", cut(12, { b: 45 }) + `<path id="tb12" d="${TUBE}" pathLength="1" class="dr" stroke="#FFD23F" stroke-width="40" fill="none" stroke-dashoffset="1" />` + tag("k12", 830, 560, "EAR", "#F28C28", 46, 2) + tag("c12", 400, 1160, "THROAT", "#3D8BD9", 46, -2) + tag("t12a", 540, 434, "A THIN TUBE", "#E63B37", 64, -2));
+      // S13 swallow or yawn: it opens
+      setup("s13", shadow(285, 1160, 170) + `<g transform="translate(285 860) scale(.82)">${head(13, "smile", `<g id="yw13"><ellipse class="k" cx="0" cy="90" rx="62" ry="78" fill="#8E2B2B" /><path d="M-40 138 q40 -44 80 0 q-40 34 -80 0" fill="#EE8A78" /></g>`)}</g>` +
+        `<circle class="k" cx="800" cy="900" r="215" fill="${SKIN}" /><path d="M800 690 V1110" stroke="#22252C" stroke-width="142" /><path d="M800 690 V1110" stroke="${PINK}" stroke-width="128" /><circle class="k" cx="800" cy="900" r="215" fill="none" style="stroke-width:12" />` +
+        `<g id="d13a"><rect class="k" x="736" y="882" width="64" height="34" rx="8" fill="#8A5A3C" /></g><g id="d13b"><rect class="k" x="800" y="882" width="64" height="34" rx="8" fill="#8A5A3C" /></g>` + tag("t13a", 540, 434, "SWALLOW OR YAWN", "#3D8BD9", 58, -2) + tag("t13b", 540, 434, "THE TUBE OPENS", "#2FA866", 60, 2));
+      // S14 payoff: air moves, pressure evens out, pop
+      setup("s14", cut(14, { b: 45, tube: "#CFEAF7" }) + `<g id="fl14">${[0, 1, 2, 3, 4, 5].map(i => `<circle class="fd" cx="640" cy="1200" r="13" fill="#F28C28" stroke="#22252C" stroke-width="3" />`).join("")}</g>` + tag("t14a", 540, 434, "AIR MOVES THROUGH", "#F28C28", 54, -2) + tag("t14b", 540, 434, "PRESSURE EVENS OUT", "#2FA866", 54, 2) +
+        `<g id="pop14"><g transform="translate(470 760) rotate(-6) scale(2.1)"><path class="k" d="M0 -120 L34 -62 L98 -92 L88 -24 L150 8 L88 40 L100 106 L34 78 L0 134 L-34 78 L-100 106 L-88 40 L-150 8 L-88 -24 L-98 -92 L-34 -62 Z" fill="#FFD23F" /><text y="30" text-anchor="middle" font-size="78" fill="#E63B37">POP!</text></g></g>`);
+      // S15 quiz + loop
+      setup("s15", shadow(230, 1210, 95) + `<g transform="translate(230 1080) scale(.5)"><g id="heroS15" class="hero" data-mood="smile" data-wave="1"></g></g>` +
+        `<g id="ask"><path class="k" d="M150 400 H930 Q960 400 960 430 V870 Q960 900 930 900 H600 L540 955 L520 900 H150 Q120 900 120 870 V430 Q120 400 150 400 Z" fill="#fff" />
+          <text x="540" y="480" text-anchor="middle" font-size="54" fill="#111">WHAT HELPS OPEN</text>
+          <text x="540" y="545" text-anchor="middle" font-size="54" fill="#111">THE TUBE?</text>
+          <g id="optA"><rect class="k" x="170" y="590" width="740" height="104" rx="52" fill="#3D8BD9" /><circle class="k" cx="232" cy="642" r="40" fill="#fff" /><text x="232" y="662" text-anchor="middle" font-size="54" fill="#111">A</text><text x="590" y="660" text-anchor="middle" font-size="44" fill="#fff">A YAWN</text></g>
+          <g id="optB"><rect class="k" x="170" y="715" width="740" height="104" rx="52" fill="#F28C28" /><circle class="k" cx="232" cy="767" r="40" fill="#fff" /><text x="232" y="787" text-anchor="middle" font-size="54" fill="#111">B</text><text x="590" y="783" text-anchor="middle" font-size="40" fill="#fff">COVERING YOUR EARS</text></g>
+          <text id="cab" style="opacity:0" x="540" y="872" text-anchor="middle" font-size="42" fill="#E63B37">COMMENT A OR B</text></g>
+        <g id="follow"><rect class="k" x="320" y="1215" width="560" height="90" rx="45" fill="#111" /><text x="600" y="1274" text-anchor="middle" font-size="44" fill="#F2C230">FOLLOW FACTFRONTIER</text></g>
+        <g transform="translate(540 400) rotate(-2)"><g id="e-ban"><use href="#ban" /></g></g>`);
+
+      document.querySelectorAll(".hero").forEach(h => {
+        h.innerHTML = `<g class="hb"><g class="harm"><path d="M104 40 q44 -10 50 -54" stroke="#22252C" stroke-width="8" fill="none" stroke-linecap="round" /></g>${earBody(h.dataset.mood)}</g>`;
+      });
+
+      // ---- captions: up to 3 words, the spoken word turns red
+      const FIX = { "doesnt": "doesn't", "heres": "here's", "thats": "that's" };
+      const W = window.WORDS.map(w => [FIX[w[0].toLowerCase()] || w[0], w[1], w[2]]), cues = [];
+      let g = [];
+      W.forEach((w, i) => {
+        g.push(w);
+        const nx = W[i + 1], len = g.map(x => x[0]).join(" ").length;
+        if (!nx || g.length === 3 || P.some(s => Math.abs(s - nx[1]) < 0.03) || nx[1] - w[2] > 0.2 || len + nx[0].length + 1 > 18) { cues.push(g); g = []; }
+      });
+      const capHost = document.getElementById("caps");
+      cues.forEach((c, i) => {
+        const el = document.createElement("div");
+        el.className = "cap"; el.id = "cap" + i;
+        el.innerHTML = c.map((w, j) => `<span class="w" id="cap${i}w${j}">${w[0]}</span>`).join(" ");
+        capHost.appendChild(el);
+      });
+
+      
+      const tl = gsap.timeline({ paused: true });
+      const pop = (sel, t, d = 0.35) => tl.fromTo(sel, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: d, ease: "back.out(2)" }, t);
+      const show = (sel, t, d = 0.25) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d }, t);
+      const hide = (sel, t, d = 0.12) => tl.to(sel, { opacity: 0, duration: d }, t);
+      const hold = (sel) => tl.set(sel, { opacity: 0 }, 0);
+      const swap = (a, b, t) => { hold(b); hide(a, t); tl.fromTo(b, { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, t); };
+      const slide = (sel, t) => tl.fromTo(sel, { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.6)" }, t);
+
+      SC.forEach(([s, d], i) => {
+        const id = "s" + (i + 1);
+        if (s > 0) tl.fromTo(`#${id} .in`, { x: 180, scale: 1.05, transformOrigin: "50% 40%" }, { x: 0, scale: 1, duration: 0.3, ease: "power3.out" }, s);
+        tl.fromTo(`#${id} .pz`, { scale: 1 }, { scale: 1.04, svgOrigin: "540 800", duration: d, ease: "none" }, s);
+      });
+
+      // ambient
+      tl.fromTo(".hb", { scaleY: 1, scaleX: 1, transformOrigin: "50% 100%" }, { scaleY: 1.03, scaleX: 0.98, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: Math.ceil(END / 0.6) }, 0);
+      for (let b = 1.1; b < END; b += 2.6) tl.fromTo(".he", { scaleY: 1, transformOrigin: "50% 50%" }, { scaleY: 0.1, duration: 0.07, yoyo: true, repeat: 1, immediateRender: false }, b);
+      tl.fromTo("[data-wave] .harm", { rotation: -10, transformOrigin: "0% 100%" }, { rotation: 22, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: Math.ceil(END / 0.3) }, 0);
+
+      // S1 HOOK
+      tl.fromTo("#h-ban", { scale: 1.15, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, ease: "power2.out" }, 0);
+      tl.fromTo("#heroS1", { y: -50, scale: 0.88, transformOrigin: "50% 50%" }, { y: 0, scale: 1, duration: 0.5, ease: "bounce.out" }, 0);
+      tl.to("#heroS1", { x: 8, duration: 0.06, yoyo: true, repeat: 13 }, 0.8);
+      pop("#h-q", 0.4, 0.35); pop("#h-pop", w("pop", 0), 0.3);
+      tl.fromTo("#pl1", { x: -60 }, { x: 60, duration: P[1], ease: "none" }, 0);
+      // progress: climb, landing, pop
+      tl.fromTo("#pg1, #pg2, #pg3", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 0, duration: 0.01 }, P[4]);
+      [[1, P[5]], [2, P[7]], [3, P[10]]].forEach(([n, t]) => tl.to("#pg" + n, { scaleX: 1, duration: 0.5, ease: "power2.out" }, t + 0.2));
+      // S2
+      pop("#t2a", P[1] + 0.15, 0.3); tl.fromTo("#fin2", { x: 200 }, { x: 0, duration: 0.4, ease: "power2.out" }, P[1]); pop("#no2", P[1] + 0.7, 0.3); tl.to("#fin2", { x: 60, duration: 0.3 }, P[1] + 0.8);
+      // S3
+      hold("#t3b"); pop("#t3a", P[2] + 0.2, 0.3); swap("#t3a", "#t3b", w("changing"));
+      tl.fromTo("#pk3", { scale: 1, svgOrigin: "336 860" }, { scale: 1.5, duration: 0.45, ease: "sine.inOut", yoyo: true, repeat: 7 }, P[2] + 0.2);
+      tl.fromTo("#r3", { scale: 0, svgOrigin: "336 860" }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, P[2] + 0.3);
+      // S4
+      pop("#t4a", P[3] + 0.25, 0.3); pop("#t4c", P[3] + 0.1, 0.3); pop("#t4b", P[3] + 0.4, 0.3); hold("#t4d"); swap("#t4c", "#t4d", w("usually"));
+      tl.fromTo("#ld4", { x: -60, y: -70 }, { x: 0, y: 0, duration: 1.2, ease: "power1.out" }, P[3]); tl.fromTo("#pl4a", { x: -40 }, { x: 40, duration: 2.4, ease: "none" }, P[3]);
+      // S5
+      pop("#t5a", P[4] + 0.15, 0.3); pop("#k5", P[4] + 0.5, 0.3); pop("#c5", P[4] + 0.8, 0.3);
+      tl.fromTo("#r5", { scale: 0, svgOrigin: "500 760" }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, w("eardrum") - 0.1);
+      // S6
+      hold("#t6b"); pop("#t6a", P[5] + 0.15, 0.3); swap("#t6a", "#t6b", w("cabin"));
+      tl.fromTo("#up6", { x: -70, y: 60 }, { x: 50, y: -50, duration: 2.8, ease: "none" }, P[5]);
+      tl.fromTo("#nd6", { rotation: 70, svgOrigin: "0 0" }, { rotation: 70, duration: 0.01 }, P[5]); tl.to("#nd6", { rotation: -80, duration: 1.1, ease: "power2.inOut", svgOrigin: "0 0" }, w("cabin"));
+      // S7
+      hold("#t7b"); hold("#ar7"); pop("#t7a", P[6] + 0.15, 0.3); swap("#t7a", "#t7b", w("pushes", 0)); show("#ar7", w("pushes", 0), 0.2);
+      tl.fromTo("#ap7", { scale: 0.75, svgOrigin: "675 750" }, { scale: 1.06, duration: 1.0, ease: "power1.inOut" }, P[6] + 0.2);
+      drumTo(7, -45, w("pushes", 0)); tl.fromTo("#ar7", { x: 20 }, { x: -10, duration: 0.3, yoyo: true, repeat: 4, ease: "sine.inOut" }, w("pushes", 0));
+      // S8
+      pop("#bk8", w("everything") - 0.1, 0.3); tl.fromTo("#fl8", { rotation: -24, svgOrigin: "0 0" }, { rotation: 20, duration: 0.8, ease: "back.inOut(1.6)" }, P[7] + 0.25);
+      tl.to("#fl8", { x: 40, y: 50, duration: 0.9, ease: "power1.in" }, P[7] + 1.1);
+      // S9
+      hold("#t9b"); pop("#t9a", P[8] + 0.15, 0.3); swap("#t9a", "#t9b", w("pushes", 1)); tl.fromTo("#ar9", { x: -50 }, { x: 40, duration: 0.45, yoyo: true, repeat: 5, ease: "sine.inOut" }, P[8] + 0.1);
+      tl.fromTo("#cb9", { x: -60 }, { x: 15, duration: 0.8, ease: "power2.out" }, P[8] + 0.1); drumTo(9, 45, w("pushes", 1)); tl.to("#ap9", { scale: 0.8, svgOrigin: "700 750", duration: 0.5 }, w("pushes", 1));
+      // S10
+      pop("#t10a", P[9] + 0.1, 0.3); tl.fromTo("#hey10", { opacity: 1 }, { opacity: 0.25, duration: 1.0, ease: "power1.in" }, P[9] + 0.3); tl.fromTo("#sw10 .sw", { x: -20, opacity: 1 }, { x: 40, opacity: 0.15, duration: 0.6, stagger: -0.12, repeat: 1 }, P[9] + 0.05);
+      // S11
+      pop("#bk11", P[10] + 0.1, 0.3); pop("#q11", P[10] + 0.4, 0.35); tl.fromTo("#r11", { rotation: 0, svgOrigin: "567 838" }, { rotation: 120, duration: 2, ease: "none" }, P[10]);
+      tl.fromTo("#door11", { x: -3 }, { x: 3, duration: 0.07, yoyo: true, repeat: 19 }, P[10] + 0.2);
+      // S12
+      pop("#t12a", P[11] + 0.15, 0.3); pop("#k12", w("ear", 0) - 0.1, 0.3); pop("#c12", w("throat") - 0.1, 0.3); hold("#tb12"); show("#tb12", P[11] + 0.6, 0.05); tl.to("#tb12", { attr: { "stroke-dashoffset": 0 }, duration: 1.3, ease: "power1.inOut" }, P[11] + 0.6);
+      // S13
+      hold("#t13b"); pop("#t13a", P[12] + 0.1, 0.3); tl.fromTo("#yw13", { scaleY: 0.15, scaleX: 0.7, svgOrigin: "0 90" }, { scaleY: 1.1, scaleX: 1.1, duration: 0.7, ease: "power2.inOut" }, w("yawn", 0) - 0.4); swap("#t13a", "#t13b", w("opens"));
+      tl.to("#d13a", { rotation: 85, svgOrigin: "738 899", duration: 0.35, ease: "back.out(1.6)" }, w("opens")); tl.to("#d13b", { rotation: -85, svgOrigin: "862 899", duration: 0.35, ease: "back.out(1.6)" }, w("opens"));
+      // S14
+      hold("#t14b"); tl.set("#door14", { rotation: 88, transformOrigin: "0% 50%" }, 0); pop("#t14a", P[13] + 0.1, 0.3); swap("#t14a", "#t14b", w("pressure", 2));
+      tl.fromTo("#fl14 .fd", { x: 0, y: 0, opacity: 1 }, { keyframes: [{ x: 18, y: -110, duration: 0.25 }, { x: 80, y: -240, duration: 0.3 }, { x: 95, y: -380, duration: 0.25 }], ease: "none", stagger: 0.2 }, P[13] + 0.1);
+      drumTo(14, 0, w("evens"), 0.4); pop("#pop14", w("pop", 2) - 0.05, 0.25);
+      // S15 quiz + loop
+      const qA = w("yawn", 1), QE = END - 0.8;
+      pop("#ask", P[14] + 0.2, 0.35); pop("#follow", P[14] + 0.6, 0.3); pop("#heroS15", P[14] + 0.3, 0.4); pop("#optA", P[15], 0.3); pop("#optB", P[16], 0.3);
+      show("#cab", QE - 0.55, 0.15); tl.set("#e-ban", { opacity: 0 }, 0); tl.to("#ask, #follow", { opacity: 0, duration: 0.12 }, QE);
+      tl.fromTo("#e-ban", { opacity: 0, scale: 1.15, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.15, ease: "power2.out", immediateRender: false }, QE);
+
+      // ---- captions
+      cues.forEach((c, i) => {
+        const start = i === 0 ? 0 : c[0][1];
+        const end = i < cues.length - 1 ? cues[i + 1][0][1] : VEND;
+        tl.fromTo("#cap" + i, { opacity: 0, scale: 0.92, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, start);
+        tl.set("#cap" + i, { opacity: 0 }, end);
+        c.forEach((w, j) => {
+          const wEnd = j < c.length - 1 ? c[j + 1][1] : end;
+          tl.set(`#cap${i}w${j}`, { color: "#E63B37" }, Math.max(start, w[1])).set(`#cap${i}w${j}`, { color: "#111111" }, wEnd);
+        });
+      });
+
+      tl.set({}, {}, END);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

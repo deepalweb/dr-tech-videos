@@ -1,13 +1,22 @@
 {
- "id": "ff18-gum",
- "video_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff18-gum.mp4",
- "caption": "Quick quiz! How long does swallowed gum usually stay in you? A: a few days / B: seven years.\n\nThe seven-year story is a myth. Your body can't fully break down gum base, but the gum doesn't get stuck: it moves along with your food and leaves, usually within days. Still, gum is for chewing, not swallowing.\n\n#mythbusting #science #didyouknow #factfrontier #howitworks",
+ "id": "ff19-ears",
+ "video_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff19-ears.mp4",
+ "caption": "Quick quiz! What helps open the tube in your ear? A: a yawn / B: covering your ears.\n\nWhy do your ears pop on a plane? Air is trapped behind your eardrum. When cabin pressure changes, it pushes the eardrum out on the climb and in on the way down. Swallow or yawn, and a thin tube to your throat opens. The pressure evens out, and pop!\n\n#airplane #science #humanbody #howitworks #factfrontier",
  "quiz_answer": "A",
- "post_after": "2026-12-28T01:00:00Z",
- "thumbnail_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff18-gum-thumb.jpg",
+ "post_after": "2026-12-29T01:00:00Z",
+ "thumbnail_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff19-ears-thumb.jpg",
  "youtube": {
-  "title": "Does Swallowed Gum Really Stay in You for 7 Years? #shorts",
-  "description": "Does swallowed gum really stay in you for 7 years? No. Your body can't fully break down gum base, but the gum doesn't get stuck. It moves along with your food and leaves your body, usually within days. Still, gum is for chewing, not for swallowing.\n\nQuick quiz! How long does swallowed gum usually stay in you? A: a few days / B: seven years.\n\n#mythbusting #science #shorts",
-  "tags": ["does swallowed gum stay in you for 7 years", "swallowed gum myth", "what happens if you swallow gum", "swallowing gum", "gum base", "health myths", "myth or fact", "science facts"]
+  "title": "Why Do Your Ears Pop on a Plane? #shorts",
+  "description": "Why do your ears pop on a plane? A small pocket of air sits behind your eardrum. As the plane climbs, cabin pressure drops and that air pushes your eardrum out. On the way down, cabin pressure rises and pushes it in. A thin tube runs from your ear to your throat (the Eustachian tube). When you swallow or yawn, it opens, the pressure evens out, and your ears pop.\n\nQuick quiz! What helps open the tube? A: a yawn / B: covering your ears.\n\n#airplane #science #shorts",
+  "tags": [
+   "why do ears pop on a plane",
+   "ear popping airplane",
+   "ears pop flying",
+   "eustachian tube",
+   "cabin pressure",
+   "airplane facts",
+   "how things work",
+   "science facts"
+  ]
  }
 }
