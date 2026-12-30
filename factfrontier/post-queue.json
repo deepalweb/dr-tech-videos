@@ -1,13 +1,22 @@
 {
- "id": "ff20-moon",
- "video_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff20-moon.mp4",
- "caption": "Quick quiz! What would still pull on the tides? A: the Sun / B: the clouds.\n\nWhat if the moon disappeared tonight? Nights would get much darker, because the moon only reflects sunlight. Tides would shrink to less than half, but not stop, since the Sun pulls on the sea too. And over a very long time, Earth's tilt could wobble more.\n\n#moon #space #science #whatif #factfrontier",
+ "id": "ff21-sugar",
+ "video_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff21-sugar.mp4",
+ "caption": "Quick quiz! How much sugar did the boys in the study really get? A: none / B: a whole bag.\n\nDoes sugar really make kids hyper? In one study, moms were told their sons just had sugar. None of the boys had any, but those moms rated them more hyper. A review of blind tests found sugar didn't change how kids behaved. A small effect in some kids is possible, but the excitement of the party is a more likely reason.\n\n#sugar #kids #science #mythcheck #factfrontier",
  "quiz_answer": "A",
- "post_after": "2026-12-30T01:00:00Z",
- "thumbnail_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff20-moon-thumb.jpg",
+ "post_after": "2026-12-31T01:00:00Z",
+ "thumbnail_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff21-sugar-thumb.jpg",
  "youtube": {
-  "title": "What If the Moon Disappeared Tonight? #shorts",
-  "description": "What if the moon disappeared tonight? Nights would get much darker, because the moon only reflects sunlight. The moon is the main cause of tides, so they would shrink to less than half, but the Sun also pulls on the sea, so tides would not stop. And the moon helps keep Earth's tilt steady, so over a very long time the tilt could wobble more. Nobody would notice in a lifetime.\n\nQuick quiz! What would still pull on the tides? A: the Sun / B: the clouds.\n\n#moon #space #shorts",
-  "tags": ["what if the moon disappeared", "no moon", "moon tides", "earth tilt", "moon facts", "space facts", "what if", "science facts"]
+  "title": "Does Sugar Really Make Kids Hyper? #shorts",
+  "description": "Does sugar really make kids hyper? A 1995 review of blind studies in JAMA found that sugar did not change how children behaved, though a small effect in some kids can't be ruled out. In a 1994 study, moms who were told their sons had just had sugar rated them more hyper, even though none of the boys had any. The party itself is a more likely reason.\n\nQuick quiz! How much sugar did those boys get? A: none / B: a whole bag.\n\n#sugar #science #shorts",
+  "tags": [
+   "does sugar make kids hyper",
+   "sugar rush myth",
+   "sugar high",
+   "sugar and hyperactivity",
+   "kids and sugar",
+   "myth check",
+   "science facts",
+   "food myths"
+  ]
  }
 }
