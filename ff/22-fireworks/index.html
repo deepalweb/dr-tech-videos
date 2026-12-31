@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!-- FactFrontier ff22: how fireworks get their colors. Built on the sea/ template (kid polish + spoken A/B quiz). -->
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #F8F8F8; }
+      body { font-family: "Inter", sans-serif; font-weight: 800; color: #111111; }
+      .paper { background-color: #F8F8F8; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M0 0.5H120M0.5 0V120' stroke='%23E6E6E6' stroke-width='2'/%3E%3C/svg%3E"); }
+      .warm { background-color: #FFF4D9; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M0 0.5H120M0.5 0V120' stroke='%23F1E3BD' stroke-width='2'/%3E%3C/svg%3E"), linear-gradient(#FFE9B8 0%, #FFF4D9 60%, #F8F8F8 68%); }
+      .night { background-color: #25306B; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M0 0.5H120M0.5 0V120' stroke='%23FFFFFF' stroke-opacity='.07' stroke-width='2'/%3E%3C/svg%3E"), linear-gradient(#1E2762 0%, #4A5CA8 44%, #A9B6E0 62%, #F8F8F8 69%); }
+      .sky { background-color: #CFEAF7; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M0 0.5H120M0.5 0V120' stroke='%23FFFFFF' stroke-opacity='.45' stroke-width='2'/%3E%3C/svg%3E"), linear-gradient(#B9E1F6 0%, #E4F4FC 62%, #F8F8F8 70%); }
+      .scene svg { filter: url(#wob); }
+      .layer, .in { position: absolute; inset: 0; }
+      .scene svg { position: absolute; left: 0; top: 0; }
+      svg text { font-family: "Inter", sans-serif; font-weight: 900; }
+      .k { stroke: #22252C; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+      .kt { stroke: #22252C; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+      .dr { stroke-dasharray: 1 1; }
+      .halo { paint-order: stroke; stroke: #F8F8F8; stroke-width: 12; stroke-linejoin: round; }
+      #caps { position: absolute; left: 0; top: 1330px; width: 1080px; height: 160px; }
+      .cap { font-weight: 900; position: absolute; left: 0; top: 0; width: 1080px; text-align: center; font-size: 84px; line-height: 1.25; opacity: 0;
+        text-shadow: 0 0 6px #F8F8F8, 0 0 12px #F8F8F8, 0 0 18px #F8F8F8; white-space: nowrap; }
+      .cap .w { color: #111111; }
+      .harm { transform-box: fill-box; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="41.0" data-width="1080" data-height="1920">
+      <svg width="0" height="0" style="position:absolute"><defs>
+        <filter id="wob" x="-1%" y="-1%" width="102%" height="102%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G" /></filter>
+        <g id="ban"><rect class="k" x="-430" y="-74" width="860" height="148" rx="28" fill="#E63B37" /><text x="0" y="22" text-anchor="middle" font-size="54" fill="#fff">FIREWORK COLORS?</text></g>
+      </defs></svg>
+
+      <div id="bg" class="layer paper clip" data-start="0" data-duration="41.0" data-track-index="0"></div>
+      <div id="prog" class="layer clip" data-start="10.95" data-duration="22.87" data-track-index="4" data-track-kind="graphics" style="z-index:20">
+        <svg width="1080" height="400" viewBox="0 0 1080 400" style="position:absolute;left:0;top:0">
+          <g fill="#E8DDC0"><rect x="150" y="300" width="246" height="22" rx="11" /><rect x="416" y="300" width="246" height="22" rx="11" /><rect x="682" y="300" width="246" height="22" rx="11" /></g>
+          <g fill="#E63B37"><rect id="pg1" x="150" y="300" width="246" height="22" rx="11" /><rect id="pg2" x="416" y="300" width="246" height="22" rx="11" /><rect id="pg3" x="682" y="300" width="246" height="22" rx="11" /></g>
+        </svg>
+      </div>
+
+      <div id="caps" class="clip" data-start="0" data-duration="41.0" data-track-index="3" data-track-kind="captions" style="z-index:40"></div>
+      <audio id="vo" src="voice.wav" data-start="0" data-duration="40.27" data-track-index="2" data-volume="1"></audio>
+    </div>
+
+    <script src="assets/words.js"></script>
+    <script>
+      const END = 41.0, VEND = 40.27;
+      const WI = (i) => window.WORDS[i][1];
+      const w = (word, n = 0) => window.WORDS.filter(x => x[0].toLowerCase() === word)[n][1];
+      const P = [0, 2.26, 5.58, 9.98, 10.95, 13.32, 16.18, 17.82, 18.94, 20.78, 23.18, 25.58, 27.78, 29.42, 30.98, 33.82], N = P.length;
+      P.push(WI(102), WI(108));
+      const BG = ["night","night","night","warm","warm","night","sky","warm","warm","warm","sky","sky","warm","warm","night","sky"];
+      const SC = BG.map((b, i) => [P[i], +((i < N - 1 ? P[i + 1] : END) - P[i]).toFixed(2), b]);
+      const scHost = document.createElement("div");
+      SC.forEach(([s, d, bg], i) => {
+        scHost.innerHTML += `<div id="s${i + 1}" class="layer scene clip" data-start="${s}" data-duration="${d}" data-track-index="1" data-track-kind="graphics" style="z-index:2"><div class="in ${bg}"><svg width="1080" height="1300" viewBox="0 0 1080 1300"></svg></div></div>`;
+      });
+      const bgEl = document.getElementById("bg");
+      while (scHost.firstChild) bgEl.after(scHost.lastChild);
+      const FX = [["impact-bass-1", 0.02, 0.25], ["sparkle", w("red"), 0.2], ["sparkle", w("green"), 0.2], ["sparkle", w("blue"), 0.2], ["riser", P[5] - 0.1, 0.15], ["impact-bass-1", w("bursts"), 0.3], ["sparkle", w("bursts") + 0.05, 0.25], ["error", w("paint", 0) + 0.3, 0.2], ["riser", P[11] - 0.35, 0.15], ["chime", P[14] + 0.1, 0.25], ["click-soft", END - 0.7, 0.5],
+        ...P.slice(0, N).map(t => ["whoosh-short", Math.max(0.05, t - 0.04), 0.3]),
+        ...[0.4, 2.6, w("stars"), w("strontium"), w("sodium"), w("professionals"), P[11] + 0.55, w("barium", 0), w("copper"), P[14] + 0.6, P[15], P[16], P[17]].map(t => ["pop", t, 0.3])].map(([f, t, v]) => [f, +t.toFixed(2), v]);
+      const root = document.getElementById("root");
+      FX.forEach(([f, t, v], i) => {
+        const a = document.createElement("audio");
+        a.id = "fx" + i; a.src = "assets/sfx/" + f + ".mp3";
+        a.setAttribute("data-start", t); a.setAttribute("data-duration", 1.2); a.setAttribute("data-track-index", 7 + (i % 2)); a.setAttribute("data-volume", v);
+        root.appendChild(a);
+      });
+
+      const tag = (id, x, y, text, fill, fs = 54, rot = 0, tc = "#fff") => {
+        const w = Math.round(text.length * fs * 0.64 + 90);
+        return `<g id="${id}"><g transform="translate(${x} ${y}) rotate(${rot})"><rect class="k" x="${-w / 2}" y="${-fs * 0.95}" width="${w}" height="${fs * 1.75}" rx="${fs * 0.87}" fill="${fill}" /><text y="${fs * 0.36}" text-anchor="middle" font-size="${fs}" fill="${tc}">${text}</text></g></g>`;
+      };
+      const faceG = (cx, cy, mood) => {
+        const mouth = mood === "wow" ? `<ellipse cx="${cx}" cy="${cy + 26}" rx="10" ry="12" fill="#22252C" />`
+          : mood === "sad" ? `<path d="M${cx - 14} ${cy + 32} q14 -15 28 0" stroke="#22252C" stroke-width="5" fill="none" stroke-linecap="round" />`
+          : `<path d="M${cx - 14} ${cy + 16} q14 16 28 0" stroke="#22252C" stroke-width="5" fill="#E8453C" stroke-linecap="round" />`;
+        return `<g class="he"><ellipse cx="${cx - 24}" cy="${cy - 8}" rx="10" ry="13" fill="#22252C" /><ellipse cx="${cx + 24}" cy="${cy - 8}" rx="10" ry="13" fill="#22252C" /><circle cx="${cx - 21}" cy="${cy - 12}" r="4" fill="#fff" /><circle cx="${cx + 27}" cy="${cy - 12}" r="4" fill="#fff" /></g><circle cx="${cx - 48}" cy="${cy + 16}" r="9" fill="#E8758A" opacity=".8" /><circle cx="${cx + 48}" cy="${cy + 16}" r="9" fill="#E8758A" opacity=".8" />${mouth}`;
+      };
+      const setup = (id, html) => { document.getElementById(id).getElementsByTagName("svg")[0].innerHTML = `<g class="pz">${html}</g>`; };
+      const heroAt = (id, x, y, sc, mood, wave) => `<g transform="translate(${x} ${y}) scale(${sc})"><g id="hero${id}" class="hero" data-mood="${mood}"${wave ? ' data-wave="1"' : ""}></g></g>`;
+      const shadow = (x, y, rx) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="26" fill="#22252C" opacity=".12" />`;
+      const wave = (x, y) => `<path d="M${x} ${y} q22 -26 0 -52 q-22 -26 0 -52" stroke="#E63B37" stroke-width="9" fill="none" stroke-linecap="round" />`;
+
+      const cloud = (x, y, s, face) => `<g transform="translate(${x} ${y}) scale(${s})"><path class="k" d="M-110 30 q-50 0 -50 -40 q0 -40 50 -40 q10 -50 70 -50 q40 -30 90 0 q60 -10 80 40 q50 10 40 50 q-5 40 -50 40 z" fill="#fff" />${face ? `<g transform="translate(0 -10) scale(.9)">${faceG(0, 0, "smile")}</g>` : ""}</g>`;
+      // ---------- drawing helpers (sugar)
+      const SKIN = "#F9C9A3", BRN = "#6B4630";
+      const cube = (mood) => `<path d="M0 -112 q-10 -34 12 -52 q22 -16 28 -42" stroke="#22252C" stroke-width="12" fill="none" stroke-linecap="round" /><circle class="k" cx="40" cy="-208" r="14" fill="#FFD23F" /><path class="k" d="M-34 -108 H34 L26 -80 H-26 Z" fill="#CFA77A" /><circle class="k" cx="0" cy="0" r="116" fill="#E63B37" /><path d="M-100 -52 Q0 -86 100 -52" stroke="#FFD23F" stroke-width="14" fill="none" /><path d="M-106 52 Q0 90 106 52" stroke="#FFD23F" stroke-width="14" fill="none" /><ellipse cx="-58" cy="-58" rx="14" ry="26" fill="#fff" opacity=".5" transform="rotate(35 -58 -58)" /><g transform="scale(1.25)">${faceG(0, 4, mood)}</g>`;
+      const limb = (d, c, wd = 34) => `<path d="${d}" stroke="#22252C" stroke-width="${wd + 12}" fill="none" stroke-linecap="round" /><path d="${d}" stroke="${c}" stroke-width="${wd}" fill="none" stroke-linecap="round" />`;
+      // a person, feet at 0,0, about 440 high
+      const kid = (o = {}) => {
+        const sh = o.shirt || "#3D8BD9", hr = o.hair || BRN, up = o.arms === "up";
+        return (o.long ? `<rect class="k" x="-128" y="-440" width="256" height="270" rx="110" fill="${hr}" />` : "") + (o.pig ? `<circle class="k" cx="-132" cy="-345" r="42" fill="${hr}" /><circle class="k" cx="132" cy="-345" r="42" fill="${hr}" />` : "") +
+          limb("M-34 -110 V-14", o.pants || "#4A5A78", 38) + limb("M34 -110 V-14", o.pants || "#4A5A78", 38) +
+          (up ? limb("M-62 -205 Q-130 -225 -150 -300", SKIN) + limb("M62 -205 Q130 -225 150 -300", SKIN) : limb("M-66 -205 Q-112 -170 -112 -120", SKIN) + limb("M66 -205 Q112 -170 112 -120", SKIN)) +
+          `<rect class="k" x="-78" y="-250" width="156" height="${o.coat ? 200 : 158}" rx="46" fill="${sh}" />` + (o.coat ? `<path class="kt" d="M0 -230 V-56" /><path class="k" d="M-26 -246 L0 -200 L26 -246 Z" fill="#3D8BD9" />` : "") +
+          `<circle class="k" cx="0" cy="-335" r="106" fill="${SKIN}" /><path class="k" d="M-106 -340 Q-108 -458 0 -458 Q108 -458 106 -340 Q66 -400 10 -388 Q-50 -376 -106 -340 Z" fill="${hr}" />` +
+          `<g transform="translate(0 -322) scale(1.35)">${faceG(0, 0, o.mood || "smile")}</g>` + (o.specs ? `<g fill="none" stroke="#22252C" stroke-width="7"><circle cx="-33" cy="-333" r="30" /><circle cx="33" cy="-333" r="30" /><path d="M-4 -333 h8" /></g>` : "") +
+          (o.hat ? `<path class="k" d="M-52 -440 L6 -560 L56 -438 Q0 -462 -52 -440 Z" fill="${o.hat}" /><circle class="k" cx="6" cy="-560" r="16" fill="#FFD23F" />` : "");
+      };
+      const at = (x, y, s, html, id = "", rot = 0) => `<g transform="translate(${x} ${y}) scale(${s}) rotate(${rot})"><g${id ? ` id="${id}"` : ""}>${html}</g></g>`;
+      const floor = y => `<path class="k" d="M30 ${y} H1050" />`;
+      const black = (id, text, fs = 66) => { const w = text.length * fs * 0.66 + 90; return `<g id="${id}"><g transform="translate(540 434) rotate(-2)"><rect class="k" x="${-w / 2}" y="-60" width="${w}" height="120" rx="30" fill="#111" /><text y="${fs * .36}" text-anchor="middle" font-size="${fs}" fill="#F2C230">${text}</text></g></g>`; };
+      const qm = (id, x, y, s = 190) => `<g id="${id}"><text x="${x}" y="${y}" text-anchor="middle" font-size="${s}" fill="#E63B37" class="halo">?</text></g>`;
+      const bubble = (id, x, y, w, h, tip, l1, l2, fs = 50) => `<g id="${id}"><path class="k" d="M${x - w / 2 + 30} ${y} H${x + w / 2 - 30} q30 0 30 30 V${y + h - 30} q0 30 -30 30 H${tip + 50} L${tip} ${y + h + 60} L${tip - 10} ${y + h} H${x - w / 2 + 30} q-30 0 -30 -30 V${y + 30} q0 -30 30 -30 Z" fill="#fff" /><text x="${x}" y="${y + h / 2 - fs * .22}" text-anchor="middle" font-size="${fs}" fill="#111">${l1}</text><text x="${x}" y="${y + h / 2 + fs * .92}" text-anchor="middle" font-size="${fs}" fill="#E63B37">${l2}</text></g>`;
+      const zip = (x, y, f) => `<path class="zp" d="M${x} ${y} l${50 * f} -26 M${x} ${y + 46} h${62 * f} M${x} ${y + 92} l${50 * f} 26" stroke="#E63B37" stroke-width="12" fill="none" stroke-linecap="round" />`;
+
+
+      const burst = (id, x, y, r, c, c2) => `<g transform="translate(${x} ${y})"><g id="${id}">${Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6, k = i % 2 ? .78 : 1, col = i % 2 && c2 ? c2 : c; return `<path d="M${(Math.cos(a) * r * .32).toFixed(0)} ${(Math.sin(a) * r * .32).toFixed(0)} L${(Math.cos(a) * r * k).toFixed(0)} ${(Math.sin(a) * r * k).toFixed(0)}" stroke="${col}" stroke-width="16" stroke-linecap="round" /><circle cx="${(Math.cos(a) * r * (k + .14)).toFixed(0)}" cy="${(Math.sin(a) * r * (k + .14)).toFixed(0)}" r="13" fill="${col}" />`; }).join("")}<circle r="${r * .17}" fill="#fff" /></g></g>`;
+      const nstars = (n) => `<g>${Array.from({ length: n }, (_, i) => `<circle class="tw" cx="${(i * 389 + 60) % 1040 + 20}" cy="${(i * 211 + 40) % 560 + 520 - (i % 3) * 120}" r="${3 + i % 3}" fill="#fff" opacity=".8" />`).join("")}</g>`;
+      const skyline = (y) => `<g fill="#2B3358">${[[0,120,150],[120,90,230],[210,130,170],[340,100,260],[440,140,150],[580,110,210],[690,130,280],[820,100,180],[920,160,230]].map(([x, wd, h]) => `<rect x="${x}" y="${y - h}" width="${wd}" height="${h + 400}" />`).join("")}</g><g fill="#FFE27A">${[[30,-60],[150,-150],[240,-90],[370,-180],[470,-70],[610,-130],[720,-190],[850,-100],[950,-150],[1010,-60]].map(([x, o]) => `<rect x="${x}" y="${y + o}" width="22" height="26" />`).join("")}</g>`;
+      const jar = (c, sym, big) => `<path class="k" d="M-70 -150 H70 V-120 Q96 -100 96 -60 V90 Q96 140 46 140 H-46 Q-96 140 -96 90 V-60 Q-96 -100 -70 -120 Z" fill="#EAF6FB" /><path d="M-86 -10 H86 V90 Q86 130 46 130 H-46 Q-86 130 -86 90 Z" fill="${c}" /><rect class="k" x="-78" y="-186" width="156" height="46" rx="12" fill="#CFA77A" /><rect class="k" x="-62" y="-60" width="124" height="70" rx="14" fill="#fff" /><text y="-8" text-anchor="middle" font-size="52" fill="#111">${sym}</text>`;
+      const flame = (c1, c2, s = 1) => `<g transform="scale(${s})"><path class="k" d="M0 -300 Q40 -200 110 -130 Q170 -50 120 60 Q70 140 0 140 Q-70 140 -120 60 Q-170 -50 -90 -140 Q-40 -200 0 -300 Z" fill="${c1}" /><path d="M0 -130 Q30 -80 70 -30 Q100 30 60 80 Q30 110 0 110 Q-30 110 -60 80 Q-100 30 -60 -30 Q-30 -80 0 -130 Z" fill="${c2}" /><g transform="translate(0 20) scale(.9)">${faceG(0, 0, "smile")}</g></g>`;
+      const pellet = (c, s = 1) => `<g transform="scale(${s})"><circle class="k" r="46" fill="${c}" /><g transform="scale(.5)">${faceG(0, 2, "smile")}</g></g>`;
+
+
+      // S1 hook
+      setup("s1", nstars(14) + burst("b1a", 200, 640, 120, "#E63B37", "#FFD23F") + burst("b1b", 930, 640, 120, "#2FA866", "#9BE7C4") + shadow(360, 1200, 210) + shadow(800, 1200, 130) + heroAt("S1", 340, 980, 1.75, "wow") + at(800, 1180, 1.12, kid({ arms: "up", mood: "wow", shirt: "#F28C28" }), "k1") + qm("h-q", 340, 700, 180) +
+        `<g transform="translate(540 400) rotate(-2)"><g id="h-ban"><use href="#ban" /></g></g>`);
+      // S2 New Year's Eve over America
+      setup("s2", nstars(16) + burst("b2a", 230, 800, 150, "#E63B37", "#FFD23F") + burst("b2b", 540, 640, 150, "#FFD23F", "#fff") + burst("b2c", 850, 800, 150, "#3D8BD9", "#9BD3F0") + skyline(1200) + tag("t2", 540, 400, "NEW YEAR'S EVE", "#E63B37", 60, -2));
+      // S3 red, green, blue, all in a flash
+      setup("s3", nstars(14) + burst("b3a", 200, 860, 140, "#E63B37", "#FF9AA0") + burst("b3b", 540, 720, 140, "#2FA866", "#9BE7C4") + burst("b3c", 880, 860, 140, "#3D8BD9", "#9BD3F0") + skyline(1200) + tag("t3a", 540, 420, "RED", "#E63B37", 66, -2) + tag("t3b", 540, 420, "GREEN", "#2FA866", 66, 2) + tag("t3c", 540, 420, "BLUE", "#3D8BD9", 66, -2) + tag("t3d", 540, 420, "ALL IN A FLASH", "#F28C28", 60, 2));
+      // S4 paint can't fly that high
+      setup("s4", floor(1210) + shadow(300, 1210, 190) + `<g id="pt4"><g transform="translate(300 1200)"><path class="k" d="M-130 -300 H130 L110 0 H-110 Z" fill="#fff" /><path d="M-120 -230 H120 L106 -10 H-106 Z" fill="#E63B37" /><path class="k" d="M-130 -300 H130 L110 0 H-110 Z" fill="none" /><g transform="translate(0 -140) scale(1.2)">${faceG(0, 0, "sad")}</g></g></g>` + `<path d="M520 1100 Q640 1040 700 860" stroke="#22252C" stroke-width="12" stroke-dasharray="6 26" stroke-linecap="round" fill="none" />` + cloud(780, 700, .9, 1) + `<g id="x4"><path d="M690 780 L850 940 M850 780 L690 940" stroke="#E63B37" stroke-width="40" stroke-linecap="round" /></g>` + tag("t4", 540, 434, "PAINT CAN'T FLY THAT HIGH", "#3D8BD9", 48, -2));
+      // S5 inside each shell: little stars
+      setup("s5", shadow(540, 1210, 330) + `<g id="sh5"><circle class="k" cx="540" cy="880" r="330" fill="#E63B37" /><circle cx="540" cy="880" r="285" fill="#FFF4D9" stroke="#22252C" stroke-width="6" /><circle cx="540" cy="880" r="68" fill="#6B6F7D" /><text x="540" y="896" text-anchor="middle" font-size="30" fill="#fff">POWDER</text></g>` +
+        [[360, 760, "#FFD23F"], [540, 650, "#3D8BD9"], [720, 760, "#2FA866"], [340, 960, "#F26D8B"], [740, 970, "#F28C28"], [540, 1100, "#8A5BC7"], [420, 1050, "#2FA866"], [660, 1060, "#FFD23F"]].map((p, i) => `<g class="pl5"><g transform="translate(${p[0]} ${p[1]})">${pellet(p[2], .95)}</g></g>`).join("") + tag("t5", 540, 434, "LITTLE STARS", "#FFD23F", 66, -2, "#111"));
+      // S6 gunpowder lifts, then bursts it open
+      setup("s6", nstars(12) + `<rect class="k" x="490" y="1100" width="100" height="110" rx="10" fill="#6B6F7D" />` + floor(1210) + `<g id="sh6"><g transform="translate(540 1050)"><path d="M0 -50 L0 200" stroke="#FFD23F" stroke-width="12" stroke-dasharray="14 18" opacity=".8" /><circle class="k" r="54" fill="#E63B37" /><path d="M-46 -10 Q0 -30 46 -10" stroke="#FFD23F" stroke-width="9" fill="none" /><circle class="k" cx="30" cy="-62" r="10" fill="#FFD23F" /></g></g>` + burst("b6", 540, 700, 280, "#FFD23F", "#E63B37") + tag("t6a", 540, 400, "GUNPOWDER LIFTS IT", "#F28C28", 54, -2) + tag("t6b", 540, 400, "BURSTS OPEN!", "#E63B37", 62, 2));
+      // S7 re-hook: what makes a star red?
+      setup("s7", shadow(540, 1210, 260) + heroAt("S7", 520, 960, 1.85, "smile") + `<g transform="translate(220 780)"><g id="pl7">${pellet("#E63B37", 1.6)}</g></g>` + qm("q7a", 190, 600, 190) + qm("q7b", 890, 860, 220) + black("bk7", "WHAT MAKES RED?", 64));
+      // S8 metal salts
+      setup("s8", floor(1210) + shadow(540, 1210, 440) + [[170, "#E63B37", "Sr"], [400, "#FFD23F", "Na"], [650, "#2FA866", "Ba"], [890, "#3D8BD9", "Cu"]].map((p, i) => at(p[0], 1090, 0.82, jar(p[1], p[2]), "j8" + i)).join("") + tag("t8", 540, 434, "METAL SALTS", "#8A5BC7", 66, -2));
+      // S9 strontium burns red
+      setup("s9", floor(1210) + shadow(300, 1210, 130) + shadow(760, 1210, 160) + at(290, 1030, 1.3, jar("#E63B37", "Sr"), "j9") + at(770, 1070, 1.0, flame("#E63B37", "#FFB3B8"), "f9") + tag("t9", 540, 434, "STRONTIUM = RED", "#E63B37", 58, -2));
+      // S10 sodium yellow and orange
+      setup("s10", floor(1210) + shadow(300, 1210, 130) + shadow(760, 1210, 160) + at(290, 1030, 1.3, jar("#FFD23F", "Na"), "j10") + at(770, 1070, 1.0, flame("#F28C28", "#FFE27A"), "f10") + tag("t10", 540, 434, "SODIUM = ORANGE", "#F28C28", 58, 2));
+      // S11 leave it to professionals
+      setup("s11", nstars(8) + floor(1210) + at(260, 1200, 1.3, kid({ coat: 1, shirt: "#fff", specs: 1, hair: "#8C8F99" }), "pr11") + `<rect class="k" x="700" y="1060" width="120" height="150" rx="12" fill="#6B6F7D" />` + burst("b11", 760, 800, 150, "#FFD23F", "#E63B37") + `<g id="st11"><g transform="translate(780 1000) rotate(-10)"><rect x="-230" y="-70" width="460" height="140" rx="20" fill="#fff" stroke="#E63B37" stroke-width="16" /><text y="30" text-anchor="middle" font-size="84" fill="#E63B37">PROS ONLY</text></g></g>` + tag("t11", 540, 434, "LEAVE IT TO PROS", "#3D8BD9", 58, -2));
+      // S12 re-hook 2: where do green and blue come from?
+      setup("s12", shadow(540, 1210, 260) + `<path d="M540 480 L180 1215 H900 Z" fill="#FFE27A" opacity=".55" />` + heroAt("S12", 520, 960, 1.85, "smile") + `<g transform="translate(170 900)"><g id="pl12a">${pellet("#2FA866", 1.5)}</g></g><g transform="translate(910 900)"><g id="pl12b">${pellet("#3D8BD9", 1.5)}</g></g>` + qm("q12", 540, 690, 200) + black("bk12", "GREEN AND BLUE?", 64));
+      // S13 barium burns green
+      setup("s13", floor(1210) + shadow(300, 1210, 130) + shadow(760, 1210, 160) + at(290, 1030, 1.3, jar("#2FA866", "Ba"), "j13") + at(770, 1070, 1.0, flame("#2FA866", "#B5F0CF"), "f13") + tag("t13", 540, 434, "BARIUM = GREEN", "#2FA866", 58, -2));
+      // S14 copper burns blue
+      setup("s14", floor(1210) + shadow(300, 1210, 130) + shadow(760, 1210, 160) + at(290, 1030, 1.3, jar("#3D8BD9", "Cu"), "j14") + at(770, 1070, 1.0, flame("#3D8BD9", "#BFE3FA"), "f14") + tag("t14", 540, 434, "COPPER = BLUE", "#3D8BD9", 58, 2));
+      // S15 payoff
+      setup("s15", nstars(14) + burst("b15a", 190, 720, 130, "#E63B37", "#FF9AA0") + burst("b15b", 420, 880, 130, "#F28C28", "#FFE27A") + burst("b15c", 670, 720, 130, "#2FA866", "#9BE7C4") + burst("b15d", 900, 880, 130, "#3D8BD9", "#9BD3F0") + shadow(540, 1210, 200) + heroAt("S15", 540, 1150, 1.25, "smile", 1) +
+        [[190, 900, "Sr", "#E63B37"], [420, 1060, "Na", "#F28C28"], [670, 900, "Ba", "#2FA866"], [900, 1060, "Cu", "#3D8BD9"]].map((p, i) => tag("sy" + i, p[0], p[1], p[2], p[3], 40, 0)).join("") + tag("t15", 540, 420, "COLOR = METAL", "#8A5BC7", 62, -2));
+      // S16 quiz + loop
+      setup("s16", shadow(230, 1210, 95) + `<g transform="translate(222 1105) scale(.72)"><g id="heroS16" class="hero" data-mood="smile" data-wave="1"></g></g>` +
+        `<g id="ask"><path class="k" d="M150 400 H930 Q960 400 960 430 V870 Q960 900 930 900 H600 L540 955 L520 900 H150 Q120 900 120 870 V430 Q120 400 150 400 Z" fill="#fff" />
+          <text x="540" y="480" text-anchor="middle" font-size="54" fill="#111">WHAT MAKES A</text>
+          <text x="540" y="545" text-anchor="middle" font-size="54" fill="#111">FIREWORK GREEN?</text>
+          <g id="optA"><rect class="k" x="170" y="590" width="740" height="104" rx="52" fill="#3D8BD9" /><circle class="k" cx="232" cy="642" r="40" fill="#fff" /><text x="232" y="662" text-anchor="middle" font-size="54" fill="#111">A</text><text x="600" y="660" text-anchor="middle" font-size="48" fill="#fff">BARIUM, A METAL</text></g>
+          <g id="optB"><rect class="k" x="170" y="715" width="740" height="104" rx="52" fill="#F28C28" /><circle class="k" cx="232" cy="767" r="40" fill="#fff" /><text x="232" y="787" text-anchor="middle" font-size="54" fill="#111">B</text><text x="600" y="784" text-anchor="middle" font-size="48" fill="#fff">GREEN PAINT</text></g>
+          <text id="cab" style="opacity:0" x="540" y="872" text-anchor="middle" font-size="42" fill="#E63B37">COMMENT A OR B</text></g>
+        <g id="follow"><rect class="k" x="380" y="1140" width="560" height="90" rx="45" fill="#111" /><text x="660" y="1199" text-anchor="middle" font-size="44" fill="#F2C230">FOLLOW FACTFRONTIER</text></g>
+        <g transform="translate(540 400) rotate(-2)"><g id="e-ban"><use href="#ban" /></g></g>`);
+
+      document.querySelectorAll(".hero").forEach(h => {
+        h.innerHTML = `<g class="hb"><g class="harm"><path d="M140 20 q48 -10 54 -62" stroke="#22252C" stroke-width="9" fill="none" stroke-linecap="round" /></g>${cube(h.dataset.mood)}</g>`;
+      });
+
+      // ---- captions: up to 3 words, the spoken word turns red
+      const FIX = { "doesnt": "doesn't", "heres": "here's", "thats": "that's" };
+      const W = window.WORDS.map(w => [FIX[w[0].toLowerCase()] || w[0], w[1], w[2]]), cues = [];
+      let g = [];
+      W.forEach((w, i) => {
+        g.push(w);
+        const nx = W[i + 1], len = g.map(x => x[0]).join(" ").length;
+        if (!nx || g.length === 3 || P.some(s => Math.abs(s - nx[1]) < 0.03) || nx[1] - w[2] > 0.2 || len + nx[0].length + 1 > 18) { cues.push(g); g = []; }
+      });
+      const capHost = document.getElementById("caps");
+      cues.forEach((c, i) => {
+        const el = document.createElement("div");
+        el.className = "cap"; el.id = "cap" + i;
+        el.innerHTML = c.map((w, j) => `<span class="w" id="cap${i}w${j}">${w[0]}</span>`).join(" ");
+        capHost.appendChild(el);
+      });
+
+      
+      const tl = gsap.timeline({ paused: true });
+      const pop = (sel, t, d = 0.35) => tl.fromTo(sel, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: d, ease: "back.out(2)" }, t);
+      const show = (sel, t, d = 0.25) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d }, t);
+      const hide = (sel, t, d = 0.12) => tl.to(sel, { opacity: 0, duration: d }, t);
+      const hold = (sel) => tl.set(sel, { opacity: 0 }, 0);
+      const swap = (a, b, t) => { hold(b); hide(a, t); tl.fromTo(b, { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, t); };
+      const slide = (sel, t) => tl.fromTo(sel, { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.6)" }, t);
+
+      SC.forEach(([s, d], i) => {
+        const id = "s" + (i + 1);
+        if (s > 0) tl.fromTo(`#${id} .in`, { x: 180, scale: 1.05, transformOrigin: "50% 40%" }, { x: 0, scale: 1, duration: 0.3, ease: "power3.out" }, s);
+        tl.fromTo(`#${id} .pz`, { scale: 1 }, { scale: 1.04, svgOrigin: "540 800", duration: d, ease: "none" }, s);
+      });
+
+      // ambient
+      tl.fromTo(".hb", { scaleY: 1, scaleX: 1, transformOrigin: "50% 100%" }, { scaleY: 1.03, scaleX: 0.98, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: Math.ceil(END / 0.6) }, 0);
+      for (let b = 1.1; b < END; b += 2.6) tl.fromTo(".he", { scaleY: 1, transformOrigin: "50% 50%" }, { scaleY: 0.1, duration: 0.07, yoyo: true, repeat: 1, immediateRender: false }, b);
+      tl.fromTo("[data-wave] .harm", { rotation: -10, transformOrigin: "0% 100%" }, { rotation: 22, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: Math.ceil(END / 0.3) }, 0);
+
+      const jump = (sel, t, h = 60, d = 0.28, n = 5) => tl.fromTo(sel, { y: 0 }, { y: -h, duration: d, ease: "power2.out", yoyo: true, repeat: n }, t);
+      const sway = (sel, t, n = 5) => tl.fromTo(sel, { rotation: -3, svgOrigin: "0 0" }, { rotation: 3, duration: 0.4, ease: "sine.inOut", yoyo: true, repeat: n }, t);
+
+      tl.fromTo(".tw", { opacity: 0.25 }, { opacity: 1, duration: 0.5, yoyo: true, repeat: Math.ceil(END / 0.5), stagger: 0.13, ease: "sine.inOut" }, 0);
+      const bpop = (id, t, d = 0.5) => tl.fromTo("#" + id, { scale: 0, rotation: -20, transformOrigin: "50% 50%" }, { scale: 1, rotation: 0, duration: d, ease: "back.out(1.6)" }, t);
+      const bglow = (id, t) => tl.fromTo("#" + id, { opacity: 1 }, { opacity: 0.55, duration: 0.3, yoyo: true, repeat: 7 }, t);
+      const flick = (sel, t) => tl.fromTo(sel, { scaleY: 1, scaleX: 1, transformOrigin: "50% 100%" }, { scaleY: 1.1, scaleX: 0.94, duration: 0.18, yoyo: true, repeat: 15, ease: "sine.inOut" }, t);
+      // S1 HOOK
+      tl.fromTo("#h-ban", { scale: 1.15, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, ease: "power2.out" }, 0);
+      tl.fromTo("#heroS1", { y: -50, scale: 0.88, transformOrigin: "50% 50%" }, { y: 0, scale: 1, duration: 0.5, ease: "bounce.out" }, 0);
+      jump("#k1", 0, 70, 0.22, 9); pop("#h-q", 0.4, 0.35); bpop("b1a", 0.3); bpop("b1b", 0.6); bglow("b1a", 1); bglow("b1b", 1.3);
+      tl.fromTo("#pg1, #pg2, #pg3", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 0, duration: 0.01 }, P[4]);
+      [[1, P[4]], [2, P[7]], [3, P[12]]].forEach(([n, t]) => tl.to("#pg" + n, { scaleX: 1, duration: 0.5, ease: "power2.out" }, t + 0.2));
+      // S2
+      pop("#t2", P[1] + 0.15, 0.3); bpop("b2a", P[1] + 0.2); bpop("b2b", P[1] + 0.7); bpop("b2c", P[1] + 1.2); bglow("b2a", P[1] + 1); bglow("b2b", P[1] + 1.5); bglow("b2c", P[1] + 2);
+      // S3
+      hold("#t3b"); hold("#t3c"); hold("#t3d"); pop("#t3a", w("red") - 0.05, 0.3); bpop("b3a", w("red") - 0.05);
+      swap("#t3a", "#t3b", w("green")); bpop("b3b", w("green") - 0.05); swap("#t3b", "#t3c", w("blue")); bpop("b3c", w("blue") - 0.05); swap("#t3c", "#t3d", w("flash") - 0.1); bglow("b3a", w("blue")); bglow("b3b", w("blue") + 0.1); bglow("b3c", w("blue") + 0.2);
+      // S4
+      pop("#t4", P[3] + 0.1, 0.3); sway("#pt4", P[3], 6); pop("#x4", w("paint", 0) + 0.35, 0.3);
+      tl.fromTo("#pt4", { y: 0 }, { y: -26, duration: 0.3, yoyo: true, repeat: 5, ease: "power2.out" }, P[3] + 0.5);
+      // S5
+      pop("#t5", w("stars") - 0.1, 0.3); tl.fromTo("#sh5", { scale: 0.7, svgOrigin: "540 880" }, { scale: 1, duration: 0.5, ease: "back.out(1.6)" }, P[4]);
+      tl.fromTo(".pl5", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(2)", stagger: 0.17 }, P[4] + 0.5);
+      tl.fromTo(".pl5", { y: 0 }, { y: -12, duration: 0.35, yoyo: true, repeat: 9, ease: "sine.inOut", stagger: 0.07 }, P[4] + 2.2);
+      // S6
+      hold("#t6b"); pop("#t6a", P[5] + 0.1, 0.3); hold("#b6");
+      tl.fromTo("#sh6", { y: 0 }, { y: -400, duration: w("bursts") - P[5] - 0.2, ease: "power2.in" }, P[5] + 0.2); tl.to("#sh6", { opacity: 0, duration: 0.05 }, w("bursts") - 0.02);
+      tl.set("#b6", { opacity: 1 }, w("bursts") - 0.02); tl.fromTo("#b6", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.45, ease: "back.out(1.5)", immediateRender: false }, w("bursts") - 0.02);
+      swap("#t6a", "#t6b", w("bursts") - 0.02); bglow("b6", w("bursts") + 0.6);
+      // S7
+      pop("#bk7", P[6] + 0.1, 0.3); pop("#pl7", w("red", 0) - 0.05 > P[6] ? P[6] + 0.3 : P[6] + 0.3, 0.35); pop("#q7a", P[6] + 0.6, 0.3); pop("#q7b", P[6] + 0.8, 0.3); jump("#pl7", P[6] + 0.9, 20, 0.2, 5);
+      // S8
+      pop("#t8", P[7] + 0.1, 0.3); [0, 1, 2, 3].forEach(i => { pop("#j8" + i, P[7] + 0.3 + i * 0.25, 0.3); sway("#j8" + i, P[7] + 1.2 + i * 0.1, 3); });
+      // S9, S10, S13, S14: jar + flame
+      [["9", "strontium"], ["10", "sodium"], ["13", "barium"], ["14", "copper"]].forEach(([n, key], i) => {
+        const t = SC[+n - 1][0]; const wt = w(key, key === "barium" ? 0 : 0);
+        pop("#t" + n, wt - 0.05, 0.3); sway("#j" + n, t, 4); tl.fromTo("#f" + n, { scale: 0, transformOrigin: "50% 100%" }, { scale: 1, duration: 0.5, ease: "back.out(1.8)" }, wt + 0.25); flick("#f" + n, wt + 0.8);
+      });
+      // S11
+      pop("#t11", P[10] + 0.1, 0.3); sway("#pr11", P[10], 5); bpop("b11", P[10] + 0.3); bglow("b11", P[10] + 1); pop("#st11", w("professionals") - 0.1, 0.3);
+      // S12
+      pop("#bk12", P[11] + 0.08, 0.3); pop("#pl12a", P[11] + 0.35, 0.3); pop("#pl12b", P[11] + 0.55, 0.3); pop("#q12", P[11] + 0.75, 0.3); jump("#pl12a", P[11] + 0.9, 18, 0.2, 5); jump("#pl12b", P[11] + 1.0, 18, 0.2, 5);
+      // S15 payoff
+      hold("#sy0"); hold("#sy1"); hold("#sy2"); hold("#sy3"); pop("#t15", P[14] + 0.1, 0.3);
+      ["b15a", "b15b", "b15c", "b15d"].forEach((b, i) => { bpop(b, P[14] + 0.15 + i * 0.25); bglow(b, P[14] + 1.3 + i * 0.1); show("#sy" + i, P[14] + 0.35 + i * 0.25, 0.2); });
+      tl.fromTo("#heroS15", { y: 0 }, { y: -30, duration: 0.3, ease: "power2.out", yoyo: true, repeat: 7 }, P[14]);
+      // S16 quiz + loop
+      const QE = END - 0.7;
+      pop("#ask", P[15] + 0.15, 0.35); pop("#follow", P[15] + 0.6, 0.3); pop("#heroS16", P[15] + 0.3, 0.4); pop("#optA", P[16], 0.3); pop("#optB", P[17], 0.3);
+      show("#cab", QE - 0.75, 0.15); tl.set("#e-ban", { opacity: 0 }, 0); tl.to("#ask, #follow", { opacity: 0, duration: 0.12 }, QE);
+      tl.fromTo("#e-ban", { opacity: 0, scale: 1.15, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.15, ease: "power2.out", immediateRender: false }, QE);
+
+
+      // ---- captions
+      cues.forEach((c, i) => {
+        const start = i === 0 ? 0 : c[0][1];
+        const end = i < cues.length - 1 ? cues[i + 1][0][1] : VEND;
+        tl.fromTo("#cap" + i, { opacity: 0, scale: 0.92, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, start);
+        tl.set("#cap" + i, { opacity: 0 }, end);
+        c.forEach((w, j) => {
+          const wEnd = j < c.length - 1 ? c[j + 1][1] : end;
+          tl.set(`#cap${i}w${j}`, { color: "#E63B37" }, Math.max(start, w[1])).set(`#cap${i}w${j}`, { color: "#111111" }, wEnd);
+        });
+      });
+
+      tl.set({}, {}, END);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

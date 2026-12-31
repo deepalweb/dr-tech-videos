@@ -1,22 +1,13 @@
 {
- "id": "ff21-sugar",
- "video_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff21-sugar.mp4",
- "caption": "Quick quiz! How much sugar did the boys in the study really get? A: none / B: a whole bag.\n\nDoes sugar really make kids hyper? In one study, moms were told their sons just had sugar. None of the boys had any, but those moms rated them more hyper. A review of blind tests found sugar didn't change how kids behaved. A small effect in some kids is possible, but the excitement of the party is a more likely reason.\n\n#sugar #kids #science #mythcheck #factfrontier",
+ "id": "ff22-fireworks",
+ "video_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff22-fireworks.mp4",
+ "caption": "Quick quiz! What makes a firework green? A: barium, a metal / B: green paint.\n\nHow do fireworks get their colors? Not paint. Little lumps called stars are packed with metal salts: strontium burns red, sodium burns orange, barium burns green and copper burns blue. Fireworks are for professionals, so enjoy the show from a safe distance.\n\n#fireworks #newyearseve #science #howitworks #factfrontier",
  "quiz_answer": "A",
- "post_after": "2026-12-31T01:00:00Z",
- "thumbnail_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff21-sugar-thumb.jpg",
+ "post_after": "2027-01-01T01:00:00Z",
+ "thumbnail_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff22-fireworks-thumb.jpg",
  "youtube": {
-  "title": "Does Sugar Really Make Kids Hyper? #shorts",
-  "description": "Does sugar really make kids hyper? A 1995 review of blind studies in JAMA found that sugar did not change how children behaved, though a small effect in some kids can't be ruled out. In a 1994 study, moms who were told their sons had just had sugar rated them more hyper, even though none of the boys had any. The party itself is a more likely reason.\n\nQuick quiz! How much sugar did those boys get? A: none / B: a whole bag.\n\n#sugar #science #shorts",
-  "tags": [
-   "does sugar make kids hyper",
-   "sugar rush myth",
-   "sugar high",
-   "sugar and hyperactivity",
-   "kids and sugar",
-   "myth check",
-   "science facts",
-   "food myths"
-  ]
+  "title": "How Do Fireworks Get Their Colors? 4 Metals #shorts",
+  "description": "How do fireworks get their colors? Not paint: the colors come from metal salts packed into little lumps called stars. Strontium burns red, sodium burns yellow and orange, barium burns green and copper burns blue. Gunpowder lifts the shell and bursts it open. Fireworks are for professionals.\n\nQuick quiz! What makes a firework green? A: barium, a metal / B: green paint.\n\n#fireworks #science #shorts",
+  "tags": ["how do fireworks get their colors", "fireworks colors", "why are fireworks different colors", "what makes fireworks green", "firework science", "new years eve fireworks", "chemistry of fireworks", "science facts"]
  }
 }
