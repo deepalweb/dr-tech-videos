@@ -1,13 +1,13 @@
 {
- "id": "ff22-fireworks",
- "video_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff22-fireworks.mp4",
- "caption": "Quick quiz! What makes a firework green? A: barium, a metal / B: green paint.\n\nHow do fireworks get their colors? Not paint. Little lumps called stars are packed with metal salts: strontium burns red, sodium burns orange, barium burns green and copper burns blue. Fireworks are for professionals, so enjoy the show from a safe distance.\n\n#fireworks #newyearseve #science #howitworks #factfrontier",
+ "id": "ff23-earth-stop",
+ "video_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff23-earth-stop.mp4",
+ "caption": "Quick quiz! Where does the ground move fastest? A: at the equator / B: at the poles.\n\nWhat if Earth suddenly stopped spinning? Even on your couch you are moving hundreds of miles an hour. At the equator the ground moves about 1,000 mph, and if it stopped at once, the air and oceans would keep going. Good news: nothing in nature can stop Earth suddenly.\n\n#earth #science #whatif #space #factfrontier",
  "quiz_answer": "A",
- "post_after": "2027-01-01T01:00:00Z",
- "thumbnail_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff22-fireworks-thumb.jpg",
+ "post_after": "2027-01-02T01:00:00Z",
+ "thumbnail_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff23-earth-stop-thumb.jpg",
  "youtube": {
-  "title": "How Do Fireworks Get Their Colors? 4 Metals #shorts",
-  "description": "How do fireworks get their colors? Not paint: the colors come from metal salts packed into little lumps called stars. Strontium burns red, sodium burns yellow and orange, barium burns green and copper burns blue. Gunpowder lifts the shell and bursts it open. Fireworks are for professionals.\n\nQuick quiz! What makes a firework green? A: barium, a metal / B: green paint.\n\n#fireworks #science #shorts",
-  "tags": ["how do fireworks get their colors", "fireworks colors", "why are fireworks different colors", "what makes fireworks green", "firework science", "new years eve fireworks", "chemistry of fireworks", "science facts"]
+  "title": "What If Earth Suddenly Stopped Spinning? 1,000 MPH #shorts",
+  "description": "What if Earth suddenly stopped spinning? Right now you are moving hundreds of miles an hour, even on your couch. At the equator the ground moves about 1,000 miles per hour; near the poles, almost nothing. If the ground stopped at once, the air and oceans would keep going, with giant winds and waves. Nothing in nature can stop Earth suddenly, so the ride stays smooth.\n\nQuick quiz! Where does the ground move fastest? A: at the equator / B: at the poles.\n\n#earth #science #shorts",
+  "tags": ["what if earth stopped spinning", "what if the earth stopped rotating", "earth rotation speed", "how fast is the earth spinning", "speed of earth at equator", "why dont we feel earth spin", "earth science facts", "what if"]
  }
 }
