@@ -1,13 +1,22 @@
 {
- "id": "ff23-earth-stop",
- "video_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff23-earth-stop.mp4",
- "caption": "Quick quiz! Where does the ground move fastest? A: at the equator / B: at the poles.\n\nWhat if Earth suddenly stopped spinning? Even on your couch you are moving hundreds of miles an hour. At the equator the ground moves about 1,000 mph, and if it stopped at once, the air and oceans would keep going. Good news: nothing in nature can stop Earth suddenly.\n\n#earth #science #whatif #space #factfrontier",
+ "id": "ff24-road-salt",
+ "video_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff24-road-salt.mp4",
+ "caption": "Quick quiz! What does salt change about water? A: when it freezes / B: its color.\n\nWhy does salt melt ice on the road? Salt isn't hot. It dissolves in the thin film of water on ice, and salty water freezes at a lower temperature than 32°F (0°C), so the ice melts. On very cold days, salt works less well.\n\n#science #winter #howthingswork #icyroads #factfrontier",
  "quiz_answer": "A",
- "post_after": "2027-01-02T01:00:00Z",
- "thumbnail_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff23-earth-stop-thumb.jpg",
+ "post_after": "2027-01-03T01:00:00Z",
+ "thumbnail_url": "https://raw.githubusercontent.com/deepalweb/dr-tech-videos/claude/factfrontier/ff24-road-salt-thumb.jpg",
  "youtube": {
-  "title": "What If Earth Suddenly Stopped Spinning? 1,000 MPH #shorts",
-  "description": "What if Earth suddenly stopped spinning? Right now you are moving hundreds of miles an hour, even on your couch. At the equator the ground moves about 1,000 miles per hour; near the poles, almost nothing. If the ground stopped at once, the air and oceans would keep going, with giant winds and waves. Nothing in nature can stop Earth suddenly, so the ride stays smooth.\n\nQuick quiz! Where does the ground move fastest? A: at the equator / B: at the poles.\n\n#earth #science #shorts",
-  "tags": ["what if earth stopped spinning", "what if the earth stopped rotating", "earth rotation speed", "how fast is the earth spinning", "speed of earth at equator", "why dont we feel earth spin", "earth science facts", "what if"]
+  "title": "Why Does Salt Melt Ice on the Road? 32°F Secret #shorts",
+  "description": "Why does salt melt ice on the road? Before a snowstorm, trucks spread salt on roads across America, but salt isn't hot. Ice has a thin film of water on top, and salt dissolves in it. Salty water has to get colder than 32°F (0°C) to freeze, so ice touching it melts. On very cold days, salt works less well. It never heats the ice; it just changes when water freezes.\n\nQuick quiz! What does salt change about water? A: when it freezes / B: its color.\n\n#science #winter #shorts",
+  "tags": [
+   "why does salt melt ice",
+   "salt on roads winter",
+   "how does road salt work",
+   "why salt melts ice",
+   "freezing point of salt water",
+   "road salt science",
+   "winter science facts",
+   "how things work"
+  ]
  }
 }
